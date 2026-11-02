@@ -15,8 +15,12 @@
 
 #include <fcntl.h>
 #include <gtest/gtest.h>
+#include <pthread.h>
 #include <limits.h>
 #include <time.h>
+#include <cerrno>
+#include <csignal>
+#include <thread>
 
 namespace score::os::test
 {
@@ -220,6 +224,81 @@ TEST_F(SemaphoreTestFixture, SuccessSemPost)
     unit_.sem_close(sem);
 }
 
+// Timeout test for ETIMEDOUT with sem_waittimeout()
+TEST_F(SemaphoreTestFixture, TimeoutWaitTimeout)
+{
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__error_information");
+    RecordProperty("Description", "SemaphoreTestFixture Failure Wait Timeout");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Semaphore starts at 0 and nobody posts to it, so sem_waittimeout() must block and
+    // return ETIMEDOUT once the deadline passes. Deadline is 10 ms from now on CLOCK_MONOTONIC.
+    const auto ret = unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, 0U);
+    ASSERT_TRUE(ret.has_value());
+    ASSERT_TRUE(ret.value() != nullptr);
+    const auto tp1 = std::chrono::steady_clock::now();
+    const auto wait = unit_.sem_waittimeout(ret.value(), std::chrono::milliseconds(500));
+    const auto tp2 = std::chrono::steady_clock::now();
+
+    ASSERT_FALSE(wait.has_value());
+    EXPECT_EQ(wait.error().GetOsDependentErrorCode(), ETIMEDOUT);
+    // compare timestamps
+    ASSERT_GE(tp2 - tp1, std::chrono::milliseconds(500));
+    unit_.sem_close(ret.value());
+}
+
+// Timeout test for EINTR sem_waittimeout()
+TEST_F(SemaphoreTestFixture, TimeoutWaitTimeoutEINTR)
+{
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__error_information");
+    RecordProperty("Description", "SemaphoreTestFixture Failure Wait Timeout");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Semaphore starts at 0 and nobody posts to it, so sem_waittimeout() must block and
+    // return EINTR when interrupted.
+    const auto ret = unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, 0U);
+    ASSERT_TRUE(ret.has_value());
+    ASSERT_TRUE(ret.value() != nullptr);
+    const auto tp1 = std::chrono::steady_clock::now();
+    struct sigaction act, old;
+    act.sa_flags = 0;
+    act.sa_handler = [](int signal) {
+        (void)signal;
+    };
+    auto sigret = sigaction(SIGUSR1, &act, &old);
+    ASSERT_EQ(sigret, 0);
+
+    // create a thread sending signal to parent
+    std::thread s(
+        [](pthread_t parentId) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            sigset_t set;
+            sigemptyset(&set);
+            sigaddset(&set, SIGUSR1);
+            pthread_sigmask(SIG_BLOCK, &set, nullptr);
+            pthread_kill(parentId, SIGUSR1);
+            pthread_sigmask(SIG_UNBLOCK, &set, nullptr);
+        },
+        pthread_self());
+
+    const auto wait = unit_.sem_waittimeout(ret.value(), std::chrono::milliseconds(500));
+    const auto tp2 = std::chrono::steady_clock::now();
+    s.join();
+    // restore the previous setting
+    sigret = sigaction(SIGUSR1, &old, nullptr);
+    ASSERT_EQ(sigret, 0);
+
+    ASSERT_FALSE(wait.has_value());
+    EXPECT_EQ(wait.error().GetOsDependentErrorCode(), EINTR);
+    // compare timestamps
+    ASSERT_LE(tp2 - tp1, std::chrono::milliseconds(300));
+    unit_.sem_close(ret.value());
+}
+
 // Negative test for sem_timedwait()
 TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailure)
 {
@@ -350,7 +429,7 @@ TEST_F(SemaphoreTestFixture, TimeoutTimedWaitChrono)
     unit_.sem_close(ret.value());
 }
 
-// Positive Negative for chrono wrapper of sem_timedwait()
+// Positive test for chrono wrapper of sem_timedwait()
 TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailureChrono)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");

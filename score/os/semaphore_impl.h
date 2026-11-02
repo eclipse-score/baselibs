@@ -56,6 +56,9 @@ class SemaphoreImpl final : public Semaphore
         sem_t* const sem,
         const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> tp) const noexcept override;
 
+    score::cpp::expected_blank<Error> sem_waittimeout(sem_t* const sem,
+                                                      const std::chrono::nanoseconds timeout) const noexcept override;
+
     score::cpp::expected_blank<Error> sem_getvalue(sem_t* const sem, std::int32_t* const sval) const noexcept override;
 
   private:

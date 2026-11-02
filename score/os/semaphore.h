@@ -68,6 +68,8 @@ class Semaphore : public ObjectSeam<Semaphore>
     virtual score::cpp::expected_blank<Error> sem_timedwait_monotonic(
         sem_t* const sem,
         const struct timespec* const abs_time) const noexcept = 0;
+    virtual score::cpp::expected_blank<Error> sem_waittimeout(sem_t* const sem, const std::chrono::nanoseconds timeout)
+        const noexcept = 0;
     virtual score::cpp::expected_blank<Error> sem_timedwait_chrono(
         sem_t* const sem,
         const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> abs_time) const noexcept = 0;

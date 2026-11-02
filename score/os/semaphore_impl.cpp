@@ -148,6 +148,12 @@ score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait(sem_t* const sem,
     }
     return {};
 }
+score::cpp::expected_blank<Error> SemaphoreImpl::sem_waittimeout(sem_t* const sem,
+                                                                 const std::chrono::nanoseconds timeout) const noexcept
+{
+    const auto tp = std::chrono::time_point_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() + timeout);
+    return sem_timedwait_monotonic_chrono(sem, tp);
+}
 score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_chrono(
     sem_t* const sem,
     const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> tp) const noexcept
