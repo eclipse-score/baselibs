@@ -14,6 +14,28 @@
 
 #include <fcntl.h>
 #include <sys/stat.h>
+#include <cerrno>
+#include <chrono>
+
+namespace
+{
+template <typename T>
+void timepoint_to_timespec(const std::chrono::time_point<T, std::chrono::nanoseconds> tp, struct timespec* abs_time)
+{
+    if (abs_time)
+    {
+        abs_time->tv_sec = std::chrono::duration_cast<std::chrono::seconds>(tp.time_since_epoch()).count();
+        abs_time->tv_nsec = std::chrono::duration_cast<std::chrono::nanoseconds>(tp.time_since_epoch()).count() %
+                            std::chrono::nanoseconds::period::den;
+    }
+}
+template void timepoint_to_timespec<std::chrono::steady_clock>(
+    const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> tp,
+    struct timespec* abs_time);
+template void timepoint_to_timespec<std::chrono::system_clock>(
+    const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> tp,
+    struct timespec* abs_time);
+}  // namespace
 
 namespace score::os
 {
@@ -122,6 +144,24 @@ score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait(sem_t* const sem,
         return score::cpp::make_unexpected(score::os::Error::createFromErrno());
     }
     return {};
+}
+score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait(
+    sem_t* const sem,
+    const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> tp) const noexcept
+{
+    // convert time_point to timespec
+    struct timespec abs_time{};
+    timepoint_to_timespec(tp, &abs_time);
+    return sem_timedwait(sem, &abs_time);
+}
+score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_monotonic(
+    sem_t* const sem,
+    const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> tp) const noexcept
+{
+    // convert time_point to timespec
+    struct timespec abs_time{};
+    timepoint_to_timespec(tp, &abs_time);
+    return sem_timedwait_monotonic(sem, &abs_time);
 }
 // SemaphoreImpl::sem_timedwait_monotonic() is platform-specific and lives in
 // semaphore_impl_linux.cpp / semaphore_impl_qnx.cpp (selected in BUILD).
