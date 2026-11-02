@@ -284,7 +284,7 @@ TEST_F(SemaphoreTestFixture, SuccessSemPost)
     unit_.sem_close(sem);
 }
 
-// Timeout test for ETIMEDOUT with sem_waittimeout()
+// Timeout test for ETIMEDOUT with resume sem_waittimeout()
 TEST_F(SemaphoreTestFixture, TimeoutWaitTimeout)
 {
     RecordProperty("PartiallyVerifies",
@@ -299,8 +299,33 @@ TEST_F(SemaphoreTestFixture, TimeoutWaitTimeout)
     ASSERT_TRUE(ret.has_value());
     ASSERT_TRUE(ret.value() != nullptr);
     const auto tp1 = std::chrono::steady_clock::now();
-    const auto wait = unit_.sem_waittimeout(ret.value(), std::chrono::milliseconds(500));
+    struct sigaction act, old;
+    act.sa_flags = 0;
+    act.sa_handler = [](int signal) {
+        (void)signal;
+    };
+    auto sigret = sigaction(SIGUSR1, &act, &old);
+    ASSERT_EQ(sigret, 0);
+
+    // create a thread sending signal to parent
+    std::thread s(
+        [](pthread_t parentId) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            sigset_t set;
+            sigemptyset(&set);
+            sigaddset(&set, SIGUSR1);
+            pthread_sigmask(SIG_BLOCK, &set, nullptr);
+            pthread_kill(parentId, SIGUSR1);
+            pthread_sigmask(SIG_UNBLOCK, &set, nullptr);
+        },
+        pthread_self());
+
+    const auto wait = unit_.sem_waittimeout(ret.value(), std::chrono::milliseconds(500), true);
     const auto tp2 = std::chrono::steady_clock::now();
+    s.join();
+    // restore the previous setting
+    sigret = sigaction(SIGUSR1, &old, nullptr);
+    ASSERT_EQ(sigret, 0);
 
     ASSERT_FALSE(wait.has_value());
     EXPECT_EQ(wait.error().GetOsDependentErrorCode(), ETIMEDOUT);
@@ -345,7 +370,7 @@ TEST_F(SemaphoreTestFixture, TimeoutWaitTimeoutEINTR)
         },
         pthread_self());
 
-    const auto wait = unit_.sem_waittimeout(ret.value(), std::chrono::milliseconds(500));
+    const auto wait = unit_.sem_waittimeout(ret.value(), std::chrono::milliseconds(500), false);
     const auto tp2 = std::chrono::steady_clock::now();
     s.join();
     // restore the previous setting
@@ -458,7 +483,7 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWaitChrono)
         unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, value_);
     ASSERT_TRUE(ret.has_value());
     ASSERT_TRUE(ret.value() != nullptr);
-    ASSERT_TRUE(unit_.sem_timedwait(ret.value(), tp).has_value());
+    ASSERT_TRUE(unit_.sem_timedwait(ret.value(), tp, true).has_value());
     unit_.sem_close(ret.value());
 }
 
@@ -477,7 +502,7 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailureChrono)
     const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
     ASSERT_NE(sem, SEM_FAILED);
     ASSERT_TRUE(sem != nullptr);
-    const auto ret = unit_.sem_timedwait(sem, abs_time);
+    const auto ret = unit_.sem_timedwait(sem, abs_time, true);
     ASSERT_PRED1(SemAcquiredOrInvalid, ret);
     unit_.sem_close(sem);
 }
@@ -498,7 +523,7 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWaitMonotonicChrono)
         unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, value_);
     ASSERT_TRUE(ret.has_value());
     ASSERT_TRUE(ret.value() != nullptr);
-    ASSERT_TRUE(unit_.sem_timedwait_monotonic(ret.value(), tp).has_value());
+    ASSERT_TRUE(unit_.sem_timedwait_monotonic(ret.value(), tp, true).has_value());
     unit_.sem_close(ret.value());
 }
 
@@ -518,7 +543,7 @@ TEST_F(SemaphoreTestFixture, TimeoutTimedWaitMonotonicChrono)
     const auto ret = unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, 0U);
     ASSERT_TRUE(ret.has_value());
     ASSERT_TRUE(ret.value() != nullptr);
-    ASSERT_FALSE(unit_.sem_timedwait_monotonic(ret.value(), tp).has_value());
+    ASSERT_FALSE(unit_.sem_timedwait_monotonic(ret.value(), tp, true).has_value());
     unit_.sem_close(ret.value());
 }
 
@@ -537,7 +562,7 @@ TEST_F(SemaphoreTestFixture, FailureTimedWaitMonotonicChrono)
     const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
     ASSERT_NE(sem, SEM_FAILED);
     ASSERT_TRUE(sem != nullptr);
-    const auto ret = unit_.sem_timedwait_monotonic(sem, abs_time);
+    const auto ret = unit_.sem_timedwait_monotonic(sem, abs_time, true);
     ASSERT_PRED1(SemAcquiredOrInvalid, ret);
     unit_.sem_close(sem);
 }
