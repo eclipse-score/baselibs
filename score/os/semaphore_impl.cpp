@@ -149,14 +149,16 @@ score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait(sem_t* const sem,
     return {};
 }
 score::cpp::expected_blank<Error> SemaphoreImpl::sem_waittimeout(sem_t* const sem,
-                                                                 const std::chrono::nanoseconds timeout) const noexcept
+                                                                 const std::chrono::nanoseconds timeout,
+                                                                 const bool resume_on_eintr) const noexcept
 {
     const auto tp = std::chrono::time_point_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() + timeout);
-    return sem_timedwait_monotonic_chrono(sem, tp);
+    return sem_timedwait_monotonic_chrono(sem, tp, resume_on_eintr);
 }
 score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_chrono(
     sem_t* const sem,
-    const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> tp) const noexcept
+    const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> tp,
+    const bool resume_on_eintr) const noexcept
 {
     // convert time_point to timespec
     struct timespec abs_time{};
@@ -164,11 +166,21 @@ score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_chrono(
     {
         return score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL));
     }
-    return sem_timedwait(sem, &abs_time);
+    while (tp > std::chrono::system_clock::now())
+    {
+        const auto ret = sem_timedwait(sem, &abs_time);
+        if (ret.has_value() || !resume_on_eintr || ret.error().GetOsDependentErrorCode() != EINTR)
+        {
+            return ret;
+        }
+    }
+    // this point can be reached if tp was already passed
+    return score::cpp::make_unexpected(score::os::Error::createFromErrno(ETIMEDOUT));
 }
 score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_monotonic_chrono(
     sem_t* const sem,
-    const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> tp) const noexcept
+    const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> tp,
+    const bool resume_on_eintr) const noexcept
 {
     // convert time_point to timespec
     struct timespec abs_time{};
@@ -176,7 +188,16 @@ score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_monotonic_chrono(
     {
         return score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL));
     }
-    return sem_timedwait_monotonic(sem, &abs_time);
+    while (tp > std::chrono::steady_clock::now())
+    {
+        const auto ret = sem_timedwait_monotonic(sem, &abs_time);
+        if (ret.has_value() || !resume_on_eintr || ret.error().GetOsDependentErrorCode() != EINTR)
+        {
+            return ret;
+        }
+    }
+    // this point can be reached if tp was already passed
+    return score::cpp::make_unexpected(score::os::Error::createFromErrno(ETIMEDOUT));
 }
 // SemaphoreImpl::sem_timedwait_monotonic() is platform-specific and lives in
 // semaphore_impl_linux.cpp / semaphore_impl_qnx.cpp (selected in BUILD).
