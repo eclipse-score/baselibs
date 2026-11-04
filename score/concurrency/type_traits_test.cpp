@@ -279,3 +279,17 @@ TEST(TypeTraitsTest, IsTimedLockableUntilCompileTimeChecks)
     EXPECT_FALSE((is_timed_lockable_until_v<std::recursive_mutex>));
     EXPECT_FALSE((is_timed_lockable_until_v<std::shared_mutex>));
 }
+
+TEST(TypeTraitsTest, IsSharedLockableCompileTimeChecks)
+{
+    EXPECT_TRUE((is_shared_lockable_v<test::SharedLockableArchetype>));
+    EXPECT_FALSE((is_shared_lockable_v<test::BasicLockableArchetype>));
+    EXPECT_FALSE((is_shared_lockable_v<test::SharedLockWithoutBasicLocking>));
+
+    EXPECT_TRUE((is_shared_lockable_v<std::shared_mutex>));
+    EXPECT_TRUE((is_shared_lockable_v<std::shared_timed_mutex>));
+    EXPECT_FALSE((is_shared_lockable_v<std::mutex>));
+    EXPECT_FALSE((is_shared_lockable_v<std::recursive_mutex>));
+    EXPECT_FALSE((is_shared_lockable_v<std::timed_mutex>));
+    EXPECT_FALSE((is_shared_lockable_v<std::recursive_timed_mutex>));
+}
