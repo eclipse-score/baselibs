@@ -34,6 +34,17 @@ class JsonParser : public IJsonParser
     /// @brief Maximum size in bytes of a file accepted by FromFile.
     static constexpr std::size_t kMaxFileSize{std::size_t{64U} * 1024U * 1024U};
 
+    /// @brief Default maximum number of nested arrays and objects, including the root container.
+    static constexpr std::size_t kDefaultMaxNestingDepth{64U};
+
+    /// @brief Creates a parser with the default maximum nesting depth.
+    JsonParser() noexcept = default;
+
+    /// @brief Creates a parser with a per-instance maximum nesting depth.
+    /// @param max_nesting_depth Inclusive container depth limit; zero permits only scalar roots.
+    /// @details The integrator must validate the limit against stack budgets for subsequent tree operations.
+    explicit JsonParser(const std::size_t max_nesting_depth) noexcept : max_nesting_depth_{max_nesting_depth} {}
+
     /// @brief Parses the underlying file and creates a tree of JSON data
     /// @param file_path The path to the file that shall be parsed
     /// @return root to the tree of JSON data, or an error if parsing fails, the path is not a regular file, or the
@@ -44,6 +55,10 @@ class JsonParser : public IJsonParser
     /// @param buffer The string_view that shall be parsed
     /// @return root to the tree of JSON data, error on error
     score::Result<Any> FromBuffer(const std::string_view buffer) const noexcept override;
+
+  private:
+    /// @brief Inclusive container depth limit applied independently to every parse call.
+    const std::size_t max_nesting_depth_{kDefaultMaxNestingDepth};
 };
 
 /// @brief Parses the underlying buffer and creates a tree of JSON data
