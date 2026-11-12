@@ -16,6 +16,7 @@
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
+#include <cstddef>
 #include <iostream>
 #include <optional>
 #include <stack>
@@ -31,15 +32,15 @@ namespace json
 namespace
 {
 
+/// @brief Maximum number of nested arrays and objects, including the root container.
+/// @details This is a policy value, not a platform-qualified stack bound.
+constexpr std::size_t kMaxNestingDepth{64U};
+
 /// @brief Builds the tree of data elements from the events reported by the vaJson parser.
 class AnyTreeBuilder final : private score::json::vajson::internal::StructureParser
 {
   public:
-    /// @brief Creates a tree builder with the parser instance's container depth limit.
-    AnyTreeBuilder(score::json::vajson::JsonData& data, const std::size_t max_nesting_depth) noexcept
-        : score::json::vajson::internal::StructureParser{data}, max_nesting_depth_{max_nesting_depth}
-    {
-    }
+    using score::json::vajson::internal::StructureParser::StructureParser;
 
     /// @brief Parses the data given to the constructor
     /// @return Any as root of the tree, error on error
@@ -151,8 +152,6 @@ class AnyTreeBuilder final : private score::json::vajson::internal::StructurePar
         return ToParserResult(Store(*number));
     }
 
-    /// @brief Maximum number of containers permitted on the hierarchy stack.
-    const std::size_t max_nesting_depth_;
     /// @brief Stores the name of the object member whose value is parsed next; unset when no name is pending.
     std::optional<std::string> last_key_{};
     /// @brief Tracks the hierarchy of containers currently being parsed.
@@ -214,7 +213,7 @@ template <typename T>
 // coverity[autosar_cpp14_a15_5_3_violation : FALSE]
 auto AnyTreeBuilder::StartContainer(T&& value) noexcept -> score::json::vajson::ParserResult
 {
-    if (hierarchy_.size() >= max_nesting_depth_)
+    if (hierarchy_.size() >= kMaxNestingDepth)
     {
         return score::MakeUnexpected(Error::kParsingError, "Maximum nesting depth exceeded.");
     }
@@ -277,7 +276,7 @@ auto JsonParser::FromFile(const std::string_view file_path) const noexcept -> sc
     auto json_data{score::json::vajson::JsonData::FromFile(file_path, kMaxFileSize)};
     if (json_data.has_value())
     {
-        result = AnyTreeBuilder{json_data.value(), max_nesting_depth_}.GetData();
+        result = AnyTreeBuilder{json_data.value()}.GetData();
     }
     else
     {
@@ -296,7 +295,7 @@ auto JsonParser::FromBuffer(const std::string_view buffer) const noexcept -> sco
     // (else branch can't be hit due to internal implementation of JsonData::FromBuffer function that accepts all kind
     // of strings.)
     {
-        result = AnyTreeBuilder{json_data.value(), max_nesting_depth_}.GetData();
+        result = AnyTreeBuilder{json_data.value()}.GetData();
     }
     return result;
 }
