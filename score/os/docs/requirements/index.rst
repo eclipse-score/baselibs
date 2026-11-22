@@ -75,5 +75,17 @@ Functional Requirements
 
    For each function allocated to QM with an error-reporting interface, the OSAL component shall return a failure result containing the error code reported by the failed service invocation.
 
+.. comp_req:: File descriptor close-on-exec
+   :id: comp_req__os__fd_close_on_exec
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_os[version==1]
+
+   The OS component shall create pipes, accepted sockets and inotify instances with close-on-exec by default, and shall
+   allow the caller to choose the creation flags of pipes and inotify instances.
+
 .. needextend:: c.this_doc() and (type == "comp_req" or type == "aou_req")
    :+tags: baselibs, os
