@@ -66,7 +66,7 @@ Static Architecture
    :safety:  ASIL_B
    :status: valid
    :version: 2
-   :fulfils: comp_req__osal__asil_b_operation_delegation[version==1], comp_req__osal__qm_operation_delegation[version==1], comp_req__osal__asil_b_error_reporting[version==1], comp_req__osal__qm_error_reporting[version==1]
+   :fulfils: comp_req__osal__asil_b_operation_delegation[version==1], comp_req__osal__qm_operation_delegation[version==1], comp_req__osal__asil_b_error_reporting[version==1], comp_req__osal__qm_error_reporting[version==1], comp_req__os__fd_close_on_exec[version==1], comp_req__os__fd_creation_flags[version==1]
    :belongs_to: comp__baselibs_osal[version==2]
 
    .. needarch::
