@@ -942,7 +942,7 @@ TEST_F(FilesystemFakeFixture, IsRegularFile_RegularFile)
 
 TEST_F(FilesystemFakeFixture, IsRegularFile_Directory)
 {
-    CreateFile("/tmp/file");
+    CreateDir("/tmp/dir");
 
     const auto result = unit_.IsRegularFile("/tmp/dir");
 
@@ -1062,26 +1062,49 @@ TEST_F(FilesystemFakeFixture, AbsoluteForError)
 
 TEST(IsValid, kReplace)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsValid reports the replace permission option as valid.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ASSERT_TRUE(IsValid(PermOptions::kReplace));
 }
 
 TEST(IsValid, kAdd)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsValid reports the add permission option as valid.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ASSERT_TRUE(IsValid(PermOptions::kAdd));
 }
 
 TEST(IsValid, kRemove)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsValid reports the remove permission option as valid.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ASSERT_TRUE(IsValid(PermOptions::kRemove));
 }
 
 TEST(IsValid, Invalid)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsValid reports a permission option value outside the defined enumerators as invalid.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ASSERT_FALSE(IsValid(static_cast<PermOptions>(0xFFFFFFFF)));
 }
 
 TEST(IsValid, NoOperation)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsValid reports the no-follow option alone as invalid because it does not select "
+                   "replace, add or remove.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ASSERT_FALSE(IsValid(PermOptions::kNoFollow));
 }
 
