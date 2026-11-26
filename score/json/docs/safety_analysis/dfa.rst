@@ -19,16 +19,14 @@ DFA (Dependent Failure Analysis)
 .. document:: JSON DFA
    :id: doc__json_dfa
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: NO
    :realizes: wp__sw_component_dfa[version==1]
 
-.. note:: Use the content of the document to describe e.g. why a fault model is not applicable for the diagram.
+The analysis covers the JSON-Wrapper and vaJson, which are compiled into the same library and share one memory space.
+The used libraries are the C++ standard library, futurecpp, safecpp, result and filesystem.
 
-The DFA for the component JSON is performed.
-To show evidence that all failure initiators are considered, the applicability has to be filled out in the following tables.
-For all applicable failure initiators, the DFA has to be performed.
 
 Dependent Failure Initiators
 ----------------------------
@@ -36,8 +34,8 @@ Dependent Failure Initiators
 Shared resources
 ^^^^^^^^^^^^^^^^
 
-The dependent failure initiators related to shared resources are not applicable for the component.
-The shared resources will be considered in the platform DFA.
+The dependent failure initiators related to shared resources are not applicable for the component. The shared resources
+are considered in the platform and feature DFA.
 
 Communication between the two elements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -54,32 +52,32 @@ Receiving function is affected by information that is false, lost, sent multiple
     - Rationale
   * - CO_01_01
     - Information passed via argument through a function call, or via writing/reading a variable being global to the two software functions (data flow)
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - Yes
+    - Call to used libcpp can return wrong values, :need:`comp_saf_dfa__json__ffi`
   * - CO_01_02
     - Data or message corruption / repetition / loss / delay / masquerading or incorrect addressing of information
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No messages between JSON and used libraries.
   * - CO_01_03
     - Insertion / sequence of information
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No messages between JSON and used libraries.
   * - CO_01_04
     - Corruption of information, inconsistent data
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No messages between JSON and used libraries.
   * - CO_01_05
     - Asymmetric information sent from a sender to multiple receivers, so that not all defined receivers have the same information
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No messages between JSON and used libraries.
   * - CO_01_06
     - Information from a sender received by only a subset of the receivers
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No messages between JSON and used libraries.
   * - CO_01_07
     - Blocking access to a communication channel
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No communication channel shared between JSON and used libraries.
 
 Shared information inputs
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -96,20 +94,20 @@ Same information input used by multiple functions.
     - Rationale
   * - SI_01_02
     - Configuration data
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No shared configuration data between JSON and used libraries.
   * - SI_01_03
     - Constants, or variables, being global to the two software functions
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No global data used by JSON and used libraries.
   * - SI_01_04
     - Basic software passes data (read from hardware register and converted into logical information) to two applications software functions
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - JSON and used libraries are not sharing HW related data.
   * - SI_01_05
     - Data / function parameter arguments / messages delivered by software function to more than one other function
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not expected for JSON and used libraries.
 
 Unintended impact
 ^^^^^^^^^^^^^^^^^
@@ -126,56 +124,71 @@ Unintended impacts to function due to various failures.
     - Rationale
   * - UI_01_01
     - Memory miss-allocation and leaks
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not a specific json topic, therefore covered at platform DFA.
   * - UI_01_02
     - Read/Write access to memory allocated to another software element
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - JSON and used libraries are in same memory space so the memory could be corrupted, :need:`comp_saf_dfa__json__ffi`
   * - UI_01_03
     - Stack/Buffer under-/overflow
     - yes
-    - :need:`comp_saf_dfa__json__nesting_depth`
+    - Deeply nested JSON trees exhaust the thread stack, :need:`comp_saf_dfa__json__nesting_depth`
   * - UI_01_04
     - Deadlocks
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not a specific json topic, therefore covered at feature level.
   * - UI_01_05
     - Livelocks
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not a specific json topic, therefore covered at feature level.
   * - UI_01_06
     - Blocking of execution
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - Used library functions may block json, :need:`comp_saf_dfa__json__ffi`
   * - UI_01_07
     - Incorrect allocation of execution time
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Execution time allocated by (external) OS on platform level, should be covered centrally at platform level.
   * - UI_01_08
     - Incorrect execution flow
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Execution flow controlled by (external) OS on platform level, should be covered centrally at platform level.
   * - UI_01_09
     - Incorrect synchronization between software elements
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - JSON and used libraries have no synchronization needs.
   * - UI_01_10
     - CPU time depletion
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - Used library functions may deplete json's CPU time, :need:`comp_saf_dfa__json__ffi`
   * - UI_01_11
     - Memory depletion
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not a specific json topic, therefore covered at platform DFA.
   * - UI_01_12
     - Other HW unavailability
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No special HW used for baselibs.
+
+
 
 DFA
 ===
+
 For all identified applicable failure initiators, the DFA is performed in the following section.
+
+.. comp_saf_dfa:: JSON component FFI
+   :violates: comp_arc_sta__baselibs__json[version==6]
+   :id: comp_saf_dfa__json__ffi
+   :failure_id: CO_01_01,UI_01_02,UI_01_06,UI_01_10
+   :failure_effect: JSON and the used libraries influence each other and cause wrong parsed or written data.
+   :mitigated_by: aou_req__platform__os_safety_functions
+   :sufficient: yes
+   :status: draft
+   :version: 1
+
+   The used libraries are required to be provided at least as ASIL_B.
 
 .. comp_saf_dfa:: JSON excessive nesting depth
    :violates: comp_arc_sta__baselibs__json[version==6]
