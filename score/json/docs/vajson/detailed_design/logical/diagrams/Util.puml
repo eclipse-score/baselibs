@@ -18,7 +18,6 @@ package "score" {
     class JsonOps {
       + JsonOps(JsonData& json_data)
     }
-    class Ref<JsonData> {}
   }
 
   package "writer" {
@@ -34,9 +33,6 @@ JsonNumber --> NumberParser
 Reader -down-> JsonNumber
 Reader -down-> JsonData
 
-JsonOps --> Ref
-Ref --> JsonData
-JsonData --> Ref
 JsonOps --> JsonData
 
 @enduml
