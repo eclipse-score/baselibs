@@ -195,6 +195,13 @@ bazel_dep(name = "score_process_description", version = "2.2.5")
 
 bazel_dep(name = "score_tooling", version = "3.2.1", dev_dependency = True)
 
+# Temporary: SPN requirements macros from eclipse-score/tooling#586.
+git_override(
+    module_name = "score_tooling",
+    commit = "64ce975a186bfb4ed642141c89446502ffa026d7",
+    remote = "https://github.com/eclipse-score/tooling.git",
+)
+
 # LLVM source-based coverage pipeline (successor of @score_tooling//coverage),
 # see tools/coverage/. 0.2.0 fixes eclipse-score/baselibs#558 and
 # eclipse-score/coverage_tool#5 (third-party leak, dead report links, headers
@@ -238,6 +245,11 @@ llvm.toolchain(
     stdlib = {"linux-x86_64": "stdc++"},
 )
 use_repo(llvm, "llvm_toolchain", "llvm_toolchain_llvm")
+
+register_toolchains(
+    "//bazel/toolchains:baselibs_libclang_toolchain",
+    dev_dependency = True,
+)
 
 deb = use_repo_rule("@download_utils//download/deb:defs.bzl", "download_deb")
 
