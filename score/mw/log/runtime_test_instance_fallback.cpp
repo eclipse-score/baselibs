@@ -36,7 +36,7 @@ bool IsRecorderOfType(const Recorder& recorder) noexcept
     return dynamic_cast<const ConcreteRecorder*>(&recorder) != nullptr;
 }
 
-TEST(RuntimeTest, RuntimeInitializationWithoutPointer)
+TEST(RuntimeTest, RuntimeInitializationAfterNullRecorder)
 {
     RecordProperty("Description",
                    "This suite only exists to test the first branch of the runtime initialization. Since this is "
