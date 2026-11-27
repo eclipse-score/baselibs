@@ -42,9 +42,11 @@ using CircularAllocatorFixtureDeathTest = CircularAllocatorFixture;
 
 TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreads)
 {
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Writing into the circular allocator shall succeed if there are multiple free slots.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a Ring-Buffer with enough space
@@ -58,8 +60,10 @@ TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreads)
 
 TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreadsWithSingleSlotCapacity)
 {
+    RecordProperty("Requirement", "SCR-861534, SCR-1016719");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Writing into the circular allocator shall succeed if a single slot is free.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a Ring-Buffer with enough space
@@ -74,10 +78,12 @@ TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreadsWithSingleSlotCap
 TEST_F(CircularAllocatorFixture, WriteSingleThreadedOverBufferSize)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
+    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__local_allocation_strategy2");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "When writing more slots in the circular allocator than capacity, the write to the next slot shall "
                    "wrap around and succeed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Overview of the expected storage layout:
@@ -102,12 +108,14 @@ TEST_F(CircularAllocatorFixture, WriteSingleThreadedOverBufferSize)
 
 TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafe)
 {
+    RecordProperty("Requirement", "SCR-861578, SCR-1016719");
+    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "When writing to the CircularAllocator from multiple threads and each thread shall occupy one slot at a time "
         "every slot allocation from every thread shall succeed if the number of threads is equal the "
         "number of slots.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a Ring-Buffer
@@ -135,10 +143,12 @@ TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafe)
 TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafeWithInsufficientCapacity)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
+    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__local_allocation_strategy2");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "When writing to CircularAllocator with multiple threads in parallel and trying to allocate more "
                    "slots than capacity, the number of reserved slots shall be equal to the capacity.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a Ring-Buffer
@@ -175,9 +185,15 @@ TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafeWithInsufficien
 
 TEST_F(CircularAllocatorFixture, TryAcquireWhenAllSlotsAcquired)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
+    RecordProperty("Requirement", "SCR-1016719");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__log__cfg_file, comp_req__log__cfg_precedence, comp_req__log__local_allocation_strategy2");
+    RecordProperty("lobster-tracing",
+                   "BaselibsMwLog.comp_req__log__cfg_file, BaselibsMwLog.comp_req__log__cfg_precedence, "
+                   "BaselibsMwLog.comp_req__log__local_allocation_strategy2");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description", "When every slot is occupied acquiring another slot shall return an empty result.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a Ring-Buffer where all slots are acquired

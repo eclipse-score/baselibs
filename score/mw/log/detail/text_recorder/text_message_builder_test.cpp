@@ -62,8 +62,10 @@ class TextMessageBuilderFixture : public ::testing::TestWithParam<LogLevel>
 
 TEST_F(TextMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
 {
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description", "TextMessageBuilder shall deplete after getting header and payload.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -77,10 +79,12 @@ TEST_F(TextMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
 
 TEST_F(TextMessageBuilderFixture, HeaderShallHaveSpecificElements)
 {
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Header of TextMessageBuilder shall have specific elements like context id, application id, ecu id, "
                    "and number of args.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -100,9 +104,10 @@ TEST_F(TextMessageBuilderFixture, HeaderShallHaveSpecificElements)
 TEST_F(TextMessageBuilderFixture, HeaderShallContainLocalTimestamp)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
+    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__timestamp_local");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Header of TextMessageBuilder shall contain a timestamp.");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("TestingTechnique", "Requirements-based test");
 
     const auto before = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     unit_.SetNextMessage(log_record_);
@@ -139,8 +144,10 @@ TEST_F(TextMessageBuilderFixture, HeaderShallContainLocalTimestamp)
 
 TEST_F(TextMessageBuilderFixture, PayloadShouldHaveSetText)
 {
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Payload of TextMessageBuilder shall have the set text.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -164,8 +171,10 @@ INSTANTIATE_TEST_SUITE_P(TestLevels,
 
 TEST_P(TextMessageBuilderFixture, HeaderShallHaveLevelPrintedForAllParams)
 {
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Header of TextMessageBuilder shall have printed level for all parameters.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto& log_entry = log_record_.GetLogEntry();
@@ -181,8 +190,10 @@ TEST_P(TextMessageBuilderFixture, HeaderShallHaveLevelPrintedForAllParams)
 
 TEST_F(TextMessageBuilderFixture, LogLevelToStringShouldReturnUndefinedForInvalidLogLevel)
 {
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogLevelToString should return 'undefined' for an invalid log level.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto& log_entry = log_record_.GetLogEntry();
