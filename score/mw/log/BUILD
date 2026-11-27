@@ -523,6 +523,7 @@ unit_design(
 unit(
     name = "mw_log_frontend_unit",
     maturity = "development",
+    target_compatible_with = ["@platforms//os:linux"],
     tests = [
         ":log_stream_factory_test",
         ":logger_container_test",
@@ -541,6 +542,7 @@ unit(
 unit(
     name = "mw_log_stream_unit",
     maturity = "development",
+    target_compatible_with = ["@platforms//os:linux"],
     tests = [
         ":log_stream_error_test",
         ":log_stream_test",
@@ -552,6 +554,7 @@ unit(
 unit(
     name = "mw_log_types_and_recorder_unit",
     maturity = "development",
+    target_compatible_with = ["@platforms//os:linux"],
     tests = [
         ":log_level_test",
         ":log_types_test",
@@ -567,6 +570,7 @@ unit(
 unit(
     name = "mw_log_backend_registration_unit",
     maturity = "development",
+    target_compatible_with = ["@platforms//os:linux"],
     tests = [
         ":backend_table_test",
         ":plugin_api_test",
@@ -606,8 +610,8 @@ component(
         ":mw_log_frontend_requirements",
         ":mw_log_feature_requirements",
     ],
-    visibility = ["//visibility:public"],
     target_compatible_with = ["@platforms//os:linux"],
+    visibility = ["//visibility:public"],
 )
 
 # Only the diagrams that the strict PlantUML parser of score_tooling accepts.
