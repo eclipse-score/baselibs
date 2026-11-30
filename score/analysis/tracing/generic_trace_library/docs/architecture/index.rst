@@ -29,6 +29,6 @@ Generic Trace Library Architecture
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :belongs_to: feat__tracing[version==1]
+   :belongs_to: feat__log_and_trace[version==1]
 
    The Generic Trace Library (GTL) component implementing the tracing client API.
