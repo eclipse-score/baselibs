@@ -419,7 +419,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../hash/index.html">hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hash/index.html">Hash</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../json/index.html">JSON-Library</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../language/index.html">language</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../memory/index.html">Memory</a></li>
@@ -439,7 +439,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../utils/index.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utils/index.html">Utils</a></li>
 </ul>
 </div>
 </nav></div>
@@ -503,7 +503,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-44fb9f4e">
+  <div class="need_container docutils container" id="SNCB-54868b69">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__os_req_inspection">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -722,23 +722,51 @@ See also <a class="external_link reference external" href="https://eclipse-score
 </tr>
 </thead>
 <tbody>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__env_get">comp_req__os__env_get</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__accept_error">comp_req__os__accept_error</a></p></td>
 <td class="needs_status"><p>valid</p></td>
 <td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__env_set">comp_req__os__env_set</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__accepted_socket_close_on_exec">comp_req__os__accepted_socket_close_on_exec</a></p></td>
 <td class="needs_status"><p>valid</p></td>
 <td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__env_unset">comp_req__os__env_unset</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__accept_blocking_mode">comp_req__os__accept_blocking_mode</a></p></td>
 <td class="needs_status"><p>valid</p></td>
 <td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__fd_close_on_exec">comp_req__os__fd_close_on_exec</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__env_get">comp_req__os__env_get</a></p></td>
 <td class="needs_status"><p>valid</p></td>
 <td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__fd_creation_flags">comp_req__os__fd_creation_flags</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__env_set">comp_req__os__env_set</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__env_unset">comp_req__os__env_unset</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__inotify_close_on_exec">comp_req__os__inotify_close_on_exec</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__inotify_creation_flags">comp_req__os__inotify_creation_flags</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__pipe_close_on_exec">comp_req__os__pipe_close_on_exec</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__pipe_creation_flags">comp_req__os__pipe_creation_flags</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__inotify_unsupported_flags">comp_req__os__inotify_unsupported_flags</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_req__os__pipe_unsupported_flags">comp_req__os__pipe_unsupported_flags</a></p></td>
 <td class="needs_status"><p>valid</p></td>
 <td class="needs_tags"><p>baselibs<em>; </em>os</p></td>
 </tr>
