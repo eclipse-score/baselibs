@@ -16906,7 +16906,7 @@
             {
               "name": "JsonParserTest__ReusesNestingBudgetAfterErrors",
               "file": "score/json/json_parser_test.cpp",
-              "line": 149,
+              "line": 150,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16915,7 +16915,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesBoolMember",
               "file": "score/json/json_parser_test.cpp",
-              "line": 360,
+              "line": 346,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16924,7 +16924,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesStringMember",
               "file": "score/json/json_parser_test.cpp",
-              "line": 377,
+              "line": 363,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16933,7 +16933,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesNullMember",
               "file": "score/json/json_parser_test.cpp",
-              "line": 394,
+              "line": 380,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16942,7 +16942,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesUint64Member",
               "file": "score/json/json_parser_test.cpp",
-              "line": 411,
+              "line": 397,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16951,7 +16951,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesFloatMember",
               "file": "score/json/json_parser_test.cpp",
-              "line": 428,
+              "line": 414,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16960,7 +16960,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesNestedObject",
               "file": "score/json/json_parser_test.cpp",
-              "line": 449,
+              "line": 435,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16969,7 +16969,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesListMember",
               "file": "score/json/json_parser_test.cpp",
-              "line": 466,
+              "line": 452,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16978,7 +16978,7 @@
             {
               "name": "JsonParserTest__IteratesOverAllMembersOfParsedObject",
               "file": "score/json/json_parser_test.cpp",
-              "line": 485,
+              "line": 471,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16987,7 +16987,7 @@
             {
               "name": "JsonParserTest__FromBufferRejectsObjectValueWithoutKey",
               "file": "score/json/json_parser_test.cpp",
-              "line": 534,
+              "line": 520,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -16996,7 +16996,7 @@
             {
               "name": "JsonParserTest__FromBufferRejectsBinaryValue",
               "file": "score/json/json_parser_test.cpp",
-              "line": 554,
+              "line": 540,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17005,7 +17005,7 @@
             {
               "name": "JsonParserTest__FromBufferRejectsTooLargeNumber",
               "file": "score/json/json_parser_test.cpp",
-              "line": 586,
+              "line": 572,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17014,7 +17014,7 @@
             {
               "name": "JsonParserTest__FromFileFailsForNonExistentFile",
               "file": "score/json/json_parser_test.cpp",
-              "line": 636,
+              "line": 622,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17023,7 +17023,7 @@
             {
               "name": "JsonParserTest__FromFileParsesBoolMember",
               "file": "score/json/json_parser_test.cpp",
-              "line": 758,
+              "line": 744,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17032,7 +17032,7 @@
             {
               "name": "JsonParserTest__FromBufferAcceptsEmptyMemberName",
               "file": "score/json/json_parser_test.cpp",
-              "line": 863,
+              "line": 849,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17041,7 +17041,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesTwoByteBuffer",
               "file": "score/json/json_parser_test.cpp",
-              "line": 934,
+              "line": 920,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17050,7 +17050,7 @@
             {
               "name": "JsonParserTest__FromBufferSkipsUtf8Bom",
               "file": "score/json/json_parser_test.cpp",
-              "line": 953,
+              "line": 939,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17059,7 +17059,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesBoolValues",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1025,
+              "line": 1011,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17068,7 +17068,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesUint8Limits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1047,
+              "line": 1033,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17077,7 +17077,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesUint16Limits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1070,
+              "line": 1056,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17086,7 +17086,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesUint32Limits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1093,
+              "line": 1079,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17095,7 +17095,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesUint64Limits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1116,
+              "line": 1102,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17104,7 +17104,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesInt8Limits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1139,
+              "line": 1125,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17113,7 +17113,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesInt16Limits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1162,
+              "line": 1148,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17122,7 +17122,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesInt32Limits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1185,
+              "line": 1171,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17131,7 +17131,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesInt64Limits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1208,
+              "line": 1194,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17140,7 +17140,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesFloatLimits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1230,
+              "line": 1216,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17149,7 +17149,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesDoubleLimits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 1253,
+              "line": 1239,
               "need": "comp_req__json__deserialization",
               "verify_type": "partially",
               "result": "passed",
@@ -17409,24 +17409,7 @@
         }
       },
       {
-        "need": "comp_req__json__nesting_depth_literal",
-        "links": {
-          "CodeLinks": [],
-          "TestLinks": [
-            {
-              "name": "JsonParserDeathTest__LiteralUsesMaximumNestingDepth",
-              "file": "score/json/json_parser_test.cpp",
-              "line": 189,
-              "need": "comp_req__json__nesting_depth_literal",
-              "verify_type": "partially",
-              "result": "passed",
-              "result_text": ""
-            }
-          ]
-        }
-      },
-      {
-        "need": "comp_req__json__nesting_depth",
+        "need": "comp_req__json__maximum_nesting_depth",
         "links": {
           "CodeLinks": [],
           "TestLinks": [
@@ -17434,7 +17417,7 @@
               "name": "JsonParserTest__EnforcesMaximumNestingDepth",
               "file": "score/json/json_parser_test.cpp",
               "line": 112,
-              "need": "comp_req__json__nesting_depth",
+              "need": "comp_req__json__maximum_nesting_depth",
               "verify_type": "partially",
               "result": "passed",
               "result_text": ""
@@ -17442,8 +17425,8 @@
             {
               "name": "JsonParserTest__RejectsDeepInputWithoutRetainingState",
               "file": "score/json/json_parser_test.cpp",
-              "line": 171,
-              "need": "comp_req__json__nesting_depth",
+              "line": 172,
+              "need": "comp_req__json__maximum_nesting_depth",
               "verify_type": "partially",
               "result": "passed",
               "result_text": ""
@@ -17459,7 +17442,7 @@
             {
               "name": "JsonParserTest__CountsOnlyOpenContainers",
               "file": "score/json/json_parser_test.cpp",
-              "line": 135,
+              "line": 136,
               "need": "comp_req__json__nesting_depth_counting",
               "verify_type": "partially",
               "result": "passed",
@@ -17476,7 +17459,7 @@
             {
               "name": "JsonParserTest__ReusesNestingBudgetAfterErrors",
               "file": "score/json/json_parser_test.cpp",
-              "line": 149,
+              "line": 150,
               "need": "comp_req__json__nesting_depth_independence",
               "verify_type": "partially",
               "result": "passed",
@@ -17485,7 +17468,7 @@
             {
               "name": "JsonParserTest__RejectsDeepInputWithoutRetainingState",
               "file": "score/json/json_parser_test.cpp",
-              "line": 171,
+              "line": 172,
               "need": "comp_req__json__nesting_depth_independence",
               "verify_type": "partially",
               "result": "passed",
@@ -17502,7 +17485,7 @@
             {
               "name": "JsonParserTest__AppliesMaximumNestingDepthToFiles",
               "file": "score/json/json_parser_test.cpp",
-              "line": 331,
+              "line": 317,
               "need": "comp_req__json__nesting_depth_file",
               "verify_type": "partially",
               "result": "passed",
@@ -17519,7 +17502,7 @@
             {
               "name": "JsonParserTest__FromBufferRejectsNumberOutsideTheGrammar",
               "file": "score/json/json_parser_test.cpp",
-              "line": 603,
+              "line": 589,
               "need": "comp_req__vajson__number_grammar",
               "verify_type": "partially",
               "result": "passed",
@@ -17545,7 +17528,7 @@
             {
               "name": "JsonParserTest__FromBufferRejectsHexadecimalNumberExceeding64Bits",
               "file": "score/json/json_parser_test.cpp",
-              "line": 621,
+              "line": 607,
               "need": "comp_req__vajson__hex_integers",
               "verify_type": "partially",
               "result": "passed",
@@ -17554,7 +17537,7 @@
             {
               "name": "JsonParserTest__FromBufferParsesHexadecimalNumbers",
               "file": "score/json/json_parser_test.cpp",
-              "line": 885,
+              "line": 871,
               "need": "comp_req__vajson__hex_integers",
               "verify_type": "partially",
               "result": "passed",
@@ -17607,7 +17590,7 @@
             {
               "name": "JsonParserTest__FromFileReportsIoErrorWhenFileCannotBeOpened",
               "file": "score/json/json_parser_test.cpp",
-              "line": 648,
+              "line": 634,
               "need": "comp_req__json__io_error",
               "verify_type": "partially",
               "result": "passed",
@@ -17795,7 +17778,7 @@
             {
               "name": "JsonParserTest__FromFileRejectsDirectory",
               "file": "score/json/json_parser_test.cpp",
-              "line": 709,
+              "line": 695,
               "need": "comp_req__json__regular_file",
               "verify_type": "partially",
               "result": "passed",
@@ -17804,7 +17787,7 @@
             {
               "name": "JsonParserTest__FromFileRejectsFifoWithoutBlocking",
               "file": "score/json/json_parser_test.cpp",
-              "line": 723,
+              "line": 709,
               "need": "comp_req__json__regular_file",
               "verify_type": "partially",
               "result": "passed",
@@ -17821,7 +17804,7 @@
             {
               "name": "JsonParserTest__FromFileRejectsFileAboveMaxFileSize",
               "file": "score/json/json_parser_test.cpp",
-              "line": 741,
+              "line": 727,
               "need": "comp_req__json__max_file_size",
               "verify_type": "partially",
               "result": "passed",
@@ -17937,7 +17920,7 @@
             {
               "name": "JsonParserTest__FromBufferRejectsDuplicateEscapedMemberName",
               "file": "score/json/json_parser_test.cpp",
-              "line": 829,
+              "line": 815,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -17946,7 +17929,7 @@
             {
               "name": "JsonParserTest__FromBufferAcceptsSameMemberNameInDifferentObjects",
               "file": "score/json/json_parser_test.cpp",
-              "line": 844,
+              "line": 830,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -17955,7 +17938,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Null",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -17964,7 +17947,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Bool",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -17973,7 +17956,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Number",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -17982,7 +17965,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/String",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -17991,7 +17974,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Object",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18000,7 +17983,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/List",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18009,7 +17992,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ScalarThenObject",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18018,7 +18001,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ScalarThenList",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18027,7 +18010,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ObjectThenScalar",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18036,7 +18019,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ListThenObject",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18045,7 +18028,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/NotAdjacent",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18054,7 +18037,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/EmptyName",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18063,7 +18046,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/InNestedObject",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18072,7 +18055,7 @@
             {
               "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/InObjectInList",
               "file": "score/json/json_parser_test.cpp",
-              "line": 794,
+              "line": 780,
               "need": "comp_req__json__duplicate_member_names",
               "verify_type": "partially",
               "result": "passed",
@@ -18089,7 +18072,7 @@
             {
               "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/EmptyDocument",
               "file": "score/json/json_parser_test.cpp",
-              "line": 681,
+              "line": 667,
               "need": "comp_req__json__parsing_error_reason",
               "verify_type": "partially",
               "result": "passed",
@@ -18098,7 +18081,7 @@
             {
               "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/MissingComma",
               "file": "score/json/json_parser_test.cpp",
-              "line": 681,
+              "line": 667,
               "need": "comp_req__json__parsing_error_reason",
               "verify_type": "partially",
               "result": "passed",
@@ -18107,7 +18090,7 @@
             {
               "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/DuplicateMemberName",
               "file": "score/json/json_parser_test.cpp",
-              "line": 681,
+              "line": 667,
               "need": "comp_req__json__parsing_error_reason",
               "verify_type": "partially",
               "result": "passed",
@@ -18116,7 +18099,7 @@
             {
               "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/NumberOutOfRange",
               "file": "score/json/json_parser_test.cpp",
-              "line": 681,
+              "line": 667,
               "need": "comp_req__json__parsing_error_reason",
               "verify_type": "partially",
               "result": "passed",
