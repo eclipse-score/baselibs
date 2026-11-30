@@ -18,7 +18,7 @@
     {
       "branches": {
         "percent": 95,
-        "total": 274
+        "total": 282
       },
       "files": {
         "measured": 43,
@@ -26,7 +26,7 @@
       },
       "lines": {
         "percent": 99,
-        "total": 1923
+        "total": 1950
       },
       "primary_need_id": "comp__baselibs_concurrency"
     },
@@ -63,7 +63,7 @@
     {
       "branches": {
         "percent": 97,
-        "total": 672
+        "total": 688
       },
       "files": {
         "measured": 23,
@@ -71,22 +71,22 @@
       },
       "lines": {
         "percent": 99,
-        "total": 2036
+        "total": 2082
       },
       "primary_need_id": "comp__baselibs_filesystem"
     },
     {
       "branches": {
-        "percent": 74,
-        "total": 316
+        "percent": 80,
+        "total": 360
       },
       "files": {
         "measured": 25,
         "total": 30
       },
       "lines": {
-        "percent": 81,
-        "total": 1351
+        "percent": 87,
+        "total": 1431
       },
       "primary_need_id": "comp__baselibs_flatbuffers"
     },
@@ -107,12 +107,12 @@
     },
     {
       "branches": {
-        "percent": 90,
-        "total": 164
+        "percent": 92,
+        "total": 166
       },
       "files": {
         "measured": 15,
-        "total": 25
+        "total": 20
       },
       "lines": {
         "percent": 97,
@@ -161,7 +161,7 @@
       },
       "lines": {
         "percent": 72,
-        "total": 1243
+        "total": 1247
       },
       "primary_need_id": "comp__baselibs_result"
     },
@@ -197,31 +197,31 @@
     },
     {
       "branches": {
-        "percent": 91,
-        "total": 32
+        "percent": 90,
+        "total": 40
       },
       "files": {
-        "measured": 3,
-        "total": 5
+        "measured": 5,
+        "total": 8
       },
       "lines": {
         "percent": 100,
-        "total": 177
+        "total": 258
       },
       "primary_need_id": "comp__baselibs_utils"
     },
     {
       "branches": {
-        "percent": null,
-        "total": null
+        "percent": 96,
+        "total": 406
       },
       "files": {
-        "measured": 0,
-        "total": 0
+        "measured": 59,
+        "total": 85
       },
       "lines": {
-        "percent": null,
-        "total": null
+        "percent": 98,
+        "total": 2354
       },
       "primary_need_id": "comp__log"
     }
