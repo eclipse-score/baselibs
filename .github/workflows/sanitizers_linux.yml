@@ -25,7 +25,7 @@ on:
   workflow_call:
 jobs:
   linux-sanitizers:
-    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@57ac9229e6bd6490f05740520f8c2f290a7d10c7 # bazel-dev (experiment, do not merge)
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@7ce12e10512b176f9b498973ac981a3b4cc4ad86 # bazel-dev (experiment, do not merge)
     with:
       test-targets: //score/...
       bazel-configs: score-linux-x86_64 asan_ubsan_lsan
