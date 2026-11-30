@@ -51,6 +51,11 @@ TEST(Daemon, RunDaemonInChildProcess_NoError)
 
 TEST(Pipe2, PassInvalidFlagGetFailure)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__os__pipe_unsupported_flags");
+    RecordProperty("Description", "Check that the Linux pipe2() wrapper rejects an invalid flag value with -1.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
     constexpr int invalid_flag{-1};
     int32_t fds[2] = {};
 
