@@ -303,7 +303,7 @@ TEST_F(SocketTestFixture, TestAcceptAndConnect)
 
 TEST_F(SocketTestFixture, AcceptedSocketHasCloseOnExecSet)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__fd_close_on_exec");
+    RecordProperty("PartiallyVerifies", "comp_req__os__accepted_socket_close_on_exec");
     RecordProperty(
         "Description",
         "An accepted socket has close-on-exec set, so it is not inherited by processes created via execve()");
@@ -323,12 +323,13 @@ TEST_F(SocketTestFixture, AcceptedSocketHasCloseOnExecSet)
 
 TEST_F(SocketTestFixture, AcceptedSocketHasSameBlockingModeAsPlainAccept)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__os__accept_blocking_mode");
     RecordProperty("Description",
                    "Accepting with close-on-exec does not change the O_NONBLOCK state of the accepted socket: it is "
                    "the same as with a plain accept(). On QNX it is taken from the listening socket, on Linux it "
                    "is never taken from it");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // Given a non-blocking listening socket with a connected client
     ASSERT_NO_FATAL_FAILURE(TestSocket());
@@ -375,11 +376,11 @@ TEST_F(SocketTestFixture, AcceptedSocketHasSameBlockingModeAsPlainAccept)
 
 TEST_F(SocketTestFixture, AcceptOnSocketThatIsNotListeningReturnsInvalidArgument)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__os__accept_error");
     RecordProperty("Description",
-                   "accept() on a valid socket that is not listening returns the EINVAL error of the OS. On QNX this "
-                   "runs the accept4() error path after the blocking mode of the socket has been read");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "error-guessing");
+                   "Check that accept() on a bound socket that is not listening returns EINVAL, the error of the OS.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // Given a valid socket that is bound but not listening
     ASSERT_NO_FATAL_FAILURE(TestSocket());
