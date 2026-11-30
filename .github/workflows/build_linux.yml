@@ -65,7 +65,7 @@ jobs:
             working-directory: "examples/integration"
             bazel-build-target: "//..."
             bazel-test-target: "//..."
-    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@d241348e8670bf5b8902d67ff3ac77e7f60f9ec7 # main (2026-11-11)
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@57ac9229e6bd6490f05740520f8c2f290a7d10c7 # bazel-dev (experiment, do not merge)
     with:
       build-targets: ${{ matrix.bazel-build-target }}
       test-targets: ${{ matrix.bazel-test-target }}
