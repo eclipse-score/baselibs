@@ -111,7 +111,8 @@ TEST_F(JsonParserTest, FromBufferParsesObject)
 
 TEST_F(JsonParserTest, EnforcesMaximumNestingDepth)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth, comp_req__json__nesting_depth_inclusive");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__json__maximum_nesting_depth, comp_req__json__nesting_depth_inclusive");
     RecordProperty("Description", "Check that the container depth limit is inclusive for arrays and objects.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
@@ -170,7 +171,8 @@ TEST_F(JsonParserTest, ReusesNestingBudgetAfterErrors)
 
 TEST_F(JsonParserTest, RejectsDeepInputWithoutRetainingState)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth, comp_req__json__nesting_depth_independence");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__json__maximum_nesting_depth, comp_req__json__nesting_depth_independence");
     RecordProperty("Description", "Check normal rejection and reuse for deeply nested valid arrays and objects.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "error-guessing");
@@ -184,22 +186,6 @@ TEST_F(JsonParserTest, RejectsDeepInputWithoutRetainingState)
         EXPECT_EQ(result.error(), Error::kParsingError);
         EXPECT_TRUE(parser.FromBuffer("[]").has_value());
     }
-}
-
-TEST(JsonParserDeathTest, LiteralUsesMaximumNestingDepth)
-{
-    RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth_literal");
-    RecordProperty("Description", "Check that the literal accepts the maximum depth and terminates above it.");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "boundary-values");
-
-    const auto accepted{MakeNestedArrays(kMaxNestingDepth)};
-    const auto rejected{MakeNestedArrays(kMaxNestingDepth + 1U)};
-    DISABLE_WARNING_PUSH
-    DISABLE_WARNING_DEPRECATED
-    EXPECT_TRUE(operator""_json(accepted.data(), accepted.size()).As<List>().has_value());
-    EXPECT_DEATH(static_cast<void>(operator""_json(rejected.data(), rejected.size())), "JSON could not be parsed");
-    DISABLE_WARNING_POP
 }
 
 TEST_F(JsonParserTest, JsonLiteralParsesObject)

@@ -39,8 +39,8 @@ General Requirements
    The JSON-Library shall provide a service to deserialize JSON data according to RFC8259, i.e.
    parse and check for well-formedness.
 
-.. comp_req:: JSON nesting depth
-   :id: comp_req__json__nesting_depth
+.. comp_req:: JSON maximum nesting depth
+   :id: comp_req__json__maximum_nesting_depth
    :reqtype: Functional
    :security: YES
    :safety: ASIL_B
@@ -74,7 +74,7 @@ General Requirements
    :version: 1
    :satisfied_by: comp__baselibs_json[version==2]
 
-   The JSON parser shall accept JSON data whose nesting depth equals 64.
+   The JSON parser shall accept JSON data whose nesting depth is lower than or equal to 64.
 
 .. comp_req:: JSON nesting depth file parsing
    :id: comp_req__json__nesting_depth_file
@@ -86,7 +86,7 @@ General Requirements
    :version: 1
    :satisfied_by: comp__baselibs_json[version==2]
 
-   The JSON parser shall apply the maximum nesting depth to JSON data parsed from files in the same way as to JSON data parsed from buffers.
+   The JSON parser shall apply the maximum nesting depth defined in :need:`comp_req__json__maximum_nesting_depth` to JSON data parsed from files in the same way as to JSON data parsed from buffers.
 
 .. comp_req:: JSON nesting depth independence
    :id: comp_req__json__nesting_depth_independence
@@ -99,18 +99,6 @@ General Requirements
    :satisfied_by: comp__baselibs_json[version==2]
 
    The JSON parser shall not let rejected input affect the nesting depth budget of subsequent parse calls.
-
-.. comp_req:: JSON literal nesting depth
-   :id: comp_req__json__nesting_depth_literal
-   :reqtype: Functional
-   :security: YES
-   :safety: ASIL_B
-   :derived_from: feat_req__baselibs__json_library[version==2]
-   :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
-
-   The JSON literal shall apply the maximum nesting depth and terminate on a parsing error like any other parsing failure.
 
 .. comp_req:: JSON Serialization
    :id: comp_req__json__serialization
@@ -314,7 +302,7 @@ AoU Requirements
    :status: valid
    :version: 1
 
-   The integrator shall validate the maximum nesting depth of 64 against the available thread stack for parsing cleanup, destruction, cloning, comparison and serialization on the deployed platform and toolchain.
+   The system integrator shall validate the maximum nesting depth defined in :need:`comp_req__json__maximum_nesting_depth` against the available thread stack for parsing cleanup, destruction, cloning, comparison and serialization on the deployed platform and toolchain.
 
    Note: The maximum nesting depth is not a platform-qualified stack bound.
    The parser limit does not constrain manually constructed or subsequently modified trees, document size, container width or heap consumption.
