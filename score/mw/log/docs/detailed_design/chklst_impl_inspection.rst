@@ -81,7 +81,7 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
      - no
      - Checked: 72 existing test cases are linked to 14 of the 18 component
        requirements. The requirement-to-test traceability is shown in
-       :doc:`/verification_report/requirements_statistics`.
+       :doc:`../../../../verification_report/requirements_statistics`.
 
        Following issues need to be addressed:
 
@@ -148,7 +148,7 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
      - All violations in ASIL related code must be justified. This includes the checks of coding guidelines.
      - yes
      - Refer to the generated :doc:`verification report
-       </verification_report/module_verification_report>` and revision-specific
+       <../../../../verification_report/module_verification_report>` and revision-specific
        CI results.
 
        Deviations:
