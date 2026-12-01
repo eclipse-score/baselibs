@@ -518,51 +518,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  
-<style>
-.score-testcase-result {
-  font-weight: bold;
-}
-.score-testcase-result--passed {
-  color: #146c2e;
-}
-.score-testcase-result--failed {
-  color: #b42318;
-}
-.score-testcase-result--skipped {
-  color: #8a5300;
-}
-.score-testcase-result--disabled {
-  color: #5f6368;
-}
-html[data-theme="dark"] .score-testcase-result--passed {
-  color: #7ee787;
-}
-html[data-theme="dark"] .score-testcase-result--failed {
-  color: #ff7b72;
-}
-html[data-theme="dark"] .score-testcase-result--skipped {
-  color: #d29922;
-}
-html[data-theme="dark"] .score-testcase-result--disabled {
-  color: #c4cad2;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .score-testcase-result--passed {
-    color: #7ee787;
-  }
-  html:not([data-theme="light"]) .score-testcase-result--failed {
-    color: #ff7b72;
-  }
-  html:not([data-theme="light"]) .score-testcase-result--skipped {
-    color: #d29922;
-  }
-  html:not([data-theme="light"]) .score-testcase-result--disabled {
-    color: #c4cad2;
-  }
-}
-</style>
-<section id="log-frontend-detailed-design">
+  <section id="log-frontend-detailed-design">
 <span id="component-detailed-design-log-frontend"></span><h1>Log Frontend Detailed Design<a class="headerlink" href="#log-frontend-detailed-design" title="Link to this heading">#</a></h1>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">#</a></h2>
@@ -592,7 +548,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </section>
 <section id="static-diagrams-for-unit-interactions">
 <h2>Static Diagrams for Unit Interactions<a class="headerlink" href="#static-diagrams-for-unit-interactions" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-cf0e365e">
+<div class="need_container docutils container" id="SNCB-8a20a31b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__log__cpp_configuration">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -612,7 +568,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/configuration/configuration_file_discoverer_test.cpp#L133">ConfigurationFileDiscovererFixture__DiscovererShallFindGlobalConfigurationFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/configuration/target_config_reader_test.cpp#L151">TargetConfigReaderFixture__NoConfigFilesShallFail<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/configuration/target_config_reader_test.cpp#L168">TargetConfigReaderFixture__ConfigReaderShallParseEcuIdFromEcuConfig<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_sta__log__cpp_configuration">comp__log</a></span></span></div>
@@ -640,7 +596,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c1de6a7c">
+<div class="need_container docutils container" id="SNCB-e1b2c990">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__log__cpp_recorders">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -660,7 +616,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/composite_recorder_test.cpp#L208">CompositeRecorderFixture__LogInvocationShallBeForwardedToAllAvailableRecorders<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/registry_aware_recorder_factory_test.cpp#L297">RegistryAwareRecorderFactoryConfigFixture__ConsoleConfiguredShallReturnConsoleRecorder<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_sta__log__cpp_recorders">comp__log</a></span></span></div>
@@ -688,7 +644,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e9130905">
+<div class="need_container docutils container" id="SNCB-8bfd5457">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__log__cpp_console_logging">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -708,7 +664,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/console_registrant_enabled_test.cpp#L40">ConsoleRegistrantTest__ConsoleBackendCreatorReturnsNonNullRecorder<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/text_recorder/text_recorder_test.cpp#L89">TextRecorderFixtureWithLogLevelCheck__DisablesOrEnablesLogAccordingToLevel<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_sta__log__cpp_console_logging">comp__log</a></span></span></div>
@@ -736,7 +692,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d2d5f5e0">
+<div class="need_container docutils container" id="SNCB-bec6a2cc">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__log__cpp_frontend_dependencies">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -756,7 +712,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/log_stream_factory_test.cpp#L31">LogStreamFactoryTest__GetStreamOutsideLogging<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/runtime_test.cpp#L133">RuntimeTest__RuntimeInitializationWithPointer<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_sta__log__cpp_frontend_dependencies">comp__log</a></span></span></div>
@@ -784,7 +740,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-32b6796e">
+<div class="need_container docutils container" id="SNCB-52556bfa">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__log__cpp_backend_registration">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -804,7 +760,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/backend_table_test.cpp#L81">BackendTableTest__RegisterBackendSetsSlotForConsole<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/backend_table_test.cpp#L146">BackendTableTest__IsBackendAvailableReturnsTrueWhenRegistered<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/console_registrant_enabled_test.cpp#L28">ConsoleRegistrantTest__ConsoleBackendIsRegisteredAfterStaticInitialization<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_sta__log__cpp_backend_registration">comp__log</a></span></span></div>
@@ -835,7 +791,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </section>
 <section id="dynamic-diagrams-for-unit-interactions">
 <h2>Dynamic Diagrams for Unit Interactions<a class="headerlink" href="#dynamic-diagrams-for-unit-interactions" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-b8de1a24">
+<div class="need_container docutils container" id="SNCB-f313798f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__cpp_configuration">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -855,7 +811,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/configuration/configuration_file_discoverer_test.cpp#L246">ConfigurationFileDiscovererFixture__DiscovererShallFindConfigurationFileInEnvPathOverrideCwdEtc<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/configuration/configuration_file_discoverer_test.cpp#L318">ConfigurationFileDiscovererFixture__DiscovererShallReturnEmptyIfNothingExists<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/configuration/target_config_reader_test.cpp#L311">TargetConfigReaderFixture__ConfigReaderShallParseContextLogLevelFromEcuAndAppConfig<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__cpp_configuration">comp__log</a></span></span></div>
@@ -883,7 +839,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9eb13336">
+<div class="need_container docutils container" id="SNCB-7410a4ba">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__cpp_backend_registration">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -903,7 +859,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/backend_table_test.cpp#L98">BackendTableTest__RegisterBackendSetsSlotForFile<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/console_registrant_enabled_test.cpp#L28">ConsoleRegistrantTest__ConsoleBackendIsRegisteredAfterStaticInitialization<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/registry_aware_recorder_factory_test.cpp#L159">RegistryAwareRecorderFactoryTest__CreateWithConsoleLoggingOnlyReturnsRecorder<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__cpp_backend_registration">comp__log</a></span></span></div>
@@ -931,7 +887,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f506fe79">
+<div class="need_container docutils container" id="SNCB-1eea2249">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__cpp_recorder_factory">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -951,7 +907,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/registry_aware_recorder_factory_test.cpp#L258">RegistryAwareRecorderFactoryConfigFixture__ConfigurationErrorShallFallbackToConsoleLogging<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/registry_aware_recorder_factory_test.cpp#L281">RegistryAwareRecorderFactoryConfigFixture__NoRecorderConfiguredShallReturnEmptyRecorder<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/registry_aware_recorder_factory_test.cpp#L320">RegistryAwareRecorderFactoryConfigFixture__InvalidLogModeShallReturnEmptyRecorder<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__cpp_recorder_factory">comp__log</a></span></span></div>
@@ -979,7 +935,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0ca97394">
+<div class="need_container docutils container" id="SNCB-f4a3a11f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__cpp_slot_allocation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -999,7 +955,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/circular_allocator_test.cpp#L49">CircularAllocatorFixture__WriteSingleEntryWithoutThreads<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/circular_allocator_test.cpp#L116">CircularAllocatorFixture__WritingFromMultipleThreadsIsSafe<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/circular_allocator_test.cpp#L194">CircularAllocatorFixture__TryAcquireWhenAllSlotsAcquired<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__cpp_slot_allocation">comp__log</a></span></span></div>
@@ -1027,7 +983,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8b9bb53d">
+<div class="need_container docutils container" id="SNCB-e82640b1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__cpp_slot_drainer_sequence">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1047,7 +1003,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/text_recorder/slot_drainer_test.cpp#L140">SlotDrainerFixture__TestOneSlotOneSpan<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/text_recorder/slot_drainer_test.cpp#L175">SlotDrainerFixture__TestTooManySlotsForSingleCallShallNotBeAbleToFlushAllSlots<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__cpp_slot_drainer_sequence">comp__log</a></span></span></div>
@@ -1075,7 +1031,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6c498d4e">
+<div class="need_container docutils container" id="SNCB-df81b31c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__cpp_slot_drainer_flush">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1095,7 +1051,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/text_recorder/slot_drainer_test.cpp#L75">SlotDrainerFixture__TestOneWriteFileFailurePath<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/text_recorder/slot_drainer_test.cpp#L105">SlotDrainerFixture__IncompleteWriteFileShouldMakeFlushSpansReturnWouldBlock<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__cpp_slot_drainer_flush">comp__log</a></span></span></div>
@@ -1123,7 +1079,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-96553cb2">
+<div class="need_container docutils container" id="SNCB-e5c79015">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__cpp_wait_free_stack">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1143,7 +1099,7 @@ frontend. The units are the folders and files of <code class="docutils literal n
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
-<div class="line"><span class="needs_testlink"><span class="needs_label">testlink: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/wait_free_stack/wait_free_stack_test.cpp#L35">WaitFreeStack__AtomicOperationFetchAddForWriteIndex<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/wait_free_stack/wait_free_stack_test.cpp#L60">WaitFreeStack__AtomicShallBeLockFree<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a><em>; </em><a class="reference external" href="https://github.com/eclipse-score/baselibs/blob/e4ba2bc55f1093ded4aef2fd65e52e837578e717/score/mw/log/detail/wait_free_stack/wait_free_stack_test.cpp#L76">WaitFreeStack__ConcurrentPushingAndReadingShouldReturnExpectedElements<span class="score-testcase-result score-testcase-result--passed"> (passed)</span></a></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__cpp_wait_free_stack">comp__log</a></span></span></div>
