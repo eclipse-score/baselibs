@@ -304138,7 +304138,7 @@
   {
     "name": "StringAccessorTest__AccessorsReturnTheStoredText",
     "file": "score/flatbuffers/details/flatbuffers_string_test.cpp",
-    "line": "105",
+    "line": "108",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -304152,7 +304152,7 @@
   {
     "name": "StringAccessorTest__ImplicitConversionYieldsAStringView",
     "file": "score/flatbuffers/details/flatbuffers_string_test.cpp",
-    "line": "128",
+    "line": "131",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -304166,7 +304166,7 @@
   {
     "name": "StringAccessorTest__AccessorsReturningALengthKeepAnInteriorNul",
     "file": "score/flatbuffers/details/flatbuffers_string_test.cpp",
-    "line": "153",
+    "line": "156",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -304180,7 +304180,7 @@
   {
     "name": "StringComparisonTest__LessThanOrdersStringsLexicographically",
     "file": "score/flatbuffers/details/flatbuffers_string_test.cpp",
-    "line": "177",
+    "line": "180",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -304194,7 +304194,7 @@
   {
     "name": "StringComparisonTest__LessThanBreaksTiesOnLength",
     "file": "score/flatbuffers/details/flatbuffers_string_test.cpp",
-    "line": "197",
+    "line": "200",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -304208,7 +304208,7 @@
   {
     "name": "StringFreeFunctionTest__ConvenienceGettersReturnTheStoredText",
     "file": "score/flatbuffers/details/flatbuffers_string_test.cpp",
-    "line": "234",
+    "line": "237",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -304222,7 +304222,7 @@
   {
     "name": "StringFreeFunctionTest__ConvenienceGettersReturnEmptyForANullString",
     "file": "score/flatbuffers/details/flatbuffers_string_test.cpp",
-    "line": "251",
+    "line": "254",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
