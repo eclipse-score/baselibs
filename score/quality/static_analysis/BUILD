@@ -11,12 +11,21 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-load("@score_tools//codeql:defs.bzl", "codeql_sca")
+load("@score_tools//codeql:defs.bzl", "codeql_analysis")
 
-codeql_sca(
+codeql_analysis(
     name = "codeql_lint",
-    configs = ["score-linux-x86_64"],
-    safety_level = "ASIL",
+    bazel_args = [
+        "--extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux",
+        "--features=-strict_warnings",
+        "--features=-warnings_as_errors",
+        "--features=-treat_warnings_as_errors",
+        "--copt=-ffp-exception-behavior=strict",
+        "--copt=-frounding-math",
+    ],
+    build_configs = ["score-linux-x86_64"],
+    exclude_testonly = True,
+    keep_going = True,
     targets = [
         "//score/...",
         "-//score/network/...",
