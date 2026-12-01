@@ -99,6 +99,12 @@ class RecursiveDirectoryIteratorFixture : public ::testing::Test
 
 TEST_F(RecursiveDirectoryIteratorFixture, DefaultConstructedEqualEnd)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that a default constructed RecursiveDirectoryIterator equals the end iterator of an iterator "
+                   "opened on an existing directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     RecursiveDirectoryIterator unit{"/"};
 
     EXPECT_EQ(RecursiveDirectoryIterator{}, end(unit));
@@ -106,6 +112,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, DefaultConstructedEqualEnd)
 
 TEST_F(RecursiveDirectoryIteratorFixture, IterateRangeBased)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that a range-based for loop visits all eight files and folders of a nested directory tree "
+                   "and finishes with a valid iterator.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("folder_0");
     CreateFolder("folder_1");
     CreateFile("file_1.txt");
@@ -136,6 +148,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, IterateRangeBased)
 
 TEST_F(RecursiveDirectoryIteratorFixture, IterateNonExistingDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that constructing a RecursiveDirectoryIterator on a non-existing directory yields the end "
+                   "iterator, no value and the error kNoSuchFileOrDirectory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     RecursiveDirectoryIterator unit{Path{"/tmp/recursive_directory_iterator_test_not_existing"}};
 
     EXPECT_EQ(unit, end(RecursiveDirectoryIterator{}));
@@ -145,6 +163,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, IterateNonExistingDirectory)
 
 TEST_F(RecursiveDirectoryIteratorFixture, CanDereferenceIterator)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that dereferencing a RecursiveDirectoryIterator over a directory with one file returns an "
+                   "entry with that file's path and keeps the iterator valid.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFile("file_1.txt");
     RecursiveDirectoryIterator unit{TempFolder()};
 
@@ -156,6 +180,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, CanDereferenceIterator)
 
 TEST_F(RecursiveDirectoryIteratorFixture, ArrowOperator)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that the arrow operator of a RecursiveDirectoryIterator over a directory with one file gives "
+                   "access to that file's path and keeps the iterator valid.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFile("file_1.txt");
     RecursiveDirectoryIterator unit{TempFolder()};
 
@@ -167,6 +197,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, ArrowOperator)
 
 TEST_F(RecursiveDirectoryIteratorFixture, IterateEmptyDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that a RecursiveDirectoryIterator on an empty directory equals the end iterator and still "
+                   "holds a value.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("folder_1");
 
     RecursiveDirectoryIterator unit{Path{TempFolder() / "folder_1"}};
@@ -177,6 +213,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, IterateEmptyDirectory)
 
 TEST_F(RecursiveDirectoryIteratorFixture, FailedReaddir)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that a RecursiveDirectoryIterator ends without a value when readdir returns an error after "
+                   "one successful entry.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     test::DirentWithCorrectSize dir_entry{};
     // trick qcc to skip dirent::d_name size check, whcih is 1 on QNX:
     memcpy(&dir_entry.entry.d_name[0], "filename", sizeof("filename"));
@@ -198,6 +240,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, FailedReaddir)
 
 TEST_F(RecursiveDirectoryIteratorFixture, FailedStatus)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty(
+        "Description",
+        "Check that a RecursiveDirectoryIterator ends without a value when retrieving the status of an entry fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("folder_1");
     CreateFolder("folder_2");
 
@@ -214,6 +262,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, FailedStatus)
 
 TEST_F(RecursiveDirectoryIteratorFixture, IterateOnDefaultConstructed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that incrementing a default constructed RecursiveDirectoryIterator keeps it equal to the end "
+                   "iterator and valid.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     RecursiveDirectoryIterator unit{};
 
     ++unit;
@@ -224,6 +278,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, IterateOnDefaultConstructed)
 
 TEST_F(RecursiveDirectoryIteratorFixture, FollowSymlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that with the follow-directory-symlink option the iterator also descends into a symlinked "
+                   "directory and visits its contents, yielding three paths.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("a");
     CreateFolder("a/b");
     CreateFolder("z");
@@ -246,6 +306,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, FollowSymlink)
 
 TEST_F(RecursiveDirectoryIteratorFixture, DoNotFollowSymlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that by default the iterator lists a symlink to a directory without descending into it, "
+                   "yielding two paths.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("a");
     CreateFolder("a/b");
     CreateFolder("z");
@@ -267,6 +333,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, DoNotFollowSymlink)
 
 TEST_F(RecursiveDirectoryIteratorFixture, ErrorInCaseCircularSymlinks)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that following directory symlinks that form a cycle terminates the iteration with the "
+                   "iterator holding no value.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("a");
     CreateSymlink("../a", "a/symlink");
 
@@ -282,6 +354,12 @@ TEST_F(RecursiveDirectoryIteratorFixture, ErrorInCaseCircularSymlinks)
 
 TEST_F(RecursiveDirectoryIteratorFixture, FailedSymlinkStatus)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that a RecursiveDirectoryIterator ends without a value when retrieving the symlink status of "
+                   "a directory entry fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("folder_1");
     CreateFolder("folder_2");
 

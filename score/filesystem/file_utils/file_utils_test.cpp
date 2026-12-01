@@ -80,6 +80,12 @@ class FileUtilsTest : public ::testing::Test
 
 TEST_F(FileUtilsTest, CreateDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectory on a non-existent path creates the directory, applies the requested "
+                   "permissions with replace semantics and returns success.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(Path{"/foo/bar"})).WillOnce(Return(FileStatus{FileType::kNotFound}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/foo/bar"})).WillOnce(Return(no_error));
     EXPECT_CALL(*filesystemMock_, Permissions(Path{"/foo/bar"}, permissions, PermOptions::kReplace))
@@ -92,6 +98,12 @@ TEST_F(FileUtilsTest, CreateDirectory)
 
 TEST_F(FileUtilsTest, CreateDirectoryThatAlreadyExistsWithCorrectPermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectory on an existing directory that already has the requested permissions "
+                   "succeeds without creating the directory or changing permissions.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(Path{"/foo/bar"}))
         .WillOnce(Return(FileStatus{FileType::kDirectory, permissions}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(_)).Times(0);
@@ -104,6 +116,12 @@ TEST_F(FileUtilsTest, CreateDirectoryThatAlreadyExistsWithCorrectPermissions)
 
 TEST_F(FileUtilsTest, CreateDirectoryThatAlreadyExistsWithWrongPermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectory on an existing directory whose permissions differ from the requested "
+                   "ones returns an error without creating the directory or changing permissions.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(Path{"/foo/bar"}))
         .WillOnce(Return(FileStatus{FileType::kDirectory, Perms::kNone}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(_)).Times(0);
@@ -116,6 +134,12 @@ TEST_F(FileUtilsTest, CreateDirectoryThatAlreadyExistsWithWrongPermissions)
 
 TEST_F(FileUtilsTest, CreateDirectoryThatAlreadyExistsAsFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectory returns an error when the path already exists as a regular file, "
+                   "without creating a directory or changing permissions.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(Path{"/foo/bar"}))
         .WillOnce(Return(FileStatus{FileType::kRegular, Perms::kWriteUser}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(_)).Times(0);
@@ -128,6 +152,12 @@ TEST_F(FileUtilsTest, CreateDirectoryThatAlreadyExistsAsFile)
 
 TEST_F(FileUtilsTest, CreateDirectoryFailsOnCreate)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectory returns kCouldNotCreateDirectory and does not set permissions when the "
+                   "underlying directory creation fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(Path{"/foo/bar"})).WillOnce(Return(FileStatus{FileType::kNotFound}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/foo/bar"})).WillOnce(Return(error_create_directory));
     EXPECT_CALL(*filesystemMock_, Permissions(_, _, _)).Times(0);
@@ -140,6 +170,12 @@ TEST_F(FileUtilsTest, CreateDirectoryFailsOnCreate)
 
 TEST_F(FileUtilsTest, CreateDirectoryFailsOnIsDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectory returns kCouldNotCreateDirectory without creating anything when "
+                   "querying the status of the path fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(Path{"/foo/bar"})).WillOnce(Return(error_is_directory));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(_)).Times(0);
     EXPECT_CALL(*filesystemMock_, Permissions(_, _, _)).Times(0);
@@ -152,6 +188,12 @@ TEST_F(FileUtilsTest, CreateDirectoryFailsOnIsDirectory)
 
 TEST_F(FileUtilsTest, CreateDirectoryFailsOnPermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectory returns kCouldNotCreateDirectory when the directory was created but "
+                   "setting its permissions fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(Path{"/foo/bar"})).WillOnce(Return(FileStatus{FileType::kNotFound}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/foo/bar"})).WillOnce(Return(no_error));
     EXPECT_CALL(*filesystemMock_, Permissions(_, _, _)).WillOnce(Return(error_permissions));
@@ -164,6 +206,12 @@ TEST_F(FileUtilsTest, CreateDirectoryFailsOnPermissions)
 
 TEST_F(FileUtilsTest, CreateDirectories_AbsolutePathTest)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectories on an absolute path with no existing components creates every level "
+                   "from the top down and sets the requested permissions on each.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(_)).WillRepeatedly(Return(FileStatus{FileType::kNotFound}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/dir1"})).WillOnce(Return(no_error));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/dir1/dir2"})).WillOnce(Return(no_error));
@@ -180,6 +228,12 @@ TEST_F(FileUtilsTest, CreateDirectories_AbsolutePathTest)
 
 TEST_F(FileUtilsTest, CreateDirectories_AbsolutePathRetryTest)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectories retries a failing intermediate directory creation with a sleep "
+                   "between attempts and succeeds once the fourth attempt works.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(_)).WillRepeatedly(Return(FileStatus{FileType::kNotFound}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/dir1"})).WillOnce(Return(no_error));
     EXPECT_CALL(*unistd_mock_, nanosleep(_, _)).Times(3).WillRepeatedly(Return(os_no_error));
@@ -202,6 +256,12 @@ TEST_F(FileUtilsTest, CreateDirectories_AbsolutePathRetryTest)
 
 TEST_F(FileUtilsTest, CreateDirectories_AbsolutePathRetryFailTest)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectories gives up and returns an error after one initial attempt and three "
+                   "retries when creating an intermediate directory keeps failing.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(_)).WillRepeatedly(Return(FileStatus{FileType::kNotFound}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/dir1"})).WillOnce(Return(no_error));
     EXPECT_CALL(*filesystemMock_, Permissions(Path{"/dir1"}, permissions, PermOptions::kReplace))
@@ -216,6 +276,12 @@ TEST_F(FileUtilsTest, CreateDirectories_AbsolutePathRetryFailTest)
 
 TEST_F(FileUtilsTest, CreateDirectories_RelativePathTest)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectories on a relative multi-level path creates each level in order and sets "
+                   "the requested permissions on each.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, IsDirectory(_)).WillRepeatedly(Return(false));
     EXPECT_CALL(*filesystemMock_, Status(_)).WillRepeatedly(Return(FileStatus{FileType::kNotFound}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"dir1"})).WillOnce(Return(no_error));
@@ -233,6 +299,12 @@ TEST_F(FileUtilsTest, CreateDirectories_RelativePathTest)
 
 TEST_F(FileUtilsTest, CreateDirectories_PartialDirectoryExistsTest)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectories skips an already existing leading directory and only creates and sets "
+                   "permissions on the missing levels.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, IsDirectory(Path{"/dir1"})).WillOnce(Return(true));
     EXPECT_CALL(*filesystemMock_, IsDirectory(Path{"/dir1/dir2"})).WillOnce(Return(false));
     EXPECT_CALL(*filesystemMock_, Status(Path{"/dir1/dir2"})).WillOnce(Return(FileStatus{FileType::kNotFound}));
@@ -249,6 +321,12 @@ TEST_F(FileUtilsTest, CreateDirectories_PartialDirectoryExistsTest)
 
 TEST_F(FileUtilsTest, CreateDirectories_PathEndsWithSlash)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectories on an existing directory path with a trailing slash succeeds without "
+                   "creating anything.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, IsDirectory(Path{"dir1"})).WillOnce(Return(true));
 
     ASSERT_TRUE(unit_.CreateDirectories("dir1/", permissions).has_value());
@@ -256,6 +334,12 @@ TEST_F(FileUtilsTest, CreateDirectories_PathEndsWithSlash)
 
 TEST_F(FileUtilsTest, CreateDirectories_FailsWithExistingPathWithWrongPermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that CreateDirectories returns an error when the full path already exists as a directory "
+                   "with permissions different from the requested ones.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     testing::InSequence seq{};
 
     ON_CALL(*filesystemMock_, IsDirectory(Path{"/dir1"})).WillByDefault(Return(true));
@@ -268,6 +352,12 @@ TEST_F(FileUtilsTest, CreateDirectories_FailsWithExistingPathWithWrongPermission
 
 TEST_F(FileUtilsTest, ValidateGroup_failedStat)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty(
+        "Description",
+        "Check that ValidateGroup returns kCouldNotValidateGroup when retrieving the file status via stat fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const std::string group_name{"group_name"};
     //  Given error returned when getting file stats
@@ -282,6 +372,11 @@ TEST_F(FileUtilsTest, ValidateGroup_failedStat)
 
 TEST_F(FileUtilsTest, ValidateGroup_failedGetgrnam)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that ValidateGroup returns kCouldNotValidateGroup when looking up the group by name fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const std::string group_name{"group_name"};
     //  Given error returned for getting group
@@ -296,6 +391,12 @@ TEST_F(FileUtilsTest, ValidateGroup_failedGetgrnam)
 
 TEST_F(FileUtilsTest, ValidateGroup_equalGroups)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that ValidateGroup returns true when the group id of the file equals the group id resolved "
+                   "from the given group name.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const std::string group_name{"group_name"};
     const auto gid = 78293;
@@ -322,6 +423,12 @@ TEST_F(FileUtilsTest, ValidateGroup_equalGroups)
 
 TEST_F(FileUtilsTest, ValidateGroup_diffGroups)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that ValidateGroup returns false without an error when the group id of the file differs from "
+                   "the group id resolved from the given group name.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const std::string group_name{"group_name"};
     const auto gid1 = 78293;
@@ -349,6 +456,12 @@ TEST_F(FileUtilsTest, ValidateGroup_diffGroups)
 
 TEST_F(FileUtilsTest, ChangeGroup_checkCalls)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that ChangeGroup by group name resolves the group id and calls chown with the current user "
+                   "id and the resolved group id.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const std::string group_name{"group_name"};
     const auto uid = 135;
@@ -372,6 +485,11 @@ TEST_F(FileUtilsTest, ChangeGroup_checkCalls)
 
 TEST_F(FileUtilsTest, ChangeGroup_checkFailGetGroupName)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that ChangeGroup by group name returns kCouldNotChangeGroup when the group lookup fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const std::string group_name{"group_name"};
     //  Given a 'gid' value retrival failiure:
@@ -386,6 +504,12 @@ TEST_F(FileUtilsTest, ChangeGroup_checkFailGetGroupName)
 
 TEST_F(FileUtilsTest, ChangeGroup_checkFailChmod)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that ChangeGroup by group name returns kCouldNotChangeGroup when the group lookup succeeds "
+                   "but chown fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const std::string group_name{"group_name"};
     //  Given positive status of getgrnam
@@ -402,6 +526,12 @@ TEST_F(FileUtilsTest, ChangeGroup_checkFailChmod)
 
 TEST_F(FileUtilsTest, ChangeGroup_checkOkChmodByGID)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that ChangeGroup by group id calls chown with the current user id and the given group id and "
+                   "returns success.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const auto uid = 123;
     const auto gid = 4321;
@@ -418,6 +548,10 @@ TEST_F(FileUtilsTest, ChangeGroup_checkOkChmodByGID)
 
 TEST_F(FileUtilsTest, ChangeGroup_checkNokChmodByGID)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description", "Check that ChangeGroup by group id returns kCouldNotChangeGroup when chown fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/dir1/file1"};
     const auto uid = 123;
     const auto gid = 4321;
@@ -435,6 +569,12 @@ TEST_F(FileUtilsTest, ChangeGroup_checkNokChmodByGID)
 
 TEST_F(FileUtilsTest, SyncDirectory_ok)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that SyncDirectory opens the directory read-only, issues fsync on the descriptor, closes it "
+                   "and returns success.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const std::int32_t directoryDescriptor = 42;
     EXPECT_CALL(*fcntl_mock_, open(StrEq("/dir1/dir2"), score::os::Fcntl::Open::kReadOnly))
         .WillOnce(Return(directoryDescriptor));
@@ -448,6 +588,12 @@ TEST_F(FileUtilsTest, SyncDirectory_ok)
 
 TEST_F(FileUtilsTest, SyncDirectory_failed_open)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty(
+        "Description",
+        "Check that SyncDirectory returns an error without calling fsync or close when opening the directory fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*fcntl_mock_, open(StrEq("/dir1/dir2"), score::os::Fcntl::Open::kReadOnly))
         .WillOnce(Return(score::cpp::make_unexpected(os::Error::createFromErrno(EEXIST))));
     EXPECT_CALL(*unistd_mock_, fsync).Times(0);
@@ -460,6 +606,12 @@ TEST_F(FileUtilsTest, SyncDirectory_failed_open)
 
 TEST_F(FileUtilsTest, SyncDirectory_failed_fsync)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty(
+        "Description",
+        "Check that SyncDirectory returns an error and still closes the directory descriptor when fsync fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const std::int32_t directoryDescriptor = 42;
     EXPECT_CALL(*fcntl_mock_, open(StrEq("/dir1/dir2"), score::os::Fcntl::Open::kReadOnly))
         .WillOnce(Return(directoryDescriptor));
@@ -505,6 +657,12 @@ class FileUtilsTest_OpenUniqueFile : public ::testing::Test
 
 TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_ok)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that OpenUniqueFile generates a unique name from the template, closes the temporary "
+                   "descriptor, opens the file and returns the stream together with the generated path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*stdlib_mock_, mkstemp(StrEq(template_path_.Native().c_str())));
     EXPECT_CALL(*unistd_mock_, close(valid_file_descriptor_)).WillOnce(Return(os_no_error_));
     EXPECT_CALL(*filefactory_mock_, Open(expected_path_, std::ios_base::out))
@@ -522,6 +680,13 @@ TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_ok)
 
 TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_fails_with_wrong_path)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty(
+        "Description",
+        "Check that OpenUniqueFile returns an error without generating a name, closing a descriptor or opening a file "
+        "when the template path does not end with the required dash followed by six X characters.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*stdlib_mock_, mkstemp(_)).Times(0);
     EXPECT_CALL(*unistd_mock_, close(_)).Times(0);
     EXPECT_CALL(*filefactory_mock_, Open(_, _)).Times(0);
@@ -534,6 +699,12 @@ TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_fails_with_wrong_path)
 
 TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_mkstemp_fails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that OpenUniqueFile returns an error without closing or opening anything when unique name "
+                   "generation fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*stdlib_mock_, mkstemp(StrEq(template_path_.Native().data())))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL))));
     EXPECT_CALL(*unistd_mock_, close(_)).Times(0);
@@ -546,6 +717,12 @@ TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_mkstemp_fails)
 
 TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_close_fails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that OpenUniqueFile returns an error without opening the file when closing the temporary "
+                   "descriptor fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*stdlib_mock_, mkstemp(StrEq(template_path_.Native().data())));
     EXPECT_CALL(*unistd_mock_, close(valid_file_descriptor_)).WillOnce(Return(os_eio_));
     EXPECT_CALL(*filefactory_mock_, Open(_, _)).Times(0);
@@ -557,6 +734,12 @@ TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_close_fails)
 
 TEST_F(FileUtilsTest_OpenUniqueFile, OpenUniqueFile_open_fails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that OpenUniqueFile returns an error when opening the file stream fails after the unique "
+                   "name was generated and the descriptor closed.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*stdlib_mock_, mkstemp(StrEq(template_path_.Native().data())));
     EXPECT_CALL(*unistd_mock_, close(valid_file_descriptor_)).WillOnce(Return(os_no_error_));
     EXPECT_CALL(*filefactory_mock_, Open(expected_path_, std::ios_base::out))
@@ -620,6 +803,11 @@ class FileUtilsTest_FileContentsAreIdentical : public ::testing::Test
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, FilesAreEqual)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns true for two regular files containing the same data.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpen(path1, "data");
@@ -633,6 +821,10 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, FilesAreEqual)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, FilesAreEmpty)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description", "Check that FileContentsAreIdentical returns true for two empty regular files.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpen(path1, "");
@@ -646,6 +838,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, FilesAreEmpty)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, FirstFileIsLarger)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns false when the first file has the second file's "
+                   "content plus additional trailing data.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpen(path1, "ab");
@@ -659,6 +857,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, FirstFileIsLarger)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, SecondFileIsLarger)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns false when the second file has the first file's "
+                   "content plus additional trailing data.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpen(path1, "a");
@@ -672,6 +876,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, SecondFileIsLarger)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, ContentAreNotEqual)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns false for two files of equal length that differ in "
+                   "their last byte.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpen(path1, "abc");
@@ -685,6 +895,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, ContentAreNotEqual)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, FailedIsRegilarFileForPath1)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles with a file1 existence message "
+                   "when the regular-file check of the first path fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(error));
 
     const auto result = unit_.FileContentsAreIdentical(path1, path2);
@@ -696,6 +912,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, FailedIsRegilarFileForPath1)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, FailedIsRegilarFileForPath2)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles with a file2 existence message "
+                   "when the regular-file check of the second path fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(error));
 
@@ -708,6 +930,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, FailedIsRegilarFileForPath2)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, Path1DoesntExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles stating that file1 does not "
+                   "exist or is not a regular file when the first path is not a regular file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(false));
 
     const auto result = unit_.FileContentsAreIdentical(path1, path2);
@@ -719,6 +947,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, Path1DoesntExist)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, Path2DoesntExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles stating that file2 does not "
+                   "exist or is not a regular file when the second path is not a regular file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(false));
 
@@ -731,6 +965,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, Path2DoesntExist)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, File1_Bad)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles with a failed-to-open-file1 "
+                   "message when the stream opened for the first file is in a bad state.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectBadFileOpen(path1);
@@ -744,6 +984,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, File1_Bad)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, File1_NullPtr)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles with a failed-to-open-file1 "
+                   "message when opening the first file yields a null stream.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpenNullPtr(path1);
@@ -757,6 +1003,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, File1_NullPtr)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, File1_Error)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles with a failed-to-open-file1 "
+                   "message when opening the first file returns an error.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpenError(path1);
@@ -770,6 +1022,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, File1_Error)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, File2_Bad)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles with a failed-to-open-file2 "
+                   "message when the stream opened for the second file is in a bad state.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpen(path1, "data");
@@ -784,6 +1042,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, File2_Bad)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, File2_NullPtr)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles with a failed-to-open-file2 "
+                   "message when opening the second file yields a null stream.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpen(path1, "data");
@@ -798,6 +1062,12 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, File2_NullPtr)
 
 TEST_F(FileUtilsTest_FileContentsAreIdentical, File2_Error)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_utils");
+    RecordProperty("Description",
+                   "Check that FileContentsAreIdentical returns kCouldNotCompareFiles with a failed-to-open-file2 "
+                   "message when opening the second file returns an error.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path1))).WillOnce(Return(true));
     EXPECT_CALL(*filesystem_mock_, IsRegularFile(Eq(path2))).WillOnce(Return(true));
     ExpectFileOpen(path1, "data");

@@ -23,6 +23,11 @@ namespace
 
 TEST(FileStatus, DefaultConstructedAsNone)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that a default-constructed FileStatus has file type kNone and unknown permissions.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     FileStatus unit{};
 
     EXPECT_EQ(unit.Type(), FileType::kNone);
@@ -31,6 +36,12 @@ TEST(FileStatus, DefaultConstructedAsNone)
 
 TEST(FileStatus, ConstructWithTypeAndPerms)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that a FileStatus constructed with a file type and permissions reports exactly those values.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     FileStatus unit{FileType::kRegular, Perms::kReadOthers};
 
     EXPECT_EQ(unit.Type(), FileType::kRegular);
@@ -39,6 +50,12 @@ TEST(FileStatus, ConstructWithTypeAndPerms)
 
 TEST(FileStatus, CanCopyConstruct)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that a FileStatus copy-constructed from another instance has the same file type and permissions.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     const FileStatus other{FileType::kRegular, Perms::kReadOthers};
 
     FileStatus unit{other};
@@ -49,6 +66,12 @@ TEST(FileStatus, CanCopyConstruct)
 
 TEST(FileStatus, CanMoveConstruct)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that a FileStatus move-constructed from another instance has the original file type and permissions.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     FileStatus other{FileType::kRegular, Perms::kReadOthers};
 
     FileStatus unit{std::move(other)};
@@ -59,6 +82,12 @@ TEST(FileStatus, CanMoveConstruct)
 
 TEST(FileStatus, CanCopyAssign)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that a FileStatus copy-assigned from another instance has the same file type and permissions.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     const FileStatus other{FileType::kRegular, Perms::kReadOthers};
 
     FileStatus unit = other;
@@ -69,6 +98,12 @@ TEST(FileStatus, CanCopyAssign)
 
 TEST(FileStatus, CanMoveAssign)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that a FileStatus move-assigned from another instance has the original file type and permissions.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     FileStatus other{FileType::kRegular, Perms::kReadOthers};
 
     FileStatus unit = std::move(other);
@@ -79,6 +114,12 @@ TEST(FileStatus, CanMoveAssign)
 
 TEST(FileStatus, SetType)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that setting the file type of a FileStatus changes the type and leaves the permissions unchanged.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     FileStatus unit{FileType::kRegular, Perms::kReadOthers};
 
     unit.Type(FileType::kDirectory);
@@ -89,6 +130,12 @@ TEST(FileStatus, SetType)
 
 TEST(FileStatus, SetPermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that setting the permissions of a FileStatus changes the permissions and leaves the file "
+                   "type unchanged.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     FileStatus unit{FileType::kRegular, Perms::kReadOthers};
 
     unit.Permissions(Perms::kWriteOthers);
@@ -99,6 +146,12 @@ TEST(FileStatus, SetPermissions)
 
 TEST(FileStatus, EqualOperator)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that two FileStatus objects compare equal only when both file type and permissions match, "
+                   "and differ when either one differs.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     FileStatus unit{FileType::kRegular, Perms::kReadOthers};
     FileStatus same{FileType::kRegular, Perms::kReadOthers};
     FileStatus other_file_type{FileType::kSocket, Perms::kReadOthers};

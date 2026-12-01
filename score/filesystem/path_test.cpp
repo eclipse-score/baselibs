@@ -24,6 +24,10 @@ namespace
 
 TEST(Path, DefaultConstructedPathIsEmpty)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that a default constructed Path returns an empty native string.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a default constructed unit
     Path unit{};
 
@@ -36,6 +40,12 @@ TEST(Path, DefaultConstructedPathIsEmpty)
 
 TEST(Path, ConstructedByStdString)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that a Path constructed from an rvalue std::string returns the same string in native format.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a Path that is constructed by a std::string
     Path unit = std::string{"/some/path"};
 
@@ -48,6 +58,12 @@ TEST(Path, ConstructedByStdString)
 
 TEST(Path, ConstructedByConstStdString)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that a Path constructed from a const std::string lvalue returns the same string in native format.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a Path that is constructed by a std::string
     const std::string s{"/some/path"};
     Path unit{s};
@@ -61,6 +77,11 @@ TEST(Path, ConstructedByConstStdString)
 
 TEST(Path, ConstructedByCharArray)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that a Path constructed from a string literal returns the same string in native format.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a Path that is constructed by a const char[?]
     Path unit = "/some/path";
 
@@ -73,6 +94,11 @@ TEST(Path, ConstructedByCharArray)
 
 TEST(Path, ConstructedByCharPointer)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that a Path constructed from a const char pointer returns the same string in native format.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a Path that is constructed by a const char*
     const char* x = "/some/path";
     Path unit = x;
@@ -86,6 +112,10 @@ TEST(Path, ConstructedByCharPointer)
 
 TEST(Path, CopyConstructed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that a Path copy constructed from another Path holds the same native string.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a Path that is copy constructed
     Path other{std::string{"/some/path"}};
     Path unit = other;
@@ -99,6 +129,11 @@ TEST(Path, CopyConstructed)
 
 TEST(Path, MoveConstructed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that a Path move constructed from another Path holds the original native string.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a Path that is move constructed
     Path other{std::string{"/some/path"}};
     Path unit = std::move(other);
@@ -112,6 +147,12 @@ TEST(Path, MoveConstructed)
 
 TEST(Path, AppendRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that appending a relative Path with operator/= to '/foo' inserts a separator and yields '/foo/bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path
     Path unit{"/foo"};
 
@@ -124,6 +165,11 @@ TEST(Path, AppendRelativePath)
 
 TEST(Path, AppendEmptyPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that appending an empty Path to '/foo' only adds a trailing separator and yields '/foo/'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path
     Path unit{"/foo"};
 
@@ -136,6 +182,10 @@ TEST(Path, AppendEmptyPath)
 
 TEST(Path, AppendToEmptyPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that appending 'foo' to an empty Path adds no separator and yields 'foo'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path
     Path unit{""};
 
@@ -148,6 +198,11 @@ TEST(Path, AppendToEmptyPath)
 
 TEST(Path, AppendAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that appending an absolute Path to '/foo' replaces the existing path and yields '/bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path
     Path unit{"/foo"};
 
@@ -160,6 +215,12 @@ TEST(Path, AppendAbsolutePath)
 
 TEST(Path, AppendPathWithExistingSeparator)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that Append on a path with a trailing separator ('/foo/') does not add a second separator "
+                   "and yields '/foo/bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path with a trailing separator
     Path unit{"/foo/"};
 
@@ -172,6 +233,12 @@ TEST(Path, AppendPathWithExistingSeparator)
 
 TEST(Path, AppendString)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that appending a std::string or string literal with an absolute value to '/foo' is treated "
+                   "as a path and replaces it with '/bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path
     Path unit{"/foo"};
 
@@ -184,6 +251,12 @@ TEST(Path, AppendString)
 
 TEST(Path, AppendStringViewPointingToStringLiteral)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that appending a std::string_view with an absolute value to '/foo' is treated as a path and "
+                   "replaces it with '/bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path
     Path unit{"/foo"};
 
@@ -196,6 +269,10 @@ TEST(Path, AppendStringViewPointingToStringLiteral)
 
 TEST(Path, IsAbsoluteOnEmpty)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that IsAbsolute returns false for an empty path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an empty path
     Path unit{};
 
@@ -208,6 +285,10 @@ TEST(Path, IsAbsoluteOnEmpty)
 
 TEST(Path, IsAbsoluteOnAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that IsAbsolute returns true for the path '/home'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an absolute path
     Path unit{"/home"};
 
@@ -220,6 +301,10 @@ TEST(Path, IsAbsoluteOnAbsolutePath)
 
 TEST(Path, IsRelativeOnAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that IsRelative returns false for the absolute path '/home'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an absolute path
     Path unit{"/home"};
 
@@ -232,6 +317,10 @@ TEST(Path, IsRelativeOnAbsolutePath)
 
 TEST(Path, IsAbsoluteOnRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that IsAbsolute returns false for the relative path './home'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a relative path
     Path unit{"./home"};
 
@@ -244,6 +333,10 @@ TEST(Path, IsAbsoluteOnRelativePath)
 
 TEST(Path, IsRelativeOnRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that IsRelative returns true for the relative path './home'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a relative path
     Path unit{"./home"};
 
@@ -256,6 +349,10 @@ TEST(Path, IsRelativeOnRelativePath)
 
 TEST(Path, CheckForRootName)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that HasRootName returns false for a POSIX path such as '/home/some/path'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path without root-name
     Path unit{"/home/some/path"};
 
@@ -268,6 +365,10 @@ TEST(Path, CheckForRootName)
 
 TEST(Path, GetRootDirectoryOnAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that RootDirectory of '/home' is '/' and HasRootDirectory returns true.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an absolute path
     Path unit{"/home"};
 
@@ -281,6 +382,11 @@ TEST(Path, GetRootDirectoryOnAbsolutePath)
 
 TEST(Path, GetRootDirectoryOnRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that RootDirectory of a relative path is empty and HasRootDirectory returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a relative path
     Path unit{"home/some/path"};
 
@@ -294,6 +400,10 @@ TEST(Path, GetRootDirectoryOnRelativePath)
 
 TEST(Path, GetRootPathOnAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that RootPath of '/home' is '/' and HasRootPath returns true.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an absolute path
     Path unit{"/home"};
 
@@ -307,6 +417,10 @@ TEST(Path, GetRootPathOnAbsolutePath)
 
 TEST(Path, GetRootPathOnRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that RootPath of a relative path is empty and HasRootPath returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a relative path
     Path unit{"home/some/path"};
 
@@ -320,6 +434,12 @@ TEST(Path, GetRootPathOnRelativePath)
 
 TEST(Path, RelativePathOfAbsoluteOne)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that RelativePath of '/home/some/path' strips the root and returns 'home/some/path', with "
+                   "HasRelativePath true.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an absolute path
     Path unit{"/home/some/path"};
 
@@ -333,6 +453,12 @@ TEST(Path, RelativePathOfAbsoluteOne)
 
 TEST(Path, RelativePathOfRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that RelativePath of an already relative path returns it unchanged, with HasRelativePath true.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an relative path
     Path unit{"home/some/path"};
 
@@ -346,6 +472,11 @@ TEST(Path, RelativePathOfRelativePath)
 
 TEST(Path, RelativePathOfEmptyPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that RelativePath of an empty path is empty and HasRelativePath returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an empty path
     Path unit{};
 
@@ -359,6 +490,10 @@ TEST(Path, RelativePathOfEmptyPath)
 
 TEST(Path, RelativePathOfRootPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that RelativePath of '/' is empty and HasRelativePath returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given an root path
     Path unit{"/"};
 
@@ -372,6 +507,12 @@ TEST(Path, RelativePathOfRootPath)
 
 TEST(Path, ResolveParentPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that ParentPath returns the expected parent for typical, empty, root, repeated-separator, "
+                   "trailing-separator and dot-segment paths, matching the std::filesystem reference results.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // The test data was checked on page https://en.cppreference.com/w/cpp/filesystem/path/parent_path
     EXPECT_STREQ(Path{"/var/tmp/example.txt"}.ParentPath().CStr(), "/var/tmp");
     EXPECT_STREQ(Path{""}.ParentPath().CStr(), "");
@@ -387,6 +528,12 @@ TEST(Path, ResolveParentPath)
 
 TEST(Path, HasParentPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that HasParentPath returns true for '/', '/tmp' and '/tmp/file' and false for an empty path "
+                   "and a bare filename.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_TRUE(Path{"/"}.HasParentPath());
     EXPECT_TRUE(Path{"/tmp"}.HasParentPath());
     EXPECT_TRUE(Path{"/tmp/file"}.HasParentPath());
@@ -396,6 +543,11 @@ TEST(Path, HasParentPath)
 
 TEST(Path, ResolveFilename)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that Filename of '/hello/world' returns 'world' and HasFilename returns true.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path with a filename
     Path unit{"/hello/world"};
 
@@ -409,6 +561,12 @@ TEST(Path, ResolveFilename)
 
 TEST(Path, ResolveSimpleFilename)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that Filename of the single-component path 'world' returns 'world' and HasFilename returns true.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path with a filename
     Path unit{"world"};
 
@@ -422,6 +580,12 @@ TEST(Path, ResolveSimpleFilename)
 
 TEST(Path, ResolveFilenameWithoutFilename)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that Filename of a path ending with a separator ('/hello/') is empty and HasFilename returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path with an empty filename
     Path unit{"/hello/"};
 
@@ -435,6 +599,11 @@ TEST(Path, ResolveFilenameWithoutFilename)
 
 TEST(Path, FilenameWithExtension)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that Extension of '/foo/bar/test.txt' returns '.txt' and HasExtension returns true.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a filename with an extension
     Path unit{"/foo/bar/test.txt"};
 
@@ -448,6 +617,12 @@ TEST(Path, FilenameWithExtension)
 
 TEST(Path, FilenameStartsWithPeriod)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that a filename starting with a period only ('.ssh') has an empty extension and HasExtension "
+                   "returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path which starts with period (.) character
     Path unit{"/foo/bar/.ssh"};
 
@@ -461,6 +636,12 @@ TEST(Path, FilenameStartsWithPeriod)
 
 TEST(Path, NoFileNameOnlyCurrentDir)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that a path whose last component is '.' has an empty extension and HasExtension returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path with no extension but only a dot (current dir)
     Path unit{"/foo/bar/."};
 
@@ -474,6 +655,12 @@ TEST(Path, NoFileNameOnlyCurrentDir)
 
 TEST(Path, NoFilenameOnlyParentDir)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that a path whose last component is '..' has an empty extension and HasExtension returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a path with no extension but only a dot-dot (parent dir)
     Path unit{"/foo/bar/.."};
 
@@ -487,6 +674,12 @@ TEST(Path, NoFilenameOnlyParentDir)
 
 TEST(Path, NoExtension)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that a filename without a dot ('/foo/bar') has an empty extension and HasExtension returns false.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a filename without an extension (e.g. a dir)
     Path unit{"/foo/bar"};
 
@@ -500,6 +693,12 @@ TEST(Path, NoExtension)
 
 TEST(Path, CheckStem)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that Stem returns the filename without its last extension for regular, multi-extension, "
+                   "dot-prefixed, dot-only and empty filenames.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_EQ(Path{"foo/bar/filename.ext"}.Stem().Native(), "filename");
     EXPECT_EQ(Path{"foo/bar/filename.ext.ext2"}.Stem().Native(), "filename.ext");
     EXPECT_EQ(Path{"foo/bar/.zzz"}.Stem().Native(), ".zzz");
@@ -517,6 +716,12 @@ std::string LexicallyNormal(const Path& unit)
 
 TEST(Path, PathsAreLexicallyNormalized)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that LexicallyNormal collapses repeated separators and '.' and '..' segments, clamps '..' at "
+                   "the root, keeps leading '..' on relative paths, and treats backslash as a regular character.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_EQ(LexicallyNormal("./"), ".");
     EXPECT_EQ(LexicallyNormal("hey/bla/../bla2/./../bla-bla/"), "hey/bla-bla/");
     EXPECT_EQ(LexicallyNormal("hey/bla/../bla2/./bla-bla/"), "hey/bla2/bla-bla/");
@@ -559,6 +764,10 @@ TEST(Path, PathsAreLexicallyNormalized)
 
 TEST(Path, Empty)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that Empty returns true for a default constructed Path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path unit{};
 
     EXPECT_TRUE(unit.Empty());
@@ -566,6 +775,10 @@ TEST(Path, Empty)
 
 TEST(Path, NotEmpty)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that Empty returns false for the non-empty path '/foo'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path unit{"/foo"};
 
     EXPECT_FALSE(unit.Empty());
@@ -573,6 +786,10 @@ TEST(Path, NotEmpty)
 
 TEST(Path, CStrConverter)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that CStr returns a null-terminated string equal to the path content '/foo'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path unit{"/foo"};
 
     EXPECT_STREQ(unit.CStr(), "/foo");
@@ -580,6 +797,10 @@ TEST(Path, CStrConverter)
 
 TEST(Path, ImplicitStringConversion)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that a Path converts implicitly to std::string with the same content.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path unit{"/foo"};
 
     std::string string = unit;
@@ -589,6 +810,12 @@ TEST(Path, ImplicitStringConversion)
 
 TEST(Path, NotEqual)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that operator!= returns true for the different paths '/foo' and '/bar' and false for two equal paths.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path foo{"/foo"};
     Path foo2{"/foo"};
     Path bar{"/bar"};
@@ -603,6 +830,12 @@ class PathLessThan : public ::testing::TestWithParam<std::tuple<std::string_view
 
 TEST_P(PathLessThan, LessThan)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that operator< on Paths orders them like the underlying strings for empty, simple and "
+                   "absolute-versus-relative inputs, and that equal strings yield equal paths.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given two strings with arbitrary order
     auto [a, b] = GetParam();
     Path path_a{std::string{a}};
@@ -652,6 +885,11 @@ class PathIteratorFixture : public ::testing::Test
 
 TEST_F(PathIteratorFixture, SplitAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that iterating '/foo/bar.txt' yields three elements: '/', 'foo' and 'bar.txt'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("/foo/bar.txt");
 
     ASSERT_EQ(array.size(), 3);
@@ -662,6 +900,10 @@ TEST_F(PathIteratorFixture, SplitAbsolutePath)
 
 TEST_F(PathIteratorFixture, SplitRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that iterating 'foo/bar.txt' yields two elements: 'foo' and 'bar.txt'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("foo/bar.txt");
 
     ASSERT_EQ(array.size(), 2);
@@ -671,6 +913,10 @@ TEST_F(PathIteratorFixture, SplitRelativePath)
 
 TEST_F(PathIteratorFixture, SplitEmptyPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that iterating an empty path yields no elements.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("");
 
     EXPECT_EQ(array.size(), 0);
@@ -678,6 +924,10 @@ TEST_F(PathIteratorFixture, SplitEmptyPath)
 
 TEST_F(PathIteratorFixture, SplitRootPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that iterating '/' yields exactly one element '/'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("/");
 
     EXPECT_EQ(array.size(), 1);
@@ -686,6 +936,12 @@ TEST_F(PathIteratorFixture, SplitRootPath)
 
 TEST_F(PathIteratorFixture, SplitSeveralSeparators)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that iterating a path made only of separators ('/////') yields a single element containing "
+                   "all separators.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("/////");
 
     EXPECT_EQ(array.size(), 1);
@@ -694,6 +950,12 @@ TEST_F(PathIteratorFixture, SplitSeveralSeparators)
 
 TEST_F(PathIteratorFixture, SplitSeveralSeparatorsInAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that iterating '///foo/////bar.txt' yields '/', 'foo' and 'bar.txt', collapsing the repeated "
+                   "separators between names.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("///foo/////bar.txt");
 
     ASSERT_EQ(array.size(), 3);
@@ -704,6 +966,11 @@ TEST_F(PathIteratorFixture, SplitSeveralSeparatorsInAbsolutePath)
 
 TEST_F(PathIteratorFixture, PathToArrayWithouSeparator)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that iterating a path without separator ('foo') yields a single element 'foo'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("foo");
 
     ASSERT_EQ(array.size(), 1);
@@ -712,6 +979,10 @@ TEST_F(PathIteratorFixture, PathToArrayWithouSeparator)
 
 TEST_F(PathIteratorFixture, SplitRelativePathDot)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that iterating './foo/bar.txt' yields '.', 'foo' and 'bar.txt'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("./foo/bar.txt");
 
     ASSERT_EQ(array.size(), 3);
@@ -722,6 +993,10 @@ TEST_F(PathIteratorFixture, SplitRelativePathDot)
 
 TEST_F(PathIteratorFixture, SplitRelativePathDotDot)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that iterating '../foo/bar.txt' yields '..', 'foo' and 'bar.txt'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto& array = PathToArray("../foo/bar.txt");
 
     ASSERT_EQ(array.size(), 3);
@@ -732,6 +1007,12 @@ TEST_F(PathIteratorFixture, SplitRelativePathDotDot)
 
 TEST(PathIterator, LongPathIncrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that incrementing an iterator over '/foo/bar.txt' visits '/', 'foo' and 'bar.txt' in order "
+                   "and reaches end(), and that incrementing past end() terminates the process.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"/foo/bar.txt"};
 
     auto iterator = path.begin();
@@ -751,6 +1032,12 @@ TEST(PathIterator, LongPathIncrement)
 
 TEST(PathIterator, ShortPathIncrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that incrementing an iterator over the single-element path 'bar.txt' reaches end(), and that "
+                   "incrementing past end() terminates the process.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"bar.txt"};
 
     auto iterator = path.begin();
@@ -764,6 +1051,12 @@ TEST(PathIterator, ShortPathIncrement)
 
 TEST(PathIterator, EmptyPathIncrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that begin() equals end() for an empty path and that incrementing the iterator terminates the process.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{""};
 
     auto iterator = path.begin();
@@ -774,6 +1067,12 @@ TEST(PathIterator, EmptyPathIncrement)
 
 TEST(PathIterator, LongPathDecrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that decrementing an end() iterator over '/foo/bar.txt' visits 'bar.txt', 'foo' and '/' in "
+                   "reverse order, and that decrementing before begin() terminates the process.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"/foo/bar.txt"};
 
     auto iterator = path.begin();
@@ -797,6 +1096,12 @@ TEST(PathIterator, LongPathDecrement)
 
 TEST(PathIterator, ShortPathDecrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that decrementing an end() iterator over 'bar.txt' returns to 'bar.txt', and that "
+                   "decrementing before begin() terminates the process.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"bar.txt"};
 
     auto iterator = path.begin();
@@ -812,6 +1117,12 @@ TEST(PathIterator, ShortPathDecrement)
 
 TEST(PathIterator, EmptyPathDecrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty(
+        "Description",
+        "Check that begin() equals end() for an empty path and that decrementing the iterator terminates the process.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{""};
 
     auto iterator = path.begin();
@@ -822,6 +1133,11 @@ TEST(PathIterator, EmptyPathDecrement)
 
 TEST_F(PathIteratorFixture, ConcatPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that iterating the result of 'foo' / 'bar' yields the two elements 'foo' and 'bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path foo{"foo"};
     Path bar{"bar"};
     Path path = foo / bar;
@@ -834,6 +1150,12 @@ TEST_F(PathIteratorFixture, ConcatPath)
 
 TEST_F(PathIteratorFixture, AppendPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that iterating a path built by appending 'bar' to 'foo' with operator/= yields the two "
+                   "elements 'foo' and 'bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path foo{"foo"};
     Path bar{"bar"};
     Path path = foo;
@@ -847,6 +1169,12 @@ TEST_F(PathIteratorFixture, AppendPath)
 
 TEST(PathIterator, PostIncrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that post-increment advances the iterator to 'bar.txt' while the returned copy still equals "
+                   "the previous position begin().");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
 
     auto iterator = path.begin();
@@ -859,6 +1187,12 @@ TEST(PathIterator, PostIncrement)
 
 TEST(PathIterator, PostDecrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that post-decrement moves the iterator from 'bar.txt' to 'foo' while the returned copy still "
+                   "refers to 'bar.txt'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
 
     auto iterator = path.begin();
@@ -877,6 +1211,12 @@ TEST(PathIterator, PostDecrement)
 
 TEST(PathIterator, Equality)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that == and != on iterators of the same path are symmetric, equal for the same position and "
+                   "different for different positions.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
 
     auto iterator_foo_1 = ++path.begin();
@@ -899,6 +1239,11 @@ TEST(PathIterator, Equality)
 
 TEST(PathIterator, CompareIteratorsFromDifferentVariable)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that begin iterators of two distinct Path objects with equal content compare as not equal.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path1{"foo/bar.txt"};
     Path path2{"foo/bar.txt"};
     auto iterator1 = path1.begin();
@@ -909,6 +1254,11 @@ TEST(PathIterator, CompareIteratorsFromDifferentVariable)
 
 TEST(PathIterator, CompareWithEmptyIterator)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that a valid begin() iterator compares as not equal to a default constructed iterator.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
 
     EXPECT_NE(path.begin(), Path::iterator{});
@@ -916,6 +1266,12 @@ TEST(PathIterator, CompareWithEmptyIterator)
 
 TEST(Path, ReplaceExtension)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that ReplaceExtension sets, replaces or removes the extension for inputs with and without "
+                   "leading dot, empty or trailing-dot extensions, and for paths ending in '.' or a separator.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_STREQ(Path{""}.ReplaceExtension(".empty").CStr(), ".empty");
     EXPECT_STREQ(Path{"/foo/bar.jpg"}.ReplaceExtension(".png").CStr(), "/foo/bar.png");
     EXPECT_STREQ(Path{"/foo/bar.jpg"}.ReplaceExtension("png").CStr(), "/foo/bar.png");
@@ -936,6 +1292,12 @@ TEST(Path, ReplaceExtension)
 
 TEST(Path, RemoveFilename)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that RemoveFilename strips the last component while keeping the trailing separator, and "
+                   "leaves '/', empty paths and paths already ending in a separator unchanged.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_STREQ(Path{"foo/bar"}.RemoveFilename().CStr(), "foo/");
     EXPECT_STREQ(Path{"foo/"}.RemoveFilename().CStr(), "foo/");
     EXPECT_STREQ(Path{"/foo"}.RemoveFilename().CStr(), "/");
@@ -945,6 +1307,11 @@ TEST(Path, RemoveFilename)
 
 TEST(PathIterator, CopyOperator)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that copy assigning an iterator to a default constructed iterator makes them compare equal.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
     Path::iterator iterator = path.begin();
     Path::iterator iterator_copy{};
@@ -956,6 +1323,11 @@ TEST(PathIterator, CopyOperator)
 
 TEST(Path, CopyOperator_SelfAssignment)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that copy assigning a Path to itself leaves its content 'foo/bar.txt' unchanged.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
 
     path = *std::addressof(path);
@@ -965,6 +1337,11 @@ TEST(Path, CopyOperator_SelfAssignment)
 
 TEST(Path, MoveOperator_SelfAssignment)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that move assigning a Path to itself leaves its content 'foo/bar.txt' unchanged.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
     Path& path_ref{path};  // we use ref to avoid clang build error
 
@@ -975,6 +1352,10 @@ TEST(Path, MoveOperator_SelfAssignment)
 
 TEST(PathIterator, CopyOperator_SelfAssignment)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that copy assigning an iterator to itself leaves it equal to path.begin().");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
     Path::iterator iterator = path.begin();
 
@@ -985,6 +1366,10 @@ TEST(PathIterator, CopyOperator_SelfAssignment)
 
 TEST(PathIterator, MoveOperator_SelfAssignment)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description", "Check that move assigning an iterator to itself leaves it equal to path.begin().");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     Path path{"foo/bar.txt"};
     Path::iterator iterator = path.begin();
     Path::iterator& iterator_ref{iterator};  // we use ref to avoid clang build error
@@ -996,6 +1381,12 @@ TEST(PathIterator, MoveOperator_SelfAssignment)
 
 TEST(PathIterator, MoveOperator_Assignment)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__path_utilities");
+    RecordProperty("Description",
+                   "Check that move assigning an iterator over another Path makes the target iterator equal to the "
+                   "begin() of that other Path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given two iterators on paths
     Path path{"foo/bar.txt"};
     Path path_2{"baz/fooz.txt"};

@@ -23,6 +23,12 @@ namespace
 
 TEST(DirectoryEntry, CanEqualCompare)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty(
+        "Description",
+        "Check that a default constructed DirectoryEntry compares unequal to an entry constructed from a path.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     // Given a default constructed entry and a path constructed one
     DirectoryEntry unit{};
     DirectoryEntry other{"/foo"};
@@ -34,6 +40,10 @@ TEST(DirectoryEntry, CanEqualCompare)
 
 TEST(DirectoryEntry, CanEqualCompareCopy)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description", "Check that a copy of a DirectoryEntry compares equal to the original.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     // Given a path constructed entry and a copy constructed one
     DirectoryEntry unit{"/foo"};
     DirectoryEntry other{unit};
@@ -45,6 +55,12 @@ TEST(DirectoryEntry, CanEqualCompareCopy)
 
 TEST(DirectoryEntry, GetPathOnMoveConstructedEntry)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty(
+        "Description",
+        "Check that an entry move constructed from a path-constructed entry returns the original path from GetPath.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     // Given a path constructed entry that move constructs another one
     DirectoryEntry unit{"/foo"};
     DirectoryEntry other{std::move(unit)};
@@ -55,6 +71,12 @@ TEST(DirectoryEntry, GetPathOnMoveConstructedEntry)
 
 TEST(DirectoryEntry, AssignOperators)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that copy assignment and move assignment of a DirectoryEntry each produce an entry equal to "
+                   "the source.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     // Given a path constructed entry
     DirectoryEntry unit{"/foo"};
 
@@ -71,6 +93,10 @@ TEST(DirectoryEntry, AssignOperators)
 
 TEST(DirectoryEntry, DirectoryEntryExists)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description", "Check that Exists on an entry for an existing directory returns a value of true.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     // Given a valid directory entry
     DirectoryEntry unit{"/proc"};
 
@@ -84,6 +110,11 @@ TEST(DirectoryEntry, DirectoryEntryExists)
 
 TEST(DirectoryEntry, DoesNotExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that Exists on an entry for a non-existing path returns a value of false without an error.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     // Given an invalid path
     DirectoryEntry unit{"/foo/bar"};
 
@@ -97,6 +128,11 @@ TEST(DirectoryEntry, DoesNotExist)
 
 TEST(DirectoryEntry, GetStatus)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that Status on an entry for an existing directory returns a valid file status.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     // Given a valid entry
     DirectoryEntry unit{"/proc"};
 
