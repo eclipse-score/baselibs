@@ -340151,10 +340151,10 @@
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "design-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
@@ -340823,66 +340823,66 @@
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "design-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FilesystemFactoryFakeTest__SameInstanceForStandard",
     "file": "score/filesystem/factory/filesystem_factory_fake_test.cpp",
-    "line": "39",
+    "line": "35",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "design-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FilesystemFactoryFakeTest__SameInstanceForUtils",
     "file": "score/filesystem/factory/filesystem_factory_fake_test.cpp",
-    "line": "54",
+    "line": "46",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "design-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FilesystemFactoryFakeTest__SameInstanceForStreams",
     "file": "score/filesystem/factory/filesystem_factory_fake_test.cpp",
-    "line": "69",
+    "line": "57",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "design-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FilesystemFactoryFakeTest__StandardAndStreamsAreConnected",
     "file": "score/filesystem/factory/filesystem_factory_fake_test.cpp",
-    "line": "84",
+    "line": "68",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "design-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
@@ -340893,16 +340893,16 @@
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "design-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FilesystemFactoryMockObjectsTest__SameInstanceForStandard",
     "file": "score/filesystem/factory/filesystem_factory_mock_objects_test.cpp",
-    "line": "39",
+    "line": "35",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -340916,7 +340916,7 @@
   {
     "name": "FilesystemFactoryMockObjectsTest__SameInstanceForUtils",
     "file": "score/filesystem/factory/filesystem_factory_mock_objects_test.cpp",
-    "line": "50",
+    "line": "46",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -340930,7 +340930,7 @@
   {
     "name": "FilesystemFactoryMockObjectsTest__SameInstanceForStreams",
     "file": "score/filesystem/factory/filesystem_factory_mock_objects_test.cpp",
-    "line": "61",
+    "line": "57",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -340963,80 +340963,80 @@
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "requirements-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FileFactoryFakeTest__FailedToOpenStringStream",
     "file": "score/filesystem/filestream/file_factory_fake_test.cpp",
-    "line": "50",
+    "line": "44",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "requirements-analysis",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FileFactoryFakeTest__AtomicUpdateOfFailedStreamKeepsContent",
     "file": "score/filesystem/filestream/file_factory_fake_test.cpp",
-    "line": "67",
+    "line": "55",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "error-guessing",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FileFactoryFakeTest__AtomicUpdateKeepsContentOfStreamFailingAfterClose",
+    "file": "score/filesystem/filestream/file_factory_fake_test.cpp",
+    "line": "72",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": null,
+    "DerivationTechnique": null,
+    "result_text": "",
+    "PartiallyVerifies": null,
+    "FullyVerifies": null
+  },
+  {
+    "name": "FileFactoryFakeTest__OpenRegularFileReadsStringStream",
     "file": "score/filesystem/filestream/file_factory_fake_test.cpp",
     "line": "89",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "error-guessing",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
-    "FullyVerifies": null
-  },
-  {
-    "name": "FileFactoryFakeTest__OpenRegularFileReadsStringStream",
-    "file": "score/filesystem/filestream/file_factory_fake_test.cpp",
-    "line": "111",
-    "result": "passed",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "requirements-analysis",
-    "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "FileFactoryFakeTest__OpenRegularFileFailsToOpenStringStream",
     "file": "score/filesystem/filestream/file_factory_fake_test.cpp",
-    "line": "130",
+    "line": "104",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "error-guessing",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__mock_fake",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
@@ -341092,7 +341092,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341106,7 +341106,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341120,7 +341120,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341134,7 +341134,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341148,7 +341148,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341246,7 +341246,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "error-guessing",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341260,7 +341260,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "error-guessing",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341302,7 +341302,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341316,7 +341316,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341330,7 +341330,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341344,7 +341344,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341358,7 +341358,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341372,7 +341372,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341386,7 +341386,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341414,7 +341414,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341526,7 +341526,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341540,7 +341540,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341554,7 +341554,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341568,7 +341568,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341582,7 +341582,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341596,7 +341596,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "error-guessing",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341610,7 +341610,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "boundary-values",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341638,7 +341638,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341652,7 +341652,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341666,7 +341666,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
@@ -341694,7 +341694,7 @@
     "TestType": "fault-injection",
     "DerivationTechnique": "error-guessing",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__filesystem__file_io",
+    "PartiallyVerifies": "comp_req__filesystem__atomic_file_update",
     "FullyVerifies": null
   },
   {
