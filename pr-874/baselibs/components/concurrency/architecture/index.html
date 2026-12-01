@@ -505,7 +505,7 @@
                   
   <section id="concurrency-component-architecture">
 <h1>Concurrency Component Architecture<a class="headerlink" href="#concurrency-component-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-5ab15fa3">
+<div class="need_container docutils container" id="SNCB-ac282f7b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__concurrency_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -524,7 +524,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__component_arch">wp__component_arch</a></span></span></div>
 </span></div>
@@ -554,7 +555,7 @@
 </section>
 <section id="static-architecture">
 <h2>Static Architecture<a class="headerlink" href="#static-architecture" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-0c8a03cb">
+<div class="need_container docutils container" id="SNCB-fdedf1db">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__baselibs_concurrency">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -574,6 +575,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs_concurrency</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_bazel_target"><span class="needs_label">bazel_target: </span><span class="needs_data">[&quot;&#64;&#64;//score/concurrency:atomic_indirector&quot;,&quot;&#64;&#64;//score/concurrency:concurrency&quot;,&quot;&#64;&#64;//score/concurrency/thread_load_tracking:thread_load_tracking&quot;]</span></span></div>
 <div class="line"><span class="needs_bazel_type"><span class="needs_label">bazel_type: </span><span class="needs_data">[&quot;cc_library&quot;,&quot;cc_library&quot;,&quot;cc_library&quot;]</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
@@ -584,7 +586,7 @@
 <div class="line">implements: <span class="implements"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable">logic_arc_int__baselibs__condition_variable</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor">logic_arc_int__baselibs__executor</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future">logic_arc_int__baselibs__future</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise">logic_arc_int__baselibs__promise</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__shared_future">logic_arc_int__baselibs__shared_future</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue">logic_arc_int__baselibs__synchronized_queue</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task">logic_arc_int__baselibs__task</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task_result">logic_arc_int__baselibs__task_result</a></span></span></div>
 <div class="line">included by: <span class="includes"><span><a class="reference internal" href="../../../../module/index.html#mod__baselibs" title="comp__baselibs_concurrency">mod__baselibs</a>, <a class="reference internal" href="../../../../module/index.html#mod_view_sta__baselibs__baselibs" title="comp__baselibs_concurrency">mod_view_sta__baselibs__baselibs</a></span></span></div>
 </span></div>
-<div class="score-coverage line"><span class="needs_label">coverage: </span><span class="needs_data">lines 99% · branches 96% · files 43/71</span></div>
+<div class="score-coverage line"><span class="needs_label">coverage: </span><span class="needs_data">lines 99% · branches 95% · files 43/71</span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
@@ -605,7 +607,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-fec9b2bb">
+<div class="need_container docutils container" id="SNCB-c8fa8a94">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__baselibs__concurrency">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -624,7 +626,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#comp__baselibs_concurrency" title="comp_arc_sta__baselibs__concurrency">comp__baselibs_concurrency</a></span></span></div>
 <div class="line">fulfils: <span class="fulfils"><span><a class="reference internal" href="../requirements/index.html#comp_req__concurrency__condition_variable" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__condition_variable</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__delayed_task" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__delayed_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__error_handling" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__error_handling</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__executor_interface" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__executor_interface</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__interruptible_wait" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__interruptible_wait</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__long_running_threads" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__long_running_threads</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__memory_reservation" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__memory_reservation</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__memory_usage_control" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__memory_usage_control</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__notification" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__notification</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__operation_timeout" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__operation_timeout</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__periodic_task" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__periodic_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__simple_task" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__simple_task</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__synchronized_queue" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__synchronized_queue</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_cancellation" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__task_cancellation</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_interface" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__task_interface</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__task_result" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__task_result</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__thread_count_reporting" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__thread_count_reporting</a>, <a class="reference internal" href="../requirements/index.html#comp_req__concurrency__thread_pool" title="comp_arc_sta__baselibs__concurrency">comp_req__concurrency__thread_pool</a></span></span></div>
@@ -658,7 +661,7 @@
 </section>
 <section id="interfaces">
 <h2>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-c5026d9c">
+<div class="need_container docutils container" id="SNCB-207405c9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__promise_setval">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -677,7 +680,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise">logic_arc_int__baselibs__promise</a></span></span></div>
 </span></div>
@@ -701,7 +705,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4ba709fa">
+<div class="need_container docutils container" id="SNCB-6c43dec6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__promise_set_error">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -720,7 +724,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise">logic_arc_int__baselibs__promise</a></span></span></div>
 </span></div>
@@ -744,7 +749,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d41ee72e">
+<div class="need_container docutils container" id="SNCB-ffae71d3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__promise_get_future">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -763,7 +768,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise">logic_arc_int__baselibs__promise</a></span></span></div>
 </span></div>
@@ -787,7 +793,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d823f492">
+<div class="need_container docutils container" id="SNCB-6a5612e7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__promise_on_abort">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -806,7 +812,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__promise">logic_arc_int__baselibs__promise</a></span></span></div>
 </span></div>
@@ -830,7 +837,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a7467ed0">
+<div class="need_container docutils container" id="SNCB-40bf8404">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_get">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -849,7 +856,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -873,7 +881,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ef146eb3">
+<div class="need_container docutils container" id="SNCB-582ce9cb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_wait">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -892,7 +900,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -916,7 +925,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a58258d4">
+<div class="need_container docutils container" id="SNCB-bea5688b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_wait_for">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -935,7 +944,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -959,7 +969,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-59781c71">
+<div class="need_container docutils container" id="SNCB-1ed208ef">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_wait_until">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -978,7 +988,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1002,7 +1013,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f6e22a47">
+<div class="need_container docutils container" id="SNCB-12152c98">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_valid">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1021,7 +1032,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1045,7 +1057,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-90d8807c">
+<div class="need_container docutils container" id="SNCB-2df80bad">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_share">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1064,7 +1076,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1088,7 +1101,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-583c6861">
+<div class="need_container docutils container" id="SNCB-aef3e37c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__future_then">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1107,7 +1120,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__future">logic_arc_int__baselibs__future</a></span></span></div>
 </span></div>
@@ -1131,7 +1145,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-457c7218">
+<div class="need_container docutils container" id="SNCB-88a9d9e0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__shared_future_get">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1150,7 +1164,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__shared_future">logic_arc_int__baselibs__shared_future</a></span></span></div>
 </span></div>
@@ -1174,7 +1189,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-74a1bce4">
+<div class="need_container docutils container" id="SNCB-b11bfec9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__shared_future_copy">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1193,7 +1208,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__shared_future">logic_arc_int__baselibs__shared_future</a></span></span></div>
 </span></div>
@@ -1217,7 +1233,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5556e8ac">
+<div class="need_container docutils container" id="SNCB-d05de22e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_enqueue">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1236,7 +1252,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1260,7 +1277,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5a98095a">
+<div class="need_container docutils container" id="SNCB-ec60c69a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_post">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1279,7 +1296,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1303,7 +1321,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a4497b62">
+<div class="need_container docutils container" id="SNCB-95d07669">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_submit">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1322,7 +1340,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1346,7 +1365,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6cc2db70">
+<div class="need_container docutils container" id="SNCB-307f6530">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_shutdown">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1365,7 +1384,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1389,7 +1409,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ad1f14dd">
+<div class="need_container docutils container" id="SNCB-b42501fd">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__executor_max_conc">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1408,7 +1428,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__executor">logic_arc_int__baselibs__executor</a></span></span></div>
 </span></div>
@@ -1432,7 +1453,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-2acd02c0">
+<div class="need_container docutils container" id="SNCB-88312965">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_execute">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1451,7 +1472,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task">logic_arc_int__baselibs__task</a></span></span></div>
 </span></div>
@@ -1475,7 +1497,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7819ec86">
+<div class="need_container docutils container" id="SNCB-4d4ea54b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_get_stop_source">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1494,7 +1516,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task">logic_arc_int__baselibs__task</a></span></span></div>
 </span></div>
@@ -1518,7 +1541,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ef5b5a0f">
+<div class="need_container docutils container" id="SNCB-12e0e727">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_result_abort">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1537,7 +1560,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task_result">logic_arc_int__baselibs__task_result</a></span></span></div>
 </span></div>
@@ -1561,7 +1585,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3a1c7d3c">
+<div class="need_container docutils container" id="SNCB-30a167b8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_result_aborted">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1580,7 +1604,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task_result">logic_arc_int__baselibs__task_result</a></span></span></div>
 </span></div>
@@ -1604,7 +1629,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-606b79ad">
+<div class="need_container docutils container" id="SNCB-6c036dde">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__task_result_get">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1623,7 +1648,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__task_result">logic_arc_int__baselibs__task_result</a></span></span></div>
 </span></div>
@@ -1647,7 +1673,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-82ff325a">
+<div class="need_container docutils container" id="SNCB-cbff540d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__sync_queue_push">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1666,7 +1692,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue">logic_arc_int__baselibs__synchronized_queue</a></span></span></div>
 </span></div>
@@ -1690,7 +1717,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7e979e39">
+<div class="need_container docutils container" id="SNCB-8c852598">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__sync_queue_pop">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1709,7 +1736,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue">logic_arc_int__baselibs__synchronized_queue</a></span></span></div>
 </span></div>
@@ -1733,7 +1761,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c0961dd3">
+<div class="need_container docutils container" id="SNCB-0ef8144a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__sync_queue_try_push">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1752,7 +1780,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue">logic_arc_int__baselibs__synchronized_queue</a></span></span></div>
 </span></div>
@@ -1776,7 +1805,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4c358f41">
+<div class="need_container docutils container" id="SNCB-eb614e80">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__sync_queue_try_pop">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1795,7 +1824,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__synchronized_queue">logic_arc_int__baselibs__synchronized_queue</a></span></span></div>
 </span></div>
@@ -1819,7 +1849,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ec86bebf">
+<div class="need_container docutils container" id="SNCB-d69cf645">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__cv_wait">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1838,7 +1868,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable">logic_arc_int__baselibs__condition_variable</a></span></span></div>
 </span></div>
@@ -1862,7 +1893,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ba44a1a7">
+<div class="need_container docutils container" id="SNCB-1f7bac52">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__cv_wait_for">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1881,7 +1912,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable">logic_arc_int__baselibs__condition_variable</a></span></span></div>
 </span></div>
@@ -1905,7 +1937,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-65616640">
+<div class="need_container docutils container" id="SNCB-0246fbb1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__cv_notify_one">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1924,7 +1956,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable">logic_arc_int__baselibs__condition_variable</a></span></span></div>
 </span></div>
@@ -1948,7 +1981,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a49e7615">
+<div class="need_container docutils container" id="SNCB-f5fabdbb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__conc__cv_notify_all">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1967,7 +2000,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#logic_arc_int__baselibs__condition_variable">logic_arc_int__baselibs__condition_variable</a></span></span></div>
 </span></div>
