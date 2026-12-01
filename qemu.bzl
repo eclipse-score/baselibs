@@ -46,6 +46,16 @@ set -euo pipefail
 # Resolve symlinks to find the real execroot, then locate the sysroot.
 REAL_SCRIPT="$(readlink -f "$0")"
 EXECROOT="${{REAL_SCRIPT%/bazel-out/*}}"
+if [[ "{arch}" == aarch64 ]]; then
+    # Inspect the ELF header as hex because Bash variables cannot preserve NUL bytes.
+    ELF_HEADER="$(LC_ALL=C od -An -v -tx1 -N20 -- "$1")"
+    ELF_HEADER="${{ELF_HEADER//[[:space:]]/}}"
+    # Bytes 0-5 identify 64-bit little-endian ELF; bytes 18-19 encode EM_AARCH64 (183).
+    if [[ "${{ELF_HEADER:0:12}}" != 7f454c460201 || "${{ELF_HEADER:36:4}}" != b700 ]]; then
+        # Run host-side scripts and native binaries without emulation.
+        exec "$@"
+    fi
+fi
 exec qemu-{arch} -L "$EXECROOT/{sysroot}" "$@"
 """.format(
             arch = ctx.attr.arch,
