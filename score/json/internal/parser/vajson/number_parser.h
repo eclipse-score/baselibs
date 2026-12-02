@@ -20,10 +20,12 @@
 
 #include "score/json/internal/parser/vajson/types.h"
 
+#include <fast_float/fast_float.h>
+
 #include <charconv>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <cstdlib>
 #include <iterator>
 #include <limits>
 #include <string>
@@ -83,26 +85,6 @@ inline auto HasHexadecimalPrefix(StringView view) noexcept -> bool
 class NumberParser
 {
   public:
-    /// @brief           Constructs a NumberParser
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
-    NumberParser() noexcept = default;
-
-    /// @brief           Gets a pointer beyond the last parsed character
-    /// @return          Pointer beyond the last parsed character.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
-    auto End() const& noexcept -> const char*
-    {
-        return end_;
-    }
-
-    // Deleted rvalue-qualified version to prevent dangling reference
-    auto End() const&& noexcept -> const char* = delete;
-
     /// @brief           Converts a JSON integer to an integer type
     /// @details         Decimal integers are converted with base 10, hexadecimal integers with base 16.
     /// @tparam          Integer
@@ -177,26 +159,40 @@ class NumberParser
         return result;
     }
 
-    /// @brief           Parses a StringView as a double
+    /// @brief           Converts a JSON number to a double
+    /// @details         The conversion uses '.' as decimal point, independent of the current locale.
     /// @param[in]       view
-    ///                  to parse.
-    /// @return          The parsed number.
+    ///                  Number to convert, without leading whitespace.
+    /// @return          The Optional containing the converted number if the whole view is a number with a finite
+    ///                  double representation, or empty.
     /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
+    /// @pre             The floating-point rounding mode must be round-to-nearest.
+    /// @threadsafe      TRUE
+    /// @reentrant       TRUE
     /// @internal
-    /// - Convert the view to a double.
+    /// - Convert the view to a double with locale-independent, bounded conversion.
+    /// - Accept underflow to signed zero.
+    /// - If the whole view was consumed and the value is finite:
+    ///   - Return the value.
+    /// - Otherwise:
+    ///   - Return an empty Optional.
     /// @endinternal
-    auto Double(StringView view) noexcept -> double
+    static auto ParseDouble(StringView view) noexcept -> Optional<double>
     {
-        return std::strtod(view.data(), &this->end_);
+        const char* const first{view.data()};
+        const char* const last{std::next(first, static_cast<std::ptrdiff_t>(view.size()))};
+        double value{};
+        const fast_float::from_chars_result conversion{fast_float::from_chars(first, last, value)};
+        // fast_float sets the result to signed zero on underflow and infinity on overflow.
+        const bool is_underflow{(conversion.ec == std::errc::result_out_of_range) && (value == 0.0)};
+        const bool is_consumed{(conversion.ptr == last) && ((conversion.ec == std::errc{}) || is_underflow)};
+        Optional<double> result{};
+        if (is_consumed && std::isfinite(value))
+        {
+            static_cast<void>(result.emplace(value));
+        }
+        return result;
     }
-
-  private:
-    /// @brief            Pointer beyond the last parsed character
-    /// @details         Set by character conversion functions. Null if the parse did not work.
-    char* end_{nullptr};
 };
 
 }  // namespace util
