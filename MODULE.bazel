@@ -313,3 +313,19 @@ git_override(
     patches = ["//patches:hedron_compile_commands_env_vars.patch"],
     remote = "https://github.com/hedronvision/bazel-compile-commands-extractor.git",
 )
+
+# Temporary, not for merging: runtime measurement of the traced CodeQL analysis
+# of eclipse-score/tools#79 (CodeQL decision D2). The traced build needs the
+# compiler wrapper of eclipse-score/bazel_cpp_toolchains#210.
+bazel_dep(name = "score_tools", dev_dependency = True)
+git_override(
+    module_name = "score_tools",
+    commit = "95f47b80a29e8fa4486ec064efb2c30526d6d550",
+    remote = "https://github.com/eclipse-score/tools.git",
+)
+
+git_override(
+    module_name = "score_bazel_cpp_toolchains",
+    commit = "bb1aa9cf9fe2963fc2f595c7f390bf57709aacd2",
+    remote = "https://github.com/etas-contrib/score_bazel_cpp_toolchains.git",
+)

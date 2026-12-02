@@ -104,5 +104,11 @@ import %workspace%/score.bazelrc/score_lint.bazelrc
 # LLVM source-based coverage (C++ + Rust): --config=llvm_cov
 import %workspace%/tools/coverage/coverage.bazelrc
 
+# Temporary, not for merging: traced CodeQL build (eclipse-score/tools#79).
+# The wrapper of eclipse-score/bazel_cpp_toolchains#210 makes the static GCC visible
+# to the CodeQL tracer; linux-sandbox breaks the extractor's database writes (LMDB errors).
+build:codeql --@score_bazel_cpp_toolchains//rules:codeql_compiler_wrapper
+build:codeql --spawn_strategy=processwrapper-sandbox
+
 # Import custom user settings, e.g. to enable sanitizers without touching the main .bazelrc
 try-import %workspace%/user.bazelrc

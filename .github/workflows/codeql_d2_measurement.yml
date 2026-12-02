@@ -1,0 +1,276 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+
+# Temporary, not for merging: runtime measurement of the traced CodeQL analysis of
+# eclipse-score/tools#79 on GitHub-hosted runners (CodeQL decision D2).
+#
+# Variants, 12 runs each:
+#   T    traced build including tests (default of the tool)
+#   Tx   traced build with --exclude-testonly, without CodeQL compilation cache
+#   Txc  like Tx, with the CodeQL compilation cache of the compliance reports
+#        (<output-dir>/codeql_home) restored from the `seed` job of this run
+# Downloads and setup (CodeQL bundle, coding standards, toolchains) are not measured.
+# Only the `bazel run` of the analysis is timed; its phases come from timestamped log lines.
+name: CodeQL D2 measurement (temporary)
+
+on:
+  push:
+    branches:
+      - tmp/codeql-d2-pr79
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TOOL: pr79
+  TOOL_COMMIT: 95f47b80a29e8fa4486ec064efb2c30526d6d550
+  BAZEL_CONFIG_ARGS: --config=score-linux-x86_64
+  ANALYSIS_TARGET: //tools/codeql_d2:codeql
+  SOURCE_TARGETS: //score/result/... //score/concurrency/...
+  DOWNLOADS_KEY: codeql-d2-downloads-pr79-v1
+
+jobs:
+  prepare:
+    name: Cache CodeQL downloads
+    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    steps:
+      - name: Restore CodeQL downloads
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/d2-distdir
+          key: ${{ env.DOWNLOADS_KEY }}
+      - name: Download CodeQL bundle and coding standards
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/d2-distdir
+          cd ~/d2-distdir
+          while read -r sha url; do
+            curl -fsSL --retry 5 -o "${url##*/}" "$url"
+            echo "$sha  ${url##*/}" | sha256sum -c -
+          done <<'EOF'
+          0e3045fecbc325ebca368fc5536b04dc4f9b0cebf83bc412e4c8a78bc0a9fc43 https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.23.9/codeql-bundle-linux64.tar.gz
+          897f8bfb5a13683ad611fcdd07e4cd2cd96ab3973253c439ea6fc8882b32c8cc https://github.com/github/codeql-coding-standards/releases/download/v2.63.0/coding-standards-codeql-packs.zip
+          e45361023f305bd4065526dd430c2619f7f190fda9a324dafbfb070e8c3c146b https://github.com/github/codeql-coding-standards/archive/refs/tags/v2.63.0.tar.gz
+          EOF
+          ls -la
+      - name: Save CodeQL downloads
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/d2-distdir
+          key: ${{ env.DOWNLOADS_KEY }}
+
+  seed:
+    # One Tx run that fills the CodeQL compilation cache used by variant Txc.
+    name: Seed CodeQL compilation cache
+    needs: prepare
+    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    timeout-minutes: 90
+    env:
+      VARIANT: Txc
+      RUN: seed
+      SEED: "true"
+    steps: &measure-steps
+      - name: Record runner
+        run: |
+          {
+            echo "RUNNER_CPUS=$(nproc)"
+            echo "RUNNER_MEM_GB=$(awk '/MemTotal/ {printf "%.1f", $2 / 1048576}' /proc/meminfo)"
+            echo "RUNNER_CPU_MODEL=$(lscpu | sed -n 's/^Model name: *//p' | head -1)"
+          } >> "$GITHUB_ENV"
+          nproc; free -g; df -h / "$RUNNER_TEMP"; lscpu | head -20
+          echo "Image: ${ImageOS:-?} ${ImageVersion:-?}, runner: $RUNNER_NAME ($RUNNER_ENVIRONMENT)"
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restore CodeQL downloads
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/d2-distdir
+          key: ${{ env.DOWNLOADS_KEY }}
+          fail-on-cache-miss: true
+
+      - name: Restore CodeQL compilation cache
+        if: env.VARIANT == 'Txc' && env.SEED != 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/d2-out/codeql_home
+          key: codeql-d2-pr79-codeql-home-${{ github.run_id }}
+          fail-on-cache-miss: true
+
+      - name: Set up (not measured)
+        run: |
+          mkdir -p "$RUNNER_TEMP/d2/countq"
+          cat > "$RUNNER_TEMP/d2/ts.py" <<'EOF'
+          import sys, time
+          for line in sys.stdin:
+              sys.stdout.write(f"{time.time():.3f} {line}")
+              sys.stdout.flush()
+          EOF
+          cat > "$RUNNER_TEMP/d2/countq/qlpack.yml" <<'EOF'
+          name: d2/count-compilations
+          version: 0.0.1
+          dependencies:
+            codeql/cpp-all: "*"
+          EOF
+          printf 'import cpp\nselect count(Compilation c)\n' > "$RUNNER_TEMP/d2/countq/count.ql"
+          echo "common --distdir=$HOME/d2-distdir" >> ~/.bazelrc
+          cat ~/.bazelrc
+          # Fetch toolchains and external repositories and build the analysis tool.
+          bazel build $BAZEL_CONFIG_ARGS --config=codeql --nobuild $SOURCE_TARGETS
+          bazel build $BAZEL_CONFIG_ARGS "$ANALYSIS_TARGET"
+          args="--output-dir=$RUNNER_TEMP/d2-out --database=$RUNNER_TEMP/d2-db"
+          if [[ "$VARIANT" != "T" ]]; then args="$args --exclude-testonly"; fi
+          echo "TOOL_ARGS=$args" >> "$GITHUB_ENV"
+          ls -la "$RUNNER_TEMP/d2-out/codeql_home/.codeql" 2>/dev/null || echo "No CodeQL compilation cache"
+          df -h /
+
+      - name: Run CodeQL analysis (measured)
+        id: measure
+        run: |
+          uptime | tee "$RUNNER_TEMP/d2/load_before.txt"
+          start=$(date +%s)
+          set +e
+          bazel run $BAZEL_CONFIG_ARGS "$ANALYSIS_TARGET" -- $TOOL_ARGS 2>&1 \
+            | python3 -u "$RUNNER_TEMP/d2/ts.py" | tee "$RUNNER_TEMP/d2/run.log"
+          code=${PIPESTATUS[0]}
+          end=$(date +%s)
+          echo "start=$start" >> "$GITHUB_OUTPUT"
+          echo "end=$end" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Measured: $((end - start)) s, exit $code"
+          df -h /
+          exit "$code"
+
+      - name: Summarize (not measured)
+        if: ${{ !cancelled() && steps.measure.outputs.start != '' }}
+        env:
+          START: ${{ steps.measure.outputs.start }}
+          END: ${{ steps.measure.outputs.end }}
+          CODE: ${{ steps.measure.outputs.code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
+        run: |
+          D="$RUNNER_TEMP/d2"
+          DB="$RUNNER_TEMP/d2-db"
+          SARIF="$RUNNER_TEMP/d2-out/codeql.sarif"
+          CODEQL="$(bazel info output_base)/external/score_tools++_repo_rules+codeql_bundle/codeql/codeql"
+          # Database size before the count query below adds its results cache.
+          db_bytes=$(du -sb "$DB" | cut -f1)
+          db_bytes_without_logs=$(du -sb --exclude=log "$DB" | cut -f1)
+          compilations=$("$CODEQL" query run --database="$DB" --output="$D/count.bqrs" "$D/countq/count.ql" >&2 \
+            && "$CODEQL" bqrs decode --format=csv --no-titles "$D/count.bqrs" || echo "")
+          cat > "$D/summarize.py" <<'EOF'
+          import json, re, sys
+          MARKERS = {
+              "pr69": [("build", r"> Build LINUX targets"), ("extraction", r"> Generate compile_commands"),
+                       ("finalize", r"> Finalize database"), ("queries", r"> Run queries"),
+                       ("reports", r"> Write CSV/SARIF reports")],
+              "pr79": [("build", r"Created skeleton CodeQL database"), ("finalize", r"INFO: Build completed"),
+                       ("queries", r"^Running queries\.$"), ("reports", r"^Interpreting results\.$")],
+          }
+          tool, log, start, end, code, compilations, sarif = sys.argv[1:8]
+          extra = {k: int(v) if v.isdigit() else v for k, _, v in (a.partition("=") for a in sys.argv[8:])}
+          start, end = int(start), int(end)
+          lines = []
+          for raw in open(log, encoding="utf-8", errors="replace"):
+              stamp, _, text = raw.rstrip("\n").partition(" ")
+              try:
+                  lines.append((float(stamp), text))
+              except ValueError:
+                  pass
+          starts, index = {}, 0
+          for phase, pattern in MARKERS[tool]:
+              for i in range(index, len(lines)):
+                  if re.search(pattern, lines[i][1]):
+                      starts[phase], index = lines[i][0], i + 1
+                      break
+          order = [p for p, _ in MARKERS[tool] if p in starts]
+          phases = {"prep": round(starts[order[0]] - start, 1) if order else None}
+          for k, phase in enumerate(order):
+              stop = starts[order[k + 1]] if k + 1 < len(order) else end
+              phases[phase] = round(stop - starts[phase], 1)
+          actions = None
+          for stamp, text in lines:
+              m = re.search(r"INFO: Build completed successfully, (\d+) total action", text)
+              if m and "build" in starts and stamp >= starts["build"]:
+                  actions = int(m.group(1))
+                  break
+          try:
+              results = sum(len(r.get("results", [])) for r in json.load(open(sarif, encoding="utf-8"))["runs"])
+          except (OSError, ValueError, KeyError):
+              results = None
+          print(json.dumps({"tool": tool, **extra, "exit": int(code), "measured_s": end - start,
+                            "phases_s": phases, "build_actions": actions,
+                            "compilations": int(compilations) if compilations.isdigit() else None,
+                            "results": results}))
+          EOF
+          python3 "$D/summarize.py" "$TOOL" "$D/run.log" "$START" "$END" "$CODE" "$compilations" "$SARIF" \
+            variant="$VARIANT" run="$RUN" db_bytes="$db_bytes" db_bytes_without_logs="$db_bytes_without_logs" \
+            sha="$GITHUB_SHA" tool_commit="$TOOL_COMMIT" run_url="$RUN_URL" \
+            runner_name="$RUNNER_NAME" runner_environment="$RUNNER_ENVIRONMENT" \
+            image="${ImageOS:-?} ${ImageVersion:-?}" cpus="$RUNNER_CPUS" mem_gb="$RUNNER_MEM_GB" \
+            cpu_model="$RUNNER_CPU_MODEL" load_before="$(cat "$D/load_before.txt")" > "$D/result.json"
+          cat "$D/result.json"
+          {
+            echo "### CodeQL D2 measurement: $TOOL $VARIANT run $RUN"
+            echo
+            echo '```json'
+            cat "$D/result.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$D/artifact"
+          cp "$D/result.json" "$D/artifact/"
+          gzip -c "$D/run.log" > "$D/artifact/run.log.gz"
+          du -sh "$RUNNER_TEMP/d2-out/codeql_home" || true
+
+      - name: Upload result
+        if: ${{ !cancelled() && steps.measure.outputs.start != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: d2-${{ env.TOOL }}-${{ env.VARIANT }}-${{ env.RUN }}
+          path: ${{ runner.temp }}/d2/artifact
+          retention-days: 30
+
+      - name: Save CodeQL compilation cache
+        if: env.SEED == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/d2-out/codeql_home
+          key: codeql-d2-pr79-codeql-home-${{ github.run_id }}
+
+  measure:
+    name: Measure ${{ matrix.variant }} run ${{ matrix.run }}
+    needs: [prepare, seed]
+    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      # Keep the load on the organization's runners moderate.
+      max-parallel: 6
+      matrix:
+        run: [1]
+        variant: [T, Tx, Txc]
+    env:
+      VARIANT: ${{ matrix.variant }}
+      RUN: ${{ matrix.run }}
+      SEED: "false"
+    steps: *measure-steps
