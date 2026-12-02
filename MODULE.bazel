@@ -313,3 +313,12 @@ git_override(
     patches = ["//patches:hedron_compile_commands_env_vars.patch"],
     remote = "https://github.com/hedronvision/bazel-compile-commands-extractor.git",
 )
+
+# Temporary, not for merging: runtime measurement of the CodeQL replay analysis
+# of eclipse-score/tools#69 (CodeQL decision D2).
+bazel_dep(name = "score_tools", dev_dependency = True)
+git_override(
+    module_name = "score_tools",
+    commit = "6be16bcf2f4fdf4e67d945a3c098b32fad5d2f1b",
+    remote = "https://github.com/etas-contrib/score_tools.git",
+)
