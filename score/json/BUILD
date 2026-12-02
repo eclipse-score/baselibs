@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
 load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
@@ -183,7 +183,7 @@ cc_library(
     deps = [":model"],
 )
 
-cc_test(
+cc_gtest_unit_test(
     name = "model_test",
     srcs = [
         "any_test.cpp",
@@ -191,31 +191,23 @@ cc_test(
         "number_test.cpp",
         "object_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + ["aborts_upon_exception"],
-    tags = ["unit"],
+    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/json:__pkg__",
     ],
-    deps = [
-        ":model",
-        "@googletest//:gtest_main",
-    ],
+    deps = [":model"],
 )
 
-cc_test(
+cc_gtest_unit_test(
     name = "json_test",
     srcs = [
         "json_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + ["aborts_upon_exception"],
-    tags = ["unit"],
+    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/json:__pkg__",
     ],
-    deps = [
-        ":json",
-        "@googletest//:gtest_main",
-    ],
+    deps = [":json"],
 )
 
 cc_gtest_unit_test(
@@ -259,17 +251,15 @@ cc_gtest_unit_test(
     deps = [":json"],
 )
 
-cc_test(
+cc_gtest_unit_test(
     name = "json_serializer_test",
     srcs = [
         "json_serializer_test.cpp",
     ],
     features = COMPILER_WARNING_FEATURES,
-    tags = ["unit"],
     deps = [
         ":json_literals",
         ":json_serializer",
-        "@googletest//:gtest_main",
     ],
 )
 
