@@ -47,7 +47,7 @@ Static Architecture
    :safety:  ASIL_B
    :status: valid
    :version: 2
-   :fulfils: comp_req__os__env_get[version==1], comp_req__os__env_set[version==1], comp_req__os__env_unset[version==1], comp_req__os__pipe_close_on_exec[version==1], comp_req__os__pipe_creation_flags[version==1], comp_req__os__pipe_unsupported_flags[version==1], comp_req__os__accepted_socket_close_on_exec[version==1], comp_req__os__accept_blocking_mode[version==1], comp_req__os__accept_error[version==1], comp_req__os__inotify_close_on_exec[version==1], comp_req__os__inotify_creation_flags[version==1], comp_req__os__inotify_unsupported_flags[version==1]
+   :fulfils: comp_req__os__env_get[version==1], comp_req__os__env_set[version==1], comp_req__os__env_unset[version==1], comp_req__os__pipe_close_on_exec[version==1], comp_req__os__pipe_creation_flags[version==1], comp_req__os__pipe_unsupported_flags[version==1], comp_req__os__inotify_close_on_exec[version==1], comp_req__os__inotify_creation_flags[version==1], comp_req__os__inotify_unsupported_flags[version==1]
    :belongs_to: comp__baselibs_os[version==1]
 
    .. needarch::
