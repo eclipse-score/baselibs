@@ -135,6 +135,18 @@ cc_library(
 )
 
 filegroup(
+    name = "mw_log_config_schema",
+    srcs = ["schema/logging_schema.json"],
+    visibility = ["//config:__pkg__"],
+)
+
+filegroup(
+    name = "mw_log_class_id_config_schema",
+    srcs = ["schema/class_id_logging_schema.json"],
+    visibility = ["//config:__pkg__"],
+)
+
+filegroup(
     name = "tests_config_files",
     srcs = [
         "test/data/app_config.json",
