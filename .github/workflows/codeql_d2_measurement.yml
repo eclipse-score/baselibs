@@ -266,7 +266,7 @@ jobs:
       # Keep the load on the organization's runners moderate.
       max-parallel: 6
       matrix:
-        run: [1]
+        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
         variant: [R, Rc]
     env:
       VARIANT: ${{ matrix.variant }}
