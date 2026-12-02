@@ -14,7 +14,7 @@
 # Temporary, not for merging: CodeQL replay analysis of eclipse-score/tools#69
 # for the runtime measurement of CodeQL decision D2.
 
-load("@score_tools//codeql:defs.bzl", "codeql_sca")
+load("@score_tools//codeql:defs.bzl", "codeql_sca", "codeql_tool_binary")
 
 codeql_sca(
     name = "codeql",
@@ -25,4 +25,20 @@ codeql_sca(
         "//score/result/...",
         "//score/concurrency/...",
     ],
+)
+
+# Variant Rct: the same replay, but test code is selected by the `testonly`
+# attribute instead of by paths. The caller passes the non-testonly C/C++
+# targets and `--no-auto-exclude`; sca_testonly.py drops the test and mock
+# globs of the compile-commands filter. Arguments as `codeql_sca` above.
+codeql_tool_binary(
+    name = "codeql_rct",
+    args = [
+        "--platform=linux",
+        "--config=score-linux-x86_64",
+        "--report=misra-cpp-default",
+        "--reports-file=$(rlocationpath :reports.toml)",
+    ],
+    extra_data = [":reports.toml"],
+    main = ":sca_testonly.py",
 )

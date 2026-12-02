@@ -17,6 +17,10 @@
 # Variants, 12 runs each:
 #   R   replay on a fresh runner without a Bazel cache
 #   Rc  replay with a Bazel disk cache restored from the `seed` job of this run
+#   Rct like Rc, but test code is excluded by the `testonly` attribute instead of by
+#       paths: the measured step queries the non-testonly C/C++ targets and replays
+#       only their compile commands (//tools/codeql_d2:codeql_rct)
+# The matrix currently runs only Rct; R and Rc were measured with 638ba7e61.
 # Downloads and setup (CodeQL bundle, toolchains, pack cache) are not measured.
 # Only the `bazel run` of the analysis is timed; its phases come from timestamped log lines.
 name: CodeQL D2 measurement (temporary)
@@ -107,7 +111,7 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Restore Bazel disk cache
-        if: env.VARIANT == 'Rc' && env.SEED != 'true'
+        if: (env.VARIANT == 'Rc' || env.VARIANT == 'Rct') && env.SEED != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/d2-disk-cache
@@ -132,7 +136,7 @@ jobs:
           printf 'import cpp\nselect count(Compilation c)\n' > "$RUNNER_TEMP/d2/countq/count.ql"
           {
             echo "common --distdir=$HOME/d2-distdir"
-            if [[ "$VARIANT" == "Rc" ]]; then echo "build --disk_cache=$HOME/d2-disk-cache"; fi
+            if [[ "$VARIANT" == Rc* ]]; then echo "build --disk_cache=$HOME/d2-disk-cache"; fi
           } >> ~/.bazelrc
           cat ~/.bazelrc
           # Fetch toolchains and external repositories, build the analysis tool, fill the pack cache.
@@ -149,8 +153,18 @@ jobs:
           uptime | tee "$RUNNER_TEMP/d2/load_before.txt"
           start=$(date +%s)
           set +e
-          bazel run $BAZEL_CONFIG_ARGS "$ANALYSIS_TARGET" 2>&1 \
-            | python3 -u "$RUNNER_TEMP/d2/ts.py" | tee "$RUNNER_TEMP/d2/run.log"
+          {
+            args=()
+            if [[ "$VARIANT" == "Rct" ]]; then
+              # The query is part of the approach, so it is measured (like #79's --exclude-testonly).
+              src="${SOURCE_TARGETS// / + }"
+              mapfile -t args < <(bazel query "kind('^cc_', $src) except attr(testonly, 1, kind('^cc_', $src))" --output=label)
+              printf '%s\n' "${args[@]}" > "$RUNNER_TEMP/d2/targets.txt"
+              [[ ${#args[@]} -gt 0 ]] || { echo "No non-testonly targets"; exit 1; }
+              args=(--no-auto-exclude "${args[@]}")
+            fi
+            bazel run $BAZEL_CONFIG_ARGS "$ANALYSIS_TARGET" -- "${args[@]}"
+          } 2>&1 | python3 -u "$RUNNER_TEMP/d2/ts.py" | tee "$RUNNER_TEMP/d2/run.log"
           code=${PIPESTATUS[0]}
           end=$(date +%s)
           echo "start=$start" >> "$GITHUB_OUTPUT"
@@ -240,6 +254,7 @@ jobs:
           cp "$D/result.json" "$D/artifact/"
           gzip -c "$D/run.log" > "$D/artifact/run.log.gz"
           cp "$GITHUB_WORKSPACE/_codeql_sca/results/summary.md" "$D/artifact/" || true
+          cp "$SARIF" "$D/targets.txt" "$D/artifact/" || true
 
       - name: Upload result
         if: ${{ !cancelled() && steps.measure.outputs.start != '' }}
@@ -266,10 +281,11 @@ jobs:
       # Keep the load on the organization's runners moderate.
       max-parallel: 6
       matrix:
-        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-        variant: [R, Rc]
+        run: [1]
+        variant: [Rct]
     env:
       VARIANT: ${{ matrix.variant }}
+      ANALYSIS_TARGET: ${{ matrix.variant == 'Rct' && '//tools/codeql_d2:codeql_rct' || '//tools/codeql_d2:codeql' }}
       RUN: ${{ matrix.run }}
       SEED: "false"
     steps: *measure-steps
