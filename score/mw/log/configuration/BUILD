@@ -137,13 +137,13 @@ cc_library(
 filegroup(
     name = "mw_log_config_schema",
     srcs = ["schema/logging_schema.json"],
-    visibility = ["//config:__pkg__"],
+    visibility = ["//visibility:public"],
 )
 
 filegroup(
     name = "mw_log_class_id_config_schema",
     srcs = ["schema/class_id_logging_schema.json"],
-    visibility = ["//config:__pkg__"],
+    visibility = ["//visibility:public"],
 )
 
 filegroup(
