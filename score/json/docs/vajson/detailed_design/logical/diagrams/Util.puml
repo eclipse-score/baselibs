@@ -22,7 +22,6 @@ package "score" {
         + JsonOps(JsonData& json_data)
       }
       class Ref<JsonData> {}
-      class OptChar {}
     }
   }
   }
@@ -37,6 +36,5 @@ JsonOps --> Ref
 Ref --> JsonData
 JsonData --> Ref
 JsonOps --> JsonData
-JsonOps --> OptChar
 
 @enduml

@@ -86,6 +86,7 @@ cc_library(
     features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         "@score_baselibs//score/json/internal/parser/vajson",
+        "@score_baselibs//score/language/futurecpp",
     ],
     tags = ["FFI"],
     deps = [

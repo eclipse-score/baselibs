@@ -19,7 +19,6 @@
 #include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
-#include <utility>
 
 namespace score
 {
@@ -77,9 +76,8 @@ class ErrorBoolParser final : public StructureParserStub
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserBoolTest, CallsOnBoolWithTrue)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"true"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicBoolParser parser{data.value()};
+    JsonData data{std::string_view{"true"}};
+    DynamicBoolParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.true_, 1U);
     EXPECT_EQ(parser.false_, 0U);
@@ -89,9 +87,8 @@ TEST(StructureParserBoolTest, CallsOnBoolWithTrue)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserBoolTest, CallsOnBoolWithFalse)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"false"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicBoolParser parser{data.value()};
+    JsonData data{std::string_view{"false"}};
+    DynamicBoolParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.true_, 0U);
     EXPECT_EQ(parser.false_, 1U);
@@ -101,9 +98,8 @@ TEST(StructureParserBoolTest, CallsOnBoolWithFalse)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserBoolTest, CallsOnBoolForEachBoolInArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[true,true,false,false,false]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicBoolParser parser{data.value()};
+    JsonData data{std::string_view{"[true,true,false,false,false]"}};
+    DynamicBoolParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.true_, 2U);
     EXPECT_EQ(parser.false_, 3U);
@@ -113,9 +109,7 @@ TEST(StructureParserBoolTest, CallsOnBoolForEachBoolInArray)
 /// @trace           ::score::json::vajson::internal::StructureParser::ParseValue
 TEST(StructureParserBoolTest, RejectsTrueAsKey)
 {
-    auto result{JsonData::FromBuffer(std::string_view{R"({true:123})"})};
-    ASSERT_TRUE(result.has_value());
-    JsonData data{std::move(result).value()};
+    JsonData data{std::string_view{R"({true:123})"}};
 
     DynamicBoolParser parser{data};
     const auto parse_result{parser.Parse()};
@@ -127,9 +121,7 @@ TEST(StructureParserBoolTest, RejectsTrueAsKey)
 /// @trace           ::score::json::vajson::internal::StructureParser::ParseValue
 TEST(StructureParserBoolTest, RejectsFalseAsKey)
 {
-    auto result{JsonData::FromBuffer(std::string_view{R"({false:123})"})};
-    ASSERT_TRUE(result.has_value());
-    JsonData data{std::move(result).value()};
+    JsonData data{std::string_view{R"({false:123})"}};
 
     DynamicBoolParser parser{data};
     const auto parse_result{parser.Parse()};
@@ -146,9 +138,7 @@ TEST(StructureParserBoolTest, RejectsMalformedLiteralWithReason)
                    "Check that malformed 'true' and 'false' literals are rejected with the exact reason message.");
 
     const auto parse{[](const std::string_view input) {
-        auto result{JsonData::FromBuffer(input)};
-        EXPECT_TRUE(result.has_value());
-        JsonData data{std::move(result).value()};
+        JsonData data{input};
         return DynamicBoolParser{data}.Parse();
     }};
 
@@ -165,9 +155,8 @@ TEST(StructureParserBoolTest, RejectsMalformedLiteralWithReason)
 /// @trace           score::json::vajson::internal::StructureParser::ParseFalse
 TEST(StructureParserBoolTest, PropagatesOnBoolErrorForFalse)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{"false"})};
-    ASSERT_TRUE(doc.has_value());
-    ErrorBoolParser parser{doc.value()};
+    JsonData doc{std::string_view{"false"}};
+    ErrorBoolParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
@@ -179,9 +168,8 @@ TEST(StructureParserBoolTest, PropagatesOnBoolErrorForFalse)
 /// @trace           score::json::vajson::internal::StructureParser::ParseTrue
 TEST(StructureParserBoolTest, PropagatesOnBoolErrorForTrue)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{"true"})};
-    ASSERT_TRUE(doc.has_value());
-    ErrorBoolParser parser{doc.value()};
+    JsonData doc{std::string_view{"true"}};
+    ErrorBoolParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());

@@ -102,9 +102,8 @@ class StartObjectParser final : public StructureParserStub
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserObjectTest, CallsObjectCallbacksForSingleObject)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a":1})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicObjectParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a":1})"}};
+    DynamicObjectParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 1);
     EXPECT_EQ(parser.end_, 1);
@@ -115,9 +114,8 @@ TEST(StructureParserObjectTest, CallsObjectCallbacksForSingleObject)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserObjectTest, CallsObjectCallbacksForNestedObjects)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a":{"b":1},"c":{"d":2}})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicObjectParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a":{"b":1},"c":{"d":2}})"}};
+    DynamicObjectParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 3);
     EXPECT_EQ(parser.end_, 3);
@@ -128,9 +126,8 @@ TEST(StructureParserObjectTest, CallsObjectCallbacksForNestedObjects)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserObjectTest, DoesNotCallObjectCallbacksForArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[1,2,3]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicObjectParser parser{data.value()};
+    JsonData data{std::string_view{"[1,2,3]"}};
+    DynamicObjectParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 0);
     EXPECT_EQ(parser.end_, 0);
@@ -141,9 +138,8 @@ TEST(StructureParserObjectTest, DoesNotCallObjectCallbacksForArray)
 /// @trace           score::json::vajson::internal::StructureParser::ParseEndObject
 TEST(StructureParserObjectTest, PropagatesOnEndObjectError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{R"({})"})};
-    ASSERT_TRUE(doc.has_value());
-    EndObjectParser parser{doc.value()};
+    JsonData doc{std::string_view{R"({})"}};
+    EndObjectParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
@@ -155,9 +151,8 @@ TEST(StructureParserObjectTest, PropagatesOnEndObjectError)
 /// @trace           score::json::vajson::internal::StructureParser::ParseStartObject
 TEST(StructureParserObjectTest, PropagatesOnStartObjectError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{R"({})"})};
-    ASSERT_TRUE(doc.has_value());
-    StartObjectParser parser{doc.value()};
+    JsonData doc{std::string_view{R"({})"}};
+    StartObjectParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());

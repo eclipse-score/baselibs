@@ -19,8 +19,6 @@
 #define SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_DATA_H
 
 #include "score/json/internal/parser/vajson/parser_state.h"
-#include "score/json/internal/parser/vajson/reader_config.h"
-#include "score/json/internal/parser/vajson/reader_fwd.h"
 #include "score/json/internal/parser/vajson/types.h"
 #include <cstddef>
 #include <vector>
@@ -31,6 +29,10 @@ namespace json
 {
 namespace vajson
 {
+namespace internal
+{
+class JsonOps;
+}  // namespace internal
 
 /// @brief           A JSON data representation
 /// @details         Handles the data state, such as the current position in the document.
@@ -93,17 +95,6 @@ class JsonData final
     /// @reentrant       FALSE
     /// @synchronous     -
     static auto FromFile(std::string_view path, std::size_t max_size) noexcept -> Result<JsonData>;
-
-    /// @brief           Initializes a JSON data object from a buffer
-    /// @param[in]       buffer
-    ///                  The buffer containing the JSON value. It is not copied and must outlive the JSON data object.
-    /// @return          A constructed JSON data object.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
-    /// @synchronous     -
-    static auto FromBuffer(std::string_view buffer) noexcept -> Result<JsonData>;
 
     /// @brief           Returns the current string
     /// @return          The current string.
