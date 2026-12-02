@@ -73,6 +73,14 @@ In addition, VaJson satisfies the extended requirements defined in :need:`doc__v
 * :need:`comp_req__vajson__number_grammar`
 * :need:`comp_req__vajson__unicode`
 
+Numeric Conversion
+==================
+
+Decimal-to-floating-point conversion is locale-independent and bounded by the supplied input.
+Values are rounded to the nearest representable double, with ties rounded to even, under the default round-to-nearest floating-point rounding mode.
+Representable subnormal values and signed zero are preserved.
+Values that underflow to zero retain their sign, while overflow is rejected.
+
 Backward Compatibility
 ======================
 
@@ -109,9 +117,10 @@ FM-VaJson-NumberConversion
 
 Details: Number conversion from textual JSON representation to a numerical value could change the value.
 Effect: Incorrect numerical values may violate safety requirements.
-Measure: Use only well-known standard library functions for number conversion, verified through unit testing.
+Measure: Use correctly rounded decimal-to-floating-point conversion, verified through exact boundary and round-trip tests.
 
-All concerns listed in the external safety analysis have been implemented and verified in the source code and tests.
+The third-party numeric conversion dependency requires a safety review before safety-qualified use.
+Regression testing does not establish safety qualification.
 
 **Expected ASIL Level:**
 

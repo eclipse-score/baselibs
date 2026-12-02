@@ -15,11 +15,14 @@
 #include "score/json/internal/parser/vajson/json_number.h"
 
 #include <gtest/gtest.h>
+#include <clocale>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <limits>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
@@ -691,6 +694,53 @@ TEST(JsonNumberTest, RejectsFloatingPointOverflow)
 
     EXPECT_FALSE(ParseNumberAs<double>("1e309").has_value());
     EXPECT_FALSE(ParseNumberAs<double>("-1e309").has_value());
+    EXPECT_FALSE(ParseNumberAs<double>("1.7976931348623159e308").has_value());
+    EXPECT_FALSE(ParseNumberAs<double>("-1.7976931348623159e308").has_value());
+}
+
+TEST(JsonNumberTest, PreservesSubnormalValuesAndUnderflowToSignedZero)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description",
+                   "The smallest subnormal doubles are preserved, and values below their rounding threshold become "
+                   "zero with the original sign.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    for (const double sign : {1.0, -1.0})
+    {
+        const std::string prefix{sign < 0.0 ? "-" : ""};
+        const auto subnormal{ParseNumberAs<double>(prefix + "4.9e-324")};
+        ASSERT_TRUE(subnormal.has_value());
+        EXPECT_EQ(subnormal.value(), sign * std::numeric_limits<double>::denorm_min());
+        for (const std::string_view suffix : {"0.0", "2.4e-324", "1e-400"})
+        {
+            const auto zero{ParseNumberAs<double>(prefix + std::string{suffix})};
+            ASSERT_TRUE(zero.has_value());
+            EXPECT_EQ(zero.value(), 0.0);
+            EXPECT_EQ(std::signbit(zero.value()), std::signbit(sign));
+        }
+    }
+}
+
+TEST(JsonNumberTest, ConvertsFloatingPointIndependentOfLocale)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description",
+                   "Numbers with a '.' decimal point convert correctly while the numeric locale uses ',' instead.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    const std::string previous_locale{std::setlocale(LC_NUMERIC, nullptr)};
+    if (std::setlocale(LC_NUMERIC, "de_DE.UTF-8") == nullptr)
+    {
+        GTEST_SKIP() << "Locale de_DE.UTF-8 is not installed.";
+    }
+    const std::optional<double> double_result{ParseNumberAs<double>("1.5")};
+    const std::optional<float> float_result{ParseNumberAs<float>("-0.25e1")};
+    static_cast<void>(std::setlocale(LC_NUMERIC, previous_locale.c_str()));
+
+    EXPECT_EQ(double_result, 1.5);
+    EXPECT_EQ(float_result, -2.5F);
 }
 
 TEST(JsonNumberTest, AcceptsNumbersMatchingTheGrammar)

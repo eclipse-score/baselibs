@@ -40,6 +40,7 @@ cc_library(
     features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     deps = [
+        "@fast_float",
         "@score_baselibs//score/filesystem",
         "@score_baselibs//score/json:model",
         "@score_baselibs//score/language/futurecpp",

@@ -299,6 +299,15 @@ download_archive(
     urls = ["https://github.com/nst/JSONTestSuite/archive/1ef36fa01286573e846ac449e8683f8833c5b26a.tar.gz"],
 )
 
+# Decimal-to-double conversion for score/json, pinned by hash so that consumers cannot change the version.
+download_archive(
+    name = "fast_float",
+    build = "//third_party/fast_float:fast_float.BUILD",
+    integrity = "sha256-uQs6QV5EEIIvUMcL1Ehc8sXmliwrBc8NyIBF2K+VnMw=",
+    strip_prefix = "fast_float-8.2.4",
+    urls = ["https://github.com/fastfloat/fast_float/archive/refs/tags/v8.2.4.tar.gz"],
+)
+
 bazel_dep(name = "flatbuffers", version = "25.12.19.bcr.1")
 bazel_dep(name = "bazel_skylib", version = "1.9.0")
 
