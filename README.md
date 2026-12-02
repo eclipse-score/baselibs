@@ -32,6 +32,17 @@ git_override(
 
 Replace the `commit` value with the specific git hash you want to use. This override allows you to depend on any commit from the repository, bypassing the registry resolution.
 
+The current unreleased version also requires the temporary `score_tooling` pin below for its SPN requirements macros.
+Bazel applies overrides only from the root module, so consumers must include this override in their own `MODULE.bazel`:
+
+```python
+git_override(
+    module_name = "score_tooling",
+    commit = "64ce975a186bfb4ed642141c89446502ffa026d7",
+    remote = "https://github.com/eclipse-score/tooling.git",
+)
+```
+
 ## Contributing
 
 ### Prerequisites
