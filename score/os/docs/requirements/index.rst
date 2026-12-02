@@ -117,7 +117,7 @@ Functional Requirements
    :id: comp_req__os__accepted_socket_close_on_exec
    :reqtype: Functional
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :derived_from: feat_req__baselibs__osal[version==1]
    :status: valid
    :version: 1
@@ -129,7 +129,7 @@ Functional Requirements
    :id: comp_req__os__accept_blocking_mode
    :reqtype: Functional
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :derived_from: feat_req__baselibs__osal[version==1]
    :status: valid
    :version: 1
@@ -142,7 +142,7 @@ Functional Requirements
    :id: comp_req__os__accept_error
    :reqtype: Functional
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :derived_from: feat_req__baselibs__osal[version==1]
    :status: valid
    :version: 1
