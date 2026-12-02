@@ -75,14 +75,6 @@ constexpr std::array<KnownDeviation, 14U> kKnownDeviations{{
     {"n_number_hex_2_digits.json", kNumberReason},
 }};
 
-/// Deeply nested files that currently crash the test binary with a segmentation fault, so they are skipped.
-/// The nesting depth limit in #788 is expected to fix these, then remove both entries.
-constexpr std::string_view kStackOverflowReason{"Stack overflow when the deeply nested parse tree is destroyed."};
-constexpr std::array<KnownDeviation, 2U> kCrashingFiles{{
-    {"n_structure_100000_opening_arrays.json", kStackOverflowReason},
-    {"n_structure_open_array_object.json", kStackOverflowReason},
-}};
-
 template <typename Container>
 bool Contains(const Container& container, const std::string_view name)
 {
@@ -167,11 +159,6 @@ TEST_P(JsonTestSuiteTest, FromBufferMatchesExpectedOutcome)
                    "without crashing.");
 
     const std::string name{FileName(GetParam())};
-    if (const auto* const crash{Find(kCrashingFiles, name)}; crash != nullptr)
-    {
-        RecordProperty("KnownDeviation", std::string{crash->reason});
-        GTEST_SKIP() << name << " crashes the parser: " << crash->reason;
-    }
     const std::string content{ReadFile(GetParam())};
 
     const auto result{JsonParser{}.FromBuffer(content)};
