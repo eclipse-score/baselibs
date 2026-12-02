@@ -20,9 +20,11 @@
 #   Rct like Rc, but test code is excluded by the `testonly` attribute instead of by
 #       paths: the measured step queries the non-testonly C/C++ targets and replays
 #       only their compile commands (//tools/codeql_d2:codeql_rct)
-# The matrix currently runs only Rct; R and Rc were measured with 638ba7e61.
+# The matrix currently runs Rc and Rct; R was measured with 638ba7e61.
+# Restore and save of the cache are timed in every cached run (save under a run-unique
+# key) and reported separately and in measured_incl_cache_s.
 # Downloads and setup (CodeQL bundle, toolchains, pack cache) are not measured.
-# Only the `bazel run` of the analysis is timed; its phases come from timestamped log lines.
+# measured_s covers only the `bazel run` of the analysis; its phases come from timestamped log lines.
 name: CodeQL D2 measurement (temporary)
 
 on:
@@ -110,13 +112,21 @@ jobs:
           key: ${{ env.DOWNLOADS_KEY }}
           fail-on-cache-miss: true
 
-      - name: Restore Bazel disk cache
-        if: (env.VARIANT == 'Rc' || env.VARIANT == 'Rct') && env.SEED != 'true'
+      - name: Start cache restore timer
+        if: env.SEED != 'true'
+        run: echo "T_RESTORE_START=$(date +%s.%N)" >> "$GITHUB_ENV"
+
+      - name: Restore Bazel disk cache (timed)
+        if: env.SEED != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/d2-disk-cache
           key: codeql-d2-pr69-disk-cache-${{ github.run_id }}
           fail-on-cache-miss: true
+
+      - name: Stop cache restore timer
+        if: env.SEED != 'true'
+        run: echo "T_RESTORE_END=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Set up (not measured)
         run: |
@@ -174,6 +184,23 @@ jobs:
           df -h /
           exit "$code"
 
+      - name: Start cache save timer
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        run: echo "T_SAVE_START=$(date +%s.%N)" >> "$GITHUB_ENV"
+
+      - name: Save Bazel disk cache (timed)
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/d2-disk-cache
+          key: >-
+            ${{ env.SEED == 'true' && format('codeql-d2-pr69-disk-cache-{0}', github.run_id)
+            || format('codeql-d2-pr69-{0}-save-{1}-{2}-{3}', env.VARIANT, github.run_id, env.RUN, github.run_attempt) }}
+
+      - name: Stop cache save timer
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        run: echo "T_SAVE_END=$(date +%s.%N)" >> "$GITHUB_ENV"
+
       - name: Summarize (not measured)
         if: ${{ !cancelled() && steps.measure.outputs.start != '' }}
         env:
@@ -186,6 +213,11 @@ jobs:
           DB="$GITHUB_WORKSPACE/_codeql_sca/work/db"
           SARIF="$GITHUB_WORKSPACE/_codeql_sca/results/misra-cpp-default.sarif"
           CODEQL="$(bazel info output_base)/external/score_tools++_repo_rules+codeql_bundle/codeql/codeql"
+          seconds() { python3 -c 'import sys; print(f"{float(sys.argv[2]) - float(sys.argv[1]):.1f}")' "$1" "$2"; }
+          restore_s=""; save_s=""
+          if [[ -n "${T_RESTORE_START:-}" && -n "${T_RESTORE_END:-}" ]]; then restore_s=$(seconds "$T_RESTORE_START" "$T_RESTORE_END"); fi
+          if [[ -n "${T_SAVE_START:-}" && -n "${T_SAVE_END:-}" ]]; then save_s=$(seconds "$T_SAVE_START" "$T_SAVE_END"); fi
+          cache_bytes=$(du -sb "$HOME/d2-disk-cache" | cut -f1)
           # Database size before the count query below adds its results cache.
           db_bytes=$(du -sb "$DB" | cut -f1)
           db_bytes_without_logs=$(du -sb --exclude=log "$DB" | cut -f1)
@@ -202,6 +234,8 @@ jobs:
           }
           tool, log, start, end, code, compilations, sarif = sys.argv[1:8]
           extra = {k: int(v) if v.isdigit() else v for k, _, v in (a.partition("=") for a in sys.argv[8:])}
+          for key in ("restore_s", "save_s"):
+              extra[key] = float(extra[key]) if extra.get(key) else None
           start, end = int(start), int(end)
           lines = []
           for raw in open(log, encoding="utf-8", errors="replace"):
@@ -231,12 +265,15 @@ jobs:
               results = sum(len(r.get("results", [])) for r in json.load(open(sarif, encoding="utf-8"))["runs"])
           except (OSError, ValueError, KeyError):
               results = None
+          incl = end - start + (extra["restore_s"] or 0) + (extra["save_s"] or 0)
           print(json.dumps({"tool": tool, **extra, "exit": int(code), "measured_s": end - start,
+                            "measured_incl_cache_s": round(incl, 1),
                             "phases_s": phases, "build_actions": actions,
                             "compilations": int(compilations) if compilations.isdigit() else None,
                             "results": results}))
           EOF
           python3 "$D/summarize.py" "$TOOL" "$D/run.log" "$START" "$END" "$CODE" "$compilations" "$SARIF" \
+            restore_s="$restore_s" save_s="$save_s" cache_bytes="$cache_bytes" \
             variant="$VARIANT" run="$RUN" db_bytes="$db_bytes" db_bytes_without_logs="$db_bytes_without_logs" \
             sha="$GITHUB_SHA" tool_commit="$TOOL_COMMIT" run_url="$RUN_URL" \
             runner_name="$RUNNER_NAME" runner_environment="$RUNNER_ENVIRONMENT" \
@@ -264,13 +301,6 @@ jobs:
           path: ${{ runner.temp }}/d2/artifact
           retention-days: 30
 
-      - name: Save Bazel disk cache
-        if: env.SEED == 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/d2-disk-cache
-          key: codeql-d2-pr69-disk-cache-${{ github.run_id }}
-
   measure:
     name: Measure ${{ matrix.variant }} run ${{ matrix.run }}
     needs: [prepare, seed]
@@ -278,11 +308,9 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      # Keep the load on the organization's runners moderate.
-      max-parallel: 6
       matrix:
         run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-        variant: [Rct]
+        variant: [Rc, Rct]
     env:
       VARIANT: ${{ matrix.variant }}
       ANALYSIS_TARGET: ${{ matrix.variant == 'Rct' && '//tools/codeql_d2:codeql_rct' || '//tools/codeql_d2:codeql' }}
