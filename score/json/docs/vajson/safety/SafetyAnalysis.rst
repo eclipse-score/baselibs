@@ -15,33 +15,6 @@
 Safety Analysis of vajson
 =========================
 
-The commented block below is the verbatim safety analysis that Vector created for the standalone VaJson product.
-It is retained as upstream evidence and is not rendered.
-Its identifiers (``CREQ-*``, ``TSR-*``, ``SMI-*``, ``DSGN-*``) and test names belong to the upstream product.
-The S-CORE safety analysis of the JSON component is in :need:`doc__json_fmea` and :need:`doc__json_dfa`.
-
-.. list-table:: Upstream requirements and their S-CORE counterparts
-   :header-rows: 1
-   :widths: 30,70
-
-   * - Upstream ID
-     - S-CORE need
-   * - CREQ-Json-Validation
-     - :need:`comp_req__vajson__validation`
-   * - CREQ-Json-Deserialization
-     - :need:`comp_req__json__deserialization`, :need:`comp_req__vajson__trailing_commas`,
-       :need:`comp_req__vajson__hex_integers`, :need:`comp_req__vajson__number_grammar`
-   * - CREQ-Json-Unicode
-     - :need:`comp_req__vajson__unicode`
-   * - CREQ-Json-EventCallbacks
-     - No dedicated S-CORE requirement; the internal event interface is exercised by the parser unit tests.
-   * - CREQ-Json-Concurrency
-     - No S-CORE requirement.
-   * - SMI-JSON-InitializeJSONWithBuffer, SMI-JSON-InitializeJSONWithFilePath
-     - :need:`aou_req__json__data_integrity`
-   * - SMI-JSON-PRIVATE-* (LibVac, LibOsAbstraction, CharacterConversion)
-     - Not applicable; these upstream libraries are not used in S-CORE.
-
 Vector created the analysis below for the standalone VaJson product.
 It is retained as upstream evidence for the failure modes of the parsing engine.
 The commented block is the upstream text and is not rendered.

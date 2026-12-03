@@ -158,12 +158,13 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :id: comp_saf_fmea__json__wrong_value
    :fault_id: CO_01_01,CO_01_02,EX_01_01
    :failure_effect: The user receives or writes a value that differs from the JSON data, so safety requirements may be violated.
-   :mitigated_by: comp_req__json__type_compatibility[version==1], comp_req__json__out_of_range_error[version==1], comp_req__vajson__unicode[version==2], comp_req__json__max_file_size[version==1]
+   :mitigated_by: comp_req__json__type_compatibility[version==1], comp_req__json__out_of_range_error[version==1], comp_req__vajson__unicode[version==2], comp_req__json__max_file_size[version==1], comp_req__json__serialization[version==1]
    :sufficient: yes
    :status: draft
-   :version: 1
+   :version: 2
 
    Type and range are checked on access, strings are decoded and encoded as UTF-8 and oversized files are rejected.
+   The writer produces JSON data according to RFC 8259 and reports a number without JSON representation as an error.
 
 .. needextend:: c.this_doc() and type == "comp_saf_fmea"
    :+tags: baselibs, json

@@ -257,6 +257,17 @@ AoU Requirements
 
    Note: This can be done by the hosting process and system configuration (e.g. by using dm-verity).
 
+.. aou_req:: Safe external libraries
+   :id: aou_req__json__external_libraries
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+
+   The integrator shall provide every library that the JSON library uses and that is not part of score_baselibs,
+   including the C++ standard library, at least at the integrity level ASIL_B.
+
 .. needextend:: c.this_doc() and (type == "comp_req" or type == "aou_req")
    :+tags: baselibs
 

@@ -37,7 +37,8 @@ All other characters are written unchanged, so that UTF-8 encoded strings stay U
 Numbers
 -------
 
-The writer writes integers and floating-point numbers in decimal notation.
+The writer writes integers in decimal notation.
+It writes a floating-point number as its shortest representation that reads back to the same value, which may use an exponent.
 A floating-point number that is infinity or not a number has no representation in RFC 8259.
 The writer reports such a number as an error.
 

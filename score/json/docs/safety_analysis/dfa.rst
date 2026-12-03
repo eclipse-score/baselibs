@@ -26,6 +26,7 @@ DFA (Dependent Failure Analysis)
 
 The analysis covers the JSON-Wrapper and vaJson, which are compiled into the same library and share one memory space.
 The used libraries are the C++ standard library, futurecpp, safecpp, result and filesystem.
+The libraries from score_baselibs are covered by their own safety analyses.
 
 
 Dependent Failure Initiators
@@ -183,9 +184,9 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :id: comp_saf_dfa__json__ffi
    :failure_id: CO_01_01,UI_01_02,UI_01_06,UI_01_10
    :failure_effect: JSON and the used libraries influence each other and cause wrong parsed or written data.
-   :mitigated_by: aou_req__platform__os_safety_functions
+   :mitigated_by: aou_req__json__external_libraries[version==1]
    :sufficient: yes
    :status: draft
    :version: 1
 
-   The used libraries are required to be provided at least as ASIL_B.
+   Libraries outside score_baselibs, including the C++ standard library, are required to be provided at least as ASIL_B.

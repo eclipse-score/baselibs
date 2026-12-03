@@ -41,6 +41,9 @@ Terminology
      - Converts JSON data from a file or a buffer into the data model (deserialization in the requirements).
    * - Writer
      - Converts the data model into JSON data in a file or a buffer, either compact or pretty-printed (serialization in the requirements).
+   * - Serializer
+     - Name of the internal implementation of the writer in the code.
+       It is not a separate concept and not part of the public API.
    * - Data model
      - The tree of JSON values (object, list, string, number, boolean, null) that the parser returns and the writer consumes.
    * - Declarative conversion

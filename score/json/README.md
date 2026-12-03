@@ -474,7 +474,7 @@ initializing vaJson from a path to the file where safety requirements are assume
 
 ## Deprecated `base_library` flag
 
-The `base_library` flag (and its `nlohmann` value) no longer has any effect: vaJson is the only parser backend.
+The `base_library` flag (and its `nlohmann` value) no longer has any effect: vaJson is the only parser implementation.
 The flag is kept, as a deprecated no-op, only so that consumers who still pass it on the command line or in their
 `.bazelrc` don't hit a hard build failure. Remove it from your build configuration; it will be deleted in a future
 release.

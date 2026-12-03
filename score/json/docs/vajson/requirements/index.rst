@@ -110,5 +110,3 @@ Safety Impact
    :satisfied_by: comp__baselibs_vajson[version==1]
 
    VaJson shall be ASIL-B compliant.
-
-   The VaJson library shall be ASIL-B compliant.
