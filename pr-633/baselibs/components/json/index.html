@@ -419,7 +419,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hash/index.html">hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hash/index.html">Hash</a></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">JSON-Library</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="requirements/index.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="requirements/chklst_req_inspection.html">Requirement Inspection Checklist</a></li>
@@ -429,6 +429,7 @@
 <li class="toctree-l2"><a class="reference internal" href="vajson/index.html">VaJson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="safety_analysis/fmea.html">FMEA (Failure Modes and Effects Analysis)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="safety_analysis/dfa.html">DFA (Dependent Failure Analysis)</a></li>
+
 <li class="toctree-l2"><a class="reference internal" href="detailed_design/chklst_impl_inspection.html">Implementation Inspection Checklist</a></li>
 </ul>
 </details></li>
@@ -441,7 +442,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../utils/index.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils/index.html">Utils</a></li>
 </ul>
 </div>
 </nav></div>
@@ -504,7 +505,7 @@
                   
   <section id="json-library">
 <h1>JSON-Library<a class="headerlink" href="#json-library" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-0621e63b">
+<div class="need_container docutils container" id="SNCB-550a31d2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__json">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -524,6 +525,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">component_request</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/change_management_workproducts.html#wp__cmpt_request">wp__cmpt_request</a></span></span></div>
@@ -591,6 +593,8 @@ There is currently no solution for this inside S-CORE.</p>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__user_format" title="comp_req__json__user_format"><em class="xref need">Return data in user format (comp_req__json__user_format)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__duplicate_member_names" title="comp_req__json__duplicate_member_names"><em class="xref need">Duplicate object member names (comp_req__json__duplicate_member_names)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__parsing_error_reason" title="comp_req__json__parsing_error_reason"><em class="xref need">Parsing error reason (comp_req__json__parsing_error_reason)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements/index.html#comp_req__json__io_error" title="comp_req__json__io_error"><em class="xref need">I/O error (comp_req__json__io_error)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements/index.html#comp_req__json__deserialization_error_field" title="comp_req__json__deserialization_error_field"><em class="xref need">Failing field of a deserial... (comp_req__json__deserialization_error_field)</em></a></p></li>
 </ul>
 </section>
 <section id="user-friendly-api">
@@ -606,6 +610,7 @@ This includes error handling, which shall follow one of the error handling conce
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__lang_idioms" title="comp_req__json__lang_idioms"><em class="xref need">Support for programming lan... (comp_req__json__lang_idioms)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__lang_infra" title="comp_req__json__lang_infra"><em class="xref need">Use programming language in... (comp_req__json__lang_infra)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__type_compatibility" title="comp_req__json__type_compatibility"><em class="xref need">Enforce strict type compati... (comp_req__json__type_compatibility)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements/index.html#comp_req__json__out_of_range_error" title="comp_req__json__out_of_range_error"><em class="xref need">Out-of-range error (comp_req__json__out_of_range_error)</em></a></p></li>
 </ul>
 </section>
 <section id="full-testability-for-the-public-api">
