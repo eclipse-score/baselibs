@@ -45,3 +45,12 @@ build:lint --config=ruff
 build:codeql --extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux
 build:codeql --features=-strict_warnings --features=-warnings_as_errors
 build:codeql --features=-treat_warnings_as_errors
+
+# QCC adds the SDP's system include directories implicitly (from QNX_TARGET); CodeQL's
+# extractor does not see them, so they are passed explicitly, libc++ first.
+build:codeql-qnx --config=score-qnx-x86_64-sdp_8.0.5
+build:codeql-qnx --cxxopt=-isystem --cxxopt=external/score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg/target/qnx/usr/include/c++/v1
+build:codeql-qnx --cxxopt=-isystem --cxxopt=external/score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include
+build:codeql-qnx --cxxopt=-isystem --cxxopt=external/score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg/target/qnx/usr/include
+build:codeql-qnx --conlyopt=-isystem --conlyopt=external/score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include
+build:codeql-qnx --conlyopt=-isystem --conlyopt=external/score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg/target/qnx/usr/include

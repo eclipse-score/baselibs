@@ -36,7 +36,7 @@ jobs:
           - platform: linux
             build-config: ""
           - platform: qnx
-            build-config: score-qnx-x86_64-sdp_8.0.5
+            build-config: codeql-qnx
     steps:
       - uses: eclipse-score/more-disk-space@6a3b48901846bf7f8cc985925157d71a8973e61f # v1
         with:
@@ -74,6 +74,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
         run: |
+          set -o pipefail
           bazel run //quality/static_analysis:codeql -- \
             --output-dir="${RUNNER_TEMP}/codeql" \
             --output-prefix=codeql-${{ matrix.platform }} \
@@ -84,6 +85,9 @@ jobs:
           {
             echo "## CodeQL ${{ matrix.platform }}"
             grep -E 'INFO: [0-9]+ processes?:' "${RUNNER_TEMP}/codeql.log" | sed 's/^/    /'
+            # Compilations the C++ extractor could (not) process; failures mean incomplete analysis.
+            python3 -c 'import json, sys; run = json.load(open(sys.argv[1]))["runs"][0]; print("    ", *[n["properties"]["attributes"] for i in run["invocations"] for n in i["toolExecutionNotifications"] if n["descriptor"]["id"] == "cpp/extractor/summary"])' \
+              "${RUNNER_TEMP}/codeql/codeql-${{ matrix.platform }}.sarif"
           } >> "${GITHUB_STEP_SUMMARY}"
           report="${RUNNER_TEMP}/codeql/analysis_reports/codeql-${{ matrix.platform }}/database_integrity_report.md"
           if [ -f "${report}" ]; then
