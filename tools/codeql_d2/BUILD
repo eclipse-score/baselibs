@@ -42,3 +42,17 @@ codeql_tool_binary(
     extra_data = [":reports.toml"],
     main = ":sca_testonly.py",
 )
+
+# Variant Rctp: like codeql_rct, but the build before the replay only creates the
+# compilation prerequisites (--output_groups=compilation_prerequisites_INTERNAL_).
+codeql_tool_binary(
+    name = "codeql_rctp",
+    args = [
+        "--platform=linux",
+        "--config=score-linux-x86_64",
+        "--report=misra-cpp-default",
+        "--reports-file=$(rlocationpath :reports.toml)",
+    ],
+    extra_data = [":reports.toml"],
+    main = ":sca_prereq.py",
+)

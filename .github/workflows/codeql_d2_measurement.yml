@@ -14,13 +14,18 @@
 # Temporary, not for merging: runtime measurement of the CodeQL replay analysis of
 # eclipse-score/tools#69 on GitHub-hosted runners (CodeQL decision D2).
 #
-# Variants, 12 runs each:
-#   R   replay on a fresh runner without a Bazel cache
-#   Rc  replay with a Bazel disk cache restored from the `seed` job of this run
-#   Rct like Rc, but test code is excluded by the `testonly` attribute instead of by
-#       paths: the measured step queries the non-testonly C/C++ targets and replays
-#       only their compile commands (//tools/codeql_d2:codeql_rct)
-# The matrix currently runs Rc and Rct; R was measured with 638ba7e61.
+# Variants:
+#   R    replay on a fresh runner without a Bazel cache
+#   Rc   replay with a Bazel disk cache restored from the `seed` job of this run
+#   Rct  like Rc, but test code is excluded by the `testonly` attribute instead of by
+#        paths: the measured step queries the non-testonly C/C++ targets and replays
+#        only their compile commands (//tools/codeql_d2:codeql_rct)
+#   Rt   like Rct, but on a fresh runner without a Bazel cache
+#   Rctp like Rct, but the build before the replay only creates the compilation
+#        prerequisites (//tools/codeql_d2:codeql_rctp)
+#   Rtp  like Rctp, but on a fresh runner without a Bazel cache
+# The matrix currently runs Rt, Rtp, Rct and Rctp 20 times each; R was measured with
+# 638ba7e61, Rc with 360eed931.
 # Restore and save of the cache are timed in every cached run (save under a run-unique
 # key) and reported separately and in measured_incl_cache_s.
 # Downloads and setup (CodeQL bundle, toolchains, pack cache) are not measured.
@@ -80,7 +85,7 @@ jobs:
           key: ${{ env.DOWNLOADS_KEY }}
 
   seed:
-    # One replay run that fills the Bazel disk cache used by variant Rc.
+    # One replay run that fills the Bazel disk cache used by the variants Rct and Rctp.
     name: Seed Bazel disk cache
     needs: prepare
     runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
@@ -113,11 +118,11 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Start cache restore timer
-        if: env.SEED != 'true'
+        if: env.SEED != 'true' && startsWith(env.VARIANT, 'Rc')
         run: echo "T_RESTORE_START=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Restore Bazel disk cache (timed)
-        if: env.SEED != 'true'
+        if: env.SEED != 'true' && startsWith(env.VARIANT, 'Rc')
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/d2-disk-cache
@@ -125,7 +130,7 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Stop cache restore timer
-        if: env.SEED != 'true'
+        if: env.SEED != 'true' && startsWith(env.VARIANT, 'Rc')
         run: echo "T_RESTORE_END=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Set up (not measured)
@@ -165,7 +170,7 @@ jobs:
           set +e
           {
             args=()
-            if [[ "$VARIANT" == "Rct" ]]; then
+            if [[ "$VARIANT" == Rt* || "$VARIANT" == Rct* ]]; then
               # The query is part of the approach, so it is measured (like #79's --exclude-testonly).
               src="${SOURCE_TARGETS// / + }"
               mapfile -t args < <(bazel query "kind('^cc_', $src) except attr(testonly, 1, kind('^cc_', $src))" --output=label)
@@ -185,11 +190,11 @@ jobs:
           exit "$code"
 
       - name: Start cache save timer
-        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' && startsWith(env.VARIANT, 'Rc') }}
         run: echo "T_SAVE_START=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Save Bazel disk cache (timed)
-        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' && startsWith(env.VARIANT, 'Rc') }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/d2-disk-cache
@@ -198,7 +203,7 @@ jobs:
             || format('codeql-d2-pr69-{0}-save-{1}-{2}-{3}', env.VARIANT, github.run_id, env.RUN, github.run_attempt) }}
 
       - name: Stop cache save timer
-        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' && startsWith(env.VARIANT, 'Rc') }}
         run: echo "T_SAVE_END=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Summarize (not measured)
@@ -217,7 +222,7 @@ jobs:
           restore_s=""; save_s=""
           if [[ -n "${T_RESTORE_START:-}" && -n "${T_RESTORE_END:-}" ]]; then restore_s=$(seconds "$T_RESTORE_START" "$T_RESTORE_END"); fi
           if [[ -n "${T_SAVE_START:-}" && -n "${T_SAVE_END:-}" ]]; then save_s=$(seconds "$T_SAVE_START" "$T_SAVE_END"); fi
-          cache_bytes=$(du -sb "$HOME/d2-disk-cache" | cut -f1)
+          cache_bytes=$(du -sb "$HOME/d2-disk-cache" 2>/dev/null | cut -f1)
           # Database size before the count query below adds its results cache.
           db_bytes=$(du -sb "$DB" | cut -f1)
           db_bytes_without_logs=$(du -sb --exclude=log "$DB" | cut -f1)
@@ -309,11 +314,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-        variant: [Rc, Rct]
+        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+        variant: [Rt, Rtp, Rct, Rctp]
     env:
       VARIANT: ${{ matrix.variant }}
-      ANALYSIS_TARGET: ${{ matrix.variant == 'Rct' && '//tools/codeql_d2:codeql_rct' || '//tools/codeql_d2:codeql' }}
+      ANALYSIS_TARGET: ${{ endsWith(matrix.variant, 'p') && '//tools/codeql_d2:codeql_rctp' || '//tools/codeql_d2:codeql_rct' }}
       RUN: ${{ matrix.run }}
       SEED: "false"
     steps: *measure-steps
