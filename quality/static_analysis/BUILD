@@ -19,6 +19,7 @@ codeql_analysis(
     name = "codeql",
     targets = ["//score/bitmanipulation/..."],
     build_configs = ["codeql"],
+    coding_standards_config = "coding-standards.yml",
     exclude_testonly = True,
     keep_going = True,
 )
