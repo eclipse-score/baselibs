@@ -54,6 +54,11 @@ TYPED_TEST_SUITE(NegateTest, NegateTestTypes, /* unused */);
 
 TYPED_TEST(NegateTest, CanNegateNegativeValue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that negating a negative signed value returns its positive magnitude.");
+
     using T = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -70,6 +75,11 @@ TYPED_TEST(NegateTest, CanNegateNegativeValue)
 
 TYPED_TEST(NegateTest, CanNegatePositiveValue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that negating a positive value returns its negative.");
+
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -80,6 +90,11 @@ TYPED_TEST(NegateTest, CanNegatePositiveValue)
 
 TYPED_TEST(NegateTest, CanNegatePositiveToMinimum)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that negating a value can produce the signed minimum exactly.");
+
     using T = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -92,6 +107,11 @@ TYPED_TEST(NegateTest, CanNegatePositiveToMinimum)
 
 TYPED_TEST(NegateTest, NegateWillThrowErrorWhenResultNotRepresentable)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that negation outside the result range reports an error.");
+
     using T = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -119,6 +139,12 @@ TYPED_TEST_SUITE(NegateMinimumTest, ReturnModes, /* unused */);
 
 TYPED_TEST(NegateMinimumTest, CanNegateLowestValue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that negating the signed minimum into a wider unsigned type returns its magnitude.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -137,6 +163,11 @@ TYPED_TEST_SUITE(NegateFloatingPointsTest, ReturnModes, /* unused */);
 
 TYPED_TEST(NegateFloatingPointsTest, CanNegatePositiveNumber)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that negating a positive floating-point value returns its negative.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -147,6 +178,11 @@ TYPED_TEST(NegateFloatingPointsTest, CanNegatePositiveNumber)
 
 TYPED_TEST(NegateFloatingPointsTest, CanNegateNegativeNumber)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that negating a negative floating-point value returns its positive.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -157,6 +193,12 @@ TYPED_TEST(NegateFloatingPointsTest, CanNegateNegativeNumber)
 
 TYPED_TEST(NegateFloatingPointsTest, NegateWillReturnErrorWhenResultNotRepresentable)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that negation exceeding the floating-point result range reports an error.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -171,6 +213,12 @@ TYPED_TEST(NegateFloatingPointsTest, NegateWillReturnErrorWhenResultNotRepresent
 
 TEST(NegateTypefirstConvenienceOverloadTest, NegateWithExplicitReturnTypeUsesDefaultReturnMode)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "interface-test");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that the explicit-result-type negation overload returns the requested result type.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::int32_t value{5};
@@ -180,6 +228,12 @@ TEST(NegateTypefirstConvenienceOverloadTest, NegateWithExplicitReturnTypeUsesDef
 
 TEST(NegateTypefirstConvenienceOverloadTest, NegateOverflowWithExplicitReturnTypeReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that the explicit-result-type negation overload reports an out-of-range result.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::uint32_t value{static_cast<std::uint32_t>(std::numeric_limits<std::int32_t>::max()) + 2U};

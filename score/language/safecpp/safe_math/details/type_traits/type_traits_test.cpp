@@ -23,6 +23,11 @@ class Dummy
 
 TEST(TypeTraitsTest, IsSignedIntegral)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that supported signed integral types are classified correctly.");
+
     static_assert(is_signed_integral<Dummy>::value == false, "");
     static_assert(is_signed_integral<std::uint8_t>::value == false, "");
     static_assert(is_signed_integral<std::int8_t>::value == true, "");
@@ -31,6 +36,11 @@ TEST(TypeTraitsTest, IsSignedIntegral)
 
 TEST(TypeTraitsTest, IsUnsignedIntegral)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that supported unsigned integral types are classified correctly.");
+
     static_assert(is_unsigned_integral<Dummy>::value == false, "");
     static_assert(is_unsigned_integral<std::uint8_t>::value == true, "");
     static_assert(is_unsigned_integral<std::int8_t>::value == false, "");
@@ -39,6 +49,12 @@ TEST(TypeTraitsTest, IsUnsignedIntegral)
 
 TEST(TypeTraitsTest, BiggerType)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that mixed numeric types select a result type capable of representing their values.");
+
     static_assert(std::is_same<bigger_type_t<std::uint16_t, std::uint16_t>, std::uint16_t>::value == true, "");
     static_assert(std::is_same<bigger_type_t<std::uint16_t, std::uint32_t>, std::uint32_t>::value == true, "");
     static_assert(std::is_same<bigger_type_t<std::uint32_t, std::uint16_t>, std::uint32_t>::value == true, "");
@@ -53,6 +69,11 @@ TEST(TypeTraitsTest, BiggerType)
 
 TEST(TypeTraitsTest, PreferFirstType)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that numeric result-type selection honors a compatible preferred type.");
+
     static_assert(std::is_same<prefer_first_type_t<std::int32_t, std::uint32_t>, std::int32_t>::value == true, "");
     static_assert(std::is_same<prefer_first_type_t<void, std::uint32_t>, std::uint32_t>::value == true, "");
 }

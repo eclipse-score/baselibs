@@ -26,6 +26,12 @@ namespace
 
 TEST(NullTerminationViolationPolicies, Abort)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that the abort policy terminates the process when null termination is violated.");
+
     // Given the `abort` policy
     null_termination_violation_policies::abort policy{};
 
@@ -35,6 +41,12 @@ TEST(NullTerminationViolationPolicies, Abort)
 
 TEST(NullTerminationViolationPolicies, SetEmpty)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that the set-empty policy returns without throwing when null termination is violated.");
+
     // Given the `set_empty` policy
     null_termination_violation_policies::set_empty policy{};
 
@@ -44,6 +56,11 @@ TEST(NullTerminationViolationPolicies, SetEmpty)
 
 TEST(NullTerminationViolationPolicies, ThrowException)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that the throwing policy propagates the configured exception and reason.");
+
     // When invoking the `throw_exception` policy in conjunction with `std::invalid_argument`
     // Then `std::invalid_argument` is expected to get thrown
     EXPECT_THAT(
@@ -63,6 +80,11 @@ TEST(NullTerminationViolationPolicies, ThrowException)
 
 TEST(NullTerminationViolationPolicies, DefaultPolicy)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "design-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that the default null-termination policy is a supported violation policy.");
+
     // Given the default violation policy
     using default_policy = null_termination_violation_policies::default_policy;
 
@@ -72,6 +94,12 @@ TEST(NullTerminationViolationPolicies, DefaultPolicy)
 
 TEST(NullTerminationViolationPolicies, IsValidOne)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "design-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that only supported policy types are accepted for null-termination violations.");
+
     // Given a custom policy
     struct dummy_policy
     {
