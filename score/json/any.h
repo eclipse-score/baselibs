@@ -36,9 +36,9 @@ class Any;
 
 using List = std::vector<score::json::Any>;
 using Object = std::map<score::string_manipulation::StringComparisonAdaptor, score::json::Any>;
-/// \brief Represents a JSON value, where the current type is unknown
+/// @brief Represents a JSON value, where the current type is unknown
 ///
-/// \details JSON can represent different kinds of types:
+/// @details JSON can represent different kinds of types:
 /// * bool, numeric, string, null, lists and objects
 /// These types can be aggregated in any order or what so ever. Since at compile time its not clear how the structure
 /// of these types looks like, we have to work with a type placeholder. This is implemented by this Any class.
@@ -48,13 +48,13 @@ using Object = std::map<score::string_manipulation::StringComparisonAdaptor, sco
 class Any
 {
   public:
-    /// \brief Default constructor for an empty Any
+    /// @brief Default constructor for an empty Any
     /// We represent this by setting the value to Null.
     Any();
 
-    /// \brief Construct Any with a specific type
-    /// \tparam T Supported types are: bool, std::string, Null
-    /// \param value The value that Any shall hold
+    /// @brief Construct Any with a specific type
+    /// @tparam T Supported types are: bool, std::string, Null
+    /// @param value The value that Any shall hold
     template <typename T,
               typename std::enable_if_t<!std::is_same<T, Result<Any>>::value, bool> = true,
               typename std::enable_if_t<(std::is_same<T, bool>::value) ||
@@ -65,9 +65,9 @@ class Any
     {
     }
 
-    /// \brief Convenience constructor for a number type
-    /// \tparam T Supported types are: Number
-    /// \param value The value that Any shall hold
+    /// @brief Convenience constructor for a number type
+    /// @tparam T Supported types are: Number
+    /// @param value The value that Any shall hold
     template <typename T,
               // Without this we get a bogus error that score::cpp::expected cannot to construct Any from
               // score::cpp::expected<Any,...>.
@@ -80,15 +80,15 @@ class Any
     {
     }
 
-    /// \brief Construct Any with a specific type
-    /// \param value The object that Any shall hold
+    /// @brief Construct Any with a specific type
+    /// @param value The object that Any shall hold
     template <typename T, typename std::enable_if_t<std::is_same_v<T, Object> || std::is_same_v<T, List>, int> = 0>
     explicit Any(T value) : value_{std::make_unique<T>(std::forward<T>(value))}
     {
     }
 
-    /// \brief Operator to directly assign an object
-    /// \param value The object that Any shall hold
+    /// @brief Operator to directly assign an object
+    /// @param value The object that Any shall hold
     template <typename T,
               typename std::enable_if_t<(std::is_same<T, bool>::value) ||
                                             (!std::is_arithmetic<T>::value && !std::is_same<T, Object>::value &&
@@ -101,8 +101,8 @@ class Any
         return *this;
     }
 
-    /// \brief Operator to directly assign an object
-    /// \param value The Object or List that Any shall hold
+    /// @brief Operator to directly assign an object
+    /// @param value The Object or List that Any shall hold
     template <typename T, typename std::enable_if_t<std::is_same_v<T, Object> || std::is_same_v<T, List>, int> = 0>
     // Justification: This overload does not confuse developers because it is constrained.
     // coverity[autosar_cpp14_a13_3_1_violation]
@@ -112,8 +112,8 @@ class Any
         return *this;
     }
 
-    /// \brief Convenience Operator to directly assign an number
-    /// \param value The object that Any shall hold
+    /// @brief Convenience Operator to directly assign an number
+    /// @param value The object that Any shall hold
     template <typename T,
               typename = std::enable_if_t<!std::is_same<T, bool>::value, bool>,
               typename = std::enable_if_t<std::is_arithmetic<T>::value, bool>>
@@ -137,9 +137,9 @@ class Any
     Any CloneByValue() const noexcept;
     friend bool operator==(const Any& lhs, const Any& rhs) noexcept;
 
-    /// \brief Interpret array as type T
-    /// \tparam T The type that this shall be interpreted
-    /// \return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
+    /// @brief Interpret array as type T
+    /// @tparam T The type that this shall be interpreted
+    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
     template <typename T,
               typename = std::enable_if_t<!std::is_same<T, Object>::value, bool>,
               typename = std::enable_if_t<!std::is_same<T, List>::value, bool>,
@@ -155,9 +155,9 @@ class Any
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
-    /// \brief Interpret array as type T
-    /// \tparam T The type that this shall be interpreted
-    /// \return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
+    /// @brief Interpret array as type T
+    /// @tparam T The type that this shall be interpreted
+    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
     template <typename T,
               typename = std::enable_if_t<!std::is_same<T, Object>::value, bool>,
               typename = std::enable_if_t<!std::is_same<T, List>::value, bool>,
@@ -174,9 +174,9 @@ class Any
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
-    /// \brief Interpret array as type T
-    /// \tparam T The type that this shall be interpreted
-    /// \return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
+    /// @brief Interpret array as type T
+    /// @tparam T The type that this shall be interpreted
+    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
     template <typename T,
               typename = std::enable_if_t<std::is_same<T, List>::value || std::is_same<T, Object>::value, bool>>
     score::Result<std::reference_wrapper<T>> As() noexcept
@@ -189,9 +189,9 @@ class Any
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
-    /// \brief Interpret array as type T
-    /// \tparam T The type that this shall be interpreted
-    /// \return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
+    /// @brief Interpret array as type T
+    /// @tparam T The type that this shall be interpreted
+    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
     template <typename T,
               typename = std::enable_if_t<std::is_same<T, List>::value || std::is_same<T, Object>::value, bool>>
     score::Result<std::reference_wrapper<const T>> As() const noexcept
@@ -204,7 +204,7 @@ class Any
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
-    /// \brief Convenience method to directly convert a JSON number or boolean into arithmetic type.
+    /// @brief Convenience method to directly convert a JSON number or boolean into arithmetic type.
     template <typename T, typename = std::enable_if_t<std::is_arithmetic<T>::value, bool>>
     score::Result<T> As() const noexcept
     {
@@ -225,7 +225,7 @@ class Any
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
-    /// \brief Convenience method to get a string_view to a JSON string element.
+    /// @brief Convenience method to get a string_view to a JSON string element.
     template <typename T, typename = std::enable_if_t<std::is_same<T, std::string_view>::value, bool>>
     score::Result<std::string_view> As() const noexcept
     {

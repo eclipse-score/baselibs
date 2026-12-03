@@ -22,6 +22,7 @@
 #include <cstdint>
 #include <cstring>
 #include <iterator>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -330,7 +331,7 @@ auto StructureParser::ParseUnescapedString(CStringView string) noexcept -> Parse
 
 /// @internal
 /// - Read the string until either an escape sequence or a string termination occurs.
-///   Return an error if the read characters contain an unescaped control character.
+///   Return an error if the read characters contain an unescaped control character, or if the document has ended.
 /// - While all operations are successful & an escape sequence is encountered
 ///  - Unescape the character sequence
 ///  - And read the string until either an escape sequence or a string termination occurs.
@@ -343,61 +344,45 @@ auto StructureParser::ReadJsonString() noexcept -> Result<CStringView>
 
     const auto reader{[this, &buffer]() noexcept {
         const auto unescaped_begin{static_cast<String::difference_type>(buffer.size())};
-        Result<OptChar> result{this->json_ops_.ReadUntil(R"("\)"sv,
-
-                                                         [&buffer](StringView buf) noexcept {
-                                                             static_cast<void>(buffer.append(buf.begin(), buf.end()));
-                                                         })};
+        const std::optional<char> delimiter{this->json_ops_.ReadUntil(R"("\)"sv, buffer)};
+        Result<char> result{score::MakeUnexpected(Error::kParsingError, "ReadJsonString: Runaway string.")};
         if (std::any_of(std::next(buffer.cbegin(), unescaped_begin), buffer.cend(), IsControlCharacter))
         {
             result =
                 score::MakeUnexpected(Error::kParsingError, "ReadJsonString: Unescaped control character in string!");
         }
+        else if (delimiter.has_value())
+        {
+            result = Result<char>{delimiter.value()};
+        }
+        else
+        {
+            // The document has ended inside the string, result already holds the runaway string error.
+        }
         return result;
     }};
 
-    Result<OptChar> ret_val{reader()};
-    while (ret_val.has_value())
+    Result<char> ret_val{reader()};
+    while (ret_val.has_value() && (ret_val.value() == '\\'))
     {
-        if (!(*ret_val == '\\'))
-        {
-            break;
-        }
-        // We encountered an escape.
-
         // Take the backslash itself
-
         static_cast<void>(this->json_ops_.Move());
 
-        // Unescape the escaped character
-
-        ret_val = this->json_ops_
-
-                      .TryTake()
+        // Unescape the escaped character and read on
+        ret_val = this->json_ops_.TryTake()
                       .and_then([this, &buffer](const char escaped) noexcept {
                           return this->Unescape(escaped, buffer);
                       })
                       .and_then([&reader]() noexcept {
-                          // And retry
-
                           return reader();
                       });
     }
 
-    return ret_val
-        .and_then([](const OptChar opt) noexcept {
-            Result<OptChar> result{score::MakeUnexpected(Error::kParsingError, "ReadJsonString: Runaway string.")};
-            if (opt.HasValue())
-            {
-                static_cast<void>(result.emplace(opt));
-            }
-            return result;
-        })
-        // Take the " character
-        .transform([this](OptChar) noexcept {
-            static_cast<void>(this->json_ops_.Move());
-            return this->GetJsonDocument().GetCurrentString();
-        });
+    // Take the " character
+    return ret_val.transform([this](char) noexcept {
+        static_cast<void>(this->json_ops_.Move());
+        return this->GetJsonDocument().GetCurrentString();
+    });
 }
 
 /// @internal
@@ -717,13 +702,7 @@ auto StructureParser::GetNumber(const char first) noexcept -> CStringView
 
     buffer.push_back(first);
 
-    static_cast<void>(this->json_ops_
-
-                          .ReadUntil(StringView{kLimiterChars},
-                                     [&buffer](StringView ch) noexcept {
-                                         static_cast<void>(buffer.append(ch.begin(), ch.end()));
-                                     })
-                          .value());
+    static_cast<void>(this->json_ops_.ReadUntil(kLimiterChars, buffer));
 
     // Create a string view from the number-string
     return this->GetJsonDocument().GetCurrentString();

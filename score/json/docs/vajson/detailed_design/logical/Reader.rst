@@ -46,11 +46,6 @@ Reader
 
       Contains the logic for operations on a JSON file.
 
-    .. Unit:: OptChar
-      :safety: ASIL_D
-
-      Contains a union over end of file and a character.
-
     .. Unit:: JsonNumber
       :safety: ASIL_D
 
@@ -93,8 +88,6 @@ StructureParser
             - {abstract} virtual auto OnEndArray() -> ParserResult
           }
 
-          class OptChar {}
-
           class JsonOps {}
 
           class JsonData {}
@@ -111,7 +104,6 @@ StructureParser
     StructureParser --> JsonData
 
     JsonOps --> JsonData
-    JsonOps --> OptChar
     @enduml
 
 JsonData
@@ -129,8 +121,8 @@ JsonData
         }
 
         class JsonData {
+          + JsonData(StringView document)
           + {static} auto FromFile(StringView path, std::size_t max_size) -> Result<JsonData>
-          + {static} auto FromBuffer(StringView buffer) -> Result<JsonData>
         }
       }
     }

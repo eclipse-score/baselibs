@@ -19,7 +19,6 @@
 #include <fstream>
 #include <limits>
 #include <string>
-#include <utility>
 
 #include "gtest/gtest.h"
 #include "score/json/error.h"
@@ -46,16 +45,6 @@ TEST(JsonDataTest, FromFileAcceptsExistingFile)
     ASSERT_EQ(std::fclose(fp), 0);
 
     const Result<JsonData> result{JsonData::FromFile(file, kNoSizeLimit)};
-    ASSERT_TRUE(result.has_value());
-}
-
-/// Test that JsonData can open a StringView character buffer.
-TEST(JsonDataTest, FromBufferAcceptsStringView)
-{
-    const StringView view{"doesntmatter"};
-
-    const Result<JsonData> result{JsonData::FromBuffer(view)};
-
     ASSERT_TRUE(result.has_value());
 }
 
@@ -136,15 +125,12 @@ TEST(JsonDataTest, FromFileAppliesSizeLimitToBytesReadBeyondReportedSize)
 ///
 /// - Create a document that contains a UTF-8 BOM followed by a character.
 /// - Assert that the first character read is the one following the BOM.
-TEST(JsonDataTest, FromBufferSkipsUtf8Bom)
+TEST(JsonDataTest, SkipsUtf8Bom)
 {
     // The UTF-8 BOM.
     const std::string data{'\xEF', '\xBB', '\xBF', 'x'};
 
-    Result<JsonData> result{JsonData::FromBuffer(std::string_view{data})};
-    ASSERT_TRUE(result.has_value());
-
-    JsonData doc{std::move(result.value())};
+    JsonData doc{std::string_view{data}};
     internal::JsonOps ops{doc};
     ASSERT_EQ(ops.TryTake(), 'x');
 }
@@ -153,15 +139,12 @@ TEST(JsonDataTest, FromBufferSkipsUtf8Bom)
 ///
 /// - Create a document that starts with a BOM other than UTF-8.
 /// - Assert that the first character read is the first byte of the document.
-TEST(JsonDataTest, FromBufferKeepsNonUtf8Bom)
+TEST(JsonDataTest, KeepsNonUtf8Bom)
 {
     // The UTF-16 BE BOM (not UTF-8, should not be recognized).
     const std::string data{'\xFE', '\xFF'};
 
-    Result<JsonData> result{JsonData::FromBuffer(std::string_view{data})};
-    ASSERT_TRUE(result.has_value());
-
-    JsonData doc{std::move(result.value())};
+    JsonData doc{std::string_view{data}};
     internal::JsonOps ops{doc};
     ASSERT_EQ(ops.TryTake(), '\xFE');
 }
@@ -174,10 +157,7 @@ TEST(JsonDataTest, FromBufferKeepsNonUtf8Bom)
 /// - Assert that GetClearedStringBuffer empties the string buffer.
 TEST(JsonDataTest, StringBufferHoldsCurrentStringUntilCleared)
 {
-    Result<JsonData> result{JsonData::FromBuffer(std::string_view{""})};
-    ASSERT_TRUE(result.has_value());
-
-    JsonData doc{std::move(result.value())};
+    JsonData doc{std::string_view{""}};
     const CStringView curr{doc.GetCurrentString()};
     ASSERT_TRUE(curr.empty());
 

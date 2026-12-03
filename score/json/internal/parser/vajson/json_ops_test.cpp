@@ -14,6 +14,7 @@
 /// @brief  Contains tests concerning the JsonOps class.
 #include "score/json/internal/parser/vajson/json_ops.h"
 
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -150,20 +151,37 @@ TEST(JsonOpsTest, SkipWhitespaceReturnsWhetherNonWhitespaceFollows)
 
 /// Test that ReadUntil reads until the specified delimiter.
 ///
-/// - Assert that the callback is invoked and gets all characters excluding the specified delimiter.
+/// - Assert that all characters before the delimiter are appended to the buffer.
+/// - Assert that the delimiter is returned and not consumed.
 /// @trace           score::json::vajson::internal::JsonOps::ReadUntil
-TEST(JsonOpsTest, ReadUntilPassesContentBeforeDelimiter)
+TEST(JsonOpsTest, ReadUntilAppendsContentBeforeDelimiter)
 {
-    const std::string input{"123456789:"};
-    TestDocument ts{input};
+    TestDocument ts{"123456789:"};
+    std::string buffer{"0"};
 
-    const std::string_view expected_content{input.data(), input.size() - 1};
+    const std::optional<char> result{ts.ops.ReadUntil(":", buffer)};
 
-    const auto result{ts.ops.ReadUntil(":", [&expected_content](std::string_view view) noexcept {
-        ASSERT_EQ(view, expected_content);
-    })};
     ASSERT_TRUE(result.has_value());
-    ASSERT_EQ(result.value().Value(), ':');
+    EXPECT_EQ(result.value(), ':');
+    EXPECT_EQ(buffer, "0123456789");
+    EXPECT_TRUE(ts.ops.Skip(':'));
+}
+
+/// Test that ReadUntil reports the end of the document.
+///
+/// - Assert that all remaining characters are appended to the buffer if no delimiter is found.
+/// - Assert that no delimiter is returned.
+/// @trace           score::json::vajson::internal::JsonOps::ReadUntil
+TEST(JsonOpsTest, ReadUntilReturnsNoDelimiterAtEndOfDocument)
+{
+    TestDocument ts{"123"};
+    std::string buffer{};
+
+    const std::optional<char> result{ts.ops.ReadUntil(":", buffer)};
+
+    EXPECT_FALSE(result.has_value());
+    EXPECT_EQ(buffer, "123");
+    EXPECT_FALSE(ts.ops.SkipWhitespace());
 }
 
 }  // namespace unit_test

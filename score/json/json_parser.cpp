@@ -13,6 +13,7 @@
 
 #include "score/json/json_parser.h"
 
+#include "score/assert.hpp"
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
@@ -66,22 +67,13 @@ class AnyTreeBuilder final : private score::json::vajson::internal::StructurePar
             return &(current_node_list_ref.emplace_back(std::forward<T>(value)));
         }
 
-        if (!last_key_.has_value())  // LCOV_EXCL_BR_LINE (see comment below)
-        {
-            // This case can't happen: the underlying parser reports each object member's name via OnKey()
-            // before its value and fails on a value without a name.
-            // Nonetheless, we handle this gracefully should the underlying implementation change.
-            return MakeUnexpected(Error::kParsingError, "Object member without a name."); /* LCOV_EXCL_LINE */
-        }
+        // The underlying parser reports each object member's name via OnKey() before its value.
+        SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD_MESSAGE(last_key_.has_value(), "Object member without a name.");
 
+        // hierarchy_ only holds the List or Object values inserted by StartContainer(), and List is handled above.
         auto node_object{current_node->As<score::json::Object>()};
-        if (!node_object.has_value())  // LCOV_EXCL_BR_LINE (see comment below)
-        {
-            // This case can't happen: hierarchy_ only holds the List or Object values newly inserted by
-            // StartContainer(), since Store() never returns an existing node for a duplicate key.
-            // List is handled in the branch above, so the node can only be an Object.
-            return MakeUnexpected(Error::kParsingError, "Parent node is not a container."); /* LCOV_EXCL_LINE */
-        }
+        SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD_MESSAGE(node_object.has_value(), "Parent node is not a container.");
+
         // False positive, all values passed as rvalue.
         // coverity[autosar_cpp14_a18_9_2_violation : FALSE]
         auto it{node_object->get().emplace(std::piecewise_construct_t(std::piecewise_construct),
@@ -288,16 +280,8 @@ auto JsonParser::FromFile(const std::string_view file_path) const noexcept -> sc
 // NOLINTNEXTLINE(bugprone-exception-escape) an exception terminates, as required by the safety concept
 auto JsonParser::FromBuffer(const std::string_view buffer) const noexcept -> score::Result<Any>
 {
-    score::Result<Any> result{MakeUnexpected(Error::kParsingError)};
-    auto json_data{score::json::vajson::JsonData::FromBuffer(std::string_view{buffer.data(), buffer.size()})};
-    if (json_data.has_value())  // LCOV_EXCL_BR_LINE (Decision Coverage: Not reachable. Branch excluded from coverage
-                                // report.)
-    // (else branch can't be hit due to internal implementation of JsonData::FromBuffer function that accepts all kind
-    // of strings.)
-    {
-        result = AnyTreeBuilder{json_data.value()}.GetData();
-    }
-    return result;
+    score::json::vajson::JsonData json_data{buffer};
+    return AnyTreeBuilder{json_data}.GetData();
 }
 
 // False positive, user defined literal operator is used to perform conversion.

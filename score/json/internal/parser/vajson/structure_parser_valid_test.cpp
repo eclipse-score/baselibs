@@ -38,9 +38,8 @@ using DynamicAnyParser = StructureParserStub;
 /// @trace           CREQ-Json-Deserialization
 TEST(StructureParserValidTest, AcceptsNumber)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"42"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{"42"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
@@ -48,9 +47,8 @@ TEST(StructureParserValidTest, AcceptsNumber)
 /// @trace           CREQ-Json-Deserialization
 TEST(StructureParserValidTest, AcceptsBool)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"true"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{"true"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
@@ -58,9 +56,8 @@ TEST(StructureParserValidTest, AcceptsBool)
 /// @trace           CREQ-Json-Deserialization
 TEST(StructureParserValidTest, AcceptsNull)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"null"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{"null"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
@@ -68,9 +65,8 @@ TEST(StructureParserValidTest, AcceptsNull)
 /// @trace           CREQ-Json-Deserialization
 TEST(StructureParserValidTest, AcceptsObject)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"key": 42, "flag": true, "name": "test"})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"key": 42, "flag": true, "name": "test"})"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
@@ -78,9 +74,8 @@ TEST(StructureParserValidTest, AcceptsObject)
 /// @trace           CREQ-Json-Deserialization
 TEST(StructureParserValidTest, AcceptsArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"([1, 2, 3, null, true, false, "str"])"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{R"([1, 2, 3, null, true, false, "str"])"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
@@ -88,9 +83,8 @@ TEST(StructureParserValidTest, AcceptsArray)
 /// @trace           CREQ-Json-Deserialization
 TEST(StructureParserValidTest, AcceptsNestedContainers)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a": [1, {"b": 2}], "c": null})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a": [1, {"b": 2}], "c": null})"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 

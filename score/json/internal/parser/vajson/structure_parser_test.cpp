@@ -18,7 +18,6 @@
 #include "gtest/gtest.h"
 #include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include <utility>
 
 namespace score
 {
@@ -118,9 +117,7 @@ TEST(StructureParserTest, PropagatesErrorOfAnyCallback)
     for (std::size_t idx{0}; idx < num_events; ++idx)
     {
         SCOPED_TRACE(idx);
-        auto result{JsonData::FromBuffer(doc)};
-        ASSERT_TRUE(result.has_value());
-        JsonData data{std::move(result).value()};
+        JsonData data{doc};
 
         FailingParser parser{data, idx};
         const auto parse_result{parser.Parse()};
@@ -130,9 +127,7 @@ TEST(StructureParserTest, PropagatesErrorOfAnyCallback)
         EXPECT_EQ(parser.GetCount(), idx + 1U);
     }
 
-    auto result{JsonData::FromBuffer(doc)};
-    ASSERT_TRUE(result.has_value());
-    JsonData data{std::move(result).value()};
+    JsonData data{doc};
 
     FailingParser parser{data, num_events};
     ASSERT_TRUE(parser.Parse().has_value());

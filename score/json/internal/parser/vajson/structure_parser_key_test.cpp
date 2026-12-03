@@ -56,9 +56,8 @@ class DynamicKeyParser final : public StructureParserStub
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserKeyTest, CallsOnKeyForSingleKey)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"key":42})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicKeyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"key":42})"}};
+    DynamicKeyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.keys, (Keys{Key("key")}));
 }
@@ -67,9 +66,8 @@ TEST(StructureParserKeyTest, CallsOnKeyForSingleKey)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserKeyTest, CallsOnKeyForEachKeyInOrder)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a":1,"b":2,"c":3})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicKeyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a":1,"b":2,"c":3})"}};
+    DynamicKeyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.keys, (Keys{Key("a"), Key("b"), Key("c")}));
 }
@@ -78,9 +76,8 @@ TEST(StructureParserKeyTest, CallsOnKeyForEachKeyInOrder)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserKeyTest, CallsOnKeyForNestedKeys)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"outer":{"inner":1}})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicKeyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"outer":{"inner":1}})"}};
+    DynamicKeyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.keys, (Keys{Key("outer"), Key("inner")}));
 }
