@@ -17942,7 +17942,7 @@
   {
     "name": "JsonTestSuiteCorpusTest__CorpusIsAvailable",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 145,
+    "line": 137,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -17954,7 +17954,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberDoubleHugeNegExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -17966,7 +17966,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberHugeExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -17978,7 +17978,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberNegIntHugeExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -17990,7 +17990,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberPosDoubleHugeExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18002,7 +18002,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberRealNegOverflow",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18014,7 +18014,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberRealPosOverflow",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18026,7 +18026,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberRealUnderflow",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18038,7 +18038,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberTooBigNegInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18050,7 +18050,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberTooBigPosInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18062,7 +18062,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberVeryBigNegativeInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18074,7 +18074,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IObjectKeyLone2ndSurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18086,7 +18086,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IString1stSurrogateBut2ndMissing",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18098,7 +18098,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IString1stValidSurrogate2ndInvalid",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18110,7 +18110,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUTFMinus16LEWithBOM",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18122,7 +18122,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUTFMinus8InvalidSequence",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18134,7 +18134,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUTF8SurrogateUPlusD800",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18146,7 +18146,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringIncompleteSurrogateAndEscapeValid",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18158,7 +18158,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringIncompleteSurrogatePair",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18170,7 +18170,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringIncompleteSurrogatesEscapeValid",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18182,7 +18182,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringInvalidLonelySurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18194,7 +18194,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringInvalidSurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18206,7 +18206,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringInvalidUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18218,7 +18218,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringInvertedSurrogatesUPlus1D11E",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18230,7 +18230,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringIsoLatin1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18242,7 +18242,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringLoneSecondSurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18254,7 +18254,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringLoneUtf8ContinuationByte",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18266,7 +18266,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringNotInUnicodeRange",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18278,7 +18278,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringOverlongSequence2Bytes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18290,7 +18290,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringOverlongSequence6Bytes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18302,7 +18302,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringOverlongSequence6BytesNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18314,7 +18314,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringTruncatedMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18326,7 +18326,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUtf16BENoBOM",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18338,7 +18338,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUtf16LENoBOM",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18350,7 +18350,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStructure500NestedArrays",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18362,7 +18362,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStructureUTFMinus8BOMEmptyObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18374,7 +18374,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArray1TrueWithoutComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18386,7 +18386,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayAInvalidUtf8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18398,7 +18398,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayColonInsteadOfComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18410,7 +18410,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayCommaAfterClose",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18422,7 +18422,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayCommaAndNumber",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18434,7 +18434,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayDoubleComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18446,7 +18446,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayDoubleExtraComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18458,7 +18458,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayExtraClose",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18470,7 +18470,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayExtraComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18482,7 +18482,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayIncomplete",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18494,7 +18494,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayIncompleteInvalidValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18506,7 +18506,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayInnerArrayNoComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18518,7 +18518,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayInvalidUtf8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18530,7 +18530,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayItemsSeparatedBySemicolon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18542,7 +18542,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayJustComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18554,7 +18554,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayJustMinus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18566,7 +18566,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayMissingValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18578,7 +18578,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayNewlinesUnclosed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18590,7 +18590,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayNumberAndComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18602,7 +18602,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayNumberAndSeveralCommas",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18614,7 +18614,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArraySpacesVerticalTabFormfeed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18626,7 +18626,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayStarInside",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18638,7 +18638,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayUnclosed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18650,7 +18650,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayUnclosedTrailingComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18662,7 +18662,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayUnclosedWithNewLines",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18674,7 +18674,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayUnclosedWithObjectInside",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18686,7 +18686,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NIncompleteFalse",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18698,7 +18698,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NIncompleteNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18710,7 +18710,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NIncompleteTrue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18722,7 +18722,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NMultidigitNumberThen00",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18734,7 +18734,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberPlusPlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18746,7 +18746,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberPlus1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18758,7 +18758,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberPlusInf",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18770,7 +18770,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinus01",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18782,7 +18782,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinus1Dot0Dot",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18794,7 +18794,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinus2Dot",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18806,7 +18806,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinusNaN",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18818,7 +18818,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberDotMinus1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18830,7 +18830,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberDot2eMinus3",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18842,7 +18842,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0Dot1Dot2",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18854,7 +18854,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0Dot3ePlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18866,7 +18866,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0Dot3e",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18878,7 +18878,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0DotE1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18890,7 +18890,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0CapitalEPlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18902,7 +18902,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0CapitalE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18914,7 +18914,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0ePlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18926,7 +18926,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0e",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18938,7 +18938,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1Dot0ePlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18950,7 +18950,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1Dot0eMinus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18962,7 +18962,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1Dot0e",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18974,7 +18974,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1000",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18986,7 +18986,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1eE2",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -18998,7 +18998,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber2DotEPlus3",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19010,7 +19010,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber2DotEMinus3",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19022,7 +19022,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber2DotE3",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19034,7 +19034,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber9DotEPlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19046,7 +19046,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInf",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19058,7 +19058,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberNaN",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19070,7 +19070,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberUPlusFF11FullwidthDigitOne",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19082,7 +19082,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberExpression",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19094,7 +19094,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberHex1Digit",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19106,7 +19106,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberHex2Digits",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19118,7 +19118,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInfinity",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19130,7 +19130,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidPlusMinus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19142,7 +19142,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidMinusNegativeMinusReal",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19154,7 +19154,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidMinusUtfMinus8MinusInMinusBiggerMinusInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19166,7 +19166,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidMinusUtfMinus8MinusInMinusExponent",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19178,7 +19178,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidMinusUtfMinus8MinusInMinusInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19190,7 +19190,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinusInfinity",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19202,7 +19202,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinusSignWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19214,7 +19214,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinusSpace1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19226,7 +19226,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberNegIntStartingWithZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19238,7 +19238,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberNegRealWithoutIntPart",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19250,7 +19250,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberNegWithGarbageAtEnd",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19262,7 +19262,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberRealGarbageAfterE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19274,7 +19274,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberRealWithInvalidUtf8AfterE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19286,7 +19286,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberRealWithoutFractionalPart",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19298,7 +19298,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberStartingWithDot",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19310,7 +19310,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberWithAlpha",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19322,7 +19322,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberWithAlphaChar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19334,7 +19334,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberWithLeadingZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19346,7 +19346,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectBadValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19358,7 +19358,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectBracketKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19370,7 +19370,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectCommaInsteadOfColon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19382,7 +19382,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectDoubleColon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19394,7 +19394,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectEmoji",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19406,7 +19406,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectGarbageAtEnd",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19418,7 +19418,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectKeyWithSingleQuotes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19430,7 +19430,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectLoneContinuationByteInKeyAndTrailingComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19442,7 +19442,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectMissingColon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19454,7 +19454,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectMissingKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19466,7 +19466,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectMissingSemicolon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19478,7 +19478,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectMissingValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19490,7 +19490,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectNoMinusColon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19502,7 +19502,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectNonStringKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19514,7 +19514,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectNonStringKeyButHugeNumberInstead",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19526,7 +19526,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectRepeatedNullNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19538,7 +19538,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectSeveralTrailingCommas",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19550,7 +19550,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectSingleQuote",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19562,7 +19562,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19574,7 +19574,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingComment",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19586,7 +19586,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingCommentOpen",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19598,7 +19598,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingCommentSlashOpen",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19610,7 +19610,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingCommentSlashOpenIncomplete",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19622,7 +19622,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTwoCommasInARow",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19634,7 +19634,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectUnquotedKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19646,7 +19646,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectUnterminatedMinusValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19658,7 +19658,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectWithSingleString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19670,7 +19670,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19682,7 +19682,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NSingleSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19694,7 +19694,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NString1SurrogateThenEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19706,7 +19706,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NString1SurrogateThenEscapeU",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19718,7 +19718,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NString1SurrogateThenEscapeU1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19730,7 +19730,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NString1SurrogateThenEscapeU1x",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19742,7 +19742,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringAccentuatedCharNoQuotes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19754,7 +19754,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringBackslash00",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19766,7 +19766,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringEscapeX",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19778,7 +19778,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringEscapedBackslashBad",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19790,7 +19790,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringEscapedCtrlCharTab",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19802,7 +19802,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringEscapedEmoji",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19814,7 +19814,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringIncompleteEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19826,7 +19826,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringIncompleteEscapedCharacter",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19838,7 +19838,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringIncompleteSurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19850,7 +19850,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringIncompleteSurrogateEscapeInvalid",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19862,7 +19862,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringInvalidMinusUtfMinus8MinusInMinusEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19874,7 +19874,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringInvalidBackslashEsc",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19886,7 +19886,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringInvalidUnicodeEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19898,7 +19898,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringInvalidUtf8AfterEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19910,7 +19910,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringLeadingUescapedThinspace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19922,7 +19922,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringNoQuotesWithBadEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19934,7 +19934,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringSingleDoublequote",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19946,7 +19946,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringSingleQuote",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19958,7 +19958,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringSingleStringNoDoubleQuotes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19970,7 +19970,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringStartEscapeUnclosed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19982,7 +19982,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringUnescapedCtrlChar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -19994,7 +19994,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringUnescapedNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20006,7 +20006,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringUnescapedTab",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20018,7 +20018,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringUnicodeCapitalU",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20030,7 +20030,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20042,11 +20042,11 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructure100000OpeningArrays",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
-    "result": "skipped",
-    "result_text": "score/json/json_test_suite_test.cpp:173 n_structure_100000_opening_arrays.json crashes the parser: Stack overflow when the deeply nested parse tree is destroyed.",
+    "result": "passed",
+    "result_text": "",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": ""
@@ -20054,7 +20054,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUPlus2060WordJoined",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20066,7 +20066,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUTF8BOMNoData",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20078,7 +20078,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureAngleBracketDot",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20090,7 +20090,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureAngleBracketNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20102,7 +20102,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureArrayTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20114,7 +20114,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureArrayWithExtraArrayClose",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20126,7 +20126,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureArrayWithUnclosedString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20138,7 +20138,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureAsciiMinusUnicodeMinusIdentifier",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20150,7 +20150,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureCapitalizedTrue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20162,7 +20162,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureCloseUnopenedArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20174,7 +20174,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureCommaInsteadOfClosingBrace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20186,7 +20186,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureDoubleArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20198,7 +20198,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureEndArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20210,7 +20210,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureIncompleteUTF8BOM",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20222,7 +20222,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureLoneMinusInvalidMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20234,7 +20234,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureLoneMinusOpenMinusBracket",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20246,7 +20246,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureNoData",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20258,7 +20258,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureNullMinusByteMinusOutsideMinusString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20270,7 +20270,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureNumberWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20282,7 +20282,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureObjectFollowedByClosingObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20294,7 +20294,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureObjectUnclosedNoValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20306,7 +20306,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureObjectWithComment",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20318,7 +20318,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureObjectWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20330,7 +20330,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayApostrophe",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20342,7 +20342,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20354,11 +20354,11 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
-    "result": "skipped",
-    "result_text": "score/json/json_test_suite_test.cpp:173 n_structure_open_array_object.json crashes the parser: Stack overflow when the deeply nested parse tree is destroyed.",
+    "result": "passed",
+    "result_text": "",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": ""
@@ -20366,7 +20366,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayOpenObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20378,7 +20378,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayOpenString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20390,7 +20390,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20402,7 +20402,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20414,7 +20414,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectCloseArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20426,7 +20426,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20438,7 +20438,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectOpenArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20450,7 +20450,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectOpenString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20462,7 +20462,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectStringWithApostrophes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20474,7 +20474,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenOpen",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20486,7 +20486,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureSingleEacute",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20498,7 +20498,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureSingleStar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20510,7 +20510,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureTrailingHash",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20522,7 +20522,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUescapedLFBeforeString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20534,7 +20534,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20546,7 +20546,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedArrayPartialNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20558,7 +20558,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedArrayUnfinishedFalse",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20570,7 +20570,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedArrayUnfinishedTrue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20582,7 +20582,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20594,7 +20594,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnicodeMinusIdentifier",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20606,7 +20606,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureWhitespaceUPlus2060WordJoiner",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20618,7 +20618,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureWhitespaceFormfeed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20630,7 +20630,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayArraysWithSpaces",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20642,7 +20642,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayEmptyMinusString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20654,7 +20654,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayEmpty",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20666,7 +20666,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayEndingWithNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20678,7 +20678,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayFalse",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20690,7 +20690,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayHeterogeneous",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20702,7 +20702,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20714,7 +20714,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayWith1AndNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20726,7 +20726,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayWithLeadingSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20738,7 +20738,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayWithSeveralNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20750,7 +20750,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayWithTrailingSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20762,7 +20762,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumber",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20774,7 +20774,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumber0ePlus1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20786,7 +20786,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumber0e1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20798,7 +20798,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberAfterSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20810,7 +20810,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberDoubleCloseToZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20822,7 +20822,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberIntWithExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20834,7 +20834,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberMinusZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20846,7 +20846,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberNegativeInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20858,7 +20858,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberNegativeOne",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20870,7 +20870,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberNegativeZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20882,7 +20882,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealCapitalE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20894,7 +20894,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealCapitalENegExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20906,7 +20906,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealCapitalEPosExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20918,7 +20918,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealExponent",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20930,7 +20930,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealFractionExponent",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20942,7 +20942,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealNegExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20954,7 +20954,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealPosExponent",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20966,7 +20966,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberSimpleInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20978,7 +20978,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberSimpleReal",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -20990,7 +20990,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21002,7 +21002,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectBasic",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21014,7 +21014,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectDuplicatedKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21026,7 +21026,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectDuplicatedKeyAndValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21038,7 +21038,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectEmpty",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21050,7 +21050,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectEmptyKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21062,7 +21062,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectEscapedNullInKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21074,7 +21074,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectExtremeNumbers",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21086,7 +21086,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectLongStrings",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21098,7 +21098,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectSimple",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21110,7 +21110,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectStringUnicode",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21122,7 +21122,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectWithNewlines",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21134,7 +21134,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YString123BytesUTFMinus8Sequences",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21146,7 +21146,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringAcceptedSurrogatePair",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21158,7 +21158,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringAcceptedSurrogatePairs",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21170,7 +21170,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringAllowedEscapes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21182,7 +21182,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringBackslashAndUEscapedZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21194,7 +21194,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringBackslashDoublequotes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21206,7 +21206,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringComments",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21218,7 +21218,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringDoubleEscapeA",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21230,7 +21230,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringDoubleEscapeN",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21242,7 +21242,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringEscapedControlCharacter",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21254,7 +21254,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringEscapedNoncharacter",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21266,7 +21266,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringInArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21278,7 +21278,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringInArrayWithLeadingSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21290,7 +21290,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringLastSurrogates1And2",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21302,7 +21302,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringNbspUescaped",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21314,7 +21314,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringNonCharacterInUTFMinus8UPlus10FFFF",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21326,7 +21326,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringNonCharacterInUTFMinus8UPlusFFFF",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21338,7 +21338,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringNullEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21350,7 +21350,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringOneMinusByteMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21362,7 +21362,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringPi",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21374,7 +21374,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringReservedCharacterInUTFMinus8UPlus1BFFF",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21386,7 +21386,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringSimpleAscii",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21398,7 +21398,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21410,7 +21410,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringSurrogatesUPlus1D11EMUSICALSYMBOLGCLEF",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21422,7 +21422,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringThreeMinusByteMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21434,7 +21434,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringTwoMinusByteMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21446,7 +21446,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUPlus2028LineSep",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21458,7 +21458,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUPlus2029ParSep",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21470,7 +21470,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21482,7 +21482,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUescapedNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21494,7 +21494,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnescapedCharDelete",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21506,7 +21506,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicode",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21518,7 +21518,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeEscapedBackslash",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21530,7 +21530,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicode2",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21542,7 +21542,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlus10FFFENonchar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21554,7 +21554,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlus1FFFENonchar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21566,7 +21566,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlus200BZEROWIDTHSPACE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21578,7 +21578,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlus2064InvisiblePlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21590,7 +21590,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlusFDD0Nonchar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21602,7 +21602,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlusFFFENonchar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21614,7 +21614,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeEscapedDoubleQuote",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21626,7 +21626,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUtf8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21638,7 +21638,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringWithDelCharacter",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21650,7 +21650,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyFalse",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21662,7 +21662,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21674,7 +21674,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyNegativeReal",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21686,7 +21686,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21698,7 +21698,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21710,7 +21710,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyTrue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21722,7 +21722,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureStringEmpty",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21734,7 +21734,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureTrailingNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21746,7 +21746,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureTrueInArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -21758,7 +21758,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureWhitespaceArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": 160,
+    "line": 152,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
