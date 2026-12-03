@@ -14,7 +14,8 @@
 # Temporary, not for merging: runtime measurement of the traced CodeQL analysis of
 # eclipse-score/tools#79 on GitHub-hosted runners (CodeQL decision D2).
 #
-# Variants, 12 runs each (T and Tx were measured with 094ec08c1; the matrix runs only Txc):
+# Variants (T was measured with 094ec08c1; the matrix runs Tx and Txc 20 times each,
+# at the same time as the replay variants of tmp/codeql-d2-pr69):
 #   T    traced build including tests (default of the tool)
 #   Tx   traced build with --exclude-testonly, without CodeQL compilation cache
 #   Txc  like Tx, with the CodeQL compilation cache of the compliance reports
@@ -112,11 +113,11 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Start cache restore timer
-        if: env.SEED != 'true'
+        if: env.SEED != 'true' && env.VARIANT == 'Txc'
         run: echo "T_RESTORE_START=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Restore CodeQL compilation cache (timed)
-        if: env.SEED != 'true'
+        if: env.SEED != 'true' && env.VARIANT == 'Txc'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/d2-out/codeql_home
@@ -124,7 +125,7 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Stop cache restore timer
-        if: env.SEED != 'true'
+        if: env.SEED != 'true' && env.VARIANT == 'Txc'
         run: echo "T_RESTORE_END=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Set up (not measured)
@@ -172,11 +173,11 @@ jobs:
           exit "$code"
 
       - name: Start cache save timer
-        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' && env.VARIANT == 'Txc' }}
         run: echo "T_SAVE_START=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Save CodeQL compilation cache (timed)
-        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' && env.VARIANT == 'Txc' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/d2-out/codeql_home
@@ -185,7 +186,7 @@ jobs:
             || format('codeql-d2-pr79-{0}-save-{1}-{2}-{3}', env.VARIANT, github.run_id, env.RUN, github.run_attempt) }}
 
       - name: Stop cache save timer
-        if: ${{ !cancelled() && steps.measure.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.measure.outcome == 'success' && env.VARIANT == 'Txc' }}
         run: echo "T_SAVE_END=$(date +%s.%N)" >> "$GITHUB_ENV"
 
       - name: Summarize (not measured)
@@ -295,8 +296,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-        variant: [Txc]
+        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+        variant: [Tx, Txc]
     env:
       VARIANT: ${{ matrix.variant }}
       RUN: ${{ matrix.run }}
