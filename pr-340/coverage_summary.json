@@ -17,7 +17,7 @@
     },
     {
       "branches": {
-        "percent": 96,
+        "percent": 95,
         "total": 282
       },
       "files": {
@@ -107,7 +107,7 @@
     },
     {
       "branches": {
-        "percent": 92,
+        "percent": 93,
         "total": 164
       },
       "files": {
@@ -115,8 +115,8 @@
         "total": 20
       },
       "lines": {
-        "percent": 97,
-        "total": 710
+        "percent": 98,
+        "total": 703
       },
       "primary_need_id": "comp__baselibs_json"
     },
