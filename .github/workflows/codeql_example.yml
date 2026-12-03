@@ -101,6 +101,17 @@ jobs:
           path: ${{ runner.temp }}/codeql
           retention-days: 7
           if-no-files-found: error
+      # Extractor logs: the command lines and include paths CodeQL's C++ extractor saw.
+      - name: Upload CodeQL database logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-logs-${{ matrix.platform }}
+          path: |
+            /var/tmp/codeql-db-${{ matrix.platform }}/log
+            /var/tmp/codeql-db-${{ matrix.platform }}/diagnostic
+          retention-days: 7
+          if-no-files-found: warn
   docs:
     name: Docs with static analysis
     needs: codeql
