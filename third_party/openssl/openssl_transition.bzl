@@ -29,13 +29,15 @@ The transition is applied only to the non-QNX case (see BUILD), since QNX
 uses a separately maintained OpenSSL target.
 """
 
+load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
+
 _FEATURES_TO_DISABLE = [
     "minimal_warnings",
     "strict_warnings",
     "warnings_as_errors",
 ]
 
-def _openssl_transition_impl(settings, attr):
+def _openssl_transition_impl(settings, _attr):
     current = list(settings["//command_line_option:features"])
     updated = []
     for f in current:
