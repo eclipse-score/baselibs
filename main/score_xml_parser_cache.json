@@ -22886,7 +22886,7 @@
   {
     "name": "JsonDataTest__FromFileAppliesSizeLimitToBytesReadBeyondReportedSize",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 115,
+    "line": 104,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23150,7 +23150,7 @@
   {
     "name": "StructureParserBoolTest__RejectsMalformedLiteralWithReason",
     "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
-    "line": 140,
+    "line": 132,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -23162,7 +23162,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedInput",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 119,
+    "line": 118,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -23174,7 +23174,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 232,
+    "line": 231,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23186,7 +23186,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 232,
+    "line": 231,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -23198,7 +23198,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNonHexadecimalUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 242,
+    "line": 241,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23210,7 +23210,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNonHexadecimalUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 242,
+    "line": 241,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -23222,7 +23222,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneHighSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 252,
+    "line": 251,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23234,7 +23234,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByNonSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 262,
+    "line": 261,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23246,7 +23246,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByOtherEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 272,
+    "line": 271,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23258,7 +23258,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneLowSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 282,
+    "line": 281,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23270,7 +23270,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInString",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 297,
+    "line": 296,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -23282,7 +23282,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 313,
+    "line": 312,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -23294,7 +23294,7 @@
   {
     "name": "StructureParserStringTest__DecodesTwoCharacterEscapes",
     "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
-    "line": 117,
+    "line": 111,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23306,7 +23306,7 @@
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapesToUtf8",
     "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
-    "line": 130,
+    "line": 124,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23318,7 +23318,7 @@
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapesAtUtf8LengthBoundaries",
     "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
-    "line": 159,
+    "line": 153,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23330,7 +23330,7 @@
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapeInKey",
     "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
-    "line": 220,
+    "line": 214,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -23366,7 +23366,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/0",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 94,
+    "line": 83,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23378,7 +23378,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/1",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 94,
+    "line": 83,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23390,7 +23390,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/2",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 94,
+    "line": 83,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23402,7 +23402,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/3",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 94,
+    "line": 83,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23414,7 +23414,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/4",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 94,
+    "line": 83,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23426,7 +23426,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/0",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 103,
+    "line": 92,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23438,7 +23438,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/1",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 103,
+    "line": 92,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23450,7 +23450,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/2",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 103,
+    "line": 92,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23462,7 +23462,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/3",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 103,
+    "line": 92,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -23474,7 +23474,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/4",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 103,
+    "line": 92,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
