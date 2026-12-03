@@ -24,6 +24,7 @@ The assumptions that users of the JSON component must fulfill are the Assumption
 
 * :need:`aou_req__json__data_integrity`
 * :need:`aou_req__json__access_control`
+* :need:`aou_req__json__external_libraries`
 
 The mapping of the upstream items to S-CORE needs is given in :doc:`SafetyAnalysis`.
 

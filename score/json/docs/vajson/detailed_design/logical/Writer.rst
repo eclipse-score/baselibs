@@ -15,8 +15,9 @@
 Writer
 ======
 
-The writer contains all logic to format JSON output.
-It traces to the functional design features of the writer: Layout, Encoding, Numbers and Error reporting.
+VaJson provides the output layout and string escaping.
+The JSON-Wrapper traverses the data model, formats numbers and maps writer failures to errors.
+The VaJson design traces to the Layout and Encoding features; number formatting and error reporting belong to the wrapper.
 
 ``FormattingWriter``
   Contains the logic to write the structure characters of a JSON document in a compact or a pretty-printed layout.
