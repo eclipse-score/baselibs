@@ -1,0 +1,232 @@
+{
+  "static_analysis_summaries": [
+    {
+      "files": {
+        "total": 4,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_bit_manipulation",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 71,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_concurrency",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 6,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_containers",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 19,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_containers_rust",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 36,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_filesystem",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 30,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_flatbuffers",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 28,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_hash",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 20,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_json",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 5,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_memory",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 0,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_os",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 15,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_result",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 69,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_safecpp",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 7,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_static_reflection",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 8,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__baselibs_utils",
+      "suppressed": 0,
+      "top_rules": []
+    },
+    {
+      "files": {
+        "total": 85,
+        "with_findings": 0
+      },
+      "findings": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "primary_need_id": "comp__log",
+      "suppressed": 0,
+      "top_rules": []
+    }
+  ],
+  "tools": [],
+  "unassigned": 0,
+  "version": 1
+}
