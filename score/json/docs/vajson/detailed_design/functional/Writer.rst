@@ -15,12 +15,14 @@
 Writer
 ======
 
-These are the functionalities of the JSON writer.
+JSON writing is implemented jointly by the JSON-Wrapper and vaJson.
+The JSON-Wrapper traverses the data model, formats numbers and reports file, stream and invalid-number errors.
+vaJson provides the output layout and string escaping described below.
 
 Layout
 ------
 
-The writer writes a JSON document to an output stream in one of two layouts.
+The vaJson writer writes a JSON document to an output stream in one of two layouts.
 The compact layout omits all insignificant whitespace.
 The pretty-printed layout starts each element on a new line, indents nested elements by four spaces per level and
 writes empty objects and arrays as ``{}`` and ``[]``.
@@ -29,7 +31,7 @@ The two layouts differ only in whitespace.
 Encoding
 --------
 
-The writer writes strings and object member names as JSON string literals.
+The vaJson writer writes strings and object member names as JSON string literals.
 It escapes the quotation mark, the reverse solidus and the control characters U+0000 to U+001F.
 Control characters without a two-character escape sequence are written as ``\uXXXX`` escape sequences.
 All other characters are written unchanged, so that UTF-8 encoded strings stay UTF-8 encoded.
@@ -37,12 +39,13 @@ All other characters are written unchanged, so that UTF-8 encoded strings stay U
 Numbers
 -------
 
-The writer writes integers and floating-point numbers in decimal notation.
+The JSON-Wrapper writes integers in decimal notation.
+It writes a floating-point number as its shortest representation that reads back to the same value, which may use an exponent.
 A floating-point number that is infinity or not a number has no representation in RFC 8259.
-The writer reports such a number as an error.
+The JSON-Wrapper reports such a number as an error.
 
 Error reporting
 ---------------
 
-The writer reports a failure of the output stream as an error.
+The JSON-Wrapper reports a failure of the output stream as an error.
 It reports a number that has no JSON representation as an error of a different kind.

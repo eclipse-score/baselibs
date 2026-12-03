@@ -28,7 +28,7 @@ Due to low complexity, the shared requirements of the JSON component were not sp
 requirements.
 
 vaJson, being reused from a third-party vendor (Vector), additionally has requirements specific to its parsing
-behavior (e.g. validation, trailing commas, hexadecimal integers, unicode) that do not apply to "JSON Wrapper".
+behavior (e.g. validation, hexadecimal integers, and Unicode) that do not apply to "JSON Wrapper".
 Those are documented separately in :need:`doc__vajson_requirements`.
 
 So the requirements for "JSON Wrapper" are documented in :need:`doc__json_requirements`

@@ -18,7 +18,7 @@ JSON Component Architecture
 .. document:: JSON Architecture
    :id: doc__json_architecture
    :status: draft
-   :version: 3
+   :version: 4
    :safety: ASIL_B
    :security: YES
    :realizes: wp__component_arch[version==1]
@@ -41,6 +41,9 @@ Terminology
      - Converts JSON data from a file or a buffer into the data model (deserialization in the requirements).
    * - Writer
      - Converts the data model into JSON data in a file or a buffer, either compact or pretty-printed (serialization in the requirements).
+   * - Serializer
+     - Name of the internal implementation of the writer in the code.
+       It is not a separate concept and not part of the public API.
    * - Data model
      - The tree of JSON values (object, list, string, number, boolean, null) that the parser returns and the writer consumes.
    * - Declarative conversion
@@ -171,7 +174,7 @@ Dynamic Architecture
       User -> Wrapper : ToFile(data, path) / ToBuffer(data)
       opt ToFile
         Wrapper -> Wrapper : open file
-        alt file cannot be opened
+        break file cannot be opened
           Wrapper --> User : I/O error
         end
       end
