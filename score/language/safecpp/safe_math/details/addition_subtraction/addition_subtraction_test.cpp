@@ -50,6 +50,12 @@ TYPED_TEST_SUITE(AddTest, WithBothModes<UnsignedTypes>::type, /* unused */);
 
 TYPED_TEST(AddTest, AddingTwoUnsignedWithoutOverflowWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that adding two unsigned values with a representable sum returns the sum.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -61,6 +67,11 @@ TYPED_TEST(AddTest, AddingTwoUnsignedWithoutOverflowWorks)
 
 TYPED_TEST(AddTest, AddingTwoUnsignedWithOverflowThrowsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that adding one to the maximum unsigned value reports overflow.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -76,6 +87,12 @@ TYPED_TEST(AddTest, AddingTwoUnsignedWithOverflowThrowsError)
 
 TYPED_TEST(AddTest, AddingTwoUnsignedWithTooSmallResultTypeThrowsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that an addition exceeding the explicitly selected result type reports overflow.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -95,6 +112,12 @@ TYPED_TEST(AddTest, AddingTwoUnsignedWithTooSmallResultTypeThrowsError)
 
 TYPED_TEST(AddTest, AddingUnsignedWithPositiveSignedWithoutOverflowWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description", "Check that adding a positive signed value to an unsigned value returns the representable sum.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -106,6 +129,12 @@ TYPED_TEST(AddTest, AddingUnsignedWithPositiveSignedWithoutOverflowWorks)
 
 TYPED_TEST(AddTest, AddingUnsignedWithPositiveSignedWithOverflowReturnsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that a mixed-sign addition beyond the unsigned maximum reports overflow.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -121,6 +150,13 @@ TYPED_TEST(AddTest, AddingUnsignedWithPositiveSignedWithOverflowReturnsError)
 
 TYPED_TEST(AddTest, AddingUnsignedWithNegativeSignedWithoutOverflowOrUnderflowWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that adding a negative signed value to an unsigned value returns the representable signed result.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -133,6 +169,12 @@ TYPED_TEST(AddTest, AddingUnsignedWithNegativeSignedWithoutOverflowOrUnderflowWo
 
 TYPED_TEST(AddTest, AddingUnsignedWithNegativeSignedWithUnderflowReturnsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that adding a negative value below the unsigned range reports underflow.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -148,6 +190,12 @@ TYPED_TEST(AddTest, AddingUnsignedWithNegativeSignedWithUnderflowReturnsError)
 
 TYPED_TEST(AddTest, AddingSignedWithUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that adding a signed value to an unsigned value returns the representable sum.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -160,6 +208,11 @@ TYPED_TEST(AddTest, AddingSignedWithUnsignedWorks)
 
 TYPED_TEST(AddTest, AddingPositiveSignedWithPositiveSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that adding two positive signed values returns their sum.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -171,6 +224,11 @@ TYPED_TEST(AddTest, AddingPositiveSignedWithPositiveSignedWorks)
 
 TYPED_TEST(AddTest, AddingSignedWithNegativeSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that adding a negative signed value returns the expected signed sum.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -189,6 +247,12 @@ TYPED_TEST_SUITE_P(AdditionMultipleTypesTest);
 
 TYPED_TEST_P(AdditionMultipleTypesTest, AdditionWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that addition returns the correct result for supported integral type pairs.");
+
     using TypePair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -231,6 +295,11 @@ TYPED_TEST_SUITE(AdditionFloatingPointsTest, ReturnModes, /* unused */);
 
 TYPED_TEST(AdditionFloatingPointsTest, CanAddTwoFloats)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that adding two floating-point values returns their sum.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -242,6 +311,12 @@ TYPED_TEST(AdditionFloatingPointsTest, CanAddTwoFloats)
 
 TYPED_TEST(AdditionFloatingPointsTest, CanAddFloatWithInteger)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that adding an integer to a floating-point value returns the representable sum.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -253,6 +328,13 @@ TYPED_TEST(AdditionFloatingPointsTest, CanAddFloatWithInteger)
 
 TYPED_TEST(AdditionFloatingPointsTest, AdditionFailsIfIntegerCanNotBeRepresentedInFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that addition reports implicit rounding when the integer operand cannot be "
+                         "represented in the floating-point type.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -267,6 +349,12 @@ TYPED_TEST(AdditionFloatingPointsTest, AdditionFailsIfIntegerCanNotBeRepresented
 
 TYPED_TEST(AdditionFloatingPointsTest, CanAddIntegerWithFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that adding a floating-point value to an integer returns the representable sum.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -285,6 +373,12 @@ TYPED_TEST_SUITE(SubtractTest, WithBothModes<UnsignedTypes>::type, /* unused */)
 
 TYPED_TEST(SubtractTest, SubtractBiggerUnsignedFromSmallerUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtracting a larger unsigned value returns the representable negative result.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -296,6 +390,11 @@ TYPED_TEST(SubtractTest, SubtractBiggerUnsignedFromSmallerUnsignedWorks)
 
 TYPED_TEST(SubtractTest, SubtractEqualUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that subtracting equal unsigned values returns zero.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -307,6 +406,12 @@ TYPED_TEST(SubtractTest, SubtractEqualUnsignedWorks)
 
 TYPED_TEST(SubtractTest, SubtractSmallerUnsignedFromBiggerUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtracting a smaller unsigned value returns the positive difference.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -318,6 +423,12 @@ TYPED_TEST(SubtractTest, SubtractSmallerUnsignedFromBiggerUnsignedWorks)
 
 TYPED_TEST(SubtractTest, SubtractNegativeSignedFromUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtracting a negative signed value from an unsigned value returns the sum.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -329,6 +440,12 @@ TYPED_TEST(SubtractTest, SubtractNegativeSignedFromUnsignedWorks)
 
 TYPED_TEST(SubtractTest, SubtractPositiveSignedFromUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description", "Check that subtracting a positive signed value from an unsigned value returns the difference.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -340,6 +457,12 @@ TYPED_TEST(SubtractTest, SubtractPositiveSignedFromUnsignedWorks)
 
 TYPED_TEST(SubtractTest, SubtractUnsignedFromPositiveSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtracting an unsigned value can reach the minimum signed result exactly.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -351,6 +474,12 @@ TYPED_TEST(SubtractTest, SubtractUnsignedFromPositiveSignedWorks)
 
 TYPED_TEST(SubtractTest, SubtractUnsignedFromNegativeSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtracting an unsigned value can reach the minimum signed result exactly.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -364,6 +493,12 @@ TYPED_TEST(SubtractTest, SubtractUnsignedFromNegativeSignedWorks)
 
 TEST(SubtractTestAddition, SubtractUnsignedFromNegativeSignedReturnsErrorOnOverflow)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that subtracting the maximum unsigned value from a negative signed value reports overflow.");
+
     const std::int32_t val1{-1};
     const auto val2{std::numeric_limits<std::uint64_t>::max()};
     const auto result = Subtract(val1, val2);
@@ -373,6 +508,11 @@ TEST(SubtractTestAddition, SubtractUnsignedFromNegativeSignedReturnsErrorOnOverf
 
 TYPED_TEST(SubtractTest, SubtractNegativeSignedFromSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that subtracting a negative signed value returns the expected sum.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -385,6 +525,12 @@ TYPED_TEST(SubtractTest, SubtractNegativeSignedFromSignedWorks)
 
 TYPED_TEST(SubtractTest, SubtractLowestNegativeSignedFromSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtracting the lowest signed value returns its representable magnitude.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -397,6 +543,12 @@ TYPED_TEST(SubtractTest, SubtractLowestNegativeSignedFromSignedWorks)
 
 TYPED_TEST(SubtractTest, SubtractPositiveSignedMaximumFromSignedZeroWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtracting the maximum signed value from zero returns its negative.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -417,6 +569,12 @@ TYPED_TEST_SUITE_P(SubtractionMultipleTypesTest);
 
 TYPED_TEST_P(SubtractionMultipleTypesTest, SubtractionWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtraction returns the correct result for supported integral type pairs.");
+
     using TypePair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -454,6 +612,11 @@ TYPED_TEST_SUITE(SubtractionFloatingPointsTest, ReturnModes, /* unused */);
 
 TYPED_TEST(SubtractionFloatingPointsTest, CanSubtractTwoFloats)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that subtracting two floating-point values returns their difference.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -465,6 +628,13 @@ TYPED_TEST(SubtractionFloatingPointsTest, CanSubtractTwoFloats)
 
 TYPED_TEST(SubtractionFloatingPointsTest, CanSubtractIntegerFromFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that subtracting an integer from a floating-point value returns the representable difference.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -476,6 +646,13 @@ TYPED_TEST(SubtractionFloatingPointsTest, CanSubtractIntegerFromFloat)
 
 TYPED_TEST(SubtractionFloatingPointsTest, SubtractionFailsIfRhsIntegerCanNotBeRepresentedInFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtraction reports implicit rounding when the integer operand cannot be "
+                         "represented in the floating-point type.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -490,6 +667,13 @@ TYPED_TEST(SubtractionFloatingPointsTest, SubtractionFailsIfRhsIntegerCanNotBeRe
 
 TYPED_TEST(SubtractionFloatingPointsTest, CanSubtractFloatFromInteger)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that subtracting a floating-point value from an integer returns the expected difference.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -501,6 +685,13 @@ TYPED_TEST(SubtractionFloatingPointsTest, CanSubtractFloatFromInteger)
 
 TYPED_TEST(SubtractionFloatingPointsTest, SubtractionFailsIfLhsIntegerCanNotBeRepresentedInFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that subtraction reports implicit rounding when the integer left operand cannot "
+                         "be represented in the floating-point type.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -515,6 +706,12 @@ TYPED_TEST(SubtractionFloatingPointsTest, SubtractionFailsIfLhsIntegerCanNotBeRe
 
 TEST(AddTypefirstConvenienceOverloadTest, AddWithExplicitReturnTypeUsesDefaultReturnMode)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "interface-test");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that the explicit-result-type addition overload returns the requested result type.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::int32_t val1{2};
@@ -525,6 +722,11 @@ TEST(AddTypefirstConvenienceOverloadTest, AddWithExplicitReturnTypeUsesDefaultRe
 
 TEST(AddTypefirstConvenienceOverloadTest, AddOverflowWithExplicitReturnTypeReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that the explicit-result-type addition overload reports overflow.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::int32_t val1{std::numeric_limits<std::int32_t>::max()};
@@ -535,6 +737,12 @@ TEST(AddTypefirstConvenienceOverloadTest, AddOverflowWithExplicitReturnTypeRetur
 
 TEST(SubtractTypefirstConvenienceOverloadTest, SubtractWithExplicitReturnTypeUsesDefaultReturnMode)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "interface-test");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that the explicit-result-type subtraction overload returns the requested result type.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::int32_t val1{5};
@@ -545,6 +753,11 @@ TEST(SubtractTypefirstConvenienceOverloadTest, SubtractWithExplicitReturnTypeUse
 
 TEST(SubtractTypefirstConvenienceOverloadTest, SubtractUnderflowWithExplicitReturnTypeReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that the explicit-result-type subtraction overload reports underflow.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::uint32_t val1{0U};

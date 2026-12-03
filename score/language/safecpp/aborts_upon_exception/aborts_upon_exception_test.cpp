@@ -132,9 +132,9 @@ TYPED_TEST_SUITE(TestSafeExcept, ExceptionThrowerTypes, /*unused*/);
 
 TYPED_TEST(TestSafeExcept, AllocationOfExceptionAbortsExecutionImmediately)
 {
-    this->RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    this->RecordProperty("ParentRequirement", "SSR-6593458");
-    this->RecordProperty("ASIL", "B");
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("FullyVerifies", "comp_req__safecpp__aborts_upon_exception");
     this->RecordProperty(
         "Description",
         "This test verifies that an exception, when being thrown, causes immediate abortion of the process.");
@@ -162,9 +162,9 @@ TYPED_TEST(TestSafeExcept, AllocationOfExceptionAbortsExecutionImmediately)
 
 TYPED_TEST(TestSafeExcept, AllocationOfExceptionAbortsExecutionImmediatelyEvenWhenBeingCaughtByType)
 {
-    this->RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    this->RecordProperty("ParentRequirement", "SSR-6593458");
-    this->RecordProperty("ASIL", "B");
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("FullyVerifies", "comp_req__safecpp__aborts_upon_exception");
     this->RecordProperty(
         "Description",
         "This test verifies that an exception, when being allocated, causes immediate abortion of the process even "
@@ -194,9 +194,9 @@ TYPED_TEST(TestSafeExcept, AllocationOfExceptionAbortsExecutionImmediatelyEvenWh
 
 TYPED_TEST(TestSafeExcept, AllocationOfExceptionAbortsExecutionImmediatelyEvenWhenBeingCaughtByWildcard)
 {
-    this->RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    this->RecordProperty("ParentRequirement", "SSR-6593458");
-    this->RecordProperty("ASIL", "B");
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("FullyVerifies", "comp_req__safecpp__aborts_upon_exception");
     this->RecordProperty(
         "Description",
         "This test verifies that an exception, when being allocated, causes immediate abortion of the process even "

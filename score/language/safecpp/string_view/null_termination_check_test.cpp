@@ -45,6 +45,12 @@ using safecpp::literals::operator""_zsv;
 
 TEST(IsNullTerminatedViewType, CheckTypes)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that supported strings and views are distinguished from non-null-terminated string views.");
+
     EXPECT_TRUE(safecpp::IsNullTerminatedViewType<std::string>());
     EXPECT_TRUE(safecpp::IsNullTerminatedViewType<const std::string>());
 
@@ -86,6 +92,11 @@ TEST(IsNullTerminatedViewType, CheckTypes)
 
 TEST(NullTerminationCheck, ForDefaultStdString)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that an empty standard string exposes its null-terminated underlying buffer.");
+
     std::string str{};
     EXPECT_EQ(safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(str), str.data());
 
@@ -94,6 +105,11 @@ TEST(NullTerminationCheck, ForDefaultStdString)
 
 TEST(NullTerminationCheck, ForEmptyStdString)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that an empty standard string exposes its null-terminated underlying buffer.");
+
     std::string str{""};
     EXPECT_EQ(safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(str), str.data());
 
@@ -102,6 +118,11 @@ TEST(NullTerminationCheck, ForEmptyStdString)
 
 TEST(NullTerminationCheck, ForNonEmptyStdString)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that a non-empty standard string exposes its underlying buffer.");
+
     std::string str{"hello"};
     EXPECT_EQ(safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(str), str.data());
 
@@ -111,6 +132,12 @@ TEST(NullTerminationCheck, ForNonEmptyStdString)
 
 TEST(NullTerminationCheck, ForEmptyZStringView)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that an empty zstring_view without a buffer violates the null-termination check.");
+
     EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(safecpp::zstring_view{}),
                 ::testing::KilledBySignal{SIGABRT},
                 "");
@@ -118,12 +145,22 @@ TEST(NullTerminationCheck, ForEmptyZStringView)
 
 TEST(NullTerminationCheck, ForNonEmptyZStringView)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that a non-empty zstring_view exposes its underlying buffer.");
+
     auto view = "hello"_zsv;
     EXPECT_EQ(safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view), view.data());
 }
 
 TEST(NullTerminationCheck, ForEmptyZSpan)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that empty zspans without a buffer violate the null-termination check.");
+
     EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(safecpp::details::zspan<char>{}),
                 ::testing::KilledBySignal{SIGABRT},
                 "");
@@ -136,6 +173,11 @@ TEST(NullTerminationCheck, ForEmptyZSpan)
 
 TEST(NullTerminationCheck, ForNonEmptyZSpan)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that mutable and const zspans expose their underlying buffer.");
+
     char buffer[] = "hello";
     safecpp::details::zspan<char> span{buffer, sizeof(buffer)};
     EXPECT_EQ(safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(span), span.data());
@@ -152,6 +194,12 @@ TEST(NullTerminationCheck, ForNonEmptyZSpan)
 
 TEST(NullTerminationCheck, ViolationPolicies)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that invalid, empty, and null views follow the selected null-termination violation policy.");
+
     auto perform_test = [](auto violating_view) {
         // When used in conjunction with `abort` policy, immediate termination is expected
         EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(
@@ -244,6 +292,12 @@ TYPED_TEST_SUITE(NullTerminationCheckTest, ViewTypes, /* unused */);
 
 TYPED_TEST(NullTerminationCheckTest, NoUnderlyingBuffer)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty("Description",
+                         "Check that a view with no underlying buffer violates the null-termination check.");
+
     TypeParam view{};
     EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view),
                 ::testing::KilledBySignal{SIGABRT},
@@ -252,6 +306,11 @@ TYPED_TEST(NullTerminationCheckTest, NoUnderlyingBuffer)
 
 TYPED_TEST(NullTerminationCheckTest, NullptrUnderlyingBuffer)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty("Description", "Check that a view with a null buffer violates the null-termination check.");
+
     TypeParam view{nullptr, 3U};
     EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view),
                 ::testing::KilledBySignal{SIGABRT},
@@ -260,6 +319,12 @@ TYPED_TEST(NullTerminationCheckTest, NullptrUnderlyingBuffer)
 
 TYPED_TEST(NullTerminationCheckTest, WithUnderlyingBufferButZeroSizedView)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty("Description",
+                         "Check that a zero-sized view over a non-null buffer violates the null-termination check.");
+
     typename TypeParam::value_type buffer[] = {'x'};
     TypeParam view{buffer, 0U};
     EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view),
@@ -269,6 +334,13 @@ TYPED_TEST(NullTerminationCheckTest, WithUnderlyingBufferButZeroSizedView)
 
 TYPED_TEST(NullTerminationCheckTest, NullTerminatedEmtpyUnderlyingCharBufferButZeroSizedView)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty(
+        "Description",
+        "Check that a zero-sized view of a null byte is rejected when it cannot supply a valid character sequence.");
+
     typename TypeParam::value_type buffer[] = {'\0'};
     TypeParam view{buffer, 0U};
     EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view),
@@ -278,6 +350,11 @@ TYPED_TEST(NullTerminationCheckTest, NullTerminatedEmtpyUnderlyingCharBufferButZ
 
 TYPED_TEST(NullTerminationCheckTest, NullTerminatedEmtpyUnderlyingCharBuffer)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty("Description", "Check that a view over a null byte exposes its underlying buffer.");
+
     typename TypeParam::value_type buffer[] = {'\0'};
     TypeParam view{buffer, 1U};
     EXPECT_EQ(safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view), view.data());
@@ -285,6 +362,12 @@ TYPED_TEST(NullTerminationCheckTest, NullTerminatedEmtpyUnderlyingCharBuffer)
 
 TYPED_TEST(NullTerminationCheckTest, NullTerminatedUnderlyingCharBuffer)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty("Description",
+                         "Check that a view over a character sequence ending in null exposes its buffer.");
+
     typename TypeParam::value_type buffer[] = "hello";
     TypeParam view{buffer};
     EXPECT_EQ(safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view), view.data());
@@ -292,6 +375,12 @@ TYPED_TEST(NullTerminationCheckTest, NullTerminatedUnderlyingCharBuffer)
 
 TYPED_TEST(NullTerminationCheckTest, NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty(
+        "Description", "Check that a view exposes its buffer when the terminating null lies beyond its visible range.");
+
     typename TypeParam::value_type buffer[] = "hello world";
     TypeParam view{buffer, 5U};
     EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view),
@@ -301,6 +390,12 @@ TYPED_TEST(NullTerminationCheckTest, NullTerminatedUnderlyingBufferButStringView
 
 TYPED_TEST(NullTerminationCheckTest, NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty("Description",
+                         "Check that a null character at the view boundary satisfies the null-termination check.");
+
     typename TypeParam::value_type buffer[] = "hello\0world";
     TypeParam view{buffer, 6U};
     EXPECT_EQ(safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view), view.data());
@@ -308,6 +403,13 @@ TYPED_TEST(NullTerminationCheckTest, NullTerminationEmbeddedInUnderlyingBufferAt
 
 TYPED_TEST(NullTerminationCheckTest, NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    this->RecordProperty(
+        "Description",
+        "Check that a null character before the view boundary does not satisfy the null-termination check.");
+
     typename TypeParam::value_type buffer[] = "hello\0world";
     TypeParam view{buffer, 7U};
     EXPECT_EXIT(score::cpp::ignore = safecpp::GetPtrToNullTerminatedUnderlyingBufferOf(view),

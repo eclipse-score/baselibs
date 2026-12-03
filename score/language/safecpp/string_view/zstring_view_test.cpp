@@ -35,6 +35,12 @@ using safecpp::literals::operator""_zsv;
 
 TEST(ZStringView, CanConstructFromLiteral)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that a string literal view exposes its characters and trailing null character.");
+
     // Given a `zstring_view` constructed from a string literal
     constexpr auto view = "hello"_zsv;
 
@@ -55,6 +61,11 @@ TEST(ZStringView, CanConstructFromLiteral)
 
 TEST(ZStringView, CanImplicitlyConstructFromLiteral)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that a string literal implicitly converts to a valid null-terminated view.");
+
     // Given a function which expects a `zstring_view` as parameter
     auto test = [](safecpp::zstring_view view) {
         // Then it must not be empty
@@ -79,6 +90,12 @@ TEST(ZStringView, CanImplicitlyConstructFromLiteral)
 
 TEST(ZStringView, CanConstructFromNullTerminatedBuffer)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that a null-terminated character buffer creates a view with the supplied length.");
+
     // Given a null-terminated character buffer
     char buffer[] = {'h', 'e', 'l', 'l', 'o', '\0'};
 
@@ -106,6 +123,11 @@ TEST(ZStringView, CanConstructFromNullTerminatedBuffer)
 
 TEST(ZStringView, AbortsWhenConstructingFromNonNullTerminatedBuffer)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that constructing a view from a non-null-terminated buffer aborts.");
+
     // Given a non-null-terminated character buffer
     char buffer[] = {'h', 'e', 'l', 'l', 'o'};
 
@@ -116,6 +138,12 @@ TEST(ZStringView, AbortsWhenConstructingFromNonNullTerminatedBuffer)
 
 TEST(ZStringView, CanConstructFromAmpString)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that a project string and its empty value produce valid null-terminated views.");
+
     // Given an `score::cpp::pmr::string`
     score::cpp::pmr::string str{"hello"};
 
@@ -154,6 +182,12 @@ TEST(ZStringView, CanConstructFromAmpString)
 
 TEST(ZStringView, CanConstructFromStdString)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that a standard string and its empty value produce valid null-terminated views.");
+
     // Given an `std::string`
     std::string str{"hello"};
 
@@ -189,6 +223,11 @@ TEST(ZStringView, CanConstructFromStdString)
 
 TEST(ZStringView, CanConstructFromZSpan)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that a zspan converts to a view with the same null-terminated characters.");
+
     // Given a `zspan` constructed from a null-terminated character buffer
     details::zspan<const char> span{"hello"};
 
@@ -217,6 +256,11 @@ TEST(ZStringView, CanConstructFromZSpan)
 
 TEST(ZStringView, CanDefaultConstruct)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that a default-constructed view is empty and has no data pointer.");
+
     // Given a default-constructed `zstring_view`
     zstring_view view{};
 
@@ -233,6 +277,11 @@ TEST(ZStringView, CanDefaultConstruct)
 
 TEST(ZStringView, CanCopyConstruct)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that copying a view preserves its size and referenced characters.");
+
     // Given a preconstructed `zstring_view`
     auto view = "hello"_zsv;
 
@@ -252,6 +301,11 @@ TEST(ZStringView, CanCopyConstruct)
 
 TEST(ZStringView, CanMoveConstruct)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that moving a view preserves its size and referenced characters.");
+
     // Given a preconstructed `zstring_view`
     auto view = "hello"_zsv;
 
@@ -271,6 +325,11 @@ TEST(ZStringView, CanMoveConstruct)
 
 TEST(ZStringView, CanCopyAssign)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that copy assignment preserves the source view's size and characters.");
+
     // Given a preconstructed `zstring_view`
     auto view = "hello"_zsv;
 
@@ -291,6 +350,11 @@ TEST(ZStringView, CanCopyAssign)
 
 TEST(ZStringView, CanMoveAssign)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that move assignment preserves the source view's size and characters.");
+
     // Given a preconstructed `zstring_view`
     auto view = "hello"_zsv;
 
@@ -311,6 +375,11 @@ TEST(ZStringView, CanMoveAssign)
 
 TEST(ZStringView, CanConvertToLogString)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that a view can be written to the project logging stream.");
+
     // Given a preconstructed `zstring_view`
     auto view = "hello"_zsv;
 
@@ -320,6 +389,11 @@ TEST(ZStringView, CanConvertToLogString)
 
 TEST(ZStringView, CanConvertToStdStringView)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that conversions to standard string view and string preserve the characters.");
+
     // Given a preconstructed `zstring_view`
     auto view = "hello"_zsv;
 
@@ -339,6 +413,12 @@ TEST(ZStringView, CanConvertToStdStringView)
 
 TEST(ZStringView, CanCompareEqual)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that equal character sequences compare equal across view and standard string-view operands.");
+
     // Given two equivalent `zstring_view`s
     auto view = "hello"_zsv;
     auto other_view = "hello"_zsv;
@@ -359,6 +439,13 @@ TEST(ZStringView, CanCompareEqual)
 
 TEST(ZStringView, CanCompareNotEqual)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty(
+        "Description",
+        "Check that differing character sequences compare unequal across view and standard string-view operands.");
+
     // Given two equivalent `zstring_view`s
     auto view = "hello"_zsv;
     auto other_view = "hello"_zsv;
@@ -379,6 +466,11 @@ TEST(ZStringView, CanCompareNotEqual)
 
 TEST(ZStringView, CanCompareLessThan)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that view ordering compares character sequences lexicographically.");
+
     // Given two equivalent `zstring_view`s
     auto view = "hello"_zsv;
     auto other_view = "hello"_zsv;
@@ -402,6 +494,11 @@ TEST(ZStringView, CanCompareLessThan)
 
 TEST(ZStringView, CanCompareLessOrEqual)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that less-or-equal view comparison follows lexicographic character order.");
+
     // Given two equivalent `zstring_view`s
     auto view = "hello"_zsv;
     auto other_view = "hello"_zsv;
@@ -425,6 +522,11 @@ TEST(ZStringView, CanCompareLessOrEqual)
 
 TEST(ZStringView, CanCompareGreaterThan)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that greater-than view comparison follows lexicographic character order.");
+
     // Given two equivalent `zstring_view`s
     auto view = "hello"_zsv;
     auto other_view = "hello"_zsv;
@@ -448,6 +550,11 @@ TEST(ZStringView, CanCompareGreaterThan)
 
 TEST(ZStringView, CanCompareGreaterOrEqual)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that greater-or-equal view comparison follows lexicographic character order.");
+
     // Given two equivalent `zstring_view`s
     auto view = "hello"_zsv;
     auto other_view = "hello"_zsv;
@@ -471,6 +578,11 @@ TEST(ZStringView, CanCompareGreaterOrEqual)
 
 TEST(ZStringView, CanOutputToOStream)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that output streaming emits the viewed characters.");
+
     // Given a preconstructed `zstring_view`
     auto view = "hello"_zsv;
 
@@ -488,6 +600,16 @@ TEST(ZStringView, CanOutputToOStream)
 
 TEST(ZStringView, CanSwap)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that swapping views exchanges the sequences they reference.");
+
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that swapping two views exchanges their referenced sequences.");
+
     // Given two preconstructed `zstring_view`s
     auto view = "got swapped"_zsv;
     auto other_view = "this view"_zsv;
@@ -502,6 +624,11 @@ TEST(ZStringView, CanSwap)
 
 TEST(ZStringView, TypeTraits)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that zstring_view exposes the expected character and view type properties.");
+
     EXPECT_TRUE((std::is_nothrow_default_constructible_v<safecpp::zstring_view>));
     EXPECT_TRUE((std::is_trivially_copy_constructible_v<safecpp::zstring_view>));
     EXPECT_TRUE((std::is_trivially_move_constructible_v<safecpp::zstring_view>));
