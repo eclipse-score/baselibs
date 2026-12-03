@@ -15,15 +15,7 @@ load("@score_tools//codeql:defs.bzl", "codeql_analysis")
 
 codeql_analysis(
     name = "codeql_lint",
-    bazel_args = [
-        "--extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux",
-        "--features=-strict_warnings",
-        "--features=-warnings_as_errors",
-        "--features=-treat_warnings_as_errors",
-        "--copt=-ffp-exception-behavior=strict",
-        "--copt=-frounding-math",
-    ],
-    build_configs = ["score-linux-x86_64"],
+    build_configs = ["codeql"],
     exclude_testonly = True,
     keep_going = True,
     targets = [
