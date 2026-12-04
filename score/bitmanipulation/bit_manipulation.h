@@ -61,6 +61,7 @@ class Byte
     /// \details For example 0b00001101 as upper_half. 0b00001001 as lower_half. Would result in: 0b11011001
     constexpr Byte(const HalfByte upper_half, const HalfByte lower_half)
         : repr{static_cast<std::uint8_t>(static_cast<std::uint8_t>(static_cast<std::uint8_t>(upper_half) << 4U) ^
+                                         // codeql::misra_deviation_next_line(bitmanipulation-byte-xor-promotion)
                                          static_cast<std::uint8_t>(lower_half))}
     {
     }

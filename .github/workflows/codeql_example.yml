@@ -1,0 +1,156 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+# Example, do not merge: CodeQL (MISRA C++:2023) of //score/bitmanipulation for Linux and QNX
+# with //quality/static_analysis:codeql, and the docs with these findings in the module
+# verification report. Runs on push to this branch, so the QNX secrets are available.
+name: CodeQL example (bitmanipulation)
+on:
+  push:
+    branches:
+      - poc/codeql-bitmanipulation-example
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  codeql:
+    name: CodeQL ${{ matrix.platform }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            build-config: ""
+          - platform: qnx
+            build-config: codeql-qnx
+    steps:
+      - uses: eclipse-score/more-disk-space@6a3b48901846bf7f8cc985925157d71a8973e61f # v1
+        with:
+          level: 4
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      # No repository or external cache: the QNX SDP is proprietary and must not end up in it.
+      - name: Setup Bazel
+        uses: bazel-contrib/setup-bazel@0.19.1
+        with:
+          bazelisk-cache: true
+      - uses: eclipse-score/cicd-actions/unblock-user-namespace-for-linux-sandbox@30740c18c728bc58f9b17c914c5592a5008f6b98
+      - name: Setup QNX SDP usage
+        if: matrix.platform == 'qnx'
+        uses: eclipse-score/cicd-actions/setup-qnx-sdp@30740c18c728bc58f9b17c914c5592a5008f6b98
+        with:
+          qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
+          qnx-user: ${{ secrets.SCORE_QNX_USER }}
+          qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
+          qnx-credential-helper: .github/tools/qnx_credential_helper.py
+          qnx-license-dir: /opt/score_qnx/license
+      - name: Fetch QNX SDP
+        if: matrix.platform == 'qnx'
+        env:
+          GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+        run: |
+          # Retry only the download, so transient qnx.com timeouts do not fail the analysis.
+          for attempt in 1 2 3; do
+            bazel build --nobuild --config=${{ matrix.build-config }} -- //score/bitmanipulation/... && exit 0
+            echo "Fetch attempt ${attempt}/3 failed"
+            sleep 30
+          done
+          exit 1
+      - name: CodeQL (//quality/static_analysis:codeql)
+        env:
+          GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+        run: |
+          set -o pipefail
+          bazel run //quality/static_analysis:codeql -- \
+            --output-dir="${RUNNER_TEMP}/codeql" \
+            --output-prefix=codeql-${{ matrix.platform }} \
+            --database=/var/tmp/codeql-db-${{ matrix.platform }} \
+            ${{ matrix.build-config && format('--build-config={0}', matrix.build-config) || '' }} \
+            2>&1 | tee "${RUNNER_TEMP}/codeql.log"
+          # Bazel's spawn summary of the traced build shows the sandbox the compilers ran in.
+          {
+            echo "## CodeQL ${{ matrix.platform }}"
+            grep -E 'INFO: [0-9]+ processes?:' "${RUNNER_TEMP}/codeql.log" | sed 's/^/    /'
+            # Compilations the C++ extractor could (not) process; failures mean incomplete analysis.
+            python3 -c 'import json, sys; run = json.load(open(sys.argv[1]))["runs"][0]; print("    ", *[n["properties"]["attributes"] for i in run["invocations"] for n in i["toolExecutionNotifications"] if n["descriptor"]["id"] == "cpp/extractor/summary"])' \
+              "${RUNNER_TEMP}/codeql/codeql-${{ matrix.platform }}.sarif"
+          } >> "${GITHUB_STEP_SUMMARY}"
+          report="${RUNNER_TEMP}/codeql/analysis_reports/codeql-${{ matrix.platform }}/database_integrity_report.md"
+          if [ -f "${report}" ]; then
+            cat "${report}" >> "${GITHUB_STEP_SUMMARY}"
+          fi
+      - name: Upload CodeQL results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-${{ matrix.platform }}
+          path: ${{ runner.temp }}/codeql
+          retention-days: 7
+          if-no-files-found: error
+      # Extractor logs: the command lines and include paths CodeQL's C++ extractor saw.
+      - name: Upload CodeQL database logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-logs-${{ matrix.platform }}
+          path: |
+            /var/tmp/codeql-db-${{ matrix.platform }}/log
+            /var/tmp/codeql-db-${{ matrix.platform }}/diagnostic
+          retention-days: 7
+          if-no-files-found: warn
+  docs:
+    name: Docs with static analysis
+    needs: codeql
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: eclipse-score/more-disk-space@6a3b48901846bf7f8cc985925157d71a8973e61f # v1
+        with:
+          level: 4
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Setup Bazel
+        uses: bazel-contrib/setup-bazel@0.19.1
+        with:
+          bazelisk-cache: true
+          repository-cache: true
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+      - name: Download CodeQL results
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          pattern: codeql-*
+          path: codeql-results
+          merge-multiple: true
+      - name: Hand the SARIF files to the docs build
+        # *.sarif directly in static-analysis-report/ describe this workspace; Linux and QNX
+        # findings are merged and de-duplicated by the docs build.
+        run: |
+          mkdir -p static-analysis-report
+          cp codeql-results/*.sarif static-analysis-report/
+          ls -l static-analysis-report
+      - name: Build documentation
+        run: |
+          bazel run //:docs
+          tar -cf docs.tar _build
+      - name: Upload documentation
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-example-docs
+          path: docs.tar
+          retention-days: 7
