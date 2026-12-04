@@ -11,9 +11,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-load("@rules_cc//cc:cc_library.bzl", "cc_library")
 load("//score/flatbuffers/bazel:codegen.bzl", "generate_cpp")
-load("//score/flatbuffers/bazel:tools.bzl", "serialize_multiple_versioned_buffers", "serialize_versioned_buffer")
+load("//score/flatbuffers/bazel:tools.bzl", "serialize_versioned_buffer")
 
 exports_files(
     [
