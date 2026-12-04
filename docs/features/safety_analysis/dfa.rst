@@ -28,7 +28,7 @@ DFA (Dependent Failure Analysis)
 
    The OSAL interfaces and external operating system dependencies change the scope of the Baselibs architecture.
    The applicability decisions and analysis below have not been reassessed for that change.
-   The carried-forward entries are invalid and do not establish sufficient mitigation for the updated architecture.
+   The carried-forward entries are marked as draft and do not establish sufficient mitigation for the updated architecture.
    Reassessment and independent review are tracked in `#705 <https://github.com/eclipse-score/baselibs/issues/705>`_, following component request `#665 <https://github.com/eclipse-score/baselibs/issues/665>`_.
 
 
@@ -231,9 +231,10 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :failure_id: UI_01_02
    :failure_effect: memory of using component may be corrupted leading to safety requirement violation
    :mitigated_by: aou_req__platform__no_mixed_asil[version==1], aou_req__platform__process_isolation[version==1]
-   :sufficient: yes
-   :status: valid
-   :version: 3
+   :mitigation_issue: https://github.com/eclipse-score/baselibs/issues/705
+   :sufficient: no
+   :status: draft
+   :version: 4
 
    Baselibs libraries are linked into the using application and execute in its POSIX process and memory space.
    POSIX processes do not isolate memory errors within a process.
@@ -287,9 +288,10 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :failure_id: UI_01_06
    :failure_effect: Using application is blocked from execution and thus cannot fulfill its safety function
    :mitigated_by: aou_req__platform__flow_monitoring[version==1]
-   :sufficient: yes
-   :status: valid
-   :version: 3
+   :mitigation_issue: https://github.com/eclipse-score/baselibs/issues/705
+   :sufficient: no
+   :status: draft
+   :version: 4
 
    Baselibs functions execute in the thread of the calling application.
    An intended blocking call, such as a wait or a file access, or a faulty non-terminating call stalls the caller.
