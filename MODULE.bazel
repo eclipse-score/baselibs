@@ -192,7 +192,6 @@ bazel_dep(name = "cxx.rs", version = "1.0.186")
 
 bazel_dep(name = "score_docs_as_code", version = "9.2.0")
 bazel_dep(name = "score_process_description", version = "2.2.5")
-
 bazel_dep(name = "score_tooling", version = "3.2.1")
 
 # Temporary: SPN requirements macros from eclipse-score/tooling#586.

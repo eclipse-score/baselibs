@@ -610,7 +610,10 @@ component(
         ":mw_log_frontend_requirements",
         ":mw_log_feature_requirements",
     ],
-    target_compatible_with = ["@platforms//os:linux"],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
     visibility = ["//visibility:public"],
 )
 
