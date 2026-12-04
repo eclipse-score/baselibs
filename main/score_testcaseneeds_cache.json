@@ -347084,7 +347084,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__os__env_get",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
     "FullyVerifies": null
   },
   {
@@ -347098,7 +347098,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__os__env_get",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
     "FullyVerifies": null
   },
   {
@@ -347112,7 +347112,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__os__env_get",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
     "FullyVerifies": null
   },
   {
@@ -347126,7 +347126,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__os__env_set",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
     "FullyVerifies": null
   },
   {
@@ -347138,15 +347138,15 @@
     "hash": "",
     "url": "",
     "TestType": "interface-test",
-    "DerivationTechnique": "equivalence-classes",
+    "DerivationTechnique": "boundary-values",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__os__env_set",
+    "PartiallyVerifies": "comp_req__osal__asil_b_error_reporting",
     "FullyVerifies": null
   },
   {
     "name": "StdlibImpl__unsetenv",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "144",
+    "line": "146",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347154,27 +347154,27 @@
     "TestType": "interface-test",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__os__env_unset",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
     "FullyVerifies": null
   },
   {
     "name": "StdlibImpl__unsetenv_error",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "166",
+    "line": "169",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
     "TestType": "interface-test",
-    "DerivationTechnique": "equivalence-classes",
+    "DerivationTechnique": "boundary-values",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__os__env_unset",
+    "PartiallyVerifies": "comp_req__osal__asil_b_error_reporting",
     "FullyVerifies": null
   },
   {
     "name": "StdlibImpl__realpath",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "185",
+    "line": "189",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347188,7 +347188,7 @@
   {
     "name": "StdlibImpl__calloc_fail",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "203",
+    "line": "207",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347202,7 +347202,7 @@
   {
     "name": "StdlibImpl__calloc",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "227",
+    "line": "231",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347216,7 +347216,7 @@
   {
     "name": "StdlibImpl__free",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "248",
+    "line": "252",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347230,7 +347230,7 @@
   {
     "name": "StdlibImpl__mkstemp",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "263",
+    "line": "267",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347244,7 +347244,7 @@
   {
     "name": "StdlibImpl__mkstempFail",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "277",
+    "line": "281",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347258,7 +347258,7 @@
   {
     "name": "StdlibImpl__mkstemps",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "290",
+    "line": "294",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347272,7 +347272,7 @@
   {
     "name": "StdlibImpl__mkstempsFail",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "304",
+    "line": "308",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347286,7 +347286,7 @@
   {
     "name": "StdlibTest__PMRDefaultShallReturnImplInstance",
     "file": "score/os/test/stdlib_impl_test.cpp",
-    "line": "317",
+    "line": "321",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Implementation Inspection Checklist &#8212; S-CORE Baselibs  documentation</title>
+    <title>Architecture Inspection Checklist &#8212; S-CORE Baselibs  documentation</title>
   
   
   
@@ -61,7 +61,7 @@
     <script src="../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
     <script src="../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'baselibs/components/os/detailed_design/chklst_impl_inspection';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'baselibs/components/osal/architecture/chklst_arc_inspection';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/baselibs/versions.json';
@@ -72,8 +72,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="result" href="../../result/index.html" />
-    <link rel="prev" title="DFA (Dependent Failure Analysis)" href="../safety_analysis/dfa.html" />
+    <link rel="next" title="FMEA (Failure Modes and Effects Analysis)" href="../safety_analysis/fmea.html" />
+    <link rel="prev" title="OSAL Component Architecture" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -424,14 +424,14 @@
 <li class="toctree-l1"><a class="reference internal" href="../../language/index.html">language</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../memory/index.html">Memory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../mw_log/index.html">log_frontend</a></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">os</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Operating System Abstraction Layer (OSAL)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../requirements/index.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../requirements/chklst_req_inspection.html">Requirement Inspection Checklist</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../architecture/index.html">OS Component Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../architecture/chklst_arc_inspection.html">Architecture Inspection Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html">OSAL Component Architecture</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Architecture Inspection Checklist</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../safety_analysis/fmea.html">FMEA (Failure Modes and Effects Analysis)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../safety_analysis/dfa.html">DFA (Dependent Failure Analysis)</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Implementation Inspection Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detailed_design/chklst_impl_inspection.html">Implementation Inspection Checklist</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../result/index.html">result</a></li>
@@ -484,9 +484,9 @@
     <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Components</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">os</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Operating System Abstraction Layer (OSAL)</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Implementation Inspection Checklist</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Architecture Inspection Checklist</span></li>
   </ul>
 </nav>
 </div>
@@ -503,15 +503,15 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-63d4cb03">
-<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__os_impl_inspection">
+  <div class="need_container docutils container" id="SNCB-ab03625a">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__osal_arc_inspection">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
-<div class="line"><span><span class="needs_title"><span class="needs_data">OS Implementation Inspection Checklist</span></span></span></div>
+<div class="line"><span><span class="needs_title"><span class="needs_data">OSAL Architecture Inspection Checklist</span></span></span></div>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">draft</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">ASIL_B</span></span></span></div>
 </div>
@@ -525,7 +525,7 @@
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/implementation/implementation_workproducts.html#wp__sw_implementation_inspection">wp__sw_implementation_inspection</a></span></span></div>
+<div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__sw_arch_verification">wp__sw_arch_verification</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -534,7 +534,7 @@
 <tr class="content row-odd"><td class="content" colspan="6"></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
-<div class="line"><span><span class="needs-id"><a class="reference internal" href="#doc__os_impl_inspection" title="doc__os_impl_inspection">doc__os_impl_inspection</a></span></span></div>
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#doc__osal_arc_inspection" title="doc__osal_arc_inspection">doc__osal_arc_inspection</a></span></span></div>
 </div>
 </td>
 <td class="footer" colspan="2"><div class="needs_footer line-block">
@@ -547,106 +547,35 @@
 </table>
 </div>
 </div>
-<section id="implementation-inspection-checklist">
-<h1>Implementation Inspection Checklist<a class="headerlink" href="#implementation-inspection-checklist" title="Link to this heading">#</a></h1>
-<section id="purpose">
-<h2>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">#</a></h2>
-<p>The purpose of this checklist is to collect the topics to be checked during implementation,
-i.e. in the detailed design and the source code of the units.</p>
-<p>The checklist shall be agnostic to which programming language is used. Differences shall be treated
-by linking to C++ or Rust specific documentation.</p>
-</section>
-<section id="conduct">
-<h2>Conduct<a class="headerlink" href="#conduct" title="Link to this heading">#</a></h2>
-<p>As described in the concept <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/general_concepts/score_review_concept.html#doc_concept__wp_inspections">doc_concept__wp_inspections</a> the following “inspection roles” are expected to be filled:</p>
-<ul class="simple">
-<li><p>content responsible (author): &lt;contributor/committer explicitly named here, who is the main author, as can be seen in config mgt tooling&gt;</p></li>
-<li><p>reviewer: &lt;contributor/committer explicitly named here, who is the main content reviewer, must be different from content responsible&gt;</p></li>
-<li><p>moderator: &lt;committer explicitly named here, who is is the safety manager, security manager or quality manager initiating the inspection&gt;</p></li>
-</ul>
-</section>
-<section id="checklist">
-<h2>Checklist<a class="headerlink" href="#checklist" title="Link to this heading">#</a></h2>
-<p>It is mandatory to fill in the “passed” column with “yes” or “no” for each checklist item and additionally to add in the remarks why it is passed or not passed.
-In case of “no” an issue link to the issue tracking system has to be added in the last column (if not solved in the same issue).
-See also <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/general_concepts/score_review_concept.html#doc_concept__wp_inspections">doc_concept__wp_inspections</a> for further information about reviews in general and inspection in particular.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id1">
-<caption><span class="caption-number">Table 48 </span><span class="caption-text">Implementation Checklist</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<section id="architecture-inspection-checklist">
+<h1>Architecture Inspection Checklist<a class="headerlink" href="#architecture-inspection-checklist" title="Link to this heading">#</a></h1>
+<p>No need for component architecture inspection, as there is no additional information as in the
+feature architecture <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/baselibs/architecture/index.html#doc__baselibs_architecture">doc__baselibs_architecture</a> and this is to be inspected.</p>
+<p>The following static views in “valid_inspected” state are in the scope of this inspection:</p>
+<div class="needstable_wrapper docutils container" id="needtable-baselibs/components/osal/architecture/chklst_arc_inspection-0">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-baselibs/components/osal/architecture/chklst_arc_inspection-0-table_node">
 <colgroup>
-<col style="width: 9.1%" />
-<col style="width: 27.3%" />
-<col style="width: 45.5%" />
-<col style="width: 5.5%" />
-<col style="width: 5.5%" />
-<col style="width: 7.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Review ID</p></th>
-<th class="head"><p>Acceptance Criteria</p></th>
-<th class="head"><p>Guidance</p></th>
-<th class="head"><p>Passed</p></th>
-<th class="head"><p>Remarks</p></th>
-<th class="head"><p>Issue link</p></th>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Tags</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>IMPL_01_01</p></td>
-<td><p>Is the design according to guidelines?</p></td>
-<td><p>see <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/implementation/guidance/detailed_design_template.html#gd_temp__detailed_design">gd_temp__detailed_design</a> and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/implementation/implementation_concept.html#doc_concept__imp_concept">doc_concept__imp_concept</a>
-(e.g. are the views done with the proposed UML diagrams)</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>IMPL_01_02</p></td>
-<td><p>Is the implementation according to specification?</p></td>
-<td><p>Check if the linked component requirements are fulfilled
-and detailed design also matches architecture description.</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>IMPL_01_03</p></td>
-<td><p>Are the design decisions and constraints documented?</p></td>
-<td><p>Check also for plausibility of these.</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>IMPL_01_04</p></td>
-<td><p>Are all external libraries used by the component specified in the detailed design?</p></td>
-<td><p>Check the automated dependency analysis.
-Also make sure ASIL rated units also only use ASIL rated libraries.</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>IMPL_02_01</p></td>
-<td><p>Are the static and dynamic code analysis reports verified for violations?</p></td>
-<td><p>All violations in ASIL related code must be justified. This includes the checks of coding guidelines.</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>IMPL_02_02</p></td>
-<td><p>Do manual checks, that are derived from the coding guideline, find no safety critical error?</p></td>
-<td><p>Check this for the programming language used (e.g. C++ &lt;link_to_checks_list&gt;, Rust &lt;link_to_checks_list&gt;)</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>IMPL_02_03</p></td>
-<td><p>Are detailed design and source code consistent?</p></td>
-<td><p>Check if the static and dynamic design descriptions match the code (e.g. naming of elements)
-and that the respective traceability is established</p></td>
-<td></td>
-<td></td>
-<td></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#comp_arc_sta__baselibs__osal">comp_arc_sta__baselibs__osal</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_tags"><p></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-</section>
+</div>
+<p>and the following dynamic views:</p>
+<p class="needs_filter_warning" id="needtable-baselibs/components/osal/architecture/chklst_arc_inspection-1">No needs passed the filters</p>
 </section>
 
 
@@ -660,20 +589,20 @@ and that the respective traceability is established</p></td>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../safety_analysis/dfa.html"
+       href="index.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">DFA (Dependent Failure Analysis)</p>
+        <p class="prev-next-title">OSAL Component Architecture</p>
       </div>
     </a>
     <a class="right-next"
-       href="../../result/index.html"
+       href="../safety_analysis/fmea.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">result</p>
+        <p class="prev-next-title">FMEA (Failure Modes and Effects Analysis)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -689,24 +618,10 @@ and that the respective traceability is established</p></td>
 
 
   <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#purpose">Purpose</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conduct">Conduct</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checklist">Checklist</a></li>
-</ul>
-  </nav></div>
-
-  <div class="sidebar-secondary-item">
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/eclipse-score/baselibs/edit/main/score/os/docs/detailed_design/chklst_impl_inspection.rst">
+    <a href="https://github.com/eclipse-score/baselibs/edit/main/score/os/docs/architecture/chklst_arc_inspection.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
