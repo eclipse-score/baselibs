@@ -559,6 +559,9 @@ unit(
         ":log_level_test",
         ":log_types_test",
         ":slot_handle_test",
+        "//score/mw/log/detail:circular_allocator_test",
+        "//score/mw/log/detail:console_registrant_test",
+        "//score/mw/log/detail/text_recorder:unit_test",
     ],
     unit_design = [":mw_log_default_recorders"],
     implementation = [
@@ -590,6 +593,16 @@ feature_requirements_spn(
     visibility = ["//visibility:public"],
 )
 
+assumed_system_requirements(
+    name = "mw_log_assumed_system_requirements",
+    srcs = ["docs/requirements/assumed_system_requirements.trlc"],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
+    visibility = ["//visibility:public"],
+)
+
 component_requirements_spn(
     name = "mw_log_frontend_requirements",
     comp_id = "comp__log",
@@ -608,9 +621,13 @@ component(
     ],
     requirements = [
         ":mw_log_frontend_requirements",
+        ":mw_log_assumed_system_requirements",
         ":mw_log_feature_requirements",
     ],
-    target_compatible_with = ["@platforms//os:linux"],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
     visibility = ["//visibility:public"],
 )
 

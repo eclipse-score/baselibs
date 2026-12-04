@@ -1077,13 +1077,8 @@
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_process_description/2.2.4/MODULE.bazel": "bfe82c4d82c472cea2d2002afe8cc012b3e01771fb28f089808015c447c55d63",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_process_description/2.2.5/MODULE.bazel": "dbe355cd1dd5a1df71372855c770c8ba81de137e9c209b3d69dc89427eb6ab2d",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_process_description/2.3.1/MODULE.bazel": "cce519a1d17e2e645d0bdb4bc0148ea629deafcd1f213b82717bee78465abe0e",
-    "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_process_description/2.3.1/source.json": "f77702a8636ad493dde179bb09e52ed8d4dd5cbf24ffd8aaa85ca613c9019aa8",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_process_description/2.3.2/MODULE.bazel": "45db934cf90f4d4b288c60873875caae31f7ebec0bdaa1a11eb91e63ee00a12f",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_process_description/2.3.2/source.json": "d8a43fdf4f6670ef12e66b02eaab2387976f09f8d712ad9469db2455c639cd48",
-    "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_python_basics/0.3.0/MODULE.bazel": "785ddd5295213e36c31ab86bdc34f29c0f7d1b72e9abd931bb08f42c0e48e2e9",
-    "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_python_basics/0.3.1/MODULE.bazel": "99c491109937542e61df090222666a8613ef946fa7bb2b2d5ba648b2baba03ad",
-    "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_python_basics/0.3.2/MODULE.bazel": "f25490f64035a0e3a0d53ad9cb6164e8325ce6cf2a7ee68c6ae153840cb2497e",
-    "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_python_basics/0.3.4/MODULE.bazel": "53bd16dfbb1fb8ecf6822fb26f9f4e8333bac7b14d12bb02bf84078063820a31",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_qnx_unit_tests/0.3.0/MODULE.bazel": "1e4737455108eaf6e482b6cedc2c588b4935c4ec8efcd1c53d81e0dd765247a3",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_qnx_unit_tests/0.3.0/source.json": "07c574f14574ba2cb46fd84eb28600f44599a2c29e1023dbdb777985ee4b80c0",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_rules_imagefs/0.0.3/MODULE.bazel": "d87fcd3485438284fa96d6a5a81923d6b6672468947423517cc43c4d7692ca6a",
@@ -1655,7 +1650,7 @@
     "@@rules_distroless+//apt:extensions.bzl%apt": {
       "general": {
         "bzlTransitiveDigest": "tpMdhRsrVVl56cpZirFKhgdOvYc/pG89fOC2YYogv2A=",
-        "usagesDigest": "22r67mgpcId9oV7mQ5pn4eJDG6prUDjcEbqdNurFHlY=",
+        "usagesDigest": "PGGts4dHdQebqbjPFpqdLfQGezTaqPJ0ZOpmBcqbhSs=",
         "recordedInputs": [
           "REPO_MAPPING:bazel_features+,bazel_features_globals bazel_features++version_extension+bazel_features_globals",
           "REPO_MAPPING:bazel_features+,bazel_features_version bazel_features++version_extension+bazel_features_version",
@@ -1664,8 +1659,8 @@
           "REPO_MAPPING:rules_distroless+,bazel_skylib bazel_skylib+",
           "REPO_MAPPING:rules_distroless+,bazel_tools bazel_tools",
           "REPO_MAPPING:rules_distroless+,yq_linux_amd64 yq.bzl++yq+yq_linux_amd64",
-          "FILE:@@score_tooling+//third_party/docs_runtime/manifest.yaml e180aebb47b300f0e00e2cf96b1e5fcd2c18159de6cb43c1d8709786935b52a9",
-          "FILE:@@score_tooling+//third_party/tooling_sysroot/manifest.yaml 53c40450b055a3bf1c60466eb2f3ee29b255b82fc087491a7f388fd776726f36"
+          "FILE:@@score_tooling+//third_party/docs_runtime/manifest.yaml 5baea8ba900921427f58afa7ac5306c05cf5ab5c1549517e8ef21420e8f05f08",
+          "FILE:@@score_tooling+//third_party/tooling_sysroot/manifest.yaml 0049d2fe494ca2f2d8fb07bd78fda8b13631b6b2edea6a21224fdf8b1fe6f3be"
         ],
         "generatedRepoSpecs": {
           "docs_runtime_base-files_13ubuntu10.4_amd64": {

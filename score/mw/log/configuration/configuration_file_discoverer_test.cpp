@@ -121,7 +121,7 @@ class ConfigurationFileDiscovererFixture : public ::testing::Test
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindGlobalConfigurationFile)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__global_config");
+    RecordProperty("lobster-tracing", "comp_req__log__global_config@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "Verifies that the discoverer shall find the global configuration file.");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -138,7 +138,7 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindGlobalConfiguratio
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInCwdEtc)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__cfg_file_loc");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file_loc@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
@@ -160,7 +160,7 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInCwd)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__cfg_file_loc");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file_loc@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under <cwd>.");
@@ -180,7 +180,7 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInExecPath)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__cfg_file_loc");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file_loc@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
@@ -203,7 +203,7 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInEnvPath)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__cfg_file_loc");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file_loc@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under the "
@@ -224,7 +224,7 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInEnvPathOverrideCwdEtc)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__cfg_file_loc");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file_loc@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under the "
@@ -246,7 +246,7 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInEnvPathOverrideCwd)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__cfg_file_loc");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file_loc@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under the "
@@ -268,7 +268,7 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInEnvPathOverrideExecPath)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__cfg_file_loc");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file_loc@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under the "

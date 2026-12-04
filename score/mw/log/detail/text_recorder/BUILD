@@ -162,6 +162,7 @@ cc_test(
         "aborts_upon_exception",
     ],
     tags = ["unit"],
+    visibility = ["@score_baselibs//score/mw/log:__pkg__"],
     deps = [
         ":file_output_backend",
         ":file_output_backend_mocks",

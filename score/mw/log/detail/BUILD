@@ -273,6 +273,7 @@ cc_test(
         "aborts_upon_exception",
     ],
     tags = ["unit"],
+    visibility = ["@score_baselibs//score/mw/log:__pkg__"],
     deps = [
         ":circular_allocator",
         "@googletest//:gtest_main",
@@ -515,6 +516,7 @@ cc_test(
         "aborts_upon_exception",
     ],
     tags = ["unit"],
+    visibility = ["@score_baselibs//score/mw/log:__pkg__"],
     deps = [
         ":backend_console",
         "@googletest//:gtest_main",

@@ -22,7 +22,7 @@ namespace
 TEST(ConsoleRegistrantTest, ConsoleBackendIsRegisteredAfterStaticInitialization)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__console_backend");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__console_backend");
+    RecordProperty("lobster-tracing", "comp_req__log__console_backend@1");
     RecordProperty("Description", "The console backend registrant shall be registered for LogMode::kConsole");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -33,7 +33,7 @@ TEST(ConsoleRegistrantTest, ConsoleBackendIsRegisteredAfterStaticInitialization)
 TEST(ConsoleRegistrantTest, ConsoleBackendCreatorReturnsNonNullRecorder)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__console_backend");
-    RecordProperty("lobster-tracing", "BaselibsMwLog.comp_req__log__console_backend");
+    RecordProperty("lobster-tracing", "comp_req__log__console_backend@1");
     RecordProperty("Description",
                    "The registered console backend shall return a non-null Recorder given valid configuration.");
     RecordProperty("TestType", "interface-test");
