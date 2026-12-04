@@ -481,7 +481,7 @@
                   
   <section id="dfa-dependent-failure-analysis">
 <h1>DFA (Dependent Failure Analysis)<a class="headerlink" href="#dfa-dependent-failure-analysis" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-20465556">
+<div class="need_container docutils container" id="SNCB-31b9202f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__baselibs_dfa">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -529,7 +529,7 @@
 <p class="admonition-title">Warning</p>
 <p>The OSAL interfaces and external operating system dependencies change the scope of the Baselibs architecture.
 The applicability decisions and analysis below have not been reassessed for that change.
-The carried-forward entries are invalid and do not establish sufficient mitigation for the updated architecture.
+The carried-forward entries are marked as draft and do not establish sufficient mitigation for the updated architecture.
 Reassessment and independent review are tracked in <a class="reference external" href="https://github.com/eclipse-score/baselibs/issues/705">#705</a>, following component request <a class="reference external" href="https://github.com/eclipse-score/baselibs/issues/665">#665</a>.</p>
 </div>
 <section id="dependent-failure-initiators">
@@ -790,7 +790,7 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 <section id="dfa">
 <h1>DFA<a class="headerlink" href="#dfa" title="Link to this heading">#</a></h1>
 <p>For all identified applicable failure initiators, the DFA is performed in the following section.</p>
-<div class="need_container docutils container" id="SNCB-01d0aa8a">
+<div class="need_container docutils container" id="SNCB-e6e0128a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__baselibs__memory_access">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -798,7 +798,7 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">draft</span></span></span></div>
 <div class="line"><span></span></div>
 <div class="line"><span></span></div>
 </div>
@@ -812,8 +812,9 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">memory of using component may be corrupted leading to safety requirement violation</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_02</span></span></div>
-<div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
+<div class="line"><span class="needs_mitigation_issue"><span class="needs_label">mitigation_issue: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/issues/705">baselibs#705</a></span></span></div>
+<div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">no</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>4</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/requirements/platform_assumptions/index.html#aou_req__platform__no_mixed_asil">aou_req__platform__no_mixed_asil</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/score/main/requirements/platform_assumptions/index.html#aou_req__platform__process_isolation">aou_req__platform__process_isolation</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="../architecture/index.html#feat_arc_sta__baselibs__static_view_arch" title="feat_saf_dfa__baselibs__memory_access">feat_arc_sta__baselibs__static_view_arch</a></span></span></div>
@@ -842,7 +843,7 @@ Memory of other processes is protected by the operating system, as required by t
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d62ebf6e">
+<div class="need_container docutils container" id="SNCB-02481667">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__baselibs__locked_ressource">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -892,7 +893,7 @@ This failure is covered by the platform flow-monitoring AoU linked above.</p></t
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-afd20981">
+<div class="need_container docutils container" id="SNCB-dc511aaf">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__baselibs__conc_file_access">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -941,7 +942,7 @@ This failure is covered by the platform flow-monitoring AoU linked above.</p></t
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-00b980e3">
+<div class="need_container docutils container" id="SNCB-95fd522c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__baselibs__conc_memory_access">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -990,7 +991,7 @@ This failure is covered by the platform flow-monitoring AoU linked above.</p></t
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3d854467">
+<div class="need_container docutils container" id="SNCB-eadd8f3d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__baselibs__blocked_execution">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -998,7 +999,7 @@ This failure is covered by the platform flow-monitoring AoU linked above.</p></t
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">draft</span></span></span></div>
 <div class="line"><span></span></div>
 <div class="line"><span></span></div>
 </div>
@@ -1012,8 +1013,9 @@ This failure is covered by the platform flow-monitoring AoU linked above.</p></t
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Using application is blocked from execution and thus cannot fulfill its safety function</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_06</span></span></div>
-<div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
+<div class="line"><span class="needs_mitigation_issue"><span class="needs_label">mitigation_issue: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/baselibs/issues/705">baselibs#705</a></span></span></div>
+<div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">no</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>4</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/requirements/platform_assumptions/index.html#aou_req__platform__flow_monitoring">aou_req__platform__flow_monitoring</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="../architecture/index.html#feat_arc_sta__baselibs__static_view_arch" title="feat_saf_dfa__baselibs__blocked_execution">feat_arc_sta__baselibs__static_view_arch</a></span></span></div>
@@ -1041,7 +1043,7 @@ Remaining blocking is covered by the platform flow-monitoring AoU, as for deadlo
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e9cfdbac">
+<div class="need_container docutils container" id="SNCB-b073f9f0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_saf_dfa table" id="feat_saf_dfa__baselibs__cpu_starvation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
