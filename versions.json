@@ -176,16 +176,20 @@
     "url": "https://eclipse-score.github.io/baselibs/pr-920/"
   },
   {
-    "version": "pr-923",
-    "url": "https://eclipse-score.github.io/baselibs/pr-923/"
+    "version": "pr-929",
+    "url": "https://eclipse-score.github.io/baselibs/pr-929/"
   },
   {
-    "version": "pr-925",
-    "url": "https://eclipse-score.github.io/baselibs/pr-925/"
+    "version": "pr-930",
+    "url": "https://eclipse-score.github.io/baselibs/pr-930/"
   },
   {
-    "version": "pr-926",
-    "url": "https://eclipse-score.github.io/baselibs/pr-926/"
+    "version": "pr-931",
+    "url": "https://eclipse-score.github.io/baselibs/pr-931/"
+  },
+  {
+    "version": "pr-932",
+    "url": "https://eclipse-score.github.io/baselibs/pr-932/"
   },
   {
     "version": "v0.2.11",
@@ -230,29 +234,5 @@
   {
     "version": "v0.2.21",
     "url": "https://eclipse-score.github.io/baselibs/v0.2.21/"
-  },
-  {
-    "version": "pr-927",
-    "url": "https://eclipse-score.github.io/baselibs/pr-927/"
-  },
-  {
-    "version": "pr-928",
-    "url": "https://eclipse-score.github.io/baselibs/pr-928/"
-  },
-  {
-    "version": "pr-929",
-    "url": "https://eclipse-score.github.io/baselibs/pr-929/"
-  },
-  {
-    "version": "pr-930",
-    "url": "https://eclipse-score.github.io/baselibs/pr-930/"
-  },
-  {
-    "version": "pr-931",
-    "url": "https://eclipse-score.github.io/baselibs/pr-931/"
-  },
-  {
-    "version": "pr-932",
-    "url": "https://eclipse-score.github.io/baselibs/pr-932/"
   }
 ]
