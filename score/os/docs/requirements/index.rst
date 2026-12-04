@@ -37,8 +37,7 @@ Functional Requirements
    :version: 1
    :satisfied_by: comp__baselibs_osal[version==2]
 
-   For each function allocated to ASIL-B, the OSAL component shall invoke the corresponding operating system or C standard library service with argument values equivalent to those supplied by the caller.
-   It shall return the operation's result and output values and indicate success or failure.
+   For each function allocated to ASIL-B, the OSAL component shall delegate the call to the corresponding operating system or C standard library service with equivalent argument values, propagating the service's return and output values to the caller.
 
 .. comp_req:: QM OS Operation Delegation
    :id: comp_req__osal__qm_operation_delegation
@@ -50,11 +49,10 @@ Functional Requirements
    :version: 1
    :satisfied_by: comp__baselibs_osal_qm[version==1]
 
-   For each function allocated to QM, the OSAL component shall invoke the corresponding operating system or C standard library service with argument values equivalent to those supplied by the caller.
-   It shall return the operation's result and output values and indicate success or failure.
+   For each function allocated to QM, the OSAL component shall delegate the call to the corresponding operating system or C standard library service with equivalent argument values, propagating the service's return and output values to the caller.
 
-.. comp_req:: OS Error Information
-   :id: comp_req__osal__error_information
+.. comp_req:: ASIL-B OS Error Reporting
+   :id: comp_req__osal__asil_b_error_reporting
    :reqtype: Functional
    :security: YES
    :safety: ASIL_B
@@ -63,7 +61,19 @@ Functional Requirements
    :version: 1
    :satisfied_by: comp__baselibs_osal[version==2]
 
-   For each OSAL function with an error-reporting interface, the OSAL component shall return the error code reported by a failed service invocation as part of the function's failure result.
+   For each function allocated to ASIL-B with an error-reporting interface, the OSAL component shall return a failure result containing the error code reported by the failed service invocation.
+
+.. comp_req:: QM OS Error Reporting
+   :id: comp_req__osal__qm_error_reporting
+   :reqtype: Functional
+   :security: YES
+   :safety: QM
+   :derived_from: feat_req__baselibs__osal[version==1]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_osal_qm[version==1]
+
+   For each function allocated to QM with an error-reporting interface, the OSAL component shall return a failure result containing the error code reported by the failed service invocation.
 
 .. needextend:: c.this_doc() and (type == "comp_req" or type == "aou_req")
    :+tags: baselibs, os

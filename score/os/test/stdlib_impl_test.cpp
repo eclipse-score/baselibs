@@ -111,8 +111,7 @@ TEST(StdlibImpl, setenv)
 
 TEST(StdlibImpl, setenv_error)
 {
-    RecordProperty("PartiallyVerifies",
-                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__error_information");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
     RecordProperty(
         "Description",
         "Check that setting an environment variable with an empty, null, or equals-containing name returns EINVAL.");
@@ -169,8 +168,7 @@ TEST(StdlibImpl, unsetenv)
 
 TEST(StdlibImpl, unsetenv_error)
 {
-    RecordProperty("PartiallyVerifies",
-                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__error_information");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
     RecordProperty("Description",
                    "Check that removing an empty or equals-containing environment variable name returns EINVAL.");
     RecordProperty("TestType", "interface-test");
