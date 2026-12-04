@@ -204,6 +204,30 @@ TEST(StringComparisonAdaptorWithString, CanBeMoveAssigned)
     EXPECT_THAT(adaptor, Eq(std::string{"b"}));
 }
 
+TEST(StringComparisonAdaptor, AssignmentOwnsViewAndCStringContent)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__string_manipulation__cmp_adaptor");
+    RecordProperty("Description",
+                   "Check that assigned view and C-string content remains valid after its source is destroyed.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    StringComparisonAdaptor view_adaptor{"initial"};
+    {
+        std::string source{"a key longer than the small string buffer"};
+        view_adaptor = std::string_view{source};
+    }
+    EXPECT_THAT(view_adaptor.GetAsStringView(), Eq(std::string_view{"a key longer than the small string buffer"}));
+
+    StringComparisonAdaptor c_string_adaptor{"initial"};
+    {
+        std::string source{"another key longer than the small string buffer"};
+        c_string_adaptor = source.c_str();
+    }
+    EXPECT_THAT(c_string_adaptor.GetAsStringView(),
+                Eq(std::string_view{"another key longer than the small string buffer"}));
+}
+
 TEST(StringComparisonAdaptorWithDifferentContentTypes, ComparisonWorksBetweenStringAndStringView)
 {
     RecordProperty("PartiallyVerifies", "comp_req__string_manipulation__cmp_adaptor");
