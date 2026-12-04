@@ -20,6 +20,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <shared_mutex>
 #include <tuple>
 #include <type_traits>
 
@@ -41,6 +42,7 @@ namespace score::concurrency
  * - value_type: The type T of the synchronized object.
  * - pointer: LockedPtr<T, std::unique_lock<Lockable>>
  * - const_pointer: LockedPtr<const T, std::unique_lock<Lockable>>
+ * - shared_pointer: LockedPtr<const T, std::shared_lock<Lockable>>
  *
  * @section how How does it work?
  * - Internally stores:
@@ -62,6 +64,10 @@ namespace score::concurrency
  *     - Attempts to acquire mut until the specified time point.
  *     - On success, returns a pointer (or a const_pointer for const Synchronized) that holds the lock for its lifetime.
  *       If acquisition fails, returns a pointer that compares equal to nullptr.
+ * - lock_shared() (when Lockable supports shared locking):
+ *     - Acquires a shared lock on mut.
+ *     - Returns a shared_pointer providing const access; it releases the shared lock when the returned pointer goes out
+ *       of scope. The const-qualified method is callable on both const and non-const Synchronized objects.
  * - WithLock(Func&& f):
  *     - Acquires the lock.
  *     - Invokes the callable f(pointer) or f(const_pointer) with the lock held.
@@ -121,6 +127,7 @@ class Synchronized
     using value_type = T;
     using pointer = LockedPtr<T, std::unique_lock<Lockable>>;
     using const_pointer = LockedPtr<const T, std::unique_lock<Lockable>>;
+    using shared_pointer = LockedPtr<const T, std::shared_lock<Lockable>>;
 
     /**
      * @brief Constructs a Synchronized object with a T obj constructed by forwarding t_args to T's constructor.
@@ -333,6 +340,21 @@ class Synchronized
             return const_pointer{&obj, std::unique_lock<Lockable>{mut, std::adopt_lock}};
         }
         return const_pointer{nullptr, std::unique_lock<Lockable>{mut, std::defer_lock}};
+    }
+
+    /**
+     * @brief Acquires a shared lock on the internal Lockable.
+     * @return An RAII shared_pointer that provides const access to the synchronized object while the shared lock is
+     *         held.
+     * @remarks This const-qualified function is available on const and non-const Synchronized objects when Lockable
+     *          supports lock_shared() and unlock_shared(). The returned pointer must not outlive the Synchronized
+     *          object.
+     */
+    template <typename LockableType = Lockable,
+              typename = std::enable_if_t<is_shared_lockable_v<LockableType> && std::is_same_v<LockableType, Lockable>>>
+    [[nodiscard]] shared_pointer lock_shared() const
+    {
+        return shared_pointer{&obj, std::shared_lock<Lockable>{mut}};
     }
 
     /**
