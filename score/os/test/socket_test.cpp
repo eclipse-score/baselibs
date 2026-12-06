@@ -303,7 +303,7 @@ TEST_F(SocketTestFixture, TestAcceptAndConnect)
 
 TEST_F(SocketTestFixture, AcceptedSocketHasCloseOnExecSet)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__accepted_socket_close_on_exec");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__accepted_socket_close_on_exec");
     RecordProperty(
         "Description",
         "An accepted socket has close-on-exec set, so it is not inherited by processes created via execve()");
@@ -323,7 +323,7 @@ TEST_F(SocketTestFixture, AcceptedSocketHasCloseOnExecSet)
 
 TEST_F(SocketTestFixture, AcceptedSocketHasSameBlockingModeAsPlainAccept)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__accept_blocking_mode");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__accept_blocking_mode");
     RecordProperty("Description",
                    "Accepting with close-on-exec does not change the O_NONBLOCK state of the accepted socket: it is "
                    "the same as with a plain accept(). On QNX it is taken from the listening socket, on Linux it "
@@ -376,7 +376,7 @@ TEST_F(SocketTestFixture, AcceptedSocketHasSameBlockingModeAsPlainAccept)
 
 TEST_F(SocketTestFixture, AcceptOnSocketThatIsNotListeningReturnsInvalidArgument)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__accept_error");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
     RecordProperty("Description",
                    "Check that accept() on a bound socket that is not listening returns EINVAL, the error of the OS.");
     RecordProperty("TestType", "requirements-based");

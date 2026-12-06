@@ -54,7 +54,7 @@ struct InotifyTest : ::testing::Test
 
 TEST_F(InotifyTest, InotifyInstanceHasCloseOnExecSet)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__inotify_close_on_exec");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__inotify_close_on_exec");
     RecordProperty(
         "Description",
         "An inotify instance has close-on-exec set, so it is not inherited by processes created via execve()");
@@ -74,7 +74,7 @@ TEST_F(InotifyTest, InotifyInstanceHasCloseOnExecSet)
 
 TEST_F(InotifyTest, InotifyInit1WithNoFlagsCreatesInheritableBlockingInstance)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__inotify_creation_flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__inotify_creation_flags");
     RecordProperty("Description", "inotify_init1 without flags leaves close-on-exec and non-blocking unset");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -95,7 +95,7 @@ TEST_F(InotifyTest, InotifyInit1WithNoFlagsCreatesInheritableBlockingInstance)
 
 TEST_F(InotifyTest, InotifyInit1WithCloseOnExecAndNonBlockingSetsBothFlags)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__inotify_creation_flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__inotify_creation_flags");
     RecordProperty("Description", "inotify_init1 applies the requested close-on-exec and non-blocking flags");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -117,7 +117,7 @@ TEST_F(InotifyTest, InotifyInit1WithCloseOnExecAndNonBlockingSetsBothFlags)
 
 TEST_F(InotifyTest, InotifyInit1WithUnknownFlagReturnsInvalidArgument)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__inotify_unsupported_flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__inotify_unsupported_flags");
     RecordProperty("Description", "inotify_init1 rejects a flag other than kCloseOnExec and kNonBlocking with EINVAL");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");

@@ -203,7 +203,7 @@ TEST_F(UnistdFixture, PipeOpensWithoutError)
 
 TEST_F(UnistdFixture, PipeCreatesDescriptorsWithCloseOnExec)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__pipe_close_on_exec");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__pipe_close_on_exec");
     RecordProperty("Description", "Both ends of a pipe must not be inherited by processes created via execve()");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -227,7 +227,7 @@ TEST_F(UnistdFixture, PipeCreatesDescriptorsWithCloseOnExec)
 
 TEST_F(UnistdFixture, Pipe2WithNoFlagsCreatesInheritableBlockingDescriptors)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__pipe_creation_flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__pipe_creation_flags");
     RecordProperty("Description", "pipe2 without flags leaves close-on-exec and non-blocking unset on both ends");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -257,7 +257,7 @@ TEST_F(UnistdFixture, Pipe2WithNoFlagsCreatesInheritableBlockingDescriptors)
 
 TEST_F(UnistdFixture, Pipe2WithCloseOnExecAndNonBlockingSetsBothFlagsOnBothEnds)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__pipe_creation_flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__pipe_creation_flags");
     RecordProperty("Description", "pipe2 applies the requested close-on-exec and non-blocking flags to both ends");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -287,7 +287,7 @@ TEST_F(UnistdFixture, Pipe2WithCloseOnExecAndNonBlockingSetsBothFlagsOnBothEnds)
 
 TEST_F(UnistdFixture, Pipe2WithUnknownFlagReturnsInvalidArgument)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__os__pipe_unsupported_flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__pipe_unsupported_flags");
     RecordProperty("Description", "pipe2 rejects a flag other than kCloseOnExec and kNonBlocking with EINVAL");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
