@@ -52,25 +52,11 @@ struct KnownDeviation
     std::string_view reason;
 };
 
-constexpr std::string_view kCommaReason{
-    "Trailing commas and missing values are accepted, but RFC 8259 forbids them (#840)."};
 constexpr std::string_view kNumberReason{"Hexadecimal integers are accepted as a deliberate extension."};
 
 /// Files for which the parser currently returns the opposite of the expected outcome.
 /// The test asserts the opposite outcome, so fixing the parser requires removing the file from this list.
-constexpr std::array<KnownDeviation, 14U> kKnownDeviations{{
-    {"n_array_comma_and_number.json", kCommaReason},
-    {"n_array_double_comma.json", kCommaReason},
-    {"n_array_double_extra_comma.json", kCommaReason},
-    {"n_array_extra_comma.json", kCommaReason},
-    {"n_array_just_comma.json", kCommaReason},
-    {"n_array_missing_value.json", kCommaReason},
-    {"n_array_number_and_comma.json", kCommaReason},
-    {"n_array_number_and_several_commas.json", kCommaReason},
-    {"n_object_lone_continuation_byte_in_key_and_trailing_comma.json", kCommaReason},
-    {"n_object_several_trailing_commas.json", kCommaReason},
-    {"n_object_trailing_comma.json", kCommaReason},
-    {"n_object_two_commas_in_a_row.json", kCommaReason},
+constexpr std::array<KnownDeviation, 2U> kKnownDeviations{{
     {"n_number_hex_1_digit.json", kNumberReason},
     {"n_number_hex_2_digits.json", kNumberReason},
 }};
