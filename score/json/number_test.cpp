@@ -62,8 +62,6 @@ void TestFromUnsignedToAnyOtherType(bool uint8_ok,
 {
     constexpr Unsigned kMax = std::numeric_limits<Unsigned>::max();
     constexpr Unsigned kSignedMax = kMax / 2 - 1;
-    constexpr Unsigned kOne = 1;
-    constexpr Unsigned kZero = 0;
 
     CheckResult(Number{kMax}.As<uint8_t>(), kMax, uint8_ok);
     CheckResult(Number{kMax}.As<uint16_t>(), kMax, uint16_ok);
@@ -78,9 +76,6 @@ void TestFromUnsignedToAnyOtherType(bool uint8_ok,
     CheckResult(Number{kMax}.As<bool>(), false, false);
 
     CheckResult(Number{kSignedMax}.As<std::make_signed_t<Unsigned>>(), kSignedMax, true);
-
-    CheckResult(Number{kOne}.As<bool>(), true, true);
-    CheckResult(Number{kZero}.As<bool>(), false, true);
 }
 
 TEST(NumberTest, ConvertsUint8MaxOnlyToTypesThatHoldIt)
@@ -185,8 +180,6 @@ void TestFromSignedToAnyOtherType(bool int8_ok,
     constexpr Signed kMax = std::numeric_limits<int8_t>::max();
     constexpr Signed kMin = std::numeric_limits<int8_t>::min();
     constexpr Signed kSmall = 100;
-    constexpr Signed kOne = 1;
-    constexpr Signed kZero = 0;
 
     CheckResult(Number{kMax}.As<uint8_t>(), 0, false);
     CheckResult(Number{kMax}.As<uint16_t>(), 0, false);
@@ -223,9 +216,6 @@ void TestFromSignedToAnyOtherType(bool int8_ok,
 
     CheckResult(Number{kMin}.As<float>(), kMin, float_ok);
     CheckResult(Number{kMin}.As<double>(), kMin, double_ok);
-
-    CheckResult(Number{kOne}.As<bool>(), true, true);
-    CheckResult(Number{kZero}.As<bool>(), false, true);
 }
 
 TEST(NumberTest, ConvertsInt8ValuesOnlyToTypesThatHoldThem)
@@ -570,7 +560,7 @@ void TestFloatingPointValues(FloatingPoint maximum_integer)
                                            true,  // int64
                                            true,  // float
                                            true,  // double
-                                           true   // bool
+                                           false  // bool
     );
 
     TestValueToAnyOtherType<FloatingPoint>(FloatingPoint{0.0},
@@ -584,7 +574,7 @@ void TestFloatingPointValues(FloatingPoint maximum_integer)
                                            true,  // int64
                                            true,  // float
                                            true,  // double
-                                           true   // bool
+                                           false  // bool
     );
 }
 
@@ -727,19 +717,16 @@ TEST(NumberTest, ReturnsOutOfRangeForValueOutsideRequestedType)
     ExpectOutOfRange(Number{std::uint64_t{std::numeric_limits<std::uint64_t>::max()}}.As<std::int64_t>());
     ExpectOutOfRange(Number{std::int8_t{-1}}.As<std::uint64_t>());
     ExpectOutOfRange(Number{std::int16_t{-129}}.As<std::int8_t>());
-    ExpectOutOfRange(Number{std::uint8_t{2}}.As<bool>());
 
     // Floating point to integer.
     ExpectOutOfRange(Number{256.0}.As<std::uint8_t>());
     ExpectOutOfRange(Number{255.5}.As<std::uint8_t>());
     ExpectOutOfRange(Number{127.5F}.As<std::int8_t>());
     ExpectOutOfRange(Number{-128.5}.As<std::int8_t>());
-    ExpectOutOfRange(Number{1.5}.As<bool>());
     ExpectOutOfRange(Number{-1.0}.As<std::uint8_t>());
     ExpectOutOfRange(Number{-129.0}.As<std::int8_t>());
     ExpectOutOfRange(Number{9223372036854775808.0}.As<std::int64_t>());
     ExpectOutOfRange(Number{18446744073709551616.0F}.As<std::uint64_t>());
-    ExpectOutOfRange(Number{2.0}.As<bool>());
 
     // Floating point to floating point.
     ExpectOutOfRange(Number{std::numeric_limits<double>::max()}.As<float>());
@@ -748,11 +735,27 @@ TEST(NumberTest, ReturnsOutOfRangeForValueOutsideRequestedType)
     // Within the range, but not convertible without loss.
     ExpectWrongType(Number{254.5}.As<std::uint8_t>());
     ExpectWrongType(Number{-0.5}.As<std::int8_t>());
-    ExpectWrongType(Number{0.5}.As<bool>());
     ExpectWrongType(Number{std::uint64_t{1}}.As<std::uint8_t>());
     ExpectWrongType(Number{std::int8_t{1}}.As<std::uint8_t>());
     CheckResult(Number{255.0}.As<std::uint8_t>(), 255, true);
     CheckResult(Number{-128.0}.As<std::int8_t>(), -128, true);
+}
+
+TEST(NumberTest, AsBoolReturnsWrongTypeForEveryNumber)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__type_compatibility");
+    RecordProperty("Description",
+                   "Check that requesting a number as bool returns a wrong type error, also for the numbers 0 and 1.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    ExpectWrongType(Number{std::uint8_t{0}}.As<bool>());
+    ExpectWrongType(Number{std::uint8_t{1}}.As<bool>());
+    ExpectWrongType(Number{std::uint8_t{2}}.As<bool>());
+    ExpectWrongType(Number{std::int8_t{-1}}.As<bool>());
+    ExpectWrongType(Number{0.0}.As<bool>());
+    ExpectWrongType(Number{1.0F}.As<bool>());
+    ExpectWrongType(Number{1.5}.As<bool>());
 }
 
 template <typename T1, typename T2>

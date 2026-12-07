@@ -52,16 +52,16 @@ int main()
     }
 
     // JSON objects be used just like an std::unordered_map.
-    const auto foo = obj.find("key");
+    const auto foo = obj.find("foo");
     if (foo == obj.end())
     {
-        score::mw::log::LogInfo() << "Failed to find 'key' in object.";
+        score::mw::log::LogInfo() << "Failed to find 'foo' in object.";
         return -1;
     }
     const auto foo_value = foo->second.As<bool>();
     if (foo_value.has_value())
     {
-        score::mw::log::LogInfo() << "key: " << foo_value.value();
+        score::mw::log::LogInfo() << "foo: " << foo_value.value();
     }
 
     return 0;

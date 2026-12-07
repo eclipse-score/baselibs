@@ -353,22 +353,53 @@ TEST(AnyTest, AssignsList)
     EXPECT_TRUE(value.has_value());
 }
 
-TEST(AnyTest, ConvertsBoolToNumber)
+template <typename... Types>
+void ExpectWrongTypeForEach(const Any& unit)
 {
-    RecordProperty("Verifies", "5310867");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Bool-constructed json objects have numerical value, cf. RFC-8259 section 3 and 9");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("Priority", "3");
+    const auto expect_wrong_type{[](const auto& result) {
+        ASSERT_FALSE(result.has_value());
+        EXPECT_EQ(result.error(), Error::kWrongType);
+    }};
+    (expect_wrong_type(unit.As<Types>()), ...);
+}
 
-    Any unit{false};
+TEST(AnyTest, AsNumberTypeReturnsWrongTypeForBool)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__type_compatibility");
+    RecordProperty(
+        "Description",
+        "Check that requesting a boolean as any arithmetic type other than bool returns a wrong type error.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
-    EXPECT_EQ(unit.As<bool>().value(), false);
+    for (const bool value : {false, true})
+    {
+        const Any unit{value};
+        ExpectWrongTypeForEach<std::uint8_t,
+                               std::uint16_t,
+                               std::uint32_t,
+                               std::uint64_t,
+                               std::int8_t,
+                               std::int16_t,
+                               std::int32_t,
+                               std::int64_t,
+                               float,
+                               double>(unit);
+    }
+}
 
-    const auto value = unit.As<std::uint64_t>();
+TEST(AnyTest, AsBoolReturnsWrongTypeForNumber)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__type_compatibility");
+    RecordProperty("Description",
+                   "Check that requesting a number as bool returns a wrong type error, also for the numbers 0 and 1.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
-    EXPECT_EQ(value.value(), std::uint64_t{0});
+    ExpectWrongTypeForEach<bool>(Any{std::uint8_t{0}});
+    ExpectWrongTypeForEach<bool>(Any{std::uint8_t{1}});
+    ExpectWrongTypeForEach<bool>(Any{0.0});
+    ExpectWrongTypeForEach<bool>(Any{1.0});
 }
 
 TEST(AnyTest, AsStringReturnsWrongTypeForList)

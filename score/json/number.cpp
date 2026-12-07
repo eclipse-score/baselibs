@@ -49,11 +49,6 @@ constexpr bool IsLosslessCast(const In value) noexcept
         // Same type: always lossless.
         return true;
     }
-    else if constexpr (std::is_same_v<Out, bool>)
-    {
-        // To bool: only 0 and 1.
-        return score::cpp::equals_bitexact(value, In{0}) || score::cpp::equals_bitexact(value, In{1});
-    }
     else if constexpr (std::is_integral_v<In> && std::is_integral_v<Out>)
     {
         if constexpr (std::is_signed_v<In> == std::is_signed_v<Out>)
@@ -152,15 +147,7 @@ score::Result<Out> TryLosslessCast(const In value)
 {
     if (IsLosslessCast<Out>(value))
     {
-        if constexpr (std::is_same_v<Out, bool> && std::is_floating_point_v<In>)
-        {
-            // static_cast<bool> would compare implicitly with 0, which triggers -Wfloat-equal.
-            return !score::cpp::equals_bitexact(value, In{0});
-        }
-        else
-        {
-            return static_cast<Out>(value);
-        }
+        return static_cast<Out>(value);
     }
     if (IsOutOfRange<Out>(value))
     {
@@ -205,12 +192,19 @@ template <typename T, class>
 // coverity[autosar_cpp14_a15_5_3_violation]
 score::Result<T> Number::As() const noexcept
 {
-    SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD(!value_.valueless_by_exception());
-    return std::visit(
-        [](const auto v) {
-            return TryLosslessCast<T>(v);
-        },
-        value_);
+    if constexpr (std::is_same_v<T, bool>)
+    {
+        return score::MakeUnexpected(Error::kWrongType);
+    }
+    else
+    {
+        SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD(!value_.valueless_by_exception());
+        return std::visit(
+            [](const auto v) {
+                return TryLosslessCast<T>(v);
+            },
+            value_);
+    }
 }
 
 template score::Result<std::uint64_t> Number::As() const noexcept;

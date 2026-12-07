@@ -204,22 +204,28 @@ class Any
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
-    /// @brief Convenience method to directly convert a JSON number or boolean into arithmetic type.
+    /// @brief Convenience method to directly convert a JSON boolean into bool, or a JSON number into any other
+    /// arithmetic type.
+    /// @return The value, or a kWrongType error for a JSON number requested as bool and a JSON boolean requested as
+    /// any other arithmetic type.
     template <typename T, typename = std::enable_if_t<std::is_arithmetic<T>::value, bool>>
     score::Result<T> As() const noexcept
     {
-        const auto* const value = std::get_if<Number>(&value_);
-        if (value != nullptr)
+        if constexpr (std::is_same_v<T, bool>)
         {
-            return value->As<T>();
+            const auto* const boolean{std::get_if<bool>(&value_)};
+            if (boolean != nullptr)
+            {
+                return *boolean;
+            }
         }
-
-        // Fallback iff the element contains a bool.
-        const auto* const boolean = std::get_if<bool>(&value_);
-        if (boolean != nullptr)
+        else
         {
-            // The cast from a bool to every arithmetic type is well-defined.
-            return static_cast<T>(*boolean);
+            const auto* const value{std::get_if<Number>(&value_)};
+            if (value != nullptr)
+            {
+                return value->As<T>();
+            }
         }
 
         return score::MakeUnexpected(score::json::Error::kWrongType);

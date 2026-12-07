@@ -44,7 +44,7 @@ using ArithmeticType = std::variant<std::uint8_t,
 /// - Unsigned integers: uint64_t, uint32_t, uint16_t, uint8_t
 /// - Signed integers: int64_t, int32_t, int16_t, int8_t
 /// - Floating point: float, double
-/// - Bool
+/// Requesting bool returns a kWrongType error, because JSON numbers and booleans are distinct types.
 /// Note: The number is parsed accordingly to the requested type on every call to As(). In the future, a fast path by
 /// caching the result in the private state could be introduced if necessary.
 // Rationale: False positive. Number is declared only once.
