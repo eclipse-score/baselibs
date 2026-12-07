@@ -41,7 +41,6 @@ TEST(SlotHandle, SlotHandleShallDefaultInitializeToZero)
 {
     RecordProperty("Description", "Check the default initialization of SlotHandle instance.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -54,7 +53,6 @@ TEST(SlotHandle, GetSlotOfSelectedRecorderShallReturnCorrectSlot)
 {
     RecordProperty("Description", "Check Set/Get slot method.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -67,7 +65,6 @@ TEST(SlotHandle, GetSlotShallReturnCorrectValue)
 {
     RecordProperty("Description", "Check getting the slot whose Set via constructor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{kSlotValue};
@@ -79,7 +76,6 @@ TEST(SlotHandle, GetSlotShallReturnZeroOnIncorrectValue)
     RecordProperty("Description",
                    "Check the in-ability of getting the slot in case of invalid recorder identifier value.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{kSlotValue};
@@ -91,7 +87,6 @@ TEST(SlotHandle, GetSlotShallReturnZeroOnIncorrectValueCornerCase)
     RecordProperty("Description",
                    "Check the in-ability of getting the slot in case of invalid recorder identifier value.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{kSlotValue};
@@ -102,7 +97,6 @@ TEST(SlotHandle, SetSlotShallSetCorrectValue)
 {
     RecordProperty("Description", "Check the ability of seting slot properly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{kSlotValue};
@@ -114,7 +108,6 @@ TEST(SlotHandle, SetSlotShallDiscardInvalidRecorderCornerCase)
 {
     RecordProperty("Description", "Verify the in-ability of setting invalid recorder identifier value.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -126,7 +119,6 @@ TEST(SlotHandle, SetSlotShallDiscardInvalidRecorder)
 {
     RecordProperty("Description", "Verify the in-ability of setting invalid recorder identifier value.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -138,7 +130,6 @@ TEST(SlotHandle, SetSelectedRecorderShallReturnCorrectValue)
 {
     RecordProperty("Description", "Verify the ability of setting selected recorder.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -150,7 +141,6 @@ TEST(SlotHandle, SetSelectedRecorderShallIgnoreInvalidValue)
 {
     RecordProperty("Description", "Verify the ability of SetSelectedRecorder to ignore invalid recorder.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -163,7 +153,6 @@ TEST(SlotHandle, SetSelectedRecorderShallIgnoreInvalidValueCornerCase)
 {
     RecordProperty("Description", "Verify the ability of SetSelectedRecorder to ignore invalid recorder.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -176,7 +165,6 @@ TEST(SlotHandle, GetSlotAvailableShallReturnTrueOnAssigned)
 {
     RecordProperty("Description", "Verify the ability of checking the availability of specific slot.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{kSlotValue};
@@ -187,7 +175,6 @@ TEST(SlotHandle, GetSlotAvailableShallReturnFalseOnInvalidRecorder)
 {
     RecordProperty("Description", "Verify the ability of checking the availability of specific slot.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -198,7 +185,6 @@ TEST(SlotHandle, GetSlotAvailableShallReturnFalseOnInvalidRecorderCornerCase)
 {
     RecordProperty("Description", "Verify the ability of checking the availability of specific slot.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle handle{};
@@ -209,7 +195,6 @@ TEST(SlotHandle, ShallBeEqualIffSelectedRecorderAndSlotsAreEqual)
 {
     RecordProperty("Description", "Check the equality of SlotHandle instances.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle rhs{};
@@ -230,7 +215,6 @@ TEST(SlotHandle, ShallBeUnequalIfSelectedRecorderUnequal)
 {
     RecordProperty("Description", "Check the inequality of SlotHandle instances.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle rhs{};
@@ -245,7 +229,6 @@ TEST(SlotHandle, ShallBeUnequalIfAnySlotUnequal)
 {
     RecordProperty("Description", "Check the inequality of SlotHandle instances.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle rhs{};
@@ -260,7 +243,6 @@ TEST(SlotHandle, ShallBeUnequalIfAnySlotUnequalAssigned)
 {
     RecordProperty("Description", "Check the inequality of SlotHandle instances.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::SlotHandle");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     SlotHandle rhs{};
