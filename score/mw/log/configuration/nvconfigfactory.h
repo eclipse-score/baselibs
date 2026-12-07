@@ -43,8 +43,7 @@ class NvConfigFactory
 
     // Creates and initializes an NvConfig instance with the given file path
     // Returns Result containing NvConfig on success, or Error on failure
-    static score::Result<NvConfig> CreateAndInit(
-        const std::string& file_path = "/bmw/platform/opt/datarouter/etc/class-id.json");
+    static score::Result<NvConfig> CreateAndInit(const std::string& file_path = "/opt/datarouter/etc/class-id.json");
 
     // Creates an empty NvConfig instance with no message descriptors
     // Always succeeds
