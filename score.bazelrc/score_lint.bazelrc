@@ -23,6 +23,8 @@ build:clang-tidy --features=-strict_warnings --features=-warnings_as_errors
 build:clang-tidy --features=-treat_warnings_as_errors
 build:clang-tidy --copt=-ffp-exception-behavior=strict
 build:clang-tidy --copt=-frounding-math
+# Headers of external repositories are third-party code; treat them as system headers so they are not linted.
+build:clang-tidy --features=external_include_paths
 
 # Clippy linting for Rust
 build:clippy --aspects=@score_rust_policies//clippy:linters.bzl%clippy_strict
