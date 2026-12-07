@@ -38,7 +38,6 @@ const auto kDefaultContext = std::string_view{"DFLT"};
 TEST(LoggerContainerTests, WhenRequestingNonExistingNewLoggerItShallBeInsertedAndReturnToCaller)
 {
     RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies the ability of requesting non-existing new logger shall be inserted and returned to the caller.");
@@ -51,7 +50,6 @@ TEST(LoggerContainerTests, WhenRequestingNonExistingNewLoggerItShallBeInsertedAn
 TEST(LoggerContainerTests, WhenGetingDefaultLoggerShallGetDLFTContextID)
 {
     RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that when getting a default logger it shall get DFLT context id.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -62,7 +60,6 @@ TEST(LoggerContainerTests, WhenGetingDefaultLoggerShallGetDLFTContextID)
 TEST(LoggerContainerTests, WhenRequestingAlreadyExistingLoggerShallBeReturnedWithoutInsertingNewLogger)
 {
     RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies that when requesting already existing logger shall be returned without inserting new logger.");
@@ -76,7 +73,6 @@ TEST(LoggerContainerTests, WhenRequestingAlreadyExistingLoggerShallBeReturnedWit
 TEST(LoggerContainerTests, WhenLoggerContainerIsFullShallGetDefaultContextWhenNewLoggerRequested)
 {
     RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies that when logger container is full shall get default context when new logger is requested.");
@@ -115,7 +111,6 @@ void LoggerRequester2(LoggerContainer& logger_container)
 TEST(LoggerContainerTests, WhenTwoThreadsRequestSameLoggerShallBeOnlyOneExistingInLoggerContainer)
 {
     RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies that when two threads request the same logger it shall be only one existing in logger container.");

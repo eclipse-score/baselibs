@@ -36,7 +36,6 @@ const auto kContext = std::string_view{"MYCT"};
 
 TEST(Logging, CanSetAndRetrieveDefaultRecorder)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of retrieving the default logger.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::SetLogRecorder");
@@ -54,7 +53,6 @@ TEST(Logging, CanSetAndRetrieveDefaultRecorder)
 
 TEST(Logging, CanRetrieveFallbackRecorder)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of retrieving the fallback recorder.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::GetFallbackLogRecorder");
@@ -82,7 +80,6 @@ class LoggingFixture : public ::testing::Test
 
 TEST_F(LoggingFixture, CanLogVerboseWithoutContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging verbose message without context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogVerbose");
@@ -99,7 +96,6 @@ TEST_F(LoggingFixture, CanLogVerboseWithoutContext)
 
 TEST_F(LoggingFixture, CanLogDebugWithoutContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging debug message without context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogDebug");
@@ -115,7 +111,6 @@ TEST_F(LoggingFixture, CanLogDebugWithoutContext)
 
 TEST_F(LoggingFixture, CanLogInfoWithoutContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging info message without context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogInfo");
@@ -131,7 +126,6 @@ TEST_F(LoggingFixture, CanLogInfoWithoutContext)
 
 TEST_F(LoggingFixture, CanLogWarnWithoutContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging warning message without context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogWarn");
@@ -147,7 +141,6 @@ TEST_F(LoggingFixture, CanLogWarnWithoutContext)
 
 TEST_F(LoggingFixture, CanLogErrorWithoutContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging error message without context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogError");
@@ -163,7 +156,6 @@ TEST_F(LoggingFixture, CanLogErrorWithoutContext)
 
 TEST_F(LoggingFixture, CanLogFatalWithoutContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging fatal message without context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogFatal");
@@ -179,7 +171,6 @@ TEST_F(LoggingFixture, CanLogFatalWithoutContext)
 
 TEST_F(LoggingFixture, CanLogVerboseWitContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging verbose message with context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogVerbose");
@@ -195,7 +186,6 @@ TEST_F(LoggingFixture, CanLogVerboseWitContext)
 
 TEST_F(LoggingFixture, CanLogDebugWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging debug message with context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogDebug");
@@ -211,7 +201,6 @@ TEST_F(LoggingFixture, CanLogDebugWithContext)
 
 TEST_F(LoggingFixture, CanLogInfoWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging info message with context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogInfo");
@@ -227,7 +216,6 @@ TEST_F(LoggingFixture, CanLogInfoWithContext)
 
 TEST_F(LoggingFixture, CanLogWarnWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging warning message with context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogWarn");
@@ -243,7 +231,6 @@ TEST_F(LoggingFixture, CanLogWarnWithContext)
 
 TEST_F(LoggingFixture, CanLogErrorWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging error message with context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogError");
@@ -259,7 +246,6 @@ TEST_F(LoggingFixture, CanLogErrorWithContext)
 
 TEST_F(LoggingFixture, CanLogFatalWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging fatal message with context provided.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::LogFatal");

@@ -151,7 +151,6 @@ class TargetConfigReaderFixture : public ::testing::Test
 TEST_F(TargetConfigReaderFixture, NoConfigFilesShallFail)
 {
     RecordProperty("Requirement", "SCR-7263537, SCR-7263552");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "TargetConfigReader shall return an error if no configuration files are found");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -168,7 +167,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseEcuIdFromEcuConfig)
     RecordProperty("PartiallyVerifies", "comp_req__log__global_config, comp_req__log__cfg_log_ecu_id");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316, SCR-1634075");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the DLT ECU ID from the configuration file correctly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -183,7 +181,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppIdFromAppConfig)
                    "comp_req__log__cfg_file, comp_req__log__cfg_precedence, comp_req__log__cfg_log_app_id");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the DLT Application ID from the configuration file correctly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -197,7 +194,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelFromAppConfig)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "TargetConfigReader shall parse the DLT Application log level from the configuration file correctly.");
@@ -212,7 +208,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogModeFromAppConfig)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the logging mode from the configuration file correctly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -224,7 +219,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogModeFromAppConfig)
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppDescriptionFromAppConfig)
 {
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the application description from the configuration file correctly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -236,7 +230,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppDescriptionFromAppCon
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseBufferOverwriteOnFullStatusFromAppConfig)
 {
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "TargetConfigReader shall parse the overwrite ring buffer option from the configuration file correctly.");
@@ -251,7 +244,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseStackBufferSizeFromEcuCo
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "TargetConfigReader shall parse the stack buffer size in shared memory from the configuration file correctly.");
@@ -266,7 +258,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseRingBufferSizeFromEcuCon
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316, SCR-1634075");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "TargetConfigReader shall parse the ring buffer size in shared memory from the configuration file correctly.");
@@ -279,7 +270,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseRingBufferSizeFromEcuCon
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelConsoleFromEcuConfig)
 {
     RecordProperty("Requirement", "SCR-1633316, SCR-1634075");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the default log level threshold for console logging from the "
                    "configuration file correctly.");
@@ -294,7 +284,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogFilePathFromAppConfig
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_sink_device");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the default log file path for console logging from the "
                    "configuration file correctly.");
@@ -309,7 +298,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseContextLogLevelFromEcuAn
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_precedence");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316, SCR-1634075");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall parse and combine the context log levels from the "
                    "configuration files correctly.");
@@ -324,7 +312,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseNumberOfSlots)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "TargetConfigReader shall parse the number of slots for preallocation correctly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -337,7 +324,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseSlotSizeBytes)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "TargetConfigReader shall parse the size of the slots for preallocation correctly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -348,7 +334,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseSlotSizeBytes)
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseDynamicDatarouterIdentifiers)
 {
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall parse if datarouter dyanmic identifiers flag is enabled or not.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -360,7 +345,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseDynamicDatarouterIdentif
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseDataRouterUid)
 {
     RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "TargetConfigReader shall parse datarouter user ID.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -373,7 +357,6 @@ TEST_F(TargetConfigReaderFixture, AppConfigSyntaxErrorShallFallbackToEcuConfig)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_syntax_err");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-7263547");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "TargetConfigReader fall back to the ECU config file if the application config files contains syntax errors.");
@@ -390,7 +373,6 @@ TEST_F(TargetConfigReaderFixture, AppConfigSyntaxErrorShallFallbackToEcuConfig)
 TEST_F(TargetConfigReaderFixture, WrongStructureConfigFileShallCauseDefaultAppId)
 {
     RecordProperty("Requirement", "SCR-7263547");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default application id if the configuration file "
                    "does not contain a valid JSON structure");
@@ -409,7 +391,6 @@ TEST_F(TargetConfigReaderFixture, WrongLogLevelValueShallFallbackToEcuConfig)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-7263547");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the ECU config file if the if the logLevelThresholdConsole "
                    "has wrong value.");
@@ -428,7 +409,6 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogLevelFallbackToEcuConfig)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
                    "config file contains an invalid log level.");
@@ -447,7 +427,6 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogModeFallbackToEcuConfig)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
                    "config file contains an invalid log mode.");
@@ -466,7 +445,6 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidContextConfigFallbackToEcuConf
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
                    "config file contains an invalid log level for a context.");
@@ -483,7 +461,6 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidContextConfigFallbackToEcuConf
 TEST_F(TargetConfigReaderFixture, WrongEntriesToContextConfigslShallReturnEmptyContextLogLevel)
 {
     RecordProperty("Requirement", "SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader shall return empty context config log level when providing wrong entries.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -501,7 +478,6 @@ TEST_F(TargetConfigReaderFixture, WhenInvalidFilePathReaderShallReturnDefaultApp
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-7263537, SCR-7263552");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default application id if the configuration file "
                    "does not exist");
@@ -520,7 +496,6 @@ TEST_F(TargetConfigReaderFixture, EmptyConfigFileShallCauseDefaultAppId)
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-7263552");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default application id if the configuration file "
                    "does not contain any value");
@@ -539,7 +514,6 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallFallBackToContextLogLevelDefa
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-7263548, SCR-7263552");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default context log level values if there is no "
                    "valid value in the configuration files");

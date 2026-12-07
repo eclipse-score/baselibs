@@ -52,7 +52,6 @@ class LogRecordCopyAndMoveOperatorsFixture : public ::testing::TestWithParam<std
 TEST(LogRecord, LogRecordShallReturnExpectedLogEntry)
 {
     RecordProperty("Requirement", "SCR-861534, 1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogRecord can be constructed with max payload size.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -64,7 +63,6 @@ TEST(LogRecord, LogRecordShallReturnExpectedLogEntry)
 TEST(LogRecord, LogRecordShallReturnExpectedVerbosePayload)
 {
     RecordProperty("Requirement", "SCR-861534, 1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogRecord can provide the expected verbose payload.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -76,7 +74,6 @@ TEST(LogRecord, LogRecordShallReturnExpectedVerbosePayload)
 TEST_P(LogRecordCopyAndMoveOperatorsFixture, LogRecordShallCopyAssignAndUpdateReferenceCorrectly)
 {
     RecordProperty("Requirement", "SCR-861534, 1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogRecord can provide copy assignment operator with valid state.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -93,7 +90,6 @@ TEST_P(LogRecordCopyAndMoveOperatorsFixture, LogRecordShallCopyAssignAndUpdateRe
 TEST_P(LogRecordCopyAndMoveOperatorsFixture, LogRecordShallCopyConstructAndUpdateReferenceCorrectly)
 {
     RecordProperty("Requirement", "SCR-861534, 1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogRecord can provide copy constructor with valid state.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -110,7 +106,6 @@ TEST_P(LogRecordCopyAndMoveOperatorsFixture, LogRecordShallCopyConstructAndUpdat
 TEST_P(LogRecordCopyAndMoveOperatorsFixture, LogRecordShallMoveAssignAndUpdateReferenceCorrectly)
 {
     RecordProperty("Requirement", "SCR-861534, 1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogRecord can provide move assigment operator with validstate.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -127,7 +122,6 @@ TEST_P(LogRecordCopyAndMoveOperatorsFixture, LogRecordShallMoveAssignAndUpdateRe
 TEST_P(LogRecordCopyAndMoveOperatorsFixture, LogRecordShallMoveConstructAndUpdateReferenceCorrectly)
 {
     RecordProperty("Requirement", "SCR-861534, 1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogRecord can provide move constructor with valid state.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -144,7 +138,6 @@ TEST_P(LogRecordCopyAndMoveOperatorsFixture, LogRecordShallMoveConstructAndUpdat
 TEST(LogRecord, SelfAssignmentShallNotModifyState)
 {
     RecordProperty("Requirement", "SCR-861534, 1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogRecord handles self-assignment without modifying state.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements

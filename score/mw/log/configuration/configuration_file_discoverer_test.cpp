@@ -135,7 +135,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindGlobalConfiguratio
     RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1634075");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that the discoverer shall find the global configuration file.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -154,7 +153,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies that the discoverer shall find the application specific configuration file under <cwd>/etc.");
@@ -178,7 +176,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under <cwd>.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -200,7 +197,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies that the discoverer shall find the application specific configuration file under the binary path.");
@@ -225,7 +221,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under the "
                    "environment variable path.");
@@ -248,7 +243,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under the "
                    "environment variable path. The <cwd>/etc. path should be ignored");
@@ -272,7 +266,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under the "
                    "environment variable path. The <cwd> path should be ignored");
@@ -296,7 +289,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the discoverer shall find the application specific configuration file under the "
                    "environment variable path. The binary path should be ignored");
@@ -318,7 +310,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileI
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallReturnEmptyIfNothingExists)
 {
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that the discoverer shall return an empty list if no config file exists.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -331,7 +322,6 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallReturnEmptyIfNothingEx
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallReturnEmptyIfExecPathFails)
 {
     RecordProperty("Requirement", "SCR-1633294");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that the discoverer shall return an empty list if an error occurs.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements

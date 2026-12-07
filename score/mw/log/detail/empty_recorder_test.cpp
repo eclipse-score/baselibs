@@ -34,7 +34,6 @@ class EmptyRecorderFixture : public ::testing::Test
 TEST_F(EmptyRecorderFixture, StartRecord)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633144");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains StartRecord function for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -45,7 +44,6 @@ TEST_F(EmptyRecorderFixture, StartRecord)
 TEST_F(EmptyRecorderFixture, StopRecord)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633144");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains StopRecord function for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -56,7 +54,6 @@ TEST_F(EmptyRecorderFixture, StopRecord)
 TEST_F(EmptyRecorderFixture, LogBool)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log boolean for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -67,7 +64,6 @@ TEST_F(EmptyRecorderFixture, LogBool)
 TEST_F(EmptyRecorderFixture, LogUint8_t)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log uint8_t for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -78,7 +74,6 @@ TEST_F(EmptyRecorderFixture, LogUint8_t)
 TEST_F(EmptyRecorderFixture, LogInt8_t)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log int8_t for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -89,7 +84,6 @@ TEST_F(EmptyRecorderFixture, LogInt8_t)
 TEST_F(EmptyRecorderFixture, LogUint16_t)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log uint16_t for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -100,7 +94,6 @@ TEST_F(EmptyRecorderFixture, LogUint16_t)
 TEST_F(EmptyRecorderFixture, LogInt16_t)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log int16_t for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -111,7 +104,6 @@ TEST_F(EmptyRecorderFixture, LogInt16_t)
 TEST_F(EmptyRecorderFixture, LogUint32_t)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log uint32_t for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -122,7 +114,6 @@ TEST_F(EmptyRecorderFixture, LogUint32_t)
 TEST_F(EmptyRecorderFixture, LogInt32_t)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log int32_t for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -133,7 +124,6 @@ TEST_F(EmptyRecorderFixture, LogInt32_t)
 TEST_F(EmptyRecorderFixture, LogUint64_t)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log uint64_t for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -144,7 +134,6 @@ TEST_F(EmptyRecorderFixture, LogUint64_t)
 TEST_F(EmptyRecorderFixture, LogInt64_t)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log int64_t for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -155,7 +144,6 @@ TEST_F(EmptyRecorderFixture, LogInt64_t)
 TEST_F(EmptyRecorderFixture, LogFloat)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log float for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -166,7 +154,6 @@ TEST_F(EmptyRecorderFixture, LogFloat)
 TEST_F(EmptyRecorderFixture, LogDouble)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log double for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -177,7 +164,6 @@ TEST_F(EmptyRecorderFixture, LogDouble)
 TEST_F(EmptyRecorderFixture, LogStringView)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log string view for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -188,7 +174,6 @@ TEST_F(EmptyRecorderFixture, LogStringView)
 TEST_F(EmptyRecorderFixture, Log_LogHex8)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "EmptyRecorder contains log function which can log 8 bits with hex represenataton for testing purpose.");
@@ -201,7 +186,6 @@ TEST_F(EmptyRecorderFixture, Log_LogHex8)
 TEST_F(EmptyRecorderFixture, Log_LogHex16)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "EmptyRecorder contains log function which can log 16 bits with hex represenataton for testing purpose.");
@@ -214,7 +198,6 @@ TEST_F(EmptyRecorderFixture, Log_LogHex16)
 TEST_F(EmptyRecorderFixture, Log_LogHex32)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "EmptyRecorder contains log function which can log 32 bits with hex represenataton for testing purpose.");
@@ -227,7 +210,6 @@ TEST_F(EmptyRecorderFixture, Log_LogHex32)
 TEST_F(EmptyRecorderFixture, Log_LogHex64)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "EmptyRecorder contains log function which can log 64 bits with hex represenataton for testing purpose.");
@@ -240,7 +222,6 @@ TEST_F(EmptyRecorderFixture, Log_LogHex64)
 TEST_F(EmptyRecorderFixture, Log_LogBin8)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "EmptyRecorder contains log function which can log 8 bits with bin represenataton for testing purpose.");
@@ -253,7 +234,6 @@ TEST_F(EmptyRecorderFixture, Log_LogBin8)
 TEST_F(EmptyRecorderFixture, Log_LogBin16)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "EmptyRecorder contains log function which can log 16 bits with bin represenataton for testing purpose.");
@@ -266,7 +246,6 @@ TEST_F(EmptyRecorderFixture, Log_LogBin16)
 TEST_F(EmptyRecorderFixture, Log_LogBin32)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "EmptyRecorder contains log function which can log 32 bits with bin represenataton for testing purpose.");
@@ -279,7 +258,6 @@ TEST_F(EmptyRecorderFixture, Log_LogBin32)
 TEST_F(EmptyRecorderFixture, Log_LogBin64)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "EmptyRecorder contains log function which can log 64 bits with bin represenataton for testing purpose.");
@@ -292,7 +270,6 @@ TEST_F(EmptyRecorderFixture, Log_LogBin64)
 TEST_F(EmptyRecorderFixture, Log_LogRawBuffer)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains log function which can log raw buffer for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -302,7 +279,6 @@ TEST_F(EmptyRecorderFixture, Log_LogRawBuffer)
 
 TEST_F(EmptyRecorderFixture, Log_LogSlog2Message)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "EmptyRecorder contains log function which can log LogSlog2Message for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -314,7 +290,6 @@ TEST_F(EmptyRecorderFixture, Log_LogSlog2Message)
 TEST_F(EmptyRecorderFixture, IsLogEnabledShallReturnValue)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-2592577");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "EmptyRecorder contains IsLogEnabled for testing purpose.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements

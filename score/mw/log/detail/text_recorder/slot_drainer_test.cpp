@@ -74,7 +74,6 @@ class SlotDrainerFixture : public ::testing::Test
 
 TEST_F(SlotDrainerFixture, TestOneWriteFileFailurePath)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Writes will fail with IO error in case of failure path.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -103,7 +102,6 @@ TEST_F(SlotDrainerFixture, TestOneWriteFileFailurePath)
 
 TEST_F(SlotDrainerFixture, IncompleteWriteFileShouldMakeFlushSpansReturnWouldBlock)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "If write not completed, the Flush API would wait till flushing is complete.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -137,7 +135,6 @@ TEST_F(SlotDrainerFixture, IncompleteWriteFileShouldMakeFlushSpansReturnWouldBlo
 
 TEST_F(SlotDrainerFixture, TestOneSlotOneSpan)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Writes shall succeed in case of proper arguments.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -171,7 +168,6 @@ TEST_F(SlotDrainerFixture, TestOneSlotOneSpan)
 
 TEST_F(SlotDrainerFixture, TestTooManySlotsForSingleCallShallNotBeAbleToFlushAllSlots)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Fails to flush all slots in case of exceeding the limit of slots to be processed per one call.");
     RecordProperty("TestType", "interface-test");

@@ -44,7 +44,6 @@ bool IsRecorderOfType(const Recorder& recorder) noexcept
 
 TEST(RuntimeTest, RuntimeInitializationWithoutPointer)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "This suite only exists to test the first branch of the runtime initialization. Since this is "
                    "static state we need a separate binary for this.");

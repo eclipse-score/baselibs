@@ -49,7 +49,6 @@ using CircularAllocatorFixtureDeathTest = CircularAllocatorFixture;
 TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreads)
 {
     RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Writing into the circular allocator shall succeed if there are multiple free slots.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -67,7 +66,6 @@ TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreads)
 TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreadsWithSingleSlotCapacity)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Writing into the circular allocator shall succeed if a single slot is free.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -84,7 +82,6 @@ TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreadsWithSingleSlotCap
 TEST_F(CircularAllocatorFixture, WriteSingleThreadedOverBufferSize)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "When writing more slots in the circular allocator than capacity, the write to the next slot shall "
                    "wrap around and succeed.");
@@ -114,7 +111,6 @@ TEST_F(CircularAllocatorFixture, WriteSingleThreadedOverBufferSize)
 TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafe)
 {
     RecordProperty("Requirement", "SCR-861578, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "When writing to the CircularAllocator from multiple threads and each thread shall occupy one slot at a time "
@@ -148,7 +144,6 @@ TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafe)
 TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafeWithInsufficientCapacity)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "When writing to CircularAllocator with multiple threads in parallel and trying to allocate more "
                    "slots than capacity, the number of reserved slots shall be equal to the capacity.");
@@ -190,7 +185,6 @@ TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafeWithInsufficien
 TEST_F(CircularAllocatorFixture, TryAcquireWhenAllSlotsAcquired)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "When every slot is occupied acquiring another slot shall return an empty result.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements

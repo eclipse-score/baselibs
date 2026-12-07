@@ -70,7 +70,6 @@ class FileOutputBackendFixture : public ::testing::Test
 TEST_F(FileOutputBackendFixture, ReserveSlotShouldTriggerFlushing)
 {
     RecordProperty("Requirement", "SCR-861578");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "ReserveSlot shall trigger flushing.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -94,7 +93,6 @@ TEST_F(FileOutputBackendFixture, ReserveSlotShouldTriggerFlushing)
 TEST_F(FileOutputBackendFixture, FlushSlotShouldTriggerFlushing)
 {
     RecordProperty("Requirement", "SCR-861578");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "FlushSlot shall trigger flushing.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -122,7 +120,6 @@ TEST_F(FileOutputBackendFixture, FlushSlotShouldTriggerFlushing)
 TEST_F(FileOutputBackendFixture, DepletedAllocatorShouldCauseEmptyOptionalReturn)
 {
     RecordProperty("Requirement", "SCR-861578, SCR-1016716");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "ReserveSlot will return None if all allocator's slots are reserved.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -153,7 +150,6 @@ TEST_F(FileOutputBackendFixture, DepletedAllocatorShouldCauseEmptyOptionalReturn
 TEST_F(FileOutputBackendFixture, GetLogRecordReturnsObjectSameAsAllocatorWould)
 {
     RecordProperty("Requirement", "SCR-861578");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "GetLogRecord can return object same as returned from the allocator.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -177,7 +173,6 @@ TEST_F(FileOutputBackendFixture, GetLogRecordReturnsObjectSameAsAllocatorWould)
 TEST_F(FileOutputBackendFixture, BackendConstructionShallCallNonBlockingFileSetup)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-26319707");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "File backend construction shall return non blocking file setup. The component shall set the "
                    "FD_CLOEXEC (or O_CLOEXEC) flag on all the file descriptor it owns");
@@ -210,7 +205,6 @@ TEST_F(FileOutputBackendFixture, BackendConstructionShallCallNonBlockingFileSetu
 TEST_F(FileOutputBackendFixture, MissingFlagsShallSkipCallToSetupFile)
 {
     RecordProperty("Requirement", "SCR-861578, SCR-1016724");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "File backend construction shall not do file setup if there is any missing flag.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements

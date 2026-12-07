@@ -54,7 +54,6 @@ TYPED_TEST_SUITE(UnsupportedTypesCoverage, UnsupportedTypes, /*unused*/);
 TYPED_TEST(UnsupportedTypesCoverage, VerifyUnsupportedTypesActionsHex)
 {
     ::testing::Test::RecordProperty("ParentRequirement", "SCR-1633236");
-    ::testing::Test::RecordProperty("ASIL", "B");
     ::testing::Test::RecordProperty(
         "Description", "Verifies Type-Information for integer values with hex representation can not be logged.");
     ::testing::Test::RecordProperty("TestingTechnique", "Requirements-based test");
@@ -67,7 +66,6 @@ TYPED_TEST(UnsupportedTypesCoverage, VerifyUnsupportedTypesActionsHex)
 TYPED_TEST(UnsupportedTypesCoverage, VerifyUnsupportedTypesActionsOctal)
 {
     ::testing::Test::RecordProperty("ParentRequirement", "SCR-1633236");
-    ::testing::Test::RecordProperty("ASIL", "B");
     ::testing::Test::RecordProperty(
         "Description", "Verifies Type-Information for integer values with octal representation can not be logged.");
     ::testing::Test::RecordProperty("TestingTechnique", "Requirements-based test");
@@ -80,7 +78,6 @@ TYPED_TEST(UnsupportedTypesCoverage, VerifyUnsupportedTypesActionsOctal)
 TYPED_TEST(UnsupportedTypesCoverage, VerifyUnsupportedTypesActionsBin)
 {
     ::testing::Test::RecordProperty("ParentRequirement", "SCR-1633236");
-    ::testing::Test::RecordProperty("ASIL", "B");
     ::testing::Test::RecordProperty(
         "Description", "Verifies Type-Information for integer values with binary representation can not be logged.");
     ::testing::Test::RecordProperty("TestingTechnique", "Requirements-based test");
@@ -93,7 +90,6 @@ TYPED_TEST(UnsupportedTypesCoverage, VerifyUnsupportedTypesActionsBin)
 TEST_F(TextFormatFixture, DepletedBufferPassed)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies no log can be set for a zero buffer size.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -106,7 +102,6 @@ TEST_F(TextFormatFixture, DepletedBufferPassed)
 TEST_F(TextFormatFixture, PositiveValueForBool)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a positive value with bool in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -124,7 +119,6 @@ TEST_F(TextFormatFixture, PositiveValueForBool)
 TEST_F(TextFormatFixture, NegativeValueForBool)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a negative value with bool in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -143,7 +137,6 @@ TEST_F(TextFormatFixture, NegativeValueForBool)
 TEST_F(TextFormatFixture, PositiveValueOnBufferFull)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a positive value with int64 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -160,7 +153,6 @@ TEST_F(TextFormatFixture, PositiveValueOnBufferFull)
 TEST_F(TextFormatFixture, PositiveValueForInt8)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a positive value with int8 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -177,7 +169,6 @@ TEST_F(TextFormatFixture, PositiveValueForInt8)
 TEST_F(TextFormatFixture, NegativeValueInt8)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a negative value with int8 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -195,7 +186,6 @@ TEST_F(TextFormatFixture, NegativeValueInt8)
 TEST_F(TextFormatFixture, PositiveValueForInt16)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a positive value with int16 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -212,7 +202,6 @@ TEST_F(TextFormatFixture, PositiveValueForInt16)
 TEST_F(TextFormatFixture, NegativeValueInt16)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a negative value with int16 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -225,7 +214,6 @@ TEST_F(TextFormatFixture, NegativeValueInt16)
 TEST_F(TextFormatFixture, PositiveValueInt32)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a positive value with int32 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -238,7 +226,6 @@ TEST_F(TextFormatFixture, PositiveValueInt32)
 TEST_F(TextFormatFixture, NegativeValueInt32)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a negative value with int32 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -263,7 +250,6 @@ TEST_F(TextFormatFixture, NegativeValueInt32)
 TEST_F(TextFormatFixture, PositiveValueInt64)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a positive value with int64 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -277,7 +263,6 @@ TEST_F(TextFormatFixture, PositiveValueInt64)
 TEST_F(TextFormatFixture, NegativeValueInt64)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for a negative value with int64 size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -291,7 +276,6 @@ TEST_F(TextFormatFixture, NegativeValueInt64)
 TEST_F(TextFormatFixture, PositiveValueForUint8)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for positive value with uint8 representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -309,7 +293,6 @@ TEST_F(TextFormatFixture, PositiveValueForUint8)
 TEST_F(TextFormatFixture, HexFormatUint8)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint8 value with hex representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -326,7 +309,6 @@ TEST_F(TextFormatFixture, HexFormatUint8)
 TEST_F(TextFormatFixture, BinaryFormatUint8)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint8 value with binary representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -349,7 +331,6 @@ TEST_F(TextFormatFixture, BinaryFormatUint8)
 TEST_F(TextFormatFixture, OctalFormatUint8)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint8 value with octal representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -367,7 +348,6 @@ TEST_F(TextFormatFixture, OctalFormatUint8)
 TEST_F(TextFormatFixture, PositiveValueForUint16)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for a positive value with uint16 representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -387,7 +367,6 @@ TEST_F(TextFormatFixture, PositiveValueForUint16)
 TEST_F(TextFormatFixture, HexFormatUint16)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint16 value with hex representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -404,7 +383,6 @@ TEST_F(TextFormatFixture, HexFormatUint16)
 TEST_F(TextFormatFixture, BinaryFormatUint16)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint16 value with binary representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -419,7 +397,6 @@ TEST_F(TextFormatFixture, BinaryFormatUint16)
 TEST_F(TextFormatFixture, OctalFormatUint16)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint16 value with octal representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -440,7 +417,6 @@ TEST_F(TextFormatFixture, OctalFormatUint16)
 TEST_F(TextFormatFixture, PositiveValueForUint32)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for positive value with uint32_t size in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -454,7 +430,6 @@ TEST_F(TextFormatFixture, PositiveValueForUint32)
 TEST_F(TextFormatFixture, HexFormatUint32)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for uint32 with hex representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -472,7 +447,6 @@ TEST_F(TextFormatFixture, HexFormatUint32)
 TEST_F(TextFormatFixture, BinFormatUint32)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint32 with binary representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -487,7 +461,6 @@ TEST_F(TextFormatFixture, BinFormatUint32)
 TEST_F(TextFormatFixture, OctalFormatUint32)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint32 with octal representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -502,7 +475,6 @@ TEST_F(TextFormatFixture, OctalFormatUint32)
 TEST_F(TextFormatFixture, PositiveValueForUint64)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for positive value with uint64_t size  in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -517,7 +489,6 @@ TEST_F(TextFormatFixture, PositiveValueForUint64)
 TEST_F(TextFormatFixture, BinaryFormat_InsufficientBuffer)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for binary representation shall be cropped in case of insufficent buffer "
                    "for its bytes.");
@@ -535,7 +506,6 @@ TEST_F(TextFormatFixture, BinaryFormat_InsufficientBuffer)
 TEST_F(TextFormatFixture, BinaryFormatWhenBufferFull)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for binary representation shall be cropped in case of insufficent buffer "
                    "for its bytes.");
@@ -556,7 +526,6 @@ TEST_F(TextFormatFixture, BinaryFormatWhenBufferFull)
 TEST_F(TextFormatFixture, HexFormat_InsufficientBuffer)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for hex representation shall only store bytes of data equal to the "
                    "allocated capacity.");
@@ -574,7 +543,6 @@ TEST_F(TextFormatFixture, HexFormat_InsufficientBuffer)
 TEST_F(TextFormatFixture, HexFormatUint64)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for uint64 with hex representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -588,7 +556,6 @@ TEST_F(TextFormatFixture, HexFormatUint64)
 TEST_F(TextFormatFixture, BinaryFormatUint64)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint64 with binary representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -605,7 +572,6 @@ TEST_F(TextFormatFixture, BinaryFormatUint64)
 TEST_F(TextFormatFixture, OctalFormatUint64)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for uint64 with octal representation is in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -620,7 +586,6 @@ TEST_F(TextFormatFixture, OctalFormatUint64)
 TEST_F(TextFormatFixture, LogFloat)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for float in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -643,7 +608,6 @@ TEST_F(TextFormatFixture, LogFloat)
 TEST_F(TextFormatFixture, LogDouble)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for double in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -666,7 +630,6 @@ TEST_F(TextFormatFixture, LogDouble)
 TEST_F(TextFormatFixture, StringValueCorrectlyTransformed)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for string in correct format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -693,7 +656,6 @@ TEST_F(TextFormatFixture, StringValueCorrectlyTransformed)
 TEST_F(TextFormatFixture, TerminateShallPutNewLine)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that TerminateLog shall put new line in data buffer.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -706,7 +668,6 @@ TEST_F(TextFormatFixture, TerminateShallPutNewLine)
 TEST_F(TextFormatFixture, StringValueWhenBufferFull)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for string shall be intact in case of using full buffer.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -726,7 +687,6 @@ TEST_F(TextFormatFixture, StringValueWhenBufferFull)
 TEST_F(TextFormatFixture, EmptyString)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Type-Information for empty string will not allocate memory.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -739,7 +699,6 @@ TEST_F(TextFormatFixture, EmptyString)
 TEST_F(TextFormatFixture, RawValueSimpleConversionToHex)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies Type-Information for raw value will be converted to hex values nibble by nibble before storing.");
@@ -764,7 +723,6 @@ TEST_F(TextFormatFixture, RawValueSimpleConversionToHex)
 TEST_F(TextFormatFixture, RawValueSimpleConversionToHexInsufficientBuffer)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for raw value will be converted to hex values nibble by nibble and will "
                    "be cropped in case of using insufficient buffer.");
@@ -784,7 +742,6 @@ TEST_F(TextFormatFixture, RawValueSimpleConversionToHexInsufficientBuffer)
 TEST_F(TextFormatFixture, RawValueZeroLengthBuffer)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies Type-Information for raw value with zero size will not allocate any memory for logging.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -800,7 +757,6 @@ TEST_F(TextFormatFixture, RawValueZeroLengthBuffer)
 TEST_F(TextFormatFixture, RawValueZeroMaxSizeBuffer)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies raw value with zero max size buffer will not allocate any memory for logging.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -823,7 +779,6 @@ TEST(FormattingFunction, ShallConvertNegativeValuesToZero)
 TEST(FormattingFunction, ShallReturnEmptyIfPayloadMaxSizeEqualToZero)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies getting empty payload in case of the max size for allocated memory is equal to zero.");
     RecordProperty("TestingTechnique", "Requirements-based test");
