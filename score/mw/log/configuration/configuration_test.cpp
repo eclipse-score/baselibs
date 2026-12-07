@@ -27,7 +27,6 @@ namespace
 
 TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsBelowThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description", "The log message shall be enabled if the log level is below the threshold.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -42,7 +41,6 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsBelowThresho
 
 TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsEqualThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description", "The log message shall be enabled if the log level is equal to the threshold.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -57,7 +55,6 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsEqualThresho
 
 TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsAboveThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description", "The log message shall be disabled if the log level is above to the threshold.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -72,7 +69,6 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsAboveThresh
 
 TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsAboveOrEqualDefaultThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description",
                    "The log message shall be enabled if the log level is equal to the default log level threshold.");
     RecordProperty("TestType", "requirements-based");
@@ -87,7 +83,6 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsAboveOrEqual
 
 TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsBelowDefaultThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description",
                    "The log message shall be disabled if the log level is below the default log level threshold.");
     RecordProperty("TestType", "requirements-based");
@@ -102,7 +97,6 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsBelowDefaul
 
 TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsAboveOrEqualDefaultThresholdForConsole)
 {
-    RecordProperty("Requirement", "SCR-1633254");
     RecordProperty(
         "Description",
         "The log message for the console shall be enabled if the log level is equal to the default log level "
@@ -119,7 +113,6 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsAboveOrEqual
 
 TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsBelowDefaultThresholdForConsole)
 {
-    RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description",
                    "The log message shall be disabled for the console if the log level is below the default log level "
                    "threshold for the console.");
@@ -137,7 +130,6 @@ TEST(ConfigurationTestSuite, AppidWithMoreThanFourCharactersShallBeTruncated)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_log_app_id");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("Requirement", "SCR-1633316");
     RecordProperty("Description", "The application identifier shall be limited to four characters.");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
@@ -151,7 +143,6 @@ TEST(ConfigurationTestSuite, EcuidWithMoreThanFourCharactersShallBeTruncated)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_log_ecu_id");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("Requirement", "SCR-1633316");
     RecordProperty("Description", "The ECU identifier shall be limited to four characters.");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 

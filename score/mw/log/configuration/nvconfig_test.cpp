@@ -94,7 +94,6 @@ class NonVerboseConfig : public ::testing::Test
 
 TEST_F(NonVerboseConfig, NvConfigReturnsExpectedValues)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description", "Logging libraries use static configuration based on .json files.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -124,7 +123,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsExpectedValues)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsExpectedValuesWithOtherFile)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description", "Logging libraries use static configuration based on .json files.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -159,7 +157,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsExpectedValuesWithOtherFile)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorOpenWhenGivenEmptyFile)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
     RecordProperty("Description", "Verifies the inability of parsing a general empty file.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -171,7 +168,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorOpenWhenGivenEmptyFile)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorOpenWhenGivenPathToNonExistentFile)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263537");
     RecordProperty("Description", "ara::log shall discard configuration files that are not found.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -183,7 +179,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorOpenWhenGivenPathToNonExistentFile)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsOkWhenGivenEmptyJsonFile)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
     RecordProperty("Description", "Verifies the ability of parsing an empty JSON file.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -194,7 +189,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsOkWhenGivenEmptyJsonFile)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorParseIfEmptyObject)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
     RecordProperty("Description",
                    "Verifies the inability of parsing JSON file that has array instead of JSON object as a root node.");
     RecordProperty("TestType", "requirements-based");
@@ -207,7 +201,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorParseIfEmptyObject)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorParseIfThereIsSomethingElseInstedOfObjectAsValue)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
     RecordProperty("Description", "Verifies the inability of parsing a JSON file that does not have object as value.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -219,7 +212,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorParseIfThereIsSomethingElseInstedOf
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfCtxidValuePairDoesntExistsForOneObject)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
     RecordProperty(
         "Description",
         "Verifies the inability of parsing JSON file that misses ctxid key-value pair for one of the objects.");
@@ -233,7 +225,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfCtxidValuePairDoesntExists
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfAppidValuePairDoesntExistsForOneObject)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
     RecordProperty(
         "Description",
         "Verifies the inability of parsing JSON file that misses appid key-value pair for one of the objects.");
@@ -247,7 +238,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfAppidValuePairDoesntExists
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfIdValuePairDoesntExistsForOneObject)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
     RecordProperty("Description",
                    "Verifies the inability of parsing JSON file that misses id key-value pair for one of the objects.");
     RecordProperty("TestType", "requirements-based");
@@ -260,7 +250,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfIdValuePairDoesntExistsFor
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorIfIdDataTypeIsWrong)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
     RecordProperty("Description", "Verifies the inability of parsing JSON file that has wrong id value.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -272,7 +261,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorIfIdDataTypeIsWrong)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsNullptrForNonExistentTypeName)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description",
                    "Verifies that getDltMsgDesc returns nullptr when type name is not found in configuration.");
     RecordProperty("TestType", "requirements-based");
@@ -289,7 +277,6 @@ TEST_F(NonVerboseConfig, NvConfigReturnsNullptrForNonExistentTypeName)
 
 TEST_F(NonVerboseConfig, CreateEmptyReturnsValidEmptyConfig)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description", "Verifies that CreateEmpty creates a valid NvConfig with no message descriptors.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
