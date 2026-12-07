@@ -31,7 +31,7 @@ TEST(LoggingIdentifierTestSuite, CheckThatLongIdentifiersShallBeCropped)
 {
     RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
     RecordProperty("Description", "logging identifier has maximum length in which the identifier will be cropped.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     LoggingIdentifier identifier{"12345"};
@@ -42,7 +42,7 @@ TEST(LoggingIdentifierTestSuite, CheckThatHashMatchesIntHasher)
 {
     RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
     RecordProperty("Description", "Verifies that hash matches int hasher.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     std::string_view ctx{"CTX1"};
@@ -56,7 +56,7 @@ TEST(LoggingIdentifierTestSuite, EqualityOperatorShallReturnTrueForTheSameString
 {
     RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
     RecordProperty("Description", "logging identifiers with the same context name shall be equal.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     std::string_view ctx{"CTX1"};
@@ -69,7 +69,7 @@ TEST(LoggingIdentifierTestSuite, InequalityOperatorShallReturnTrueForDifferentSt
 {
     RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
     RecordProperty("Description", "logging identifiers with the different context name shall not be equal.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     LoggingIdentifier lhs{std::string_view{"CTX1"}};

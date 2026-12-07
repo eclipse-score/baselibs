@@ -81,7 +81,7 @@ TEST(ModeToSlotIndexTest, InvalidModeReturnsSentinel)
 TEST_F(BackendTableTest, RegisterBackendSetsSlotForConsole)
 {
     RecordProperty("Description", "RegisterBackend shall populate the correct slot for kConsole.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     auto creator = [](const Configuration&, score::cpp::pmr::memory_resource*) -> std::unique_ptr<Recorder> {
         return std::make_unique<EmptyRecorder>();
@@ -95,7 +95,7 @@ TEST_F(BackendTableTest, RegisterBackendSetsSlotForConsole)
 TEST_F(BackendTableTest, RegisterBackendSetsSlotForFile)
 {
     RecordProperty("Description", "RegisterBackend shall populate the correct slot for kFile.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     auto creator = [](const Configuration&, score::cpp::pmr::memory_resource*) -> std::unique_ptr<Recorder> {
         return std::make_unique<EmptyRecorder>();
@@ -109,7 +109,8 @@ TEST_F(BackendTableTest, RegisterBackendSetsSlotForFile)
 TEST_F(BackendTableTest, RegisterBackendIgnoresInvalidMode)
 {
     RecordProperty("Description", "RegisterBackend shall not write to the table for kInvalid mode.");
-    RecordProperty("TestingTechnique", "Boundary test");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto creator = [](const Configuration&, score::cpp::pmr::memory_resource*) -> std::unique_ptr<Recorder> {
         return std::make_unique<EmptyRecorder>();
@@ -128,7 +129,7 @@ TEST_F(BackendTableTest, RegisterBackendIgnoresInvalidMode)
 TEST_F(BackendTableTest, IsBackendAvailableReturnsFalseWhenNotRegistered)
 {
     RecordProperty("Description", "IsBackendAvailable shall return false for unregistered modes.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     EXPECT_FALSE(IsBackendAvailable(LogMode::kConsole));
     EXPECT_FALSE(IsBackendAvailable(LogMode::kFile));
@@ -140,7 +141,7 @@ TEST_F(BackendTableTest, IsBackendAvailableReturnsFalseWhenNotRegistered)
 TEST_F(BackendTableTest, IsBackendAvailableReturnsTrueWhenRegistered)
 {
     RecordProperty("Description", "IsBackendAvailable shall return true after registration.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     auto creator = [](const Configuration&, score::cpp::pmr::memory_resource*) -> std::unique_ptr<Recorder> {
         return std::make_unique<EmptyRecorder>();
@@ -177,7 +178,8 @@ TEST_F(BackendTableTest, SystemBackendActivationRegistersSystemMode)
 TEST_F(BackendTableTest, IsBackendAvailableReturnsFalseForInvalidMode)
 {
     RecordProperty("Description", "IsBackendAvailable shall return false for kInvalid.");
-    RecordProperty("TestingTechnique", "Boundary test");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     EXPECT_FALSE(IsBackendAvailable(LogMode::kInvalid));
 }
@@ -187,7 +189,7 @@ TEST_F(BackendTableTest, IsBackendAvailableReturnsFalseForInvalidMode)
 TEST_F(BackendTableTest, CreateRecorderForModeReturnsNullptrWhenNotRegistered)
 {
     RecordProperty("Description", "CreateRecorderForMode shall return nullptr for unregistered modes.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     const Configuration config;
     auto recorder = CreateRecorderForMode(LogMode::kFile, config, nullptr);
@@ -198,7 +200,7 @@ TEST_F(BackendTableTest, CreateRecorderForModeReturnsNullptrWhenNotRegistered)
 TEST_F(BackendTableTest, CreateRecorderForModeReturnsRecorderWhenRegistered)
 {
     RecordProperty("Description", "CreateRecorderForMode shall return a valid Recorder for registered modes.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     auto creator = [](const Configuration&, score::cpp::pmr::memory_resource*) -> std::unique_ptr<Recorder> {
         return std::make_unique<EmptyRecorder>();
@@ -234,7 +236,8 @@ TEST_F(BackendTableTest, SystemModeUsesRegisteredBackendCreator)
 TEST_F(BackendTableTest, CreateRecorderForModeReturnsNullptrForInvalidMode)
 {
     RecordProperty("Description", "CreateRecorderForMode shall return nullptr for kInvalid.");
-    RecordProperty("TestingTechnique", "Boundary test");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const Configuration config;
     auto recorder = CreateRecorderForMode(LogMode::kInvalid, config, nullptr);
@@ -247,7 +250,7 @@ TEST_F(BackendTableTest, CreateRecorderForModeReturnsNullptrForInvalidMode)
 TEST_F(BackendTableTest, BackendRegistrantRegistersCreatorDuringConstruction)
 {
     RecordProperty("Description", "BackendRegistrant shall register a creator function during construction.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     auto creator = [](const Configuration&, score::cpp::pmr::memory_resource*) -> std::unique_ptr<Recorder> {
         return std::make_unique<EmptyRecorder>();
@@ -265,7 +268,7 @@ TEST_F(BackendTableTest, BackendRegistrantRegistersCreatorDuringConstruction)
 TEST_F(BackendTableTest, MultipleBackendsCanBeRegistered)
 {
     RecordProperty("Description", "Multiple distinct backends shall coexist in the table without conflicts.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     auto console_creator = [](const Configuration&, score::cpp::pmr::memory_resource*) -> std::unique_ptr<Recorder> {
         return std::make_unique<EmptyRecorder>();
@@ -287,7 +290,7 @@ TEST_F(BackendTableTest, MultipleBackendsCanBeRegistered)
 TEST_F(BackendTableTest, RegisterBackendOverwritesPreviousRegistration)
 {
     RecordProperty("Description", "A second RegisterBackend call for the same mode shall overwrite the first.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
 
     auto first_creator = [](const Configuration&, score::cpp::pmr::memory_resource*) -> std::unique_ptr<Recorder> {
         return std::make_unique<EmptyRecorder>();

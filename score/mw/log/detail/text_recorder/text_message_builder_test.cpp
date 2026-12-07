@@ -70,7 +70,7 @@ TEST_F(TextMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
 {
     RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "TextMessageBuilder shall deplete after getting header and payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -88,7 +88,7 @@ TEST_F(TextMessageBuilderFixture, HeaderShallHaveSpecificElements)
     RecordProperty("Description",
                    "Header of TextMessageBuilder shall have specific elements like context id, application id, ecu id, "
                    "and number of args.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -109,7 +109,8 @@ TEST_F(TextMessageBuilderFixture, HeaderShallContainLocalTimestamp)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
     RecordProperty("Description", "Header of TextMessageBuilder shall contain a timestamp.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto before = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     unit_.SetNextMessage(log_record_);
@@ -148,7 +149,7 @@ TEST_F(TextMessageBuilderFixture, PayloadShouldHaveSetText)
 {
     RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "Payload of TextMessageBuilder shall have the set text.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -174,7 +175,7 @@ TEST_P(TextMessageBuilderFixture, HeaderShallHaveLevelPrintedForAllParams)
 {
     RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "Header of TextMessageBuilder shall have printed level for all parameters.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto& log_entry = log_record_.GetLogEntry();
@@ -192,7 +193,7 @@ TEST_F(TextMessageBuilderFixture, LogLevelToStringShouldReturnUndefinedForInvali
 {
     RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "LogLevelToString should return 'undefined' for an invalid log level.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto& log_entry = log_record_.GetLogEntry();

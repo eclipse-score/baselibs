@@ -111,7 +111,7 @@ TEST_F(CompositeRecorderFixture, CompositeRecorderShallCropExceedingNumberOfReco
     RecordProperty("Description",
                    "adding recorders to composite recorder which exceed number of recorders will have no effect and "
                    "will be cropped.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     std::vector<std::unique_ptr<Recorder>> recorders;
@@ -143,7 +143,7 @@ TEST_F(CompositeRecorderFixture, StartRecordWithSlotAvailableShallRetainCorrectS
     RecordProperty("Requirement", "SCR-861578, SCR-1016719");
     RecordProperty("Description",
                    "if a slot is available, starting record in CompositeRecorder shall retain a correct slot.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     std::vector<std::unique_ptr<Recorder>> recorders;
@@ -177,7 +177,7 @@ TEST_F(CompositeRecorderFixture, StartRecordWithNoSlotAvailableShallDropRecorder
 {
     RecordProperty("Requirement", "SCR-861578, SCR-1016719");
     RecordProperty("Description", "if no slot is available, starting record CompositeRecorder shall drop recorder.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     std::vector<std::unique_ptr<Recorder>> recorders;
@@ -206,7 +206,7 @@ TEST_F(CompositeRecorderFixture, LogInvocationShallBeForwardedToAllAvailableReco
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "log invocation shall be forworded to any supported logging type.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     std::vector<std::unique_ptr<Recorder>> recorders;
@@ -276,7 +276,7 @@ TEST_F(CompositeRecorderFixture, LogSlog2MessageAvailableRecorders)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "log invocation shall be forworded to any supported logging type.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     std::vector<std::unique_ptr<Recorder>> recorders;
@@ -302,7 +302,7 @@ TEST_F(CompositeRecorderFixture, LogShallBeEnabledIfAtLeastOneRecorderIsEnabled)
 {
     RecordProperty("Requirement", "SCR-861578");
     RecordProperty("Description", "if at least one recorder is enabled, the logging shall be enabled.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     const auto enable_first_recorder = [](std::size_t recorder_index) {
@@ -322,7 +322,7 @@ TEST_F(CompositeRecorderFixture, LogShallBeDisabledIfAllRecorderAreDisabled)
 {
     RecordProperty("Requirement", "SCR-861578, SCR-1633144");
     RecordProperty("Description", "if all recorders is disabled, the logging shall be disabled.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     std::vector<std::unique_ptr<Recorder>> recorders;

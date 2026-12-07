@@ -29,7 +29,7 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsBelowThresho
 {
     RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description", "The log message shall be enabled if the log level is below the threshold.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
@@ -44,7 +44,7 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsEqualThresho
 {
     RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description", "The log message shall be enabled if the log level is equal to the threshold.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
@@ -59,7 +59,7 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsAboveThresh
 {
     RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description", "The log message shall be disabled if the log level is above to the threshold.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
@@ -75,7 +75,7 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsAboveOrEqual
     RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description",
                    "The log message shall be enabled if the log level is equal to the default log level threshold.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
@@ -90,7 +90,7 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsBelowDefaul
     RecordProperty("Requirement", "SCR-1633254");
     RecordProperty("Description",
                    "The log message shall be disabled if the log level is below the default log level threshold.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
@@ -107,7 +107,7 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnTrueIfLogLevelIsAboveOrEqual
         "Description",
         "The log message for the console shall be enabled if the log level is equal to the default log level "
         "threshold for the console.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
@@ -123,7 +123,7 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsBelowDefaul
     RecordProperty("Description",
                    "The log message shall be disabled for the console if the log level is below the default log level "
                    "threshold for the console.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
@@ -139,7 +139,6 @@ TEST(ConfigurationTestSuite, AppidWithMoreThanFourCharactersShallBeTruncated)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
     RecordProperty("Description", "The application identifier shall be limited to four characters.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
@@ -154,7 +153,6 @@ TEST(ConfigurationTestSuite, EcuidWithMoreThanFourCharactersShallBeTruncated)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Requirement", "SCR-1633316");
     RecordProperty("Description", "The ECU identifier shall be limited to four characters.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Configuration config{};
