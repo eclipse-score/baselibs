@@ -28,6 +28,7 @@ class AtomicMock final : public IAtomic<T>
   public:
     MOCK_METHOD(T, fetch_add, (T, std::memory_order), (noexcept, override));
     MOCK_METHOD(T, fetch_sub, (T, std::memory_order), (noexcept, override));
+    MOCK_METHOD(T, exchange, (T, std::memory_order), (noexcept, override));
     MOCK_METHOD(bool, compare_exchange_strong, (T&, T, std::memory_order, std::memory_order), (noexcept, override));
     MOCK_METHOD(bool, compare_exchange_strong, (T&, T, std::memory_order), (noexcept, override));
     MOCK_METHOD(bool, compare_exchange_weak, (T&, T, std::memory_order, std::memory_order), (noexcept, override));

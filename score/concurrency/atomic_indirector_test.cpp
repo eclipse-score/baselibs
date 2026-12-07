@@ -44,6 +44,11 @@ class AtomicUserTestClass
         return AtomicIndirector::fetch_sub(atomic_, sum, order);
     }
 
+    T CallExchange(T desired, std::memory_order order = std::memory_order_seq_cst)
+    {
+        return AtomicIndirector::exchange(atomic_, desired, order);
+    }
+
     bool CallCompareExchangeWeak(T& expected, T desired, std::memory_order order = std::memory_order_seq_cst)
     {
         return AtomicIndirector::compare_exchange_weak(atomic_, expected, desired, order);
@@ -139,6 +144,47 @@ TEST_F(AtomicIndirectorRealFixture, CallingFetchSubWithRealObjectReturnsCorrectV
     const auto atomic_return_value = atomic_value.fetch_sub(sum_value_);
     EXPECT_EQ(test_return_value, atomic_return_value);
     EXPECT_EQ(real_atomic_test_class_.CallLoad(), atomic_value.load());
+}
+
+TEST_F(AtomicIndirectorRealFixture, CallingExchangeWithRealObjectReturnsPreviousValueAndUpdatesAtomic)
+{
+    std::atomic<AtomicType> atomic_value{initial_value_};
+    const AtomicType desired_value{20};
+
+    // Given an AtomicIndirector base class which is templated with AtomicIndirectorReal
+    // When calling exchange on an atomic via the AtomicIndirector base class
+    const auto test_return_value = real_atomic_test_class_.CallExchange(desired_value);
+
+    // Then the return value and state of the atomic value should be the same as when calling
+    // std::atomic<T>::exchange()
+    const auto atomic_return_value = atomic_value.exchange(desired_value);
+    EXPECT_EQ(test_return_value, atomic_return_value);
+    EXPECT_EQ(real_atomic_test_class_.CallLoad(), atomic_value.load());
+
+    // And the atomic should hold the desired value
+    EXPECT_EQ(real_atomic_test_class_.CallLoad(), desired_value);
+}
+
+TEST_F(AtomicIndirectorMockFixture, CallingExchangeWithMockObjectForwardsArgumentsAndReturnsValue)
+{
+    const AtomicType mock_return_value{120};
+    const AtomicType desired_value{20};
+
+    // Given an AtomicIndirector base class which is templated with AtomicIndirectorMock
+
+    // Then exchange should be called on the mock object with the desired value and memory order
+    EXPECT_CALL(*atomic_mock_, exchange(desired_value, std::memory_order_seq_cst)).WillOnce(Return(mock_return_value));
+    // Then load should be called on the mock object
+    EXPECT_CALL(*atomic_mock_, load(_)).WillOnce(Return(initial_value_));
+
+    // When calling exchange on an atomic via the AtomicIndirector base class
+    const auto test_return_value = mock_atomic_test_class_.CallExchange(desired_value);
+
+    // Then the return value should be the value specified in the EXPECT_CALL
+    EXPECT_EQ(test_return_value, mock_return_value);
+
+    // And the value of the atomic should be unchanged.
+    EXPECT_EQ(mock_atomic_test_class_.CallLoad(), initial_value_);
 }
 
 TEST_F(AtomicIndirectorMockFixture, CallingFetchAddWithRealObjectReturnsCorrectValue)
