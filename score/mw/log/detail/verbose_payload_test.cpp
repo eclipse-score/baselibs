@@ -42,7 +42,6 @@ using VerbosePayloadFixtureDeathTest = VerbosePayloadFixture;
 
 TEST_F(VerbosePayloadFixture, SinglePutStoresMemoryCorrect)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "Put function stores data in correct order in the payload (buffer) if called once.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -65,7 +64,6 @@ TEST_F(VerbosePayloadFixture, SinglePutStoresMemoryCorrect)
 
 TEST_F(VerbosePayloadFixture, MultiplePutStoresMemoryCorrectly)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description",
                    "Put function stores data in correct order in the payload (buffer) if called multiple times.");
     RecordProperty("TestType", "requirements-based");
@@ -92,7 +90,6 @@ TEST_F(VerbosePayloadFixture, MultiplePutStoresMemoryCorrectly)
 
 TEST_F(VerbosePayloadFixture, PutZeroSize)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "Put function handles zero size data requests gracefully");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -106,11 +103,12 @@ TEST_F(VerbosePayloadFixture, PutZeroSize)
 
 TEST_F(VerbosePayloadFixture, PutStopsAtMaximumSize)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-1016719");
+    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
     RecordProperty("Description",
-                   "Put function continues to fill data to maximum size and any additional data will not be filled.");
+                   "Check that Put fills the payload buffer up to its maximum size and drops the data that does not "
+                   "fit instead of growing the buffer.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Given an empty verbose payload with to few space
     VerbosePayload unit = ConstructUnitWithSize(3);
@@ -128,7 +126,6 @@ TEST_F(VerbosePayloadFixture, PutStopsAtMaximumSize)
 
 TEST_F(VerbosePayloadFixtureDeathTest, AssertForInvalidPointerKicksIn)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "Put function will exit with failure in case of invalid data pointer.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -143,7 +140,6 @@ TEST_F(VerbosePayloadFixtureDeathTest, AssertForInvalidPointerKicksIn)
 
 TEST_F(VerbosePayloadFixture, EmptyBufferHasNoWrongBehavior)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-1016719");
     RecordProperty("Description",
                    "Put function will not fill any data in case of empty buffer and will return successfully.");
     RecordProperty("TestType", "requirements-based");
@@ -162,7 +158,6 @@ TEST_F(VerbosePayloadFixture, EmptyBufferHasNoWrongBehavior)
 
 TEST_F(VerbosePayloadFixture, SizeFitsInPayload)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-1016719");
     RecordProperty("Description", "Verifies size fits in payload.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -177,7 +172,6 @@ TEST_F(VerbosePayloadFixture, SizeFitsInPayload)
 
 TEST_F(VerbosePayloadFixture, SizeFitsNotInPayload)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "Verifies size does not fit in payload.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -192,7 +186,6 @@ TEST_F(VerbosePayloadFixture, SizeFitsNotInPayload)
 
 TEST_F(VerbosePayloadFixture, SetBufferShallRebindReference)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty(
         "Description",
         "Verifies setting new buffer for VerbosePayload will update the pointer to the new buffer and discards "

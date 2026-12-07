@@ -34,7 +34,6 @@ using ::testing::Return;
 
 TEST(WaitFreeStack, AtomicOperationFetchAddForWriteIndex)
 {
-    RecordProperty("Requirement", "SCR-861578");
     RecordProperty("Description", "Check atomic fetch_add function for write_index_.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -56,7 +55,6 @@ TEST(WaitFreeStack, AtomicOperationFetchAddForWriteIndex)
 
 TEST(WaitFreeStack, AtomicShallBeLockFree)
 {
-    RecordProperty("Requirement", "SCR-861578");
     RecordProperty("Description", "Check atomic lock-free.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -69,7 +67,6 @@ TEST(WaitFreeStack, AtomicShallBeLockFree)
 
 TEST(WaitFreeStack, ConcurrentPushingAndReadingShouldReturnExpectedElements)
 {
-    RecordProperty("Requirement", "SCR-861550");
     RecordProperty("Description",
                    "Ensures that WaitFreeStack shall be capable of performing multiple "
                    "concurrent write operations without endless loops and return the correct data.");

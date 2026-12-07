@@ -27,7 +27,8 @@ namespace
 
 TEST(ConsoleRegistrantTest, ConsoleBackendIsNotRegisteredWhenDisabled)
 {
-    RecordProperty("Description", "The console backend registrant shall be registered for LogMode::kConsole");
+    RecordProperty("Description",
+                   "Check that the console backend is not registered when console logging is disabled at build time.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 

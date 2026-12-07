@@ -29,7 +29,6 @@ namespace
 
 TEST(LoggingIdentifierTestSuite, CheckThatLongIdentifiersShallBeCropped)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
     RecordProperty("Description", "logging identifier has maximum length in which the identifier will be cropped.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -40,7 +39,6 @@ TEST(LoggingIdentifierTestSuite, CheckThatLongIdentifiersShallBeCropped)
 
 TEST(LoggingIdentifierTestSuite, CheckThatHashMatchesIntHasher)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
     RecordProperty("Description", "Verifies that hash matches int hasher.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -54,7 +52,6 @@ TEST(LoggingIdentifierTestSuite, CheckThatHashMatchesIntHasher)
 
 TEST(LoggingIdentifierTestSuite, EqualityOperatorShallReturnTrueForTheSameString)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
     RecordProperty("Description", "logging identifiers with the same context name shall be equal.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -67,7 +64,6 @@ TEST(LoggingIdentifierTestSuite, EqualityOperatorShallReturnTrueForTheSameString
 
 TEST(LoggingIdentifierTestSuite, InequalityOperatorShallReturnTrueForDifferentStrings)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
     RecordProperty("Description", "logging identifiers with the different context name shall not be equal.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements

@@ -48,7 +48,6 @@ using CircularAllocatorFixtureDeathTest = CircularAllocatorFixture;
 
 TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreads)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description",
                    "Writing into the circular allocator shall succeed if there are multiple free slots.");
     RecordProperty("TestType", "requirements-based");
@@ -65,7 +64,6 @@ TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreads)
 
 TEST_F(CircularAllocatorFixture, WriteSingleEntryWithoutThreadsWithSingleSlotCapacity)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-1016719");
     RecordProperty("Description", "Writing into the circular allocator shall succeed if a single slot is free.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -110,7 +108,6 @@ TEST_F(CircularAllocatorFixture, WriteSingleThreadedOverBufferSize)
 
 TEST_F(CircularAllocatorFixture, WritingFromMultipleThreadsIsSafe)
 {
-    RecordProperty("Requirement", "SCR-861578, SCR-1016719");
     RecordProperty(
         "Description",
         "When writing to the CircularAllocator from multiple threads and each thread shall occupy one slot at a time "

@@ -241,7 +241,6 @@ TEST_F(RegistryAwareRecorderFactoryTest, CreateFromConfigurationFallsBackToConso
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConfigurationWithConfigReaderMemoryErrorShallReturnEmptyRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-7263552");
     RecordProperty("Description", "RecorderFactory will return empty recorder in case of configuration error.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -255,8 +254,10 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConfigurationWithConfigReaderM
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConfigurationErrorShallFallbackToConsoleLogging)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-7263552");
-    RecordProperty("Description", "RecorderFactory will return text recorder in case of configuration error.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("Description",
+                   "Check that the factory falls back to the default console (text) recorder when the configuration "
+                   "files are not found.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
@@ -275,7 +276,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConfigurationErrorShallFallbac
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallReturnEmptyRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "RecorderFactory can return empty recorder if no recorder is configured.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -288,8 +288,10 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallRetur
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConsoleConfiguredShallReturnConsoleRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("Description", "RecorderFactory can create ConsoleRecorder if console is configured.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__console_backend");
+    RecordProperty("Description",
+                   "Check that the factory creates the console (text) recorder when the configuration selects "
+                   "LogMode::kConsole and the console backend is available.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
@@ -308,7 +310,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConsoleConfiguredShallReturnCo
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallReturnEmptyRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "RecorderFactory will create EmptyRecorder in case of invalid log mode.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -320,7 +321,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallReturnEmpty
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallReturnEmptyRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "RecorderFactory will create EmptyRecorder in case of out of range log mode.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -334,7 +334,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallReturnEm
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, MultipleLogModesShallReturnCompositeRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description",
                    "RecorderFactory shall create CompositeRecorder in case of multiple log mode is configured.");
     RecordProperty("TestType", "requirements-based");
@@ -365,7 +364,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, MultipleLogModesShallReturnCom
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateRecorderFromLogModeMemoryErrorShallReturnEmptyRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-7263552");
     RecordProperty("Description", "Recorder created using LogMode will return empty recorder in case of memory error.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -379,7 +377,7 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateRecorderFromLogModeMemor
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationFallsBackToConsoleWhenConfigFilesNotFound)
 {
-    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("Description",
                    "CreateFromConfiguration(memory_resource) falls back to console when no config files are found.");
     RecordProperty("TestType", "requirements-based");
@@ -404,9 +402,10 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationFallsBa
 TEST_F(RegistryAwareRecorderFactoryConfigFixture,
        CreateFromConfigurationWithConsoleModeParsesConfigAndReturnsSingleRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("PartiallyVerifies", "comp_req__log__console_backend");
     RecordProperty("Description",
-                   "CreateFromConfiguration creates a single console recorder when kConsole mode is configured.");
+                   "Check that a configuration file with logMode kConsole is loaded and yields a single console "
+                   "(text) recorder.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
@@ -429,7 +428,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture,
 TEST_F(RegistryAwareRecorderFactoryConfigFixture,
        CreateFromConfigurationWithUnavailableModeConsoleAvailableFallsBackToConsole)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description",
                    "CreateFromConfiguration falls back to console when the requested log mode is unavailable.");
     RecordProperty("TestType", "requirements-based");
@@ -458,7 +456,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture,
 TEST_F(RegistryAwareRecorderFactoryConfigFixture,
        CreateFromConfigurationWithNoAvailableBackendAndNoConsoleReturnsEmptyRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty(
         "Description",
         "CreateFromConfiguration falls through to CreateWithConsoleLoggingOnly when recorders list is empty.");
@@ -480,7 +477,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture,
 TEST_F(RegistryAwareRecorderFactoryConfigFixture,
        CreateFromConfigurationWithMultipleAvailableModesReturnsCompositeRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description",
                    "CreateFromConfiguration creates CompositeRecorder when multiple log modes are configured and "
                    "available.");
@@ -513,7 +509,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture,
 TEST_F(RegistryAwareRecorderFactoryConfigFixture,
        CreateFromConfigurationAvailableBackendReturningNullRecorderResultsInEmpty)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "CreateFromConfiguration skips a recorder when the backend creator returns nullptr.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -538,7 +533,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture,
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationConsoleFallbackCreatorReturningNullIsSkipped)
 {
-    RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description",
                    "CreateFromConfiguration skips console fallback recorder when its creator returns nullptr.");
     RecordProperty("TestType", "requirements-based");
