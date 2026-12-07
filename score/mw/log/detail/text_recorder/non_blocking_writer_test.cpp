@@ -56,7 +56,6 @@ struct NonBlockingWriterTestFixture : ::testing::Test
 
 TEST_F(NonBlockingWriterTestFixture, NonBlockingWriterWhenFlushingTwiceMaxChunkSizeShallReturnTrue)
 {
-    RecordProperty("ParentRequirement", "SCR-861578");
     RecordProperty("Description", "NonBlockingWrite can flush 2 max chunks size.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -81,7 +80,6 @@ TEST_F(NonBlockingWriterTestFixture, NonBlockingWriterWhenFlushingTwiceMaxChunkS
 TEST_F(NonBlockingWriterTestFixture,
        NonBlockingWriterWhenFlushing2DifferentSpansWithDifferentSizesShallReturnOkInLastFlushForEachSpan)
 {
-    RecordProperty("ParentRequirement", "SCR-861578");
     RecordProperty("Description", "NonBlockingWrite can flush 2 different spans with different sizes.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -120,7 +118,6 @@ TEST_F(NonBlockingWriterTestFixture,
 
 TEST_F(NonBlockingWriterTestFixture, NonBlockingWriterShallReturnFalseWhenWriteSysCallFailsWithError_EBADF)
 {
-    RecordProperty("ParentRequirement", "SCR-861578");
     RecordProperty("Description", "NonBlockingWrite cannot flush if the system call write fails with error EBADF.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -141,7 +138,6 @@ TEST_F(NonBlockingWriterTestFixture, NonBlockingWriterShallReturnFalseWhenWriteS
 TEST_F(NonBlockingWriterTestFixture,
        NonBlockingWriterWhenFlushing2kMaxChunkSizeShallReturnTrueWhenFlushingSpanWithCorrectIndexesToWriteSystemCall)
 {
-    RecordProperty("ParentRequirement", "SCR-861578");
     RecordProperty(
         "Description",
         "NonBlockingWrite can flush 2 max chunk sizes when flushing span with correct indexes to system call write");
@@ -167,7 +163,6 @@ TEST_F(NonBlockingWriterTestFixture,
 TEST_F(NonBlockingWriterTestFixture,
        NonBlockingWriterWhenFlushing1kMaxChunkSizeOnTwoTimesSinceWriteWillReturnHalfOfMaxChunkSizeShallReturnTrue)
 {
-    RecordProperty("ParentRequirement", "SCR-861578");
     RecordProperty("Description",
                    "NonBlockingWrite can flush 1 k max chunk size on two different times even if the write returns "
                    "half of max chunk size");
