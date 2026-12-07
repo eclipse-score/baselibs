@@ -28,7 +28,7 @@ namespace score::json::vajson::internal
 /// @details         The parser reports each token in document order.
 ///                  A method returns score::json::Error::kParsingError if its token is not allowed at the
 ///                  current position.
-///                  Commas are lenient: an array or object may contain leading, repeated, and trailing commas.
+///                  Commas shall separate values in arrays and members in objects.
 ///                  Not thread-safe.
 class StructureValidator final
 {
@@ -50,17 +50,18 @@ class StructureValidator final
     [[nodiscard]] auto OpenObject() noexcept -> score::Result<void>;
 
     /// @brief           Accepts the end of an array
-    /// @return          The empty Result, or an error if the innermost open container is no array or a key lacks
-    ///                  its value.
+    /// @return          The empty Result, or an error if the innermost open container is no array, a key lacks its
+    ///                  value, or a comma lacks a following value.
     [[nodiscard]] auto CloseArray() noexcept -> score::Result<void>;
 
     /// @brief           Accepts the end of an object
-    /// @return          The empty Result, or an error if the innermost open container is no object or a key lacks
-    ///                  its value.
+    /// @return          The empty Result, or an error if the innermost open container is no object, a key lacks its
+    ///                  value, or a comma lacks a following value.
     [[nodiscard]] auto CloseObject() noexcept -> score::Result<void>;
 
     /// @brief           Accepts a comma
-    /// @return          The empty Result, or an error if the comma is outside of a container or follows a key.
+    /// @return          The empty Result, or an error if the comma is outside a container, does not follow a value,
+    ///                  or follows an object key.
     [[nodiscard]] auto AddComma() noexcept -> score::Result<void>;
 
     /// @brief           Checks that the document may end at the current position
@@ -88,6 +89,10 @@ class StructureValidator final
     [[nodiscard]] auto CheckKeyPresent() const noexcept -> score::Result<void>;
     /// @brief           Rule: a key is followed by a value
     [[nodiscard]] auto CheckNoPendingKey() const noexcept -> score::Result<void>;
+    /// @brief           Rule: a comma is followed by a value or object key
+    [[nodiscard]] auto CheckNoPendingComma() const noexcept -> score::Result<void>;
+    /// @brief           Rule: a comma follows a completed value
+    [[nodiscard]] auto CheckValueCompleted() const noexcept -> score::Result<void>;
     /// @brief           Rule: a key is inside an object
     [[nodiscard]] auto CheckInObject() const noexcept -> score::Result<void>;
     /// @brief           Rule: a comma is inside a container
@@ -103,6 +108,8 @@ class StructureValidator final
     bool key_pending_{false};
     /// @brief           True if a value has been completed and no comma has followed yet
     bool value_completed_{false};
+    /// @brief           True if a comma requires another array value or object key
+    bool comma_pending_{false};
 };
 
 }  // namespace score::json::vajson::internal
