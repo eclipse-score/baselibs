@@ -27,11 +27,11 @@ namespace
 
 TEST(TimeImplTest, ClockSettimeFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "TimeImplTest Clock Settime Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that clock_settime on non-settable CLOCK_MONOTONIC fails and leaves the clock unchanged.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct timespec new_time;
     ::clock_gettime(CLOCK_MONOTONIC, &new_time);
@@ -51,11 +51,11 @@ TEST(TimeImplTest, ClockSettimeFailure)
 
 TEST(TimeImplTest, ClockGetTimeSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "TimeImplTest Clock Get Time Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that clock_gettime for CLOCK_REALTIME succeeds and matches the POSIX clock_gettime seconds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct timespec get_time{};
 
@@ -70,11 +70,10 @@ TEST(TimeImplTest, ClockGetTimeSuccess)
 
 TEST(TimeImplTest, GettimeFailsWithInvalidClockId)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "TimeImplTest Gettime Fails With Invalid Clock Id");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that clock_gettime with an invalid clock ID returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct timespec get_time{};
     constexpr auto kInvalidClockId{-1};
@@ -85,11 +84,10 @@ TEST(TimeImplTest, GettimeFailsWithInvalidClockId)
 
 TEST(TimeImplTest, ClockSettimeSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "TimeImplTest Clock Settime Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that clock_settime updates CLOCK_REALTIME and returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct timespec new_time;
     ::clock_gettime(CLOCK_REALTIME, &new_time);
@@ -111,11 +109,11 @@ TEST(TimeImplTest, ClockSettimeSuccess)
 
 TEST(TimeImplTest, ClockGetResSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "TimeImplTest Clock Get Res Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that clock_getres for CLOCK_REALTIME succeeds and matches the POSIX resolution.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct timespec get_res{};
 
@@ -130,11 +128,10 @@ TEST(TimeImplTest, ClockGetResSuccess)
 
 TEST(TimeImplTest, ClockGetResFailsWithInvalidClockId)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "TimeImplTest Clock Get Res Fails With Invalid Clock Id");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that clock_getres with an invalid clock ID returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct timespec get_res{};
     constexpr auto kInvalidClockId{-1};
@@ -145,11 +142,11 @@ TEST(TimeImplTest, ClockGetResFailsWithInvalidClockId)
 
 TEST(TimeImplTest, LocaltimeRSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "TimeImplTest Localtime RSuccess");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that localtime_r converts a timestamp into a broken-down local time matching POSIX output.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto current_time = std::chrono::system_clock::now();
     const std::time_t current_time_t{std::chrono::system_clock::to_time_t(current_time)};
@@ -177,11 +174,12 @@ TEST(TimeImplTest, LocaltimeRSuccess)
 
 TEST(TimeImplTest, TimerCreateAndDeleteSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies TimeImplTest Timer Create And Delete Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that timer_create and timer_delete succeed and return zero for a valid CLOCK_REALTIME timer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};
@@ -198,11 +196,10 @@ TEST(TimeImplTest, TimerCreateAndDeleteSuccess)
 
 TEST(TimeImplTest, TimerCreateFailsWithInvalidClockId)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Timer Create Fails With Invalid Clock Id");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that timer_create with an invalid clock ID returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};
@@ -215,11 +212,10 @@ TEST(TimeImplTest, TimerCreateFailsWithInvalidClockId)
 
 TEST(TimeImplTest, TimerDeleteFailsWithInvalidTimerId)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Timer Delete Fails With Invalid Timer Id");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that timer_delete with an invalid timer ID returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // create an invalid timer_t by using a value that's unlikely to be valid
     timer_t invalid_timerid{};
@@ -231,11 +227,11 @@ TEST(TimeImplTest, TimerDeleteFailsWithInvalidTimerId)
 
 TEST(TimeImplTest, TimerSettimeSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Timer Settime Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that timer_settime arms a valid timer with a relative interval and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};
@@ -260,11 +256,10 @@ TEST(TimeImplTest, TimerSettimeSuccess)
 
 TEST(TimeImplTest, TimerSettimeFailsWithInvalidTimerId)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Timer Settime Fails With Invalid Timer Id");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that timer_settime with an invalid timer ID returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t invalid_timerid{};
     std::memset(&invalid_timerid, 0xFF, sizeof(timer_t));
@@ -281,11 +276,11 @@ TEST(TimeImplTest, TimerSettimeFailsWithInvalidTimerId)
 
 TEST(TimeImplTest, ClockGetCpuClockIdSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Clock Get Cpu Clock Id Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that clock_getcpuclockid returns a usable CPU clock ID for PID 1 and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     clockid_t clock_id{};
     const pid_t current_pid = 1;
@@ -302,11 +297,10 @@ TEST(TimeImplTest, ClockGetCpuClockIdSuccess)
 
 TEST(TimeImplTest, ClockGetCpuClockIdFailsWithInvalidPid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Clock Get Cpu Clock Id Failure with Invalid Pid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that clock_getcpuclockid with a negative PID returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     clockid_t clock_id{};
     const pid_t current_pid = -1;
@@ -317,11 +311,11 @@ TEST(TimeImplTest, ClockGetCpuClockIdFailsWithInvalidPid)
 
 TEST(TimeImplTest, TimerCreateWithNullEvent)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies the timer Creation With Null Event success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that timer_create with a null sigevent pointer succeeds and produces a timer ID.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     timer_t timerid{};
 
@@ -333,11 +327,11 @@ TEST(TimeImplTest, TimerCreateWithNullEvent)
 
 TEST(TimeImplTest, RelativeZeroTimerCreationSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies the relative timer creation with zero it_value disarms the timer");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that timer_settime with a zero it_value succeeds and leaves the timer disarmed.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     timer_t timerid{};
     sigevent event{};
@@ -369,11 +363,11 @@ TEST(TimeImplTest, RelativeZeroTimerCreationSuccess)
 
 TEST(TimeImplTest, PeriodicTimerCreationSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies the periodic timer creation is successful");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that timer_settime configures a periodic timer whose interval persists after expiration.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};
@@ -417,11 +411,11 @@ TEST(TimeImplTest, PeriodicTimerCreationSuccess)
 
 TEST(TimeImplTest, TimerExpiresAtCorrectTime)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "TimeImplTest Timer Expires At Correct Time");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that a one-shot timer armed via timer_settime expires and disarms after its 100 ms timeout.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};
@@ -464,11 +458,11 @@ TEST(TimeImplTest, TimerExpiresAtCorrectTime)
 
 TEST(TimeImplTest, TimerWithSigEvThreadNotificationIsSuccessful)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies the timer Creation With SIGEV_THREAD notification is successful");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that timer_create and timer_settime succeed when configured with SIGEV_THREAD notification.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};
@@ -495,11 +489,10 @@ TEST(TimeImplTest, TimerWithSigEvThreadNotificationIsSuccessful)
 
 TEST(TimeImplTest, TimerWithSigEvSignalNotificationIsSuccessful)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies the timer Creation With SIGEV_SIGNAL notification is successful");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that a timer created with SIGEV_SIGNAL delivers SIGUSR1 upon expiration.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};
@@ -534,11 +527,11 @@ TEST(TimeImplTest, TimerWithSigEvSignalNotificationIsSuccessful)
 
 TEST(TimeImplTest, ClockGetCpuClockIdWithCurrentProcess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Clock Get Cpu Clock Id Success With Current Process Pid Zero");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that clock_getcpuclockid with PID 0 succeeds and returns a valid CPU clock ID.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // POSIX specifies that pid 0 refers to the calling process.
     // This is more portable than using pid 1 (init), which may not be accessible
@@ -558,11 +551,11 @@ TEST(TimeImplTest, ClockGetCpuClockIdWithCurrentProcess)
 
 TEST(TimeImplTest, TimerSettimeWithAbsoluteTimeFlag)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Timer Settime Success With Absolute Time Flag");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that timer_settime with TIMER_ABSTIME arms the timer for the specified absolute timestamp.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};
@@ -605,11 +598,11 @@ TEST(TimeImplTest, TimerSettimeWithAbsoluteTimeFlag)
 
 TEST(TimeImplTest, TimerSettimeOldValueReflectsPreviousArming)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies Timer Settime Old Value Reflects Previous Arming");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that timer_settime populates old_value with the remaining time from the previous arming.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timer_t timerid{};
     sigevent event{};

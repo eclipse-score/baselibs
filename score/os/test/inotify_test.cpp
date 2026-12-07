@@ -48,11 +48,11 @@ struct InotifyTest : ::testing::Test
 
 TEST_F(InotifyTest, AddWatchSuccessfull)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "InotifyTest Add Watch Successfull");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that adding an inotify watch on an existing directory succeeds and returns a descriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto wd = score::os::Inotify::instance().inotify_add_watch(
         fd.value(), temp_dir_.c_str(), score::os::Inotify::EventMask::kAccess);
@@ -61,11 +61,10 @@ TEST_F(InotifyTest, AddWatchSuccessfull)
 
 TEST_F(InotifyTest, AddWatchFailsIfDirectoryDoesNotExist)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "InotifyTest Add Watch Fails If Directory Does Not Exist");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that adding an inotify watch on a nonexistent path fails with ENOENT.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto wd =
         score::os::Inotify::instance().inotify_add_watch(fd.value(), "/blah", score::os::Inotify::EventMask::kInCreate);
@@ -75,11 +74,11 @@ TEST_F(InotifyTest, AddWatchFailsIfDirectoryDoesNotExist)
 
 TEST_F(InotifyTest, AddWatchFailsWithoutInit)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "InotifyTest Add Watch Fails Without Init");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that adding an inotify watch on a non-inotify file descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto wd = score::os::Inotify::instance().inotify_add_watch(
         0, temp_dir_.c_str(), score::os::Inotify::EventMask::kInCreate);
@@ -89,11 +88,11 @@ TEST_F(InotifyTest, AddWatchFailsWithoutInit)
 
 TEST_F(InotifyTest, AddWatchFailsWithEBADF)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "InotifyTest Add Watch Fails With EBADF");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that adding an inotify watch with an invalid negative file descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto wd = score::os::Inotify::instance().inotify_add_watch(
         -1, temp_dir_.c_str(), score::os::Inotify::EventMask::kInCreate);
@@ -103,11 +102,10 @@ TEST_F(InotifyTest, AddWatchFailsWithEBADF)
 
 TEST_F(InotifyTest, RemoveWatchSuccessfull)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "InotifyTest Remove Watch Successfull");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that removing a previously added inotify watch descriptor succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto wd = score::os::Inotify::instance().inotify_add_watch(
         fd.value(), temp_dir_.c_str(), score::os::Inotify::EventMask::kInMovedTo);
@@ -118,11 +116,10 @@ TEST_F(InotifyTest, RemoveWatchSuccessfull)
 
 TEST_F(InotifyTest, RemoveWatchFailsWithoutInit)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "InotifyTest Remove Watch Fails Without Init");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that removing a watch on a non-inotify file descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto ret = score::os::Inotify::instance().inotify_rm_watch(1, 1);
     ASSERT_FALSE(ret.has_value());
@@ -131,11 +128,10 @@ TEST_F(InotifyTest, RemoveWatchFailsWithoutInit)
 
 TEST_F(InotifyTest, RemoveWatchFailsWithEBADF)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "InotifyTest Remove Watch Fails With EBADF");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that removing a watch with an invalid file descriptor fails with EBADF.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto ret = score::os::Inotify::instance().inotify_rm_watch(-1, 0);
     ASSERT_FALSE(ret.has_value());
@@ -144,11 +140,11 @@ TEST_F(InotifyTest, RemoveWatchFailsWithEBADF)
 
 TEST_F(InotifyTest, RemoveWatchFailsWithInvalidArguments)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "InotifyTest Remove Watch Fails With Invalid Arguments");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that removing a watch with invalid file and watch descriptors returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto ret = score::os::Inotify::instance().inotify_rm_watch(0, 0);
     ASSERT_FALSE(ret.has_value());

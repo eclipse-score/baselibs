@@ -127,11 +127,10 @@ class UnistdFixture : public ::testing::Test
 
 TEST_F(UnistdFixture, CloseFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Close File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that close closes an open file descriptor so it is no longer valid.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given some file
     constexpr auto path = "close_test_file";
@@ -150,11 +149,10 @@ TEST_F(UnistdFixture, CloseFileDescriptor)
 
 TEST_F(UnistdFixture, UnlinkRemovesFile)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Unlink Removes File");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that unlink removes an existing file from the filesystem.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given some file without a reference count
     constexpr auto path = "unlink_test_file";
@@ -172,11 +170,10 @@ TEST_F(UnistdFixture, UnlinkRemovesFile)
 
 TEST_F(UnistdFixture, UnlinkReturnsErrorIfNonExistingPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Unlink Returns Error If Non Existing Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that unlink on a non-existent path fails with ENOENT.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given some non-existing file
     constexpr auto path = "/tmp/some_non_existing_file";
@@ -189,11 +186,10 @@ TEST_F(UnistdFixture, UnlinkReturnsErrorIfNonExistingPath)
 
 TEST_F(UnistdFixture, PipeOpensWithoutError)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Pipe Opens Without Error");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that pipe creates a pipe descriptor pair and returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     int32_t fds[2] = {};
     const auto val = unit_->pipe(&fds[0]);
@@ -207,11 +203,10 @@ TEST_F(UnistdFixture, PipeOpensWithoutError)
 
 TEST_F(UnistdFixture, DupReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Dup Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that dup with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->dup(kInvalidFd);
     EXPECT_FALSE(val.has_value());
@@ -219,11 +214,11 @@ TEST_F(UnistdFixture, DupReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, DupReturnsNoErrorIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Dup Returns No Error If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that dup duplicates a valid file descriptor and returns a new higher descriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t fds = 1;
     const auto val = unit_->dup(fds);
@@ -233,11 +228,10 @@ TEST_F(UnistdFixture, DupReturnsNoErrorIfPassValidFd)
 
 TEST_F(UnistdFixture, Dup2ReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Dup2Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that dup2 with invalid file descriptors returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->dup2(kInvalidFd, kInvalidFd);
     EXPECT_FALSE(val.has_value());
@@ -245,11 +239,10 @@ TEST_F(UnistdFixture, Dup2ReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, ReadReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Read Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that read with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr size_t buf_size = 32;
     char buf[buf_size] = {};
@@ -260,11 +253,10 @@ TEST_F(UnistdFixture, ReadReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, PReadReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture PRead Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that pread with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr size_t buf_size = 32;
     char buf[buf_size] = {};
@@ -275,11 +267,10 @@ TEST_F(UnistdFixture, PReadReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, PReadReturnsNonErrorIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture PRead Returns Non Error If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that pread on a valid file descriptor returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr size_t buf_size = 32;
     char buf[buf_size] = {};
@@ -295,11 +286,10 @@ TEST_F(UnistdFixture, PReadReturnsNonErrorIfPassValidFd)
 
 TEST_F(UnistdFixture, WriteReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Write Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that write with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr size_t buf_size = 32;
     char buf[buf_size] = {};
@@ -310,11 +300,10 @@ TEST_F(UnistdFixture, WriteReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, PWriteReturnsNonErrorIfPassPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture PWrite Returns Non Error If Pass Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that pwrite on a valid file descriptor returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr size_t buf_size = 32;
     char buf[buf_size] = {};
@@ -330,11 +319,10 @@ TEST_F(UnistdFixture, PWriteReturnsNonErrorIfPassPassValidFd)
 
 TEST_F(UnistdFixture, PWriteReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture PWrite Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that pwrite with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr size_t buf_size = 32;
     char buf[buf_size] = {};
@@ -345,11 +333,10 @@ TEST_F(UnistdFixture, PWriteReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, LSeekReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture LSeek Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that lseek with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->lseek(kInvalidFd, 0, 0);
     EXPECT_FALSE(val.has_value());
@@ -357,11 +344,10 @@ TEST_F(UnistdFixture, LSeekReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, LSeekReturnsNonErrorIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture LSeek Returns Non Error If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that lseek on a valid file descriptor returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto path = "lseek_test_file";
 
@@ -375,11 +361,10 @@ TEST_F(UnistdFixture, LSeekReturnsNonErrorIfPassValidFd)
 
 TEST_F(UnistdFixture, FTruncateReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture FTruncate Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that ftruncate with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->ftruncate(-1, 0);
     EXPECT_FALSE(val.has_value());
@@ -387,11 +372,10 @@ TEST_F(UnistdFixture, FTruncateReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, FTruncateNonErrorIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture FTruncate Non Error If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that ftruncate on a valid file descriptor returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto path = "ftruncate_test_file";
     const OpenFileGuard file_guard{path, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR};
@@ -404,55 +388,51 @@ TEST_F(UnistdFixture, FTruncateNonErrorIfPassValidFd)
 
 TEST_F(UnistdFixture, GetUiIdMatchSystemGetuid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Get Ui Id Match System Getuid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getuid returns the same real user ID as POSIX getuid.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_EQ(unit_->getuid(), ::getuid());
 }
 
 TEST_F(UnistdFixture, GetGidMatchSystemGetGid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Get Gid Match System Get Gid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getgid returns the same real group ID as POSIX getgid.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_EQ(unit_->getgid(), ::getgid());
 }
 
 TEST_F(UnistdFixture, GetPidMatchSystemGetPid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Get Pid Match System Get Pid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getpid returns the same process ID as POSIX getpid.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_EQ(unit_->getpid(), ::getpid());
 }
 
 TEST_F(UnistdFixture, GetPpidMatchSystemGetPpid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Get Ppid Match System Get Ppid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getppid returns the same parent process ID as POSIX getppid.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_EQ(unit_->getppid(), ::getppid());
 }
 
 TEST_F(UnistdFixture, SetuidNotChangesUidIfPassInvalidId)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Setuid Not Changes Uid If Pass Invalid Id");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that setuid with an unauthorized user ID returns an error and leaves the UID unchanged.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ForkAndExpectTrue([this]() noexcept {
 #if defined(__QNX__)
@@ -466,11 +446,11 @@ TEST_F(UnistdFixture, SetuidNotChangesUidIfPassInvalidId)
 
 TEST_F(UnistdFixture, SetGidNotChangesGidIfPassInvalidId)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Set Gid Not Changes Gid If Pass Invalid Id");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that setgid with an unauthorized group ID returns an error and leaves the GID unchanged.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ForkAndExpectTrue([this]() noexcept {
         const gid_t expected_gid{::getgid()};
@@ -486,11 +466,10 @@ TEST_F(UnistdFixture, SetGidNotChangesGidIfPassInvalidId)
 
 TEST_F(UnistdFixture, ReadLinkReturnsErrorIfPassEmptyPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Read Link Returns Error If Pass Empty Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that readlink with an empty path returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     char buf[4096] = {};
     const auto val = unit_->readlink("", &buf[0], sizeof(buf));
@@ -501,11 +480,11 @@ TEST_F(UnistdFixture, ReadLinkReturnsErrorIfPassEmptyPath)
 // Test case for the readlink function
 TEST_F(UnistdFixture, ReadLinkReturnsNoErrorIfPassValidPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Read Link Returns No Error If Pass Valid Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that readlink resolves a valid symbolic link and writes its target path into the buffer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* target = "/etc/passwd";
     const char* symlinkPath = "test_symlink";
@@ -531,11 +510,10 @@ TEST_F(UnistdFixture, ReadLinkReturnsNoErrorIfPassValidPath)
 
 TEST_F(UnistdFixture, FSyncReturnsErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture FSync Returns Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that fsync with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->fsync(-1);
     EXPECT_FALSE(val.has_value());
@@ -543,11 +521,10 @@ TEST_F(UnistdFixture, FSyncReturnsErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, FSyncReturnsNonErrorIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture FSync Returns Non Error If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that fsync on a valid file descriptor returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto path = "fsync_test_file";
     const OpenFileGuard file_guard{path, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR};
@@ -560,11 +537,10 @@ TEST_F(UnistdFixture, FSyncReturnsNonErrorIfPassValidFd)
 
 TEST_F(UnistdFixture, FDataSyncReturnsNonErrorIfPassInvalidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture FData Sync Returns Non Error If Pass Invalid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that fdatasync with an invalid file descriptor returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->fdatasync(-1);
     EXPECT_FALSE(val.has_value());
@@ -572,11 +548,10 @@ TEST_F(UnistdFixture, FDataSyncReturnsNonErrorIfPassInvalidFd)
 
 TEST_F(UnistdFixture, FDataSyncReturnsNonErrorIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture FData Sync Returns Non Error If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that fdatasync on a valid file descriptor returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto path = "fdata_sync_test_file";
     const OpenFileGuard file_guard{path, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR};
@@ -589,11 +564,10 @@ TEST_F(UnistdFixture, FDataSyncReturnsNonErrorIfPassValidFd)
 
 TEST_F(UnistdFixture, NanosleepReturnsNonErrorIfPassValidSleepParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Nanosleep Returns Non Error If Pass Valid Sleep Param");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that nanosleep with a valid timespec duration returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timespec req{0, 10};
     const auto val = unit_->nanosleep(&req, nullptr);
@@ -603,11 +577,10 @@ TEST_F(UnistdFixture, NanosleepReturnsNonErrorIfPassValidSleepParam)
 
 TEST_F(UnistdFixture, NanosleepReturnsErrorIfPassInvalidSleepParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Nanosleep Returns Error If Pass Invalid Sleep Param");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that nanosleep with a negative nanosecond value returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     timespec req{0, -10};
     const auto val = unit_->nanosleep(&req, nullptr);
@@ -616,11 +589,10 @@ TEST_F(UnistdFixture, NanosleepReturnsErrorIfPassInvalidSleepParam)
 
 TEST_F(UnistdFixture, SysconfReturnsErrorIfPassInvalidParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Sysconf Returns Error If Pass Invalid Param");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that sysconf with an invalid configuration name returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->sysconf(kInvalidFd);
     EXPECT_FALSE(val.has_value());
@@ -628,11 +600,10 @@ TEST_F(UnistdFixture, SysconfReturnsErrorIfPassInvalidParam)
 
 TEST_F(UnistdFixture, SysconfReturnsNonErrorIfPassValidParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Sysconf Returns Non Error If Pass Valid Param");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sysconf with _SC_ARG_MAX returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->sysconf(_SC_ARG_MAX);
     EXPECT_TRUE(val.has_value());
@@ -640,11 +611,10 @@ TEST_F(UnistdFixture, SysconfReturnsNonErrorIfPassValidParam)
 
 TEST_F(UnistdFixture, LinkReturnsErrorIfPassEmptyPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Link Returns Error If Pass Empty Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that link with empty source and target paths returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto val = unit_->link("", "");
     EXPECT_FALSE(val.has_value());
@@ -652,11 +622,10 @@ TEST_F(UnistdFixture, LinkReturnsErrorIfPassEmptyPath)
 
 TEST_F(UnistdFixture, LinkReturnsNonErrorIfPassValidPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Link Returns Non Error If Pass Valid Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that link creates a hard link for an existing file and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto path = "link_test_file";
     constexpr auto path_link = "link_test_file_link";
@@ -670,11 +639,10 @@ TEST_F(UnistdFixture, LinkReturnsNonErrorIfPassValidPath)
 
 TEST_F(UnistdFixture, SymlinkReturnsErrorIfPassEmptyPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Symlink Returns Error If Pass Empty Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that symlink with empty target and link paths returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto val = unit_->symlink("", "");
     EXPECT_FALSE(val.has_value());
@@ -682,11 +650,10 @@ TEST_F(UnistdFixture, SymlinkReturnsErrorIfPassEmptyPath)
 
 TEST_F(UnistdFixture, SymlinkReturnsNonErrorIfPassValidPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Symlink Returns Non Error If Pass Valid Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that symlink creates a symbolic link to an existing file and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto path_link = "symlink_test_file_link";
     // create file
@@ -700,11 +667,10 @@ TEST_F(UnistdFixture, SymlinkReturnsNonErrorIfPassValidPath)
 
 TEST_F(UnistdFixture, ChdirReturnsErrorIfPassEmptyPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Chdir Returns Error If Pass Empty Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that chdir with an empty path returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto val = unit_->chdir("");
     EXPECT_FALSE(val.has_value());
@@ -712,11 +678,10 @@ TEST_F(UnistdFixture, ChdirReturnsErrorIfPassEmptyPath)
 
 TEST_F(UnistdFixture, ChdirReturnsNonErrorIfPassValidPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Chdir Returns Non Error If Pass Valid Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that chdir with the current directory path succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->chdir(".");
     EXPECT_TRUE(val.has_value());
@@ -724,11 +689,10 @@ TEST_F(UnistdFixture, ChdirReturnsNonErrorIfPassValidPath)
 
 TEST_F(UnistdFixture, ChownReturnsErrorIfPassInvalidParams)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Chown Returns Error If Pass Invalid Params");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that chown with an empty path returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto val = unit_->chown("", 0, 0);
     EXPECT_FALSE(val.has_value());
@@ -736,11 +700,11 @@ TEST_F(UnistdFixture, ChownReturnsErrorIfPassInvalidParams)
 
 TEST_F(UnistdFixture, ChownReturnsNonErrorIfPassValidParams)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Chown Returns Non Error If Pass Valid Params");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that chown on an existing file with the current process UID and GID succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const OpenFileGuard file_guard{"chown_test_file", O_RDWR | O_CREAT, S_IRUSR | S_IWUSR};
     ASSERT_EQ(file_guard.Stat(), 0);
@@ -754,11 +718,10 @@ TEST_F(UnistdFixture, ChownReturnsNonErrorIfPassValidParams)
 
 TEST_F(UnistdFixture, GetcwdReturnsErrorIfPassNullBuffer)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Getcwd Returns Error If Pass Null Buffer");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that getcwd with a zero buffer size returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     char buffer{};
     const auto val = unit_->getcwd(&buffer, 0);
@@ -767,11 +730,10 @@ TEST_F(UnistdFixture, GetcwdReturnsErrorIfPassNullBuffer)
 
 TEST_F(UnistdFixture, GetcwdReturnsNonErrorIfPassAllocatedBuffer)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Getcwd Returns Non Error If Pass Allocated Buffer");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getcwd with an adequately sized buffer returns a successful result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char buf[4096] = {};
     const auto val = unit_->getcwd(buf, sizeof(buf));
@@ -780,11 +742,13 @@ TEST_F(UnistdFixture, GetcwdReturnsNonErrorIfPassAllocatedBuffer)
 
 TEST_F(UnistdFixture, AccessMatchesReadWriteAccessForExistingFile)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Access Matches Read Write Access For Existing File");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that access succeeds for granted existence/read/write modes on a 0600 file and fails for execute mode.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given some file
     constexpr auto path = "access_test_file";
@@ -808,11 +772,11 @@ TEST_F(UnistdFixture, AccessMatchesReadWriteAccessForExistingFile)
 
 TEST_F(UnistdFixture, AccessReturnsErrorIfPassNonExistingFile)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Access Returns Error If Pass Non Existing File");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that access fails for existence, read, write, and execute modes on a non-existent file.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given some non existing file
     constexpr auto path = "non_existing_file";
@@ -832,11 +796,13 @@ TEST_F(UnistdFixture, AccessReturnsErrorIfPassNonExistingFile)
 
 TEST_F(UnistdFixture, AccessReturnsNonErrorForExistingFileWithReadWriteAccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Access Returns Non Error For Existing File With Read Write Access");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that access succeeds for kExists, kRead, kWrite, and kRead|kWrite on a 0600 file and fails "
+                   "for kExec.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given some file
     constexpr auto path = "unistd_access_file";
@@ -860,11 +826,11 @@ TEST_F(UnistdFixture, AccessReturnsNonErrorForExistingFileWithReadWriteAccess)
 
 TEST_F(UnistdFixture, UnistdAccessReturnsErrorIfPassNonExistingFile)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Unistd Access Returns Error If Pass Non Existing File");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that access fails for kExists, kRead, kWrite, and kExec on a non-existent file.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given some non existing file
     constexpr auto path = "non_existent_file";
@@ -884,22 +850,21 @@ TEST_F(UnistdFixture, UnistdAccessReturnsErrorIfPassNonExistingFile)
 
 TEST_F(UnistdFixture, UnistdGettidReturnsPositiveTid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Unistd Gettid Returns Positive Tid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that gettid returns a positive thread identifier for the calling thread.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_GT(unit_->gettid(), 0);
 }
 
 TEST_F(UnistdFixture, UnistdAlarmSetsAndReportsPendingAlarm)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Unistd Alarm Sets And Reports Pending Alarm");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that alarm schedules a timeout and cancelling it with 0 returns the remaining seconds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t seconds = 10;
     EXPECT_EQ(unit_->alarm(seconds), 0);
@@ -910,11 +875,10 @@ TEST_F(UnistdFixture, UnistdAlarmSetsAndReportsPendingAlarm)
 
 TEST_F(UnistdFixture, UnistdAlarmTriggersInExpectedTime)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Unistd Alarm Triggers In Expected Time");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that alarm delivers SIGALRM after the requested one-second interval.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t seconds = 1;
     static bool triggered = false;
@@ -945,12 +909,6 @@ TEST_F(UnistdFixture, UnistdAlarmTriggersInExpectedTime)
 
 TEST(Unistd, DefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Unistd Default Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const auto default_instance = score::os::Unistd::Default();
     ASSERT_TRUE(default_instance != nullptr);
     EXPECT_NO_THROW(std::ignore = dynamic_cast<score::os::internal::UnistdImpl*>(default_instance.get()));
@@ -958,11 +916,10 @@ TEST(Unistd, DefaultShallReturnImplInstance)
 
 TEST_F(UnistdFixture, CloseReturnsErrIfPassInvalidParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Close Returns Err If Pass Invalid Param");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that close with an invalid file descriptor fails with kBadFileDescriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->close(kInvalidFd);
     EXPECT_FALSE(val.has_value());
@@ -971,11 +928,10 @@ TEST_F(UnistdFixture, CloseReturnsErrIfPassInvalidParam)
 
 TEST_F(UnistdFixture, Dup2ReturnsNoErrorIfPassValidParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Dup2Returns No Error If Pass Valid Param");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that dup2 duplicates one valid pipe descriptor onto another and returns it.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t fds[2] = {1, 2};
     const auto val_1 = unit_->pipe(&fds[0]);
@@ -991,11 +947,11 @@ TEST_F(UnistdFixture, Dup2ReturnsNoErrorIfPassValidParam)
 
 TEST_F(UnistdFixture, ReadReturnsNoErrorIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Read Returns No Error If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that read reads written bytes from a valid file descriptor and returns the byte count.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // first write something to the file
 
@@ -1030,11 +986,11 @@ TEST_F(UnistdFixture, ReadReturnsNoErrorIfPassValidFd)
 
 TEST_F(UnistdFixture, WriteReturnNoErrorIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Write Return No Error If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that write writes bytes to a valid file descriptor and returns the written byte count.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto path = "write_test_file";
     const auto fd_write = ::open(path, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
@@ -1063,11 +1019,11 @@ TEST_F(UnistdFixture, WriteReturnNoErrorIfPassValidFd)
 
 TEST_F(UnistdFixture, SetuidReturnsErrorIfPassInvalidUid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Setuid Returns Error If Pass Invalid Uid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that setuid with an invalid UID fails with kInvalidArgument and leaves the UID unchanged.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const uid_t uid_before_set = unit_->getuid();
     const uid_t invalid_id = static_cast<uid_t>(-1);
@@ -1080,11 +1036,10 @@ TEST_F(UnistdFixture, SetuidReturnsErrorIfPassInvalidUid)
 
 TEST_F(UnistdFixture, SetuidReturnsNoErrorIfPassValidID)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Setuid Returns No Error If Pass Valid ID");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that setuid with a valid UID succeeds and updates the process user ID.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
 #if defined __QNX__
     ForkAndExpectTrue([this]() noexcept {
@@ -1100,11 +1055,11 @@ TEST_F(UnistdFixture, SetuidReturnsNoErrorIfPassValidID)
 
 TEST_F(UnistdFixture, WriteReturnNoErrorAndSyncIfPassValidFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Write Return No Error And Sync If Pass Valid Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that write and sync succeed on a valid file descriptor and persist the written data.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto path = "write_test_file";
     const auto fd_write = ::open(path, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
@@ -1134,12 +1089,6 @@ TEST_F(UnistdFixture, WriteReturnNoErrorAndSyncIfPassValidFd)
 
 TEST(Unistd, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Unistd PMRDefault Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto default_instance = score::os::Unistd::Default(memory_resource);
     ASSERT_TRUE(default_instance != nullptr);
@@ -1148,11 +1097,11 @@ TEST(Unistd, PMRDefaultShallReturnImplInstance)
 
 TEST_F(UnistdFixture, GetpwnamReturnsNoErrorIfPassValidUser)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Getpwnam Returns No Error If Pass Valid User");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that getpwnam_r looks up the root user and populates the passwd entry with UID 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto kUserName = "root";
     constexpr std::uint32_t kMaxBufferSize = 16384U;
@@ -1169,11 +1118,11 @@ TEST_F(UnistdFixture, GetpwnamReturnsNoErrorIfPassValidUser)
 
 TEST_F(UnistdFixture, GetpwnamReturnsErrorIfBufferIsToSmall)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Getpwnam_r Returns Error If Buffer Is To Small");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that getpwnam_r with a 1-byte buffer fails and leaves the result pointer null.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr auto kUserName = "root";
     constexpr std::uint32_t kMaxBufferSize = 1U;
@@ -1188,11 +1137,10 @@ TEST_F(UnistdFixture, GetpwnamReturnsErrorIfBufferIsToSmall)
 
 TEST_F(UnistdFixture, GetpwnamReturnsErrorIfPassInvalidUser)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnistdFixture Getpwnam_r Returns Nullptr Result If Pass Invalid User");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getpwnam_r for a non-existent user succeeds with a null result pointer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto kUserName = "not_existing_user";
     constexpr std::uint32_t kMaxBufferSize = 16384U;

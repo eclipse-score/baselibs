@@ -25,11 +25,11 @@ namespace test
 
 TEST(StatImpl, StatRegularFile)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Stat Regular File");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that stat with resolve_symlinks enabled succeeds on a regular file and reports S_ISREG.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto filename{"stat_file"};
     const auto fd = ::open(filename, O_CREAT | O_RDWR, 0644);
@@ -46,11 +46,12 @@ TEST(StatImpl, StatRegularFile)
 
 TEST(StatImpl, StatSymbolicLink)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Stat Symbolic Link");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that stat with resolve_symlinks disabled succeeds on a regular file and reports it is not a symlink.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto filename{"stat_file"};
     const auto fd = ::open(filename, O_CREAT | O_RDWR, 0644);
@@ -66,11 +67,10 @@ TEST(StatImpl, StatSymbolicLink)
 
 TEST(StatImpl, StatNonExistentFile)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Stat Non Existent File");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that stat on a nonexistent path fails with ENOENT.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* non_existent_file = "nonexistent/file";
     struct StatBuffer buf;
@@ -84,11 +84,10 @@ TEST(StatImpl, StatNonExistentFile)
 
 TEST(StatImpl, fstatSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl fstat Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that fstat on an open regular file descriptor succeeds and reports S_ISREG.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto filename{"stat_file"};
     const auto fd = ::open(filename, O_CREAT | O_RDONLY, 0644);
@@ -102,11 +101,10 @@ TEST(StatImpl, fstatSuccess)
 
 TEST(StatImpl, fstatFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl fstat Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that fstat with an invalid file descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto fd = -1;
     struct StatBuffer buf;
@@ -115,11 +113,11 @@ TEST(StatImpl, fstatFailure)
 
 TEST(StatImpl, MkdirFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Mkdir Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that mkdir fails for an invalid parent path and stat confirms the path does not exist.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* directory = "/hd/src";
     Stat::Mode mode = Stat::Mode::kUnknown;
@@ -134,11 +132,10 @@ TEST(StatImpl, MkdirFailure)
 
 TEST(StatImpl, MkdirSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Mkdir Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mkdir creates a directory with the given mode and stat reports S_ISDIR.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* directory = "directory";
     Stat::Mode mode = Stat::Mode::kReadWriteExecUser;
@@ -154,11 +151,10 @@ TEST(StatImpl, MkdirSuccess)
 
 TEST(StatImpl, ChmodSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Chmod Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that chmod updates file permissions observable via POSIX stat.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto filename{"stat_test_file"};
     const auto fd = ::open(filename, O_CREAT | O_WRONLY, 0644);
@@ -176,11 +172,10 @@ TEST(StatImpl, ChmodSuccess)
 
 TEST(StatImpl, ChmodFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Chmod Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that chmod on an empty path returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr auto filename{""};
     Stat::Mode mode = Stat::Mode::kUnknown;
@@ -191,11 +186,11 @@ TEST(StatImpl, ChmodFailure)
 
 TEST(StatImpl, FchmodSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Fchmod Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that fchmod updates permissions on an open file descriptor observable via POSIX stat.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto filename{"stat_test_file"};
     const auto fd = ::open(filename, O_CREAT | O_WRONLY, 0644);
@@ -213,11 +208,10 @@ TEST(StatImpl, FchmodSuccess)
 
 TEST(StatImpl, FchmodFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Fchmod Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that fchmod with an invalid file descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto fd = -1;
 
@@ -227,11 +221,10 @@ TEST(StatImpl, FchmodFailure)
 
 TEST(StatImpl, FchmodatSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Fchmodat Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that fchmodat updates file permissions relative to AT_FDCWD and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* file_name = "my_directory";
     int fd = open(file_name, O_CREAT, S_IRWXU | S_IRWXG | S_IRWXO);
@@ -246,11 +239,12 @@ TEST(StatImpl, FchmodatSuccess)
 
 TEST(StatImpl, FchmodatErrorNoFollowSymlinks)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Fchmodat Error No Follow Symlinks");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that fchmodat with a non-directory descriptor and resolve_symlinks disabled returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto filename{"stat_test_file"};
     const auto fd = ::open(filename, O_CREAT | O_RDWR, 0644);
@@ -265,24 +259,12 @@ TEST(StatImpl, FchmodatErrorNoFollowSymlinks)
 
 TEST(StatImpl, DefaultObjectAllocationIsNotNull)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl Default Object Allocation Is Not Null");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const auto result = score::os::Stat::Default();
     EXPECT_NE(result, nullptr);
 }
 
 TEST(StatImpl, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatImpl PMRDefault Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto instance = score::os::Stat::Default(memory_resource);
     ASSERT_TRUE(instance != nullptr);

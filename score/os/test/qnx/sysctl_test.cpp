@@ -46,12 +46,6 @@ struct SysctlTestMock : ::testing::Test
 
 TEST_F(SysctlTestMock, TestFunction_sysctl)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function sysctl");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::size_t RETURN_LENGTH = 100;
     std::int32_t sys_name[6] = {1, 2, 3, 4, 5, 6};
     auto& sys_name_ptr = sys_name;
@@ -86,12 +80,6 @@ TEST_F(SysctlTestMock, TestFunction_sysctl)
 
 TEST_F(SysctlTestMock, TestFunction_sysctlbyname)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function sysctlbyname");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::size_t RETURN_LENGTH = 100;
     const char* sys_name = "some.dummy.parameter";
     std::size_t sys_len{RETURN_LENGTH};
@@ -123,11 +111,12 @@ constexpr std::string_view kSysName{"kern.osrelease"};
 
 TEST_F(SysctlImplTest, TestFunction_sysctl_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function sysctl Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Sysctl::sysctl succeeds and populates the output length when querying CTL_KERN "
+                   "KERN_OSRELEASE.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::array<std::int32_t, 2> sys_name = {
         CTL_KERN,
@@ -143,11 +132,12 @@ TEST_F(SysctlImplTest, TestFunction_sysctl_Success)
 
 TEST_F(SysctlImplTest, TestFunction_sysctl_Failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function sysctl Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Sysctl::sysctl returns a failure result for an invalid MIB array and null output "
+                   "arguments.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::array<std::int32_t, 6> sys_name = {1, 2, 3, 4, 5, 6};
     std::array<std::int8_t, 1> buf_small{};
@@ -158,11 +148,11 @@ TEST_F(SysctlImplTest, TestFunction_sysctl_Failure)
 
 TEST_F(SysctlImplTest, TestFunction_sysctlbyname_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function sysctlbyname Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Sysctl::sysctlbyname succeeds when querying both size and value for kern.osrelease.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::size_t sys_len{};
 
@@ -177,11 +167,11 @@ TEST_F(SysctlImplTest, TestFunction_sysctlbyname_Success)
 
 TEST_F(SysctlImplTest, TestFunction_sysctlbyname_Failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function sysctlbyname Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Sysctl::sysctlbyname returns a failure result when given an empty parameter name.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto res = instance_.sysctlbyname("", nullptr, nullptr, nullptr, 0);
     ASSERT_FALSE(res.has_value());
@@ -189,12 +179,6 @@ TEST_F(SysctlImplTest, TestFunction_sysctlbyname_Failure)
 
 TEST_F(SysctlTestMock, TestFunction_sysctlnametomib)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "Test Function sysctlnametomib");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* sys_name = "some.dummy.parameter";
     int mib[4] = {0};
     size_t mib_len = 4;
@@ -219,11 +203,11 @@ TEST_F(SysctlTestMock, TestFunction_sysctlnametomib)
 
 TEST_F(SysctlImplTest, TestFunction_sysctlnametomib_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "Test Function sysctlnametomib Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Sysctl::sysctlnametomib succeeds and returns a non-zero MIB length for kern.osrelease.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     int mib[4] = {0};
     size_t mib_len = 4;
@@ -235,11 +219,11 @@ TEST_F(SysctlImplTest, TestFunction_sysctlnametomib_Success)
 
 TEST_F(SysctlImplTest, TestFunction_sysctlnametomib_Failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "Test Function sysctlnametomib Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Sysctl::sysctlnametomib returns a failure result when given an empty parameter name.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     int mib[4] = {0};
     size_t mib_len = 4;

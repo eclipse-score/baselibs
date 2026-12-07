@@ -27,12 +27,6 @@ namespace
 
 TEST(FsCrypto, CreateObjectSuccessful)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Create Object Successful");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     auto fscrypto = score::os::qnx::FsCrypto::createFsCryptoInstance();
     EXPECT_TRUE(fscrypto);
     auto another_fscrypto = score::os::qnx::FsCrypto::createFsCryptoInstance();
@@ -61,12 +55,6 @@ struct fsCryptoMockTest : public ::testing::Test
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_remove_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_domain_remove Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* path = "/persistent";
     std::int32_t domain{3};
     std::int32_t* preply{nullptr};
@@ -79,12 +67,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_remove_success)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_remove_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_domain_remove Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* path = "/persistent";
     std::int32_t domain{3};
     std::int32_t* preply{nullptr};
@@ -97,12 +79,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_remove_failure)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_add_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_domain_add Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::size_t bytes_length = 512;
     const char* path = "/persistent";
     std::int32_t domain{3};
@@ -119,12 +95,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_add_success)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_add_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_domain_add Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::size_t bytes_length = 1;
     const char* path = "/persistent";
     std::int32_t domain{3};
@@ -141,12 +111,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_add_failure)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_query_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_domain_query Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* path = "/persistent";
     std::int32_t domain{3};
     std::int32_t* preply{nullptr};
@@ -159,12 +123,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_query_success)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_query_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_domain_query Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* path = "/persistent";
     std::int32_t domain{3};
     std::int32_t* preply{nullptr};
@@ -177,12 +135,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_query_failure)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_unlock_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_domain_unlock Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* path = "/persistent";
     std::int32_t domain{3};
     std::int32_t length{3};
@@ -197,12 +149,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_unlock_success)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_unlock_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_domain_unlock Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* path = "/persistent";
     std::int32_t domain{3};
     std::int32_t length{0};
@@ -217,12 +163,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_domain_unlock_failure)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_file_set_domain_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_file_set_domain Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* path = "/persistent";
     std::int32_t domain{3};
     std::int32_t* preply{nullptr};
@@ -235,12 +175,6 @@ TEST_F(fsCryptoMockTest, Test_fs_crypto_file_set_domain_success)
 
 TEST_F(fsCryptoMockTest, Test_fs_crypto_file_set_domain_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test fs_crypto_file_set_domain Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const char* path = "/persistent";
     std::int32_t domain{3};
     std::int32_t* preply{nullptr};
