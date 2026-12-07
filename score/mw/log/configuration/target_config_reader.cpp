@@ -421,10 +421,10 @@ score::Result<void> ParseDynamicDatarouterIdentifiers(const score::json::Object&
 {
     // Disabling clang-format to address Coverity warning: autosar_cpp14_a7_1_7_violation
     // clang-format off
-    return GetElementAndThen<std::size_t>(
+    return GetElementAndThen<bool>(
         root,
         kDynamicDatarouterIdentifiersKey,
-        [&config](const auto value) noexcept { config.SetDynamicDatarouterIdentifiers(static_cast<bool>(value)); }
+        [&config](const auto value) noexcept { config.SetDynamicDatarouterIdentifiers(value); }
     );
     // clang-format on
 }
