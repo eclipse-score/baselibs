@@ -24,6 +24,7 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <variant>
 #include <vector>
 
@@ -137,17 +138,13 @@ class Any
     Any CloneByValue() const noexcept;
     friend bool operator==(const Any& lhs, const Any& rhs) noexcept;
 
-    /// @brief Interpret array as type T
-    /// @tparam T The type that this shall be interpreted
-    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
-    template <typename T,
-              typename = std::enable_if_t<!std::is_same<T, Object>::value, bool>,
-              typename = std::enable_if_t<!std::is_same<T, List>::value, bool>,
-              typename = std::enable_if_t<!std::is_same<T, std::string_view>::value, bool>,
-              typename = std::enable_if_t<!std::is_arithmetic<T>::value>>
+    /// @brief Returns a reference to the held value if it has type T
+    /// @tparam T One of Number, std::string, Null, Object or List
+    /// @return A result containing a reference to the value if Any holds a T, a kWrongType Error otherwise
+    template <typename T, typename = std::enable_if_t<!std::is_arithmetic_v<T> && !std::is_same_v<T, std::string_view>>>
     score::Result<std::reference_wrapper<T>> As() noexcept
     {
-        auto* value = std::get_if<T>(&value_);
+        T* const value{GetIf<T>(value_)};
         if (value != nullptr)
         {
             return *value;
@@ -155,51 +152,16 @@ class Any
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
-    /// @brief Interpret array as type T
-    /// @tparam T The type that this shall be interpreted
-    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
-    template <typename T,
-              typename = std::enable_if_t<!std::is_same<T, Object>::value, bool>,
-              typename = std::enable_if_t<!std::is_same<T, List>::value, bool>,
-              typename = std::enable_if_t<!std::is_arithmetic<T>::value>,
-              typename = std::enable_if_t<!std::is_same<T, std::string_view>::value, bool>>
+    /// @brief Returns a const reference to the held value if it has type T
+    /// @tparam T One of Number, std::string, Null, Object or List
+    /// @return A result containing a reference to the value if Any holds a T, a kWrongType Error otherwise
+    template <typename T, typename = std::enable_if_t<!std::is_arithmetic_v<T> && !std::is_same_v<T, std::string_view>>>
     score::Result<std::reference_wrapper<const T>> As() const noexcept
     {
-        const auto* const value = std::get_if<T>(&value_);
+        const T* const value{GetIf<T>(value_)};
         if (value != nullptr)
         {
             return *value;
-        }
-
-        return score::MakeUnexpected(score::json::Error::kWrongType);
-    }
-
-    /// @brief Interpret array as type T
-    /// @tparam T The type that this shall be interpreted
-    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
-    template <typename T,
-              typename = std::enable_if_t<std::is_same<T, List>::value || std::is_same<T, Object>::value, bool>>
-    score::Result<std::reference_wrapper<T>> As() noexcept
-    {
-        auto* value = std::get_if<std::unique_ptr<T>>(&value_);
-        if (value != nullptr)
-        {
-            return **value;
-        }
-        return score::MakeUnexpected(score::json::Error::kWrongType);
-    }
-
-    /// @brief Interpret array as type T
-    /// @tparam T The type that this shall be interpreted
-    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
-    template <typename T,
-              typename = std::enable_if_t<std::is_same<T, List>::value || std::is_same<T, Object>::value, bool>>
-    score::Result<std::reference_wrapper<const T>> As() const noexcept
-    {
-        const auto* const value = std::get_if<std::unique_ptr<T>>(&value_);
-        if (value != nullptr)
-        {
-            return **value;
         }
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
@@ -239,6 +201,22 @@ class Any
     }
 
   private:
+    /// @brief Returns a pointer to the value of type T held by variant, or nullptr if it holds another type
+    /// @details Object and List are stored behind a pointer, which this function dereferences.
+    template <typename T, typename Variant>
+    static auto GetIf(Variant& variant) noexcept -> std::conditional_t<std::is_const_v<Variant>, const T*, T*>
+    {
+        if constexpr (std::is_same_v<T, Object> || std::is_same_v<T, List>)
+        {
+            const auto* const pointer{std::get_if<std::unique_ptr<T>>(&variant)};
+            return (pointer != nullptr) ? pointer->get() : nullptr;
+        }
+        else
+        {
+            return std::get_if<T>(&variant);
+        }
+    }
+
     std::variant<bool, Number, std::string, Null, std::unique_ptr<Object>, std::unique_ptr<List>> value_;
 };
 
