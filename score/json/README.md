@@ -80,8 +80,8 @@ This limit does not constrain manually constructed or later-mutated trees, docum
 
 ### Accessing elements from a JSON object
 
-In `score::json`, JSON objects are represented by `std::unordered_map`.
-Thus you can use a JSON object like you would use `std::unordered_map`.
+In `score::json`, a JSON object is represented by a `std::map`, so its members are ordered by key.
+Thus you can use a JSON object like you would use a `std::map`.
 
 Here is an excerpt from the [example code](./examples/json_object.cpp) for JSON objects:
 
@@ -105,7 +105,7 @@ for (auto const& element : obj)
     }
 }
 
-// JSON objects be used just like an std::unordered_map.
+// JSON objects can be used just like a std::map.
 auto const foo = obj.find("key");
 if (foo == obj.end())
 {

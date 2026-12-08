@@ -51,7 +51,7 @@ int main()
         }
     }
 
-    // JSON objects be used just like an std::unordered_map.
+    // JSON objects can be used just like a std::map.
     const auto foo = obj.find("key");
     if (foo == obj.end())
     {
