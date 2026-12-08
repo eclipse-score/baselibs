@@ -79,22 +79,17 @@ inline auto HasHexadecimalPrefix(StringView view) noexcept -> bool
 }
 
 /// @brief           A parser for JSON numbers
+/// @details         Not thread-safe.
+///                  ParseInteger() can be called concurrently.
 /// @pre             This class assumes that all leading whitespace has been stripped.
 class NumberParser
 {
   public:
     /// @brief           Constructs a NumberParser
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
     NumberParser() noexcept = default;
 
     /// @brief           Gets a pointer beyond the last parsed character
     /// @return          Pointer beyond the last parsed character.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
     auto End() const& noexcept -> const char*
     {
         return end_;
@@ -111,10 +106,6 @@ class NumberParser
     ///                  Number to convert, without leading whitespace.
     /// @return          The Optional containing the converted number if the whole view is an integer that fits into
     ///                  Integer, or empty.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE
-    /// @reentrant       TRUE
     /// @internal
     /// - Strip the optional minus sign and the hexadecimal prefix.
     /// - Convert the remaining digits to an unsigned magnitude with the explicit base.
@@ -181,10 +172,6 @@ class NumberParser
     /// @param[in]       view
     ///                  to parse.
     /// @return          The parsed number.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
     /// @internal
     /// - Convert the view to a double.
     /// @endinternal

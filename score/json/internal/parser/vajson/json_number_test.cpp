@@ -66,9 +66,6 @@ class TestValue
     ///                  the string to be used for the conversion
     /// @param[in]       expected
     ///                  the expected converted value
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
     TestValue(std::string&& str, T expected) : value_{str}, with_zero_{true}, expected_{expected}
     {
         ShortenView();
@@ -77,9 +74,6 @@ class TestValue
     /// @brief           Constructor from string - view will end with the null terminator
     /// @param[in]       str
     ///                  the string to be used for the conversion
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
     explicit TestValue(std::string&& str) : value_{str}, with_zero_{true}, expected_{}
     {
         ShortenView();
@@ -89,9 +83,6 @@ class TestValue
     /// @param[in]       str
     ///                  the string to convert
     /// @return          a constructed TestValue
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
     static TestValue<T> Nonzeroed(std::string&& str)
     {
         return TestValue<T>(std::move(str), false, score::cpp::optional<T>{});
@@ -103,9 +94,6 @@ class TestValue
     /// @param[in]       expected
     ///                  the expected converted value
     /// @return          a constructed TestValue
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
     static TestValue<T> Nonzeroed(std::string&& str, T expected)
     {
         return TestValue<T>(std::move(str), false, score::cpp::optional<T>{expected});
@@ -126,9 +114,6 @@ class TestValue
     /// @brief           Enable GTest to print the type without resorting to bytes
     /// @param[in]       os
     ///                  the out stream
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
     void Debug(::std::ostream& os) const noexcept
     {
         auto v{this->View()};
@@ -149,9 +134,6 @@ class TestValue
     ///                  if true, the whole string will be used (with the null terminator)
     /// @param[in]       expected
     ///                  the expected converted value
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
     TestValue(std::string&& str, bool with_zero, score::cpp::optional<T>&& expected)
         : value_{str}, with_zero_{with_zero}, expected_{std::move(expected)}
     {
@@ -188,9 +170,6 @@ class TestValue
 /// @param[in]       val
 ///                  the testvalue to print
 /// @return          the out stream
-/// @context         ANY
-/// @pre             -
-/// @threadsafe      TRUE, for different this pointer
 template <typename T>
 ::std::ostream& operator<<(::std::ostream& os, const TestValue<T>& val)
 {
