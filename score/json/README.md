@@ -219,10 +219,8 @@ if (str.has_value())
 }
 ```
 
-**Note** that the lifetime of any returned `reference_wrapper` and `string_view`
-is bound by the lifetime of the JSON `root` object, that is returned e.g. by
-`json::FromFile()`. We have to put the content to another owner if we want to
-access the value after the destruction of the `root` instance.
+**Note** that the lifetime of any returned `reference_wrapper` and `string_view` is bound by the lifetime of the JSON `root` object, that is returned e.g. by `JsonParser::FromFile()`.
+We have to put the content to another owner if we want to access the value after the destruction of the `root` instance.
 
 ### Simplified usage
 
