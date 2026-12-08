@@ -160,6 +160,14 @@ class TimedLockWithoutBasicLocking
 
 TEST(TypeTraitsTest, IsBasicLockableCompileTimeChecks)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__concurrency__synchronized_access, comp_req__concurrency__scoped_lock_release");
+    RecordProperty("Description",
+                   "Check that is_basic_lockable_v accepts types providing lock() and unlock() and rejects types with "
+                   "missing or mismatched signatures.");
+
     // Negative cases
     EXPECT_TRUE((!is_basic_lockable_v<HasLockOnly>)) << "HasLockOnly should not be basic_lockable";
     EXPECT_TRUE((!is_basic_lockable_v<HasUnlockOnly>)) << "HasUnlockOnly should not be basic_lockable";
@@ -188,6 +196,14 @@ TEST(TypeTraitsTest, IsBasicLockableCompileTimeChecks)
 
 TEST(TypeTraitsTest, LockWithOwnsLockCompileTimeChecks)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__concurrency__synchronized_access, comp_req__concurrency__scoped_lock_release");
+    RecordProperty("Description",
+                   "Check that LockWithOwnsLock accepts lock types providing a bool-returning owns_lock() method and "
+                   "rejects types without it or with incompatible return types.");
+
     EXPECT_FALSE((LockWithOwnsLock<test::BasicLockableArchetype>::value))
         << "a basic lockable without owns_lock should not satisfy LockWithOwnsLock";
     EXPECT_FALSE((LockWithOwnsLock<LockWithVoidOwnsLock>::value))

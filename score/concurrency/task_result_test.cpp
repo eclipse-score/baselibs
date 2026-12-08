@@ -115,6 +115,13 @@ TEST_F(TaskResultTest, ReportsAbortedState)
 
 TEST_F(TaskResultTest, SharedTaskResultCanBeCopied)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    RecordProperty("Description",
+                   "Check that a SharedTaskResult created via Share() can be copied and both handles return the same "
+                   "task result.");
+
     // Given a task that is executed
     auto task = SimpleTaskFactory::MakeWithTaskResult(score::cpp::pmr::get_default_resource(),
                                                       [](const score::cpp::stop_token&) {
@@ -138,6 +145,13 @@ TEST_F(TaskResultTest, SharedTaskResultCanBeCopied)
 
 TEST_F(TaskResultTest, TaskResultIsInvalidAfterBeingShared)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    RecordProperty("Description",
+                   "Check that calling Share() invalidates the original TaskResult and produces a valid "
+                   "SharedTaskResult.");
+
     auto task = SimpleTaskFactory::MakeWithTaskResult(score::cpp::pmr::get_default_resource(),
                                                       [](const score::cpp::stop_token&) {
                                                           return 42;
@@ -212,6 +226,13 @@ TYPED_TEST_SUITE(TaskResultContinuationTest, TestTypes, /* unused */);
 
 TYPED_TEST(TaskResultContinuationTest, TaskResultScopedContinuationExecutedWhenStateIsReady)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__async_continuations");
+    this->RecordProperty("Description",
+                         "Check that a scoped continuation attached via Then() is invoked once when the promise sets "
+                         "a value.");
+
     auto task_result = this->Make();
     this->PrepareForScopedContinuation(task_result);
     this->promise_.SetValue(42);
@@ -220,6 +241,13 @@ TYPED_TEST(TaskResultContinuationTest, TaskResultScopedContinuationExecutedWhenS
 
 TYPED_TEST(TaskResultContinuationTest, TaskResultScopedContinuationCanBeExecutedMultipleTimes)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__async_continuations");
+    this->RecordProperty("Description",
+                         "Check that two scoped continuations attached via Then() are both invoked when the promise "
+                         "sets a value.");
+
     auto task_result = this->Make();
     this->PrepareForScopedContinuation(task_result);
     this->PrepareForScopedContinuation(task_result);
@@ -229,6 +257,13 @@ TYPED_TEST(TaskResultContinuationTest, TaskResultScopedContinuationCanBeExecuted
 
 TYPED_TEST(TaskResultContinuationTest, TaskResultScopedContinuationIsExecutedWhenResultIsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__async_continuations");
+    this->RecordProperty("Description",
+                         "Check that a scoped continuation attached via Then() is invoked once when the promise sets "
+                         "an error.");
+
     auto task_result = this->Make();
     this->PrepareForScopedContinuation(task_result);
     this->promise_.SetError(Error::kNoState);
@@ -237,6 +272,13 @@ TYPED_TEST(TaskResultContinuationTest, TaskResultScopedContinuationIsExecutedWhe
 
 TYPED_TEST(TaskResultContinuationTest, TaskResultScopedContinuationIsNotExecutedWhenNoResultIsReady)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__async_continuations");
+    this->RecordProperty("Description",
+                         "Check that a scoped continuation attached via Then() is not invoked while no result has "
+                         "been set on the promise.");
+
     auto task_result = this->Make();
     this->PrepareForScopedContinuation(task_result);
     this->ExpectCallNTimes(0);

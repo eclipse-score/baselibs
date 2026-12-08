@@ -215,6 +215,12 @@ class NonConstCallable
 
 TEST(SynchronizedTest, TestSynchronizedWrapperTemplate)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized reads and modifies a guarded integer through lock() and WithLock().");
+
     Syncint_t sync_value(42);
 
     EXPECT_EQ(*sync_value.lock(), 42);
@@ -229,6 +235,13 @@ TEST(SynchronizedTest, TestSynchronizedWrapperTemplate)
 // Test for thread safety with multiple threads accessing a synchronized wrapper
 TEST(SynchronizedTest, TestConcurrency)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that concurrent increments from multiple asynchronous tasks through lock() are serialized "
+                   "without lost updates.");
+
     Syncint_t counter(0);
     const int num_tasks = 10;
     const int increments_per_task = 1000;
@@ -256,6 +269,13 @@ TEST(SynchronizedTest, TestConcurrency)
 
 TEST(SynchronizedTest, LockMethodBasic)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that lock() returns a scoped handle that reads, updates, and releases the lock upon scope "
+                   "exit.");
+
     Synchronized<int> sync_int(42);
 
     {
@@ -438,6 +458,13 @@ TEST(SynchronizedTest, TryLockUntilSupportsMutableConstAndTimedLockables)
 
 TEST(SynchronizedTest, TestStructLockReturnValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that lock() on a struct returns a truthy handle supporting member access via operator-> and "
+                   "operator*.");
+
     Synchronized<TestStruct> sync_struct(42);
 
     {
@@ -455,6 +482,13 @@ TEST(SynchronizedTest, TestStructLockReturnValue)
 
 TEST(SynchronizedTest, TestStructConstLockBehavior)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that lock() on a const Synchronized object grants read-only access and releases the lock "
+                   "when the handle ends.");
+
     const SyncTS_t const_sync_struct(42);
 
     {
@@ -469,6 +503,12 @@ TEST(SynchronizedTest, TestStructConstLockBehavior)
 
 TEST(SynchronizedTest, TestStructWithLockVariations)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that sequential WithLock() invocations mutate and read a guarded struct consistently.");
+
     SyncTS_t sync_struct(TestStruct{42});
 
     WithLock(sync_struct, [](SyncTS_t::pointer s) noexcept {
@@ -486,6 +526,13 @@ TEST(SynchronizedTest, TestStructWithLockVariations)
 
 TEST(SynchronizedTest, TestStructMemberFunctionPointers)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that WithLock() invokes member function pointers and std::mem_fn callables on mutable and "
+                   "const Synchronized objects.");
+
     SyncTS_t sync_struct(TestStruct{42});
     EXPECT_EQ(WithLock(sync_struct, std::mem_fn(&TestStruct::plus_50)), 92);
     EXPECT_EQ(WithLock(sync_struct, &TestStruct::plus_50), 92);
@@ -497,6 +544,13 @@ TEST(SynchronizedTest, TestStructMemberFunctionPointers)
 
 TEST(SynchronizedTest, TestStructFreeFunctionPointers)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that WithLock() invokes free function pointers for mutable and const access to the guarded "
+                   "object.");
+
     SyncTS_t sync_struct(TestStruct{42});
 
     WithLock(sync_struct, &set_999);
@@ -506,6 +560,13 @@ TEST(SynchronizedTest, TestStructFreeFunctionPointers)
 
 TEST(SynchronizedTest, TestStructLockNonConst)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that mutations through a non-const lock() handle persist and are observable after the handle "
+                   "releases the lock.");
+
     SyncTS_t sync_struct(TestStruct{42});
 
     {
@@ -519,6 +580,13 @@ TEST(SynchronizedTest, TestStructLockNonConst)
 
 TEST(SynchronizedTest, TestStructLockConst)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that a const Synchronized object can be read through lock() and accessed again via "
+                   "WithLock() after release.");
+
     const SyncTS_t const_sync_struct(TestStruct{42});
 
     {
@@ -531,6 +599,13 @@ TEST(SynchronizedTest, TestStructLockConst)
 
 TEST(SynchronizedTest, TestStructLambdaCaptureModes)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that WithLock() executes lambdas with both value and reference captures against the guarded "
+                   "object.");
+
     SyncTS_t sync_struct(TestStruct{42});
 
     int external_value = 10;
@@ -556,6 +631,13 @@ TEST(SynchronizedTest, TestStructLambdaCaptureModes)
 
 TEST(SynchronizedTest, TestStructVoidReturningLambdas)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that WithLock() supports void-returning callables and persists their mutations to the "
+                   "guarded object.");
+
     SyncTS_t sync_struct(TestStruct{42});
 
     WithLock(sync_struct, [](SyncTS_t::pointer s) noexcept -> void {
@@ -567,6 +649,13 @@ TEST(SynchronizedTest, TestStructVoidReturningLambdas)
 
 TEST(SynchronizedTest, TestStructCopyVsMoveSemantics)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized forwards both lvalue and rvalue arguments when constructing the guarded "
+                   "object.");
+
     // Test construction from temporary (move semantics)
     SyncTS_t sync_struct1(TestStruct{42});
     EXPECT_EQ(sync_struct1.lock()->value, 42);
@@ -583,6 +672,12 @@ TEST(SynchronizedTest, TestStructCopyVsMoveSemantics)
 
 TEST(SynchronizedTest, TestMoveOnlyObject)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized constructs and provides locked access to a move-only guarded object.");
+
     SyncMoveOnly_t sync_obj(150);
     EXPECT_EQ(sync_obj.lock()->value, 150);
 
@@ -592,6 +687,13 @@ TEST(SynchronizedTest, TestMoveOnlyObject)
 
 TEST(SynchronizedTest, TestNoCopyNoMoveObject)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized constructs in place and provides locked access to a non-copyable, "
+                   "non-movable object.");
+
     SyncNoCopyNoMove_t sync_obj(250);
     EXPECT_EQ(sync_obj.lock()->value, 250);
 
@@ -601,6 +703,13 @@ TEST(SynchronizedTest, TestNoCopyNoMoveObject)
 
 TEST(SynchronizedTest, TestDefaultConstructedObject)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized default-constructs a guarded object and allows reading and updating it "
+                   "through lock().");
+
     SyncDefaultConstructible_t sync_obj{};
     EXPECT_EQ(sync_obj.lock()->value, 42);
 
@@ -610,6 +719,13 @@ TEST(SynchronizedTest, TestDefaultConstructedObject)
 
 TEST(SynchronizedTest, TestParameterizedConstruction)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized forwards multiple constructor arguments and allows modifying the guarded "
+                   "object via lock().transform().");
+
     SyncParameterized_t sync_obj(10, 20, "test_object");
     EXPECT_EQ(sync_obj.lock()->x_plus_y(), 30);
     EXPECT_EQ(sync_obj.lock()->GetName(), "test_object");
@@ -624,6 +740,13 @@ TEST(SynchronizedTest, TestParameterizedConstruction)
 
 TEST(SynchronizedTest, TestCtadConstruction)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized forwards iterator-range constructor arguments to construct a guarded "
+                   "container.");
+
     std::vector reference_vec{"one", "two", "three"};
     Synchronized<std::vector<std::string>> sync_vec_ctad(begin(reference_vec), end(reference_vec));
     EXPECT_THAT(clone_synced(sync_vec_ctad), ::testing::ElementsAreArray(reference_vec));
@@ -631,6 +754,13 @@ TEST(SynchronizedTest, TestCtadConstruction)
 
 TEST(SynchronizedTest, TestInitializerListConstruction)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized constructs guarded containers and strings from std::initializer_list "
+                   "arguments.");
+
     using namespace std::string_literals;
 
     Synchronized<std::vector<int>> sync_vi{1, 2, 3, 4, 5};
@@ -649,6 +779,13 @@ TEST(SynchronizedTest, TestInitializerListConstruction)
 
 TEST(SynchronizedTest, TestPiecewiseConstruction)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that Synchronized supports piecewise construction of both the guarded object and a "
+                   "parameterized lockable.");
+
     using namespace std::string_literals;
 
     Synchronized<std::string, MockMutexParameterized> sync_piecewise(
@@ -661,6 +798,13 @@ TEST(SynchronizedTest, TestPiecewiseConstruction)
 
 TEST(SynchronizedTest, TestConstOperations)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that a const Synchronized object allows read-only access through temporary and scoped "
+                   "lock() handles.");
+
     const SyncTS_t const_sync_struct(TestStruct{42});
     EXPECT_EQ(const_sync_struct.lock()->value, 42);
 
@@ -672,6 +816,13 @@ TEST(SynchronizedTest, TestConstOperations)
 
 TEST(SynchronizedTest, LockAndWithLock)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that interleaved lock() and WithLock() calls safely serialize mutations and reads on the "
+                   "same Synchronized object.");
+
     SyncTS_t sync_struct(TestStruct{42});
 
     {
@@ -707,6 +858,13 @@ TEST(SynchronizedTest, LockAndWithLock)
 
 TEST(SynchronizedTest, ConstNonConstCallableTest)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that WithLock() passes a mutable pointer for non-const Synchronized and a const pointer for "
+                   "const Synchronized during callable overload resolution.");
+
     {
         Synchronized<TestStruct> sync(TestStruct{42});
         EXPECT_EQ(WithLock(sync, ConstNonConstCallable<TestStruct>{}), 42);
@@ -734,6 +892,13 @@ TEST(SynchronizedTest, ConstNonConstCallableTest)
 
 TEST(SynchronizedTest, TestStructExceptionSafetyDetailed)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that noexcept WithLock() operations complete without throwing and leave the lock usable for "
+                   "subsequent mutations and reads.");
+
     SyncTS_t sync_struct(TestStruct{42});
 
     WithLock(sync_struct, [](SyncTS_t::pointer s) noexcept {

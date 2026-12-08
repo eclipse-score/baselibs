@@ -148,21 +148,41 @@ TYPED_TEST(InterruptiblePromiseTest, CanDefaultConstruct)
 
 TYPED_TEST(InterruptiblePromiseTest, CanNotCopyConstruct)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that InterruptiblePromise is not copy-constructible.");
+
     EXPECT_FALSE(std::is_copy_constructible<InterruptiblePromise<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptiblePromiseTest, CanNotCopyAssign)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that InterruptiblePromise is not copy-assignable.");
+
     EXPECT_FALSE(std::is_copy_assignable<InterruptiblePromise<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptiblePromiseTest, CanMoveConstruct)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that InterruptiblePromise is move-constructible.");
+
     EXPECT_TRUE(std::is_move_constructible<InterruptiblePromise<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptiblePromiseTest, CanMoveAssign)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that InterruptiblePromise is move-assignable.");
+
     EXPECT_TRUE(std::is_move_assignable<InterruptiblePromise<TypeParam>>::value);
 }
 
@@ -191,6 +211,13 @@ TYPED_TEST(InterruptiblePromiseTest, Destruction)
 
 TYPED_TEST(InterruptiblePromiseTest, MoveConstructingFromInvalidatesState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that GetInterruptibleFuture() on a move-constructed-from InterruptiblePromise "
+                         "returns Error::kNoState.");
+
     InterruptiblePromise<TypeParam> moved_from_promise{};
     InterruptiblePromise<TypeParam> moved_to_promise{std::move(moved_from_promise)};
 
@@ -201,6 +228,13 @@ TYPED_TEST(InterruptiblePromiseTest, MoveConstructingFromInvalidatesState)
 
 TYPED_TEST(InterruptiblePromiseTest, MoveAssigningFromInvalidatesState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that GetInterruptibleFuture() on a move-assigned-from InterruptiblePromise returns "
+                         "Error::kNoState.");
+
     InterruptiblePromise<TypeParam> moved_from_promise{};
     InterruptiblePromise<TypeParam> moved_to_promise{};
     moved_to_promise = std::move(moved_from_promise);
@@ -212,6 +246,13 @@ TYPED_TEST(InterruptiblePromiseTest, MoveAssigningFromInvalidatesState)
 
 TYPED_TEST(InterruptiblePromiseTest, MoveConstructingToMovesState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-constructing an InterruptiblePromise transfers the shared state and its "
+                         "stored value to the new promise.");
+
     InterruptiblePromise<TypeParam> moved_from_promise{};
     InterruptiblePromiseTest<TypeParam>::SetPromise(moved_from_promise);
     InterruptiblePromise<TypeParam> moved_to_promise{std::move(moved_from_promise)};
@@ -228,6 +269,14 @@ TYPED_TEST(InterruptiblePromiseTest, MoveConstructingToMovesState)
 
 TYPED_TEST(InterruptiblePromiseTest, MoveConstructingAlsoMovesFutureRetrievalState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-constructing an InterruptiblePromise preserves the "
+                         "future-already-retrieved state so retrieving a second future returns "
+                         "Error::kFutureAlreadyRetrieved.");
+
     InterruptiblePromise<TypeParam> moved_from_promise{};
     moved_from_promise.GetInterruptibleFuture();
     InterruptiblePromise<TypeParam> moved_to_promise{std::move(moved_from_promise)};
@@ -239,6 +288,13 @@ TYPED_TEST(InterruptiblePromiseTest, MoveConstructingAlsoMovesFutureRetrievalSta
 
 TYPED_TEST(InterruptiblePromiseTest, MoveAssignmentToMovesState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-assigning an InterruptiblePromise transfers the shared state and its "
+                         "stored value to the target promise.");
+
     InterruptiblePromise<TypeParam> moved_from_promise{};
     InterruptiblePromiseTest<TypeParam>::SetPromise(moved_from_promise);
     InterruptiblePromise<TypeParam> moved_to_promise{};
@@ -256,6 +312,13 @@ TYPED_TEST(InterruptiblePromiseTest, MoveAssignmentToMovesState)
 
 TYPED_TEST(InterruptiblePromiseTest, MoveAssignmentAlsoMovesFutureRetrievalState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-assigning an InterruptiblePromise preserves the future-already-retrieved "
+                         "state so retrieving a second future returns Error::kFutureAlreadyRetrieved.");
+
     InterruptiblePromise<TypeParam> moved_from_promise{};
     moved_from_promise.GetInterruptibleFuture();
     InterruptiblePromise<TypeParam> moved_to_promise{};
@@ -292,6 +355,13 @@ TYPED_TEST(InterruptiblePromiseTest, DestructionBreaksPromise)
 
 TYPED_TEST(InterruptiblePromiseTest, CanSwap)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Swap() exchanges the shared states between two InterruptiblePromise instances "
+                         "so the satisfied and unsatisfied states swap.");
+
     InterruptiblePromiseTest<TypeParam>::SetPromise(this->promise_);
     InterruptiblePromise<TypeParam> other_promise{};
 
@@ -436,6 +506,12 @@ TYPED_TEST(InterruptiblePromiseTest, SettingValueAfterErrorReturnsPromiseAlready
 
 TYPED_TEST(InterruptiblePromiseTest, RetrievedFutureSharesStateWithPromise)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that a value set on an InterruptiblePromise is retrieved via Get() on its future.");
+
     InterruptiblePromiseTest<TypeParam>::SetPromise(this->promise_);
 
     score::cpp::stop_token stop_token{};
@@ -445,6 +521,12 @@ TYPED_TEST(InterruptiblePromiseTest, RetrievedFutureSharesStateWithPromise)
 
 TYPED_TEST(InterruptiblePromiseTest, RetrievedFutureSharesStateWithPromiseInDifferentThreads)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that a value set on an InterruptiblePromise on one thread is received by Get() on "
+                         "its future running on another thread.");
 
     auto async_future = std::async([this]() noexcept {
         score::cpp::stop_token stop_token{};
@@ -461,6 +543,14 @@ TYPED_TEST(InterruptiblePromiseTest, RetrievedFutureSharesStateWithPromiseInDiff
 
 TYPED_TEST(InterruptiblePromiseTest, RetrievedSharedFutureSharesStateWithPromiseInDifferentThreads)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies",
+                         "comp_req__concurrency__task_result, comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that a value set on an InterruptiblePromise on one thread is received on another "
+                         "thread after converting the future to an InterruptibleSharedFuture.");
+
     auto async_future = std::async([this]() noexcept {
         score::cpp::stop_token stop_token{};
         InterruptibleSharedFuture<TypeParam> shared_future = this->future_.Share();
@@ -476,6 +566,14 @@ TYPED_TEST(InterruptiblePromiseTest, RetrievedSharedFutureSharesStateWithPromise
 
 TYPED_TEST(InterruptiblePromiseTest, RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies",
+                         "comp_req__concurrency__task_result, comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that a value set on an InterruptiblePromise is independently received by two copies "
+                         "of an InterruptibleSharedFuture across separate threads.");
+
     InterruptibleSharedFuture<TypeParam> shared_future_1 = this->future_.Share();
     InterruptibleSharedFuture<TypeParam> shared_future_2{shared_future_1};
 
