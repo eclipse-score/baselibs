@@ -102,17 +102,17 @@ TEST(StructureValidatorTest, AcceptsWellFormedDocuments)
     }
 }
 
-TEST(StructureValidatorTest, AcceptsTrailingCommas)
+TEST(StructureValidatorTest, RejectsTrailingCommas)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__trailing_commas");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("Description", "Check that a comma before the end of an array or object is accepted.");
+    RecordProperty("Description", "Check that a comma before the end of an array or object is rejected.");
 
     for (const std::string_view tokens : {"[v,]", "{kv,}", "[[v,],{kv,},]"})
     {
         SCOPED_TRACE(tokens);
-        EXPECT_TRUE(Validate(tokens).has_value());
+        EXPECT_FALSE(Validate(tokens).has_value());
     }
 }
 

@@ -68,7 +68,6 @@ VaJson meets the generic requirements for a JSON deserialization library.
 In addition, VaJson satisfies the extended requirements defined in :need:`doc__vajson_requirements`:
 
 * :need:`comp_req__vajson__validation`
-* :need:`comp_req__vajson__trailing_commas`
 * :need:`comp_req__vajson__hex_integers`
 * :need:`comp_req__vajson__number_grammar`
 * :need:`comp_req__vajson__unicode`

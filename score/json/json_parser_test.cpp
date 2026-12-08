@@ -109,6 +109,46 @@ TEST_F(JsonParserTest, FromBufferParsesObject)
     VerifyJson(result.value());
 }
 
+TEST_F(JsonParserTest, FromBufferRejectsInvalidArrayCommaPlacement)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description", "Check that leading, repeated, trailing and lone commas are rejected in arrays.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    const JsonParser parser{};
+    for (const std::string_view input : {"[ ,1]", "[1,,2]", R"(["",])", "[,]"})
+    {
+        SCOPED_TRACE(input);
+        const auto result{parser.FromBuffer(input)};
+        EXPECT_FALSE(result.has_value());
+        if (!result.has_value())
+        {
+            EXPECT_EQ(result.error(), Error::kParsingError);
+        }
+    }
+}
+
+TEST_F(JsonParserTest, FromBufferRejectsInvalidObjectCommaPlacement)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description", "Check that leading, repeated, trailing and lone commas are rejected in objects.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    const JsonParser parser{};
+    for (const std::string_view input : {R"({,"a":1})", R"({"a":1,,"b":2})", R"({"a":1,})", "{,}"})
+    {
+        SCOPED_TRACE(input);
+        const auto result{parser.FromBuffer(input)};
+        EXPECT_FALSE(result.has_value());
+        if (!result.has_value())
+        {
+            EXPECT_EQ(result.error(), Error::kParsingError);
+        }
+    }
+}
+
 TEST_F(JsonParserTest, EnforcesMaximumNestingDepth)
 {
     RecordProperty("PartiallyVerifies",
