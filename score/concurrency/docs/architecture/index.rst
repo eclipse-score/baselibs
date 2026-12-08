@@ -18,7 +18,7 @@ Concurrency Component Architecture
 .. document:: Concurrency Architecture
    :id: doc__concurrency_architecture
    :status: valid
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: YES
    :realizes: wp__component_arch[version==1]
@@ -47,8 +47,8 @@ Static Architecture
    :security: YES
    :safety:  ASIL_B
    :status: valid
-   :version: 1
-   :fulfils: comp_req__concurrency__task_interface[version==1], comp_req__concurrency__task_cancellation[version==1], comp_req__concurrency__simple_task[version==1], comp_req__concurrency__task_result[version==1], comp_req__concurrency__periodic_task[version==1], comp_req__concurrency__delayed_task[version==1], comp_req__concurrency__executor_interface[version==1], comp_req__concurrency__thread_pool[version==1], comp_req__concurrency__condition_variable[version==1], comp_req__concurrency__interruptible_wait[version==1], comp_req__concurrency__notification[version==1], comp_req__concurrency__synchronized_queue[version==1], comp_req__concurrency__long_running_threads[version==1], comp_req__concurrency__memory_usage_control[version==1], comp_req__concurrency__memory_reservation[version==1], comp_req__concurrency__thread_count_reporting[version==1], comp_req__concurrency__operation_timeout[version==1], comp_req__concurrency__error_handling[version==1]
+   :version: 2
+   :fulfils: comp_req__concurrency__task_interface[version==1], comp_req__concurrency__task_cancellation[version==1], comp_req__concurrency__simple_task[version==1], comp_req__concurrency__task_result[version==2], comp_req__concurrency__shared_async_result[version==1], comp_req__concurrency__async_continuations[version==1], comp_req__concurrency__periodic_task[version==2], comp_req__concurrency__delayed_task[version==1], comp_req__concurrency__executor_interface[version==2], comp_req__concurrency__thread_pool[version==1], comp_req__concurrency__condition_variable[version==2], comp_req__concurrency__interruptible_wait[version==1], comp_req__concurrency__notification[version==2], comp_req__concurrency__synchronized_queue[version==2], comp_req__concurrency__synchronized_access[version==1], comp_req__concurrency__synchronized_try_lock[version==1], comp_req__concurrency__synchronized_for[version==1], comp_req__concurrency__synchronized_until[version==1], comp_req__concurrency__scoped_lock_release[version==1], comp_req__concurrency__atomic_indirection[version==1], comp_req__concurrency__long_running_threads[version==1], comp_req__concurrency__memory_usage_control[version==1], comp_req__concurrency__memory_reservation[version==1], comp_req__concurrency__thread_count_reporting[version==1], comp_req__concurrency__operation_timeout[version==1], comp_req__concurrency__error_handling[version==2]
    :belongs_to: comp__baselibs_concurrency[version==1]
 
    .. needarch::
