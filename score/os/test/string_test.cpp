@@ -23,11 +23,11 @@ namespace
 
 TEST(StringTest, StringMemcpy)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StringTest String Memcpy");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that memcpy copies full and partial byte ranges accurately into the destination buffer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char src[] = "ABCDEFGHIJ";
     char dest[11];
@@ -42,11 +42,11 @@ TEST(StringTest, StringMemcpy)
 
 TEST(StringTest, StringMemset)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StringTest String Memset");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that memset fills the specified number of bytes in the destination buffer with the value.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char dest[11];
     score::os::String::instance().memset(dest, 'a', 10);
@@ -56,11 +56,11 @@ TEST(StringTest, StringMemset)
 
 TEST(StringTest, StringStrError)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StringTest String Str Error");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that strerror returns non-empty error strings for error numbers and matches EINVAL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     for (int i = 0; i < 10; ++i)
     {

@@ -47,11 +47,12 @@ struct fsCryptoImplTest : public ::testing::Test
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_add_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_domain_add Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_domain_add succeeds for a valid path, domain, key type, and "
+                   "key bytes.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* path = "/persistent";
     std::int32_t domain{6};
@@ -65,11 +66,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_add_Success)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_set_domain_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_file_set_domain Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_file_set_domain succeeds when assigning a valid encryption "
+                   "domain to a directory.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* path = "/persistent/test";
     std::int32_t domain{6};
@@ -81,11 +83,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_set_domain_Success)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_add_Failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_domain_add Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_domain_add returns a failure result for an invalid negative "
+                   "domain ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const char* path = "/persistent/test";
     std::int32_t domain{-1};
@@ -99,11 +102,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_add_Failure)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_query_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_domain_query Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_domain_query succeeds when querying an existing encryption "
+                   "domain.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* path = "/persistent";
     std::int32_t domain{6};
@@ -115,11 +119,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_query_Success)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_query_Failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_domain_query Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_domain_query returns a failure result for an invalid negative "
+                   "domain ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const char* path = "/persistent/test";
     std::int32_t domain{-1};
@@ -131,11 +136,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_query_Failure)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_unlock_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_domain_unlock Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_domain_unlock succeeds for a valid domain and matching key "
+                   "bytes.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* path = "/persistent";
     std::int32_t domain{6};
@@ -147,11 +153,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_unlock_Success)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_unlock_Failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_domain_unlock Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_domain_unlock returns a failure result for an invalid domain "
+                   "ID and key length.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const char* path = "/persistent/test";
     std::int32_t domain{-1};
@@ -164,11 +171,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_unlock_Failure)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_set_domain_Failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_file_set_domain Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_file_set_domain returns a failure result for an invalid "
+                   "negative domain ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const char* path = "/persistent/test";
     std::int32_t domain{-1};
@@ -180,11 +188,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_set_domain_Failure)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_remove_Failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_domain_remove Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_domain_remove returns a failure result for an invalid negative "
+                   "domain ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const char* path = "/persistent/test";
     std::int32_t domain{-1};
@@ -196,11 +205,12 @@ TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_remove_Failure)
 
 TEST_F(fsCryptoImplTest, TestFunction_fs_crypto_domain_remove_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function fs_crypto_domain_remove Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that FsCryptoImpl::fs_crypto_domain_remove succeeds when removing an existing encryption "
+                   "domain.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* path = "/persistent";
     std::int32_t domain{6};

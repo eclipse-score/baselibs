@@ -67,6 +67,13 @@ score::cpp::expected<std::unordered_map<std::string, int>, Error> GetIfIndexes()
 
 TEST(NetIfTest, ShouldReturnCorrectNetworkInterfaceIndex)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that if_nametoindex returns the expected interface index for each existing network "
+                   "interface.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     NetIf& subject = NetIf::instance();
 
     auto adapters = GetIfIndexes();
@@ -87,6 +94,12 @@ TEST(NetIfTest, ShouldReturnCorrectNetworkInterfaceIndex)
 
 TEST(NetIfTest, ShouldReturnErrorOnNonexistingIf)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that if_nametoindex returns an error with ENODEV for a non-existing interface name.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     NetIf& subject = NetIf::instance();
     auto result = subject.if_nametoindex(std::string{"some non-existing network interfaces."});
     ASSERT_FALSE(result.has_value());
@@ -97,6 +110,12 @@ TEST(NetIfTest, ShouldReturnErrorOnNonexistingIf)
 
 TEST(NetIfTest, ShouldReturnErrorOnLongIfName)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that if_nametoindex returns an error with ENODEV when the interface name exceeds IFNAMSIZ.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     NetIf& subject = NetIf::instance();
     std::string long_ifname(IFNAMSIZ + 10, 'h');  // Create a name longer than IFNAMSIZ
 
@@ -109,6 +128,12 @@ TEST(NetIfTest, ShouldReturnErrorOnLongIfName)
 
 TEST(NetIfTest, ShouldReturnErrorOnEmptyIfName)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that if_nametoindex returns an error with ENODEV when given an empty interface name.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     NetIf& subject = NetIf::instance();
     auto result = subject.if_nametoindex(std::string{});
     ASSERT_FALSE(result.has_value());

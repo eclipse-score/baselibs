@@ -42,12 +42,10 @@ class DirentTest : public ::testing::Test
 
 TEST_F(DirentTest, ScanPositiveTest)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that scanning an existing directory succeeds and populates the entry list.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
-    RecordProperty("Description", "Scan shall return success for scan dir");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = unit.scandir(temp_dir_.c_str(), &namelist_, nullptr, nullptr);
     EXPECT_TRUE(result.has_value());
@@ -62,12 +60,10 @@ TEST_F(DirentTest, ScanPositiveTest)
 
 TEST_F(DirentTest, ScanNegativeTest)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that scanning a nonexistent directory path returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
-    RecordProperty("Description", "Scan shall return error for invalid path");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto proc_path = "invalid/path";
     auto result = unit.scandir(proc_path, &namelist_, nullptr, nullptr);
@@ -76,12 +72,10 @@ TEST_F(DirentTest, ScanNegativeTest)
 
 TEST_F(DirentTest, OpenDirSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that opening an existing directory returns a valid directory stream.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
-    RecordProperty("Description", "Open dir shall return success for valid dir");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = unit.opendir(temp_dir_.c_str());
     EXPECT_TRUE(result.has_value());
@@ -92,12 +86,10 @@ TEST_F(DirentTest, OpenDirSuccess)
 
 TEST_F(DirentTest, OpenDirFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that opening a nonexistent directory path returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
-    RecordProperty("Description", "Open dir shall return error for invalid dir");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = unit.opendir("invalid/path");
     EXPECT_FALSE(result.has_value());
@@ -105,12 +97,10 @@ TEST_F(DirentTest, OpenDirFailure)
 
 TEST_F(DirentTest, ReadDirSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that reading an open directory yields an existing subdirectory entry.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
-    RecordProperty("Description", "Read dir shall return success for valid dir");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     DIR* dir_ptr = ::opendir(temp_dir_.c_str());
     ASSERT_NE(dir_ptr, nullptr);
@@ -139,12 +129,11 @@ TEST_F(DirentTest, ReadDirSuccess)
 
 TEST_F(DirentTest, ReadDirEnd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that reading past the last directory entry returns a null pointer without error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
-    RecordProperty("Description", "Read dir shall return success with nullptr at end of directory");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     DIR* dir_ptr = ::opendir(temp_dir_.c_str());
     ASSERT_NE(dir_ptr, nullptr);
@@ -163,12 +152,10 @@ TEST_F(DirentTest, ReadDirEnd)
 
 TEST_F(DirentTest, CloseDirSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that closing an open directory stream succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
-    RecordProperty("Description", "Close dir shall return success for valid dir");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     DIR* dir_ptr = ::opendir(temp_dir_.c_str());
     ASSERT_NE(dir_ptr, nullptr);
@@ -179,13 +166,6 @@ TEST_F(DirentTest, CloseDirSuccess)
 
 TEST(Dirent, get_instance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
-    RecordProperty("Description", "Dirent shall provide instance functionality");
-
     EXPECT_NO_FATAL_FAILURE(Dirent::instance());
 }
 

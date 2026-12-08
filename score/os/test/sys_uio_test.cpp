@@ -40,11 +40,10 @@ class SysUioImplTest : public ::testing::Test
 
 TEST_F(SysUioImplTest, WritevFailsBadFd)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SysUioImplTest Writev Fails Bad Fd");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that writev with an invalid file descriptor fails with EBADF.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr std::int32_t kInvalidFd{-1};
     std::array<iovec, 2UL> io{};
@@ -63,11 +62,11 @@ TEST_F(SysUioImplTest, WritevFailsBadFd)
 
 TEST_F(SysUioImplTest, WritevSucceeds)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SysUioImplTest Writev Succeeds");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that writev writes two iovec buffers to a pipe, returns 2, and transfers both bytes.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::array<iovec, 2UL> io{};
     std::uint8_t byte1{1};
@@ -89,12 +88,6 @@ TEST_F(SysUioImplTest, WritevSucceeds)
 
 TEST_F(SysUioImplTest, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SysUioImplTest PMRDefault Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto instance = score::os::SysUio::Default(memory_resource);
     ASSERT_TRUE(instance != nullptr);

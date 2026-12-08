@@ -35,11 +35,11 @@ struct PciTest : ::testing::Test
 
 TEST_F(PciTest, pci_device_read_cmd_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Read Cmd Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_read_cmd returns a failure result for an invalid BDF address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     pci_bdf_t bdf;
     pci_cmd_t cmd;
@@ -50,11 +50,12 @@ TEST_F(PciTest, pci_device_read_cmd_fails)
 
 TEST_F(PciTest, pci_device_read_cmd_succeed)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Read Cmd Succeed");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_read_cmd succeeds when reading the command register for a valid "
+                   "BDF address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pci_cmd_t cmd;
     pci_bdf_t bdf = pci_.pci_bdf(bus_, dev_, func_);
@@ -64,11 +65,11 @@ TEST_F(PciTest, pci_device_read_cmd_succeed)
 
 TEST_F(PciTest, pci_device_attach_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Attach Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_attach returns a failure result when given invalid attach flags.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     pci_bdf_t bdf;
     std::memset(&bdf, 0, sizeof(pci_bdf_t));
@@ -78,11 +79,12 @@ TEST_F(PciTest, pci_device_attach_fails)
 
 TEST_F(PciTest, pci_device_read_ba_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Read Ba Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_read_ba returns a failure result for an invalid handle, null output "
+                   "pointers, and invalid request type.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     pci_devhdl_t hdl;
     std::memset(&hdl, 0, sizeof(pci_bdf_t));
@@ -92,11 +94,12 @@ TEST_F(PciTest, pci_device_read_ba_fails)
 
 TEST_F(PciTest, pci_device_read_ba_succeed)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Read Ba Succeed");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_attach and PciImpl::pci_device_read_ba succeed for a valid PCI "
+                   "device handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pci_bdf_t bdf = pci_.pci_bdf(bus_, dev_, func_);
     auto attach_res = pci_.pci_device_attach(bdf, pci_attachFlags_MULTI_OWNER);
@@ -114,11 +117,11 @@ TEST_F(PciTest, pci_device_read_ba_succeed)
 
 TEST_F(PciTest, pci_device_cfg_rd32_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Cfg Rd Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_cfg_rd32 returns a failure result for an invalid BDF address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     pci_bdf_t bdf;
     std::uint16_t offset{64};
@@ -130,11 +133,12 @@ TEST_F(PciTest, pci_device_cfg_rd32_fails)
 
 TEST_F(PciTest, pci_device_cfg_rd32_succeed)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Cfg Rd Succeed");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_cfg_rd32 succeeds when reading 32 bits from configuration space for "
+                   "a valid BDF address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::uint16_t offset{64U};
     std::uint32_t val = 0U;
@@ -146,11 +150,11 @@ TEST_F(PciTest, pci_device_cfg_rd32_succeed)
 
 TEST_F(PciTest, pci_device_read_did_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Read Did Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_read_did returns a failure result for an invalid BDF address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     pci_bdf_t bdf;
     pci_did_t did;
@@ -161,11 +165,12 @@ TEST_F(PciTest, pci_device_read_did_fails)
 
 TEST_F(PciTest, pci_device_read_did_succeed)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Read Did Succeed");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_read_did succeeds when reading the device ID for a valid BDF "
+                   "address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pci_did_t did;
     pci_bdf_t bdf = pci_.pci_bdf(bus_, dev_, func_);
@@ -175,11 +180,11 @@ TEST_F(PciTest, pci_device_read_did_succeed)
 
 TEST_F(PciTest, pci_device_read_vid_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Read Vid Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_read_vid returns a failure result for an invalid BDF address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     pci_bdf_t bdf;
     pci_vid_t vid;
@@ -190,11 +195,12 @@ TEST_F(PciTest, pci_device_read_vid_fails)
 
 TEST_F(PciTest, pci_device_read_vid_succeed)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Read Vid Succeed");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_read_vid succeeds when reading the vendor ID for a valid BDF "
+                   "address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pci_vid_t vid;
     pci_bdf_t bdf = pci_.pci_bdf(bus_, dev_, func_);
@@ -204,11 +210,11 @@ TEST_F(PciTest, pci_device_read_vid_succeed)
 
 TEST_F(PciTest, pci_device_detach_succeed)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Detach Succeed");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_detach succeeds when detaching an attached PCI device handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pci_bdf_t bdf = pci_.pci_bdf(bus_, dev_, func_);
     auto attach_res = pci_.pci_device_attach(bdf, pci_attachFlags_MULTI_OWNER);
@@ -220,11 +226,11 @@ TEST_F(PciTest, pci_device_detach_succeed)
 
 TEST_F(PciTest, pci_device_detach_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Detach Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_detach returns a failure result for a null PCI device handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     pci_devhdl_t hdl = static_cast<pci_devhdl_t>(0);  // Invalid handle
     EXPECT_FALSE(pci_.pci_device_detach(hdl).has_value());
@@ -232,11 +238,12 @@ TEST_F(PciTest, pci_device_detach_fails)
 
 TEST_F(PciTest, pci_device_find_succeed)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Find Succeed");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_find succeeds when searching with wildcard vendor, device, and "
+                   "class codes.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pci_vid_t vid = 0xFFFF;
     pci_did_t did = 0xFFFF;
@@ -246,11 +253,11 @@ TEST_F(PciTest, pci_device_find_succeed)
 
 TEST_F(PciTest, pci_device_find_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pci Device Find Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that PciImpl::pci_device_find returns a failure result when no matching PCI device exists.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pci_vid_t vid = 0x1234;
     pci_did_t did = 0x5678;

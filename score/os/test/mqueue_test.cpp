@@ -42,11 +42,10 @@ class MqueueTest : public Test
 
 TEST_F(MqueueTest, mq_open_succeeds)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_open_succeeds");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mq_open creates and reopens a message queue and mq_unlink removes it.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     Mqueue::OpenFlag flags{Mqueue::OpenFlag::kCreate};
     Mqueue::ModeFlag perm{Mqueue::ModeFlag::kReadUser};
@@ -62,11 +61,10 @@ TEST_F(MqueueTest, mq_open_succeeds)
 
 TEST_F(MqueueTest, mq_open_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_open_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mq_open with kExclusive on a nonexistent queue returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     Mqueue::OpenFlag flags{Mqueue::OpenFlag::kExclusive};
     Mqueue::ModeFlag perm{Mqueue::ModeFlag::kReadGroup};
@@ -75,11 +73,11 @@ TEST_F(MqueueTest, mq_open_failure)
 
 TEST_F(MqueueTest, mq_open_failure_without_create_flag)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_open_failure_without_create_flag");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that opening a nonexistent message queue without the create flag returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     Mqueue::OpenFlag flags{Mqueue::OpenFlag::kReadOnly};
     ASSERT_FALSE(mqueue_.mq_open(m_name_.c_str(), flags).has_value());
@@ -87,22 +85,22 @@ TEST_F(MqueueTest, mq_open_failure_without_create_flag)
 
 TEST_F(MqueueTest, mq_unlink_fails)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_unlink_fails");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that unlinking a nonexistent message queue returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_FALSE(mqueue_.mq_unlink(m_name_.c_str()).has_value());
 }
 
 TEST_F(MqueueTest, mq_send_and_timedreceive_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_send_and_timedreceive_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that mq_send transmits a message and mq_timedreceive retrieves it with a positive byte count.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::string message = "Test Message";
     const size_t message_length = message.size() + 1;
@@ -152,11 +150,11 @@ TEST_F(MqueueTest, mq_send_and_timedreceive_success)
 
 TEST_F(MqueueTest, mq_send_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_send_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that mq_send returns an error when sending an oversized message to a read-only queue.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::string message = "Test Message";
     const size_t message_length = message.size() + 1;
@@ -182,11 +180,11 @@ TEST_F(MqueueTest, mq_send_failure)
 
 TEST_F(MqueueTest, mq_timedsend_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_timedsend_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that mq_timedsend returns an error when the message exceeds the queue maximum message size.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::string message = "Test Message";
     const size_t message_length = message.size() + 1;
@@ -214,11 +212,11 @@ TEST_F(MqueueTest, mq_timedsend_failure)
 
 TEST_F(MqueueTest, mq_timedreceive_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_timedreceive_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that mq_timedreceive returns an error when the timeout expires on an empty queue.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     mq_attr attr;
     attr.mq_maxmsg = 1;
@@ -244,11 +242,12 @@ TEST_F(MqueueTest, mq_timedreceive_failure)
 
 TEST_F(MqueueTest, mq_timedsend_and_mq_receive_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_timedsend_and_mq_receive_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that mq_timedsend transmits a message and mq_receive retrieves matching payload and priority.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::string message = "Test Message";
     const size_t message_length = message.size() + 1;
@@ -301,11 +300,10 @@ TEST_F(MqueueTest, mq_timedsend_and_mq_receive_success)
 
 TEST_F(MqueueTest, mq_receive_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_receive_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mq_receive with an invalid message queue descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char buffer[100];
     std::uint32_t msg_prio;
@@ -316,11 +314,10 @@ TEST_F(MqueueTest, mq_receive_failure)
 
 TEST_F(MqueueTest, mq_close_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_close_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mq_close succeeds for a valid open message queue descriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto mqd =
         mqueue_.mq_open(m_name_.c_str(),
@@ -335,11 +332,10 @@ TEST_F(MqueueTest, mq_close_success)
 
 TEST_F(MqueueTest, mq_close_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_close_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mq_close with an invalid message queue descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = mqueue_.mq_close(kInvalidMqd);
     EXPECT_FALSE(result.has_value());
@@ -347,11 +343,11 @@ TEST_F(MqueueTest, mq_close_failure)
 
 TEST_F(MqueueTest, mq_getattr_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_getattr_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that mq_getattr retrieves the configured max message count and message size of a queue.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     mq_attr attr;
     attr.mq_maxmsg = 3;
@@ -370,11 +366,10 @@ TEST_F(MqueueTest, mq_getattr_success)
 
 TEST_F(MqueueTest, mq_getattr_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest mq_getattr_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mq_getattr with an invalid message queue descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     mq_attr attr;
     auto result = mqueue_.mq_getattr(kInvalidMqd, attr);
@@ -383,11 +378,11 @@ TEST_F(MqueueTest, mq_getattr_failure)
 
 TEST_F(MqueueTest, modeflag_to_nativeflag)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MqueueTest modeflag_to_nativeflag");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that mq_open translates combined open and permission flags to native flags and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     using OpenFlag = Mqueue::OpenFlag;
     Mqueue::OpenFlag flags{OpenFlag::kWriteOnly | OpenFlag::kCreate | OpenFlag::kReadWrite | OpenFlag::kNonBlocking |
@@ -401,12 +396,6 @@ TEST_F(MqueueTest, modeflag_to_nativeflag)
 
 TEST(SchedTest, get_instance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedTest get_instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     EXPECT_NO_FATAL_FAILURE(Mqueue::instance());
 }
 

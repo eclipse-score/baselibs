@@ -18,11 +18,11 @@
 
 TEST(LibgenImplTest, GetBaseName)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "LibgenImplTest Get Base Name");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that base_name delegates to POSIX basename for normal, trailing-slash, and empty paths.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char input1[] = "usr";
     EXPECT_STREQ(score::os::Libgen::instance().base_name(input1), "usr");
@@ -36,11 +36,12 @@ TEST(LibgenImplTest, GetBaseName)
 
 TEST(LibgenImplTest, GetDirName)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "LibgenImplTest Get Dir Name");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that dirname delegates to POSIX dirname for nested, relative, empty, and double-slash paths.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char input1[] = "/foo/bar";
     EXPECT_STREQ(score::os::Libgen::instance().dirname(input1), "/foo");
@@ -59,12 +60,6 @@ TEST(LibgenImplTest, GetDirName)
 
 TEST(LibgenTest, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "LibgenTest PMRDefault Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto instance = score::os::Libgen::Default(memory_resource);
     ASSERT_TRUE(instance != nullptr);

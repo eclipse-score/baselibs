@@ -31,12 +31,6 @@ class SigEventTest : public testing::Test
 
 TEST_F(SigEventTest, SetNotificationType)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest set notification types");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     auto none_notification = signal_event_->SetNotificationType(SigEvent::NotificationType::kNone);
     ASSERT_TRUE(none_notification.has_value());
     EXPECT_EQ(signal_event_->GetSigevent().sigev_notify, SIGEV_NONE);
@@ -62,12 +56,6 @@ TEST_F(SigEventTest, SetNotificationType)
 
 TEST_F(SigEventTest, SetSignalNumber)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest set signal number");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     SigEventErrorCodeDomain errorDomain;
 
     auto result = signal_event_->SetSignalNumber(0);
@@ -89,12 +77,6 @@ TEST_F(SigEventTest, SetSignalNumber)
 
 TEST_F(SigEventTest, SetSignalEventValue)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest set signal event value");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     SigEventErrorCodeDomain errorDomain;
     std::variant<int, void*> signal_event_value;
     bool value = false;
@@ -129,12 +111,6 @@ TEST_F(SigEventTest, SetSignalEventValue)
 
 TEST_F(SigEventTest, SetThreadCallback)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest set thread callback");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     SigEventErrorCodeDomain errorDomain;
 
     auto result = signal_event_->SetNotificationType(SigEvent::NotificationType::kSignal);
@@ -163,12 +139,6 @@ TEST_F(SigEventTest, SetThreadCallback)
 
 TEST_F(SigEventTest, SetThreadAttributes)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest set thread attributes");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     SigEventErrorCodeDomain errorDomain;
 
     auto result = signal_event_->SetNotificationType(SigEvent::NotificationType::kSignal);
@@ -190,12 +160,6 @@ TEST_F(SigEventTest, SetThreadAttributes)
 
 TEST_F(SigEventTest, Reset)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest reset sigevent");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     auto result = signal_event_->SetNotificationType(SigEvent::NotificationType::kThread);
     EXPECT_TRUE(result.has_value());
     pthread_attr_t attributes{};
@@ -221,12 +185,6 @@ TEST_F(SigEventTest, Reset)
 
 TEST_F(SigEventTest, ModifySigevent)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest modify sigevent positive and negative scenarios");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     constexpr std::int32_t kTestSignalValue = 42;
 
     signal_event_->ModifySigevent([](sigevent& raw_sigevent) {
@@ -243,12 +201,6 @@ TEST_F(SigEventTest, ModifySigevent)
 
 TEST_F(SigEventTest, Getter)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest getter sigevent");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     auto&& const_ref = signal_event_->GetSigevent();
 
     EXPECT_TRUE((std::is_const_v<std::remove_reference_t<decltype(const_ref)>>));
@@ -256,12 +208,6 @@ TEST_F(SigEventTest, Getter)
 
 TEST_F(SigEventTest, DefaultError)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventTest default error sigevent");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     SigEventErrorCodeDomain errorDomain;
     auto error_msg = errorDomain.MessageFor(static_cast<score::result::ErrorCode>(9999));
     EXPECT_EQ(error_msg, "Unknown error");

@@ -70,11 +70,11 @@ class DispatchImplFixture : public ::testing::Test
 
 TEST_F(DispatchImplFixture, NameOpenCloseFlow)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Name Open Close Flow");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that name_attach, name_open, name_close, and name_detach succeed for a valid server path.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* const path = "tmp";
     constexpr std::uint32_t flags{0U};
@@ -92,11 +92,12 @@ TEST_F(DispatchImplFixture, NameOpenCloseFlow)
 
 TEST_F(DispatchImplFixture, dispatch_unblock)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Dispatch Unblock");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that creating a dispatch handle, attaching a message, allocating a context, unblocking, "
+                   "and cleaning up succeed.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto dpp = unit_->dispatch_create();
     ASSERT_TRUE(dpp);
@@ -121,11 +122,11 @@ TEST_F(DispatchImplFixture, dispatch_unblock)
 
 TEST_F(DispatchImplFixture, resmgr_detachReturnsErrorIfPassInvalidId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Resmgr Detach returns Error If Pass Invalid Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that resmgr_detach returns an error when given an invalid resource manager ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto dpp = unit_->dispatch_create();
     ASSERT_TRUE(dpp);
@@ -139,11 +140,10 @@ TEST_F(DispatchImplFixture, resmgr_detachReturnsErrorIfPassInvalidId)
 
 TEST_F(DispatchImplFixture, thread_pool_create_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Thread Pool Create Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that thread_pool_create succeeds when given valid attributes and flags.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     thread_pool_attr_t pool_attr{};
     auto pool = unit_->thread_pool_create(&pool_attr, POOL_FLAG_EXIT_SELF);
@@ -152,11 +152,12 @@ TEST_F(DispatchImplFixture, thread_pool_create_success)
 
 TEST_F(DispatchImplFixture, select_attach_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Select Attach Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that select_attach registers a handler on a dispatch handle and context allocation succeeds.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto dpp = unit_->dispatch_create();
     ASSERT_TRUE(dpp);
@@ -176,11 +177,12 @@ TEST_F(DispatchImplFixture, select_attach_success)
 
 TEST_F(DispatchImplFixture, select_attach_frozen_context_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Select Attach Frozen Context Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that select_attach returns an error when called on a NOLOCK dispatch handle after context allocation.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr std::int32_t no_chid{-1};
     auto dpp = unit_->dispatch_create_channel(no_chid, DISPATCH_FLAG_NOLOCK);
@@ -207,11 +209,10 @@ TEST_F(DispatchImplFixture, select_attach_frozen_context_failure)
 
 TEST_F(DispatchImplFixture, select_detach_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Select Detach Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that select_detach succeeds for a previously attached file descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto dpp = unit_->dispatch_create();
     ASSERT_TRUE(dpp);
@@ -233,11 +234,12 @@ TEST_F(DispatchImplFixture, select_detach_success)
 
 TEST_F(DispatchImplFixture, select_detach_not_attached_fd_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Select Detach Not Attached Fd Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that select_detach returns kInvalidArgument when detaching a file descriptor that was not "
+                   "attached.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto dpp = unit_->dispatch_create();
     ASSERT_TRUE(dpp);
@@ -253,11 +255,12 @@ TEST_F(DispatchImplFixture, select_detach_not_attached_fd_failure)
 
 TEST_F(DispatchImplFixture, pulse_attach_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Pulse Attach Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that pulse_attach registers a pulse code on a dispatch handle and context allocation "
+                   "succeeds.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto dpp = unit_->dispatch_create();
     ASSERT_TRUE(dpp);
@@ -277,11 +280,12 @@ TEST_F(DispatchImplFixture, pulse_attach_success)
 
 TEST_F(DispatchImplFixture, pulse_attach_frozen_context_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Pulse Attach Frozen Context Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that pulse_attach returns kInvalidArgument on a NOLOCK dispatch handle after context "
+                   "allocation.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr std::int32_t no_chid{-1};
     auto dpp = unit_->dispatch_create_channel(no_chid, DISPATCH_FLAG_NOLOCK);
@@ -312,11 +316,10 @@ TEST_F(DispatchImplFixture, pulse_attach_frozen_context_failure)
 
 TEST_F(DispatchImplFixture, pulse_detach_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Pulse Detach Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that pulse_detach succeeds for a previously attached pulse code.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto dpp = unit_->dispatch_create();
     ASSERT_TRUE(dpp);
@@ -338,11 +341,11 @@ TEST_F(DispatchImplFixture, pulse_detach_success)
 
 TEST_F(DispatchImplFixture, pulse_detach_not_attached_code_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Pulse Detach Not Attached Code Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that pulse_detach returns kInvalidArgument when detaching an unattached pulse code.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto dpp = unit_->dispatch_create();
     ASSERT_TRUE(dpp);
@@ -359,11 +362,10 @@ TEST_F(DispatchImplFixture, pulse_detach_not_attached_code_failure)
 
 TEST_F(DispatchImplFixture, msg_deliver_event_returns_error_if_invalid_rcvid)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Msg Deliver Event returns error if invalid rcvid is passed");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that msg_deliver_event returns an error when given an invalid receive ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr sigevent* no_event{nullptr};
 
@@ -374,11 +376,12 @@ TEST_F(DispatchImplFixture, msg_deliver_event_returns_error_if_invalid_rcvid)
 
 TEST_F(DispatchImplFixture, msg_deliver_event_flow)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Msg Deliver Event flow");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that msg_deliver_event delivers a registered pulse event from server to client with the "
+                   "expected pulse code.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto kPulseCode{_PULSE_CODE_MINAVAIL + 6};
 
@@ -441,11 +444,11 @@ TEST_F(DispatchImplFixture, msg_deliver_event_flow)
 
 TEST_F(DispatchImplFixture, thread_pool_start_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Thread Pool Start Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that thread_pool_start starts a valid thread pool and returns EOK before cleanup.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     thread_pool_attr_t pool_attr{};
     auto dpp = ::dispatch_create();

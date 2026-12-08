@@ -33,11 +33,12 @@ class MmanTestFixture : public ::testing::Test
 
 TEST_F(MmanTestFixture, MmapMunmapDeviceIOReturnNoErrorIfPassValidAddress)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mmap Munmap Device Io Return No Error If Pass Valid Address");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that mmap_device_io maps a valid device I/O address and munmap_device_io unmaps it "
+                   "successfully.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_->mmap_device_io(1, address_);
     EXPECT_TRUE(val.has_value());
@@ -50,11 +51,10 @@ TEST_F(MmanTestFixture, MmapMunmapDeviceIOReturnNoErrorIfPassValidAddress)
 
 TEST_F(MmanTestFixture, ShmCtlFailsWithInvalidPhysicalAddress)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shm Ctl Fails With Invalid Physical Address");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that shm_ctl returns an error when invoked with an invalid physical address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto shm_open_result = ::shm_open(shm_name, O_RDWR | O_CREAT | O_EXCL, 0000);
 
@@ -70,11 +70,12 @@ TEST_F(MmanTestFixture, ShmCtlFailsWithInvalidPhysicalAddress)
 
 TEST_F(MmanTestFixture, ShmCtlSucceeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shm Ctl Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that shm_ctl succeeds when assigning a valid typed memory descriptor to a shared memory "
+                   "object.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* name = "/memory";
 
@@ -94,11 +95,10 @@ TEST_F(MmanTestFixture, ShmCtlSucceeds)
 
 TEST_F(MmanTestFixture, MemOffsetFailsWhenPassInvalidVirtualAddress)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mem Offset Fails When Pass Invalid Virtual Address");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mem_offset returns EACCES when given a null virtual address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     off_t physical_addr{};
     const auto result = unit_->mem_offset(nullptr, NOFD, 4095U, &physical_addr, nullptr);
@@ -109,11 +109,10 @@ TEST_F(MmanTestFixture, MemOffsetFailsWhenPassInvalidVirtualAddress)
 
 TEST_F(MmanTestFixture, MemOffsetSucceeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mem Offset Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mem_offset succeeds for a valid mapped typed memory virtual address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* name = "/memory";
 
@@ -131,11 +130,10 @@ TEST_F(MmanTestFixture, MemOffsetSucceeds)
 
 TEST_F(MmanTestFixture, MemOffset64FailsWhenPassInvalidVirtualAddress)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mem Offset Fails When Pass Invalid Virtual Address");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mem_offset64 returns EACCES when given a null virtual address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     off_t physical_addr{};
     const auto result = unit_->mem_offset64(nullptr, NOFD, 4095U, &physical_addr, nullptr);
@@ -146,11 +144,10 @@ TEST_F(MmanTestFixture, MemOffset64FailsWhenPassInvalidVirtualAddress)
 
 TEST_F(MmanTestFixture, MemOffset64Succeeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mem Offset Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mem_offset64 succeeds for a valid mapped typed memory virtual address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* name = "/memory";
 
@@ -168,11 +165,11 @@ TEST_F(MmanTestFixture, MemOffset64Succeeds)
 
 TEST_F(MmanTestFixture, ShmOpenSucceeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shm Open Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that shm_open succeeds and returns a valid descriptor when creating a shared memory object.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t oflag = O_CREAT | O_RDWR;
     mode_t mode = 0666;
@@ -185,11 +182,12 @@ TEST_F(MmanTestFixture, ShmOpenSucceeds)
 
 TEST_F(MmanTestFixture, ShmOpenFails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shm Open Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that shm_open returns kNoSuchFileOrDirectory when opening a non-existent shared memory "
+                   "object without O_CREAT.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t oflag = O_RDWR;
     mode_t mode = 0666;
@@ -201,11 +199,10 @@ TEST_F(MmanTestFixture, ShmOpenFails)
 
 TEST_F(MmanTestFixture, ShmOpenHandleSucceeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shm Open Handle Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that shm_open_handle succeeds when opening a valid shared memory handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t fd = ::shm_open(shm_name, O_CREAT | O_RDWR, 0666);
     ASSERT_NE(fd, -1);
@@ -225,11 +222,11 @@ TEST_F(MmanTestFixture, ShmOpenHandleSucceeds)
 
 TEST_F(MmanTestFixture, ShmOpenHandleFailsWithInvalidHandle)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shm Open Handle Fails With Invalid Handle");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that shm_open_handle returns kBadFileDescriptor when given an invalid handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     shm_handle_t invalid_handle = static_cast<shm_handle_t>(-1);
     std::int32_t flags = O_RDWR;
@@ -242,11 +239,11 @@ TEST_F(MmanTestFixture, ShmOpenHandleFailsWithInvalidHandle)
 
 TEST_F(MmanTestFixture, ShmCreateHandleSucceeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shm Create Handle Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that shm_create_handle succeeds for a valid shared memory file descriptor and process ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t fd = shm_open(shm_name, O_CREAT | O_RDWR, 0666);
     ASSERT_NE(fd, -1);
@@ -264,11 +261,11 @@ TEST_F(MmanTestFixture, ShmCreateHandleSucceeds)
 
 TEST_F(MmanTestFixture, ShmCreateHandleFailsWithBadFileDescritor)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shm Create Handle Fails With Bad File Descritor");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that shm_create_handle returns kBadFileDescriptor when given an invalid file descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t invalid_fd = -1;
     pid_t pid = getpid();
@@ -284,11 +281,10 @@ TEST_F(MmanTestFixture, ShmCreateHandleFailsWithBadFileDescritor)
 
 TEST_F(MmanTestFixture, MmapSucceeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mmap Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mmap succeeds when mapping a valid anonymous private memory region.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::size_t length = 4096;
     const std::int32_t protection = PROT_READ | PROT_WRITE;
@@ -304,11 +300,10 @@ TEST_F(MmanTestFixture, MmapSucceeds)
 
 TEST_F(MmanTestFixture, MmapFails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mmap Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mmap returns kInvalidArgument when requested with a zero length.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const std::size_t length = 0;
     const std::int32_t protection = PROT_READ | PROT_WRITE;
@@ -324,11 +319,10 @@ TEST_F(MmanTestFixture, MmapFails)
 
 TEST_F(MmanTestFixture, Mmap64Succeeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mmap Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mmap64 succeeds when mapping a valid anonymous private memory region.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::size_t length = 4096;
     const std::int32_t protection = PROT_READ | PROT_WRITE;
@@ -344,11 +338,10 @@ TEST_F(MmanTestFixture, Mmap64Succeeds)
 
 TEST_F(MmanTestFixture, Mmap64Fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Mmap Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mmap64 returns kInvalidArgument when requested with a zero length.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const std::size_t length = 0;
     const std::int32_t protection = PROT_READ | PROT_WRITE;
@@ -364,11 +357,10 @@ TEST_F(MmanTestFixture, Mmap64Fails)
 
 TEST_F(MmanTestFixture, MunmapSucceeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Munmap Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that munmap succeeds when unmapping a previously mapped memory region.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::size_t length = 4096;
     const std::int32_t protection = PROT_READ | PROT_WRITE;
@@ -386,11 +378,10 @@ TEST_F(MmanTestFixture, MunmapSucceeds)
 
 TEST_F(MmanTestFixture, MunmapFails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Munmap Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that munmap returns kInvalidArgument when called with a zero length.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const std::size_t invalid_length = 0;
 

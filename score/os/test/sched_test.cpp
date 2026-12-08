@@ -35,11 +35,11 @@ struct SchedImplTest : ::testing::Test
 
 TEST_F(SchedImplTest, sched_setparam_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_setparam_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sched_setparam updates the scheduling priority observable via POSIX sched_getparam.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct sched_param set_params;
     set_params.sched_priority = 2;
@@ -52,11 +52,11 @@ TEST_F(SchedImplTest, sched_setparam_success)
 
 TEST_F(SchedImplTest, sched_getparam_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_getparam_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sched_getparam retrieves the scheduling priority set via POSIX sched_setparam.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct sched_param set_params;
     set_params.sched_priority = 2;
@@ -69,22 +69,21 @@ TEST_F(SchedImplTest, sched_getparam_success)
 
 TEST_F(SchedImplTest, sched_getparam_fails)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_getparam_fails");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that sched_getparam returns an error for an invalid PID and null parameter pointer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_FALSE(sched_.sched_getparam(kInvalidPid, nullptr).has_value());
 }
 
 TEST_F(SchedImplTest, sched_setscheduler_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_setscheduler_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that sched_setscheduler returns an error for an invalid PID.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct sched_param param;
     param.sched_priority = 50;
@@ -94,11 +93,11 @@ TEST_F(SchedImplTest, sched_setscheduler_failure)
 
 TEST_F(SchedImplTest, sched_setscheduler_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_setscheduler_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sched_setscheduler sets the scheduling policy observable via POSIX sched_getscheduler.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct sched_param params;
     params.sched_priority = 4;
@@ -111,11 +110,11 @@ TEST_F(SchedImplTest, sched_setscheduler_success)
 
 TEST_F(SchedImplTest, sched_getscheduler_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_getscheduler_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sched_getscheduler retrieves the scheduling policy set via POSIX sched_setscheduler.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct sched_param params;
     params.sched_priority = 4;
@@ -128,44 +127,42 @@ TEST_F(SchedImplTest, sched_getscheduler_success)
 
 TEST_F(SchedImplTest, sched_getscheduler_fails)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_getscheduler_fails");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that sched_getscheduler returns an error for an invalid PID.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_FALSE(sched_.sched_getscheduler(kInvalidPid).has_value());
 }
 
 TEST_F(SchedImplTest, sched_setparam_fails)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_setparam_fails");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that sched_setparam returns an error for an invalid PID and null parameter pointer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_FALSE(sched_.sched_setparam(kInvalidPid, nullptr).has_value());
 }
 
 TEST_F(SchedImplTest, sched_yield_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_yield_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sched_yield delegates to the OS scheduler and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(sched_.sched_yield().has_value());
 }
 
 TEST_F(SchedImplTest, sched_rr_get_interval_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_rr_get_interval_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sched_rr_get_interval succeeds and populates a positive round-robin time quantum.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct timespec ts;
     const auto result = sched_.sched_rr_get_interval(kCurrentPid, &ts);
@@ -176,22 +173,21 @@ TEST_F(SchedImplTest, sched_rr_get_interval_success)
 
 TEST_F(SchedImplTest, sched_rr_get_interval_fails)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_rr_get_interval_fails");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that sched_rr_get_interval returns an error for an invalid PID and null timespec pointer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_FALSE(sched_.sched_rr_get_interval(kInvalidPid, nullptr).has_value());
 }
 
 TEST_F(SchedImplTest, sched_get_priority_max_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_get_priority_max_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sched_get_priority_max returns the same maximum priority as POSIX.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto prio_max = sched_.sched_get_priority_max(kPolicy);
     ASSERT_TRUE(prio_max.has_value());
@@ -204,11 +200,10 @@ TEST_F(SchedImplTest, sched_get_priority_max_success)
 
 TEST_F(SchedImplTest, sched_get_priority_min_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_get_priority_min_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sched_get_priority_min returns the same minimum priority as POSIX.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto prio_min = sched_.sched_get_priority_min(kPolicy);
     ASSERT_TRUE(prio_min.has_value());
@@ -221,45 +216,37 @@ TEST_F(SchedImplTest, sched_get_priority_min_success)
 
 TEST_F(SchedImplTest, sched_get_priority_min_fails)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_get_priority_min_fails");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that sched_get_priority_min returns an error for an invalid policy.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_FALSE(sched_.sched_get_priority_min(kInvalidPolicy).has_value());
 }
 
 TEST_F(SchedImplTest, sched_get_priority_max_fails)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_get_priority_max_fails");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that sched_get_priority_max returns an error for an invalid policy.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_FALSE(sched_.sched_get_priority_max(kInvalidPolicy).has_value());
 }
 
 TEST(SchedTest, CanGetInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedTest Can Get Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     EXPECT_NO_FATAL_FAILURE(Sched::instance());
 }
 
 #if defined(__QNX__)
 TEST_F(SchedImplTest, sched_get_priority_adjust_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SchedImplTest sched_get_priority_adjust_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sched_get_priority_adjust adjusts the scheduling priority by the given offset.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr std::int32_t priority = 3;
     constexpr std::int32_t adjust = 4;

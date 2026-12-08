@@ -35,11 +35,12 @@ class SyslogImplFixture : public ::testing::Test
 
 TEST_F(SyslogImplFixture, OpenSyslogAndCloseFlow)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "openlog/syslog/closelog passthroughs to glibc shall not throw or crash.");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that openlog, syslog with formatted and constant messages, and closelog delegate to "
+                   "the OS syslog service without fatal failure.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // glibc openlog/syslog/closelog return void; the wrapper cannot surface an error, so the
     // interface guarantee under test is that the real passthroughs execute without throwing.
@@ -51,11 +52,12 @@ TEST_F(SyslogImplFixture, OpenSyslogAndCloseFlow)
 
 TEST_F(SyslogImplFixture, SyslogBeforeOpenlogStillDoesNotCrash)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "syslog without a prior openlog is valid per POSIX and shall not crash.");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that calling syslog without a prior openlog followed by closelog delegates to the OS "
+                   "service without fatal failure.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // POSIX allows syslog() without a preceding openlog(); it uses default identity.
     EXPECT_NO_FATAL_FAILURE(unit_->syslog(LOG_WARNING, "no prior openlog"));
@@ -64,12 +66,6 @@ TEST_F(SyslogImplFixture, SyslogBeforeOpenlogStillDoesNotCrash)
 
 TEST(SyslogTest, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PMR Default Shall Return Impl Instance");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto instance = score::os::Syslog::Default(memory_resource);
     ASSERT_TRUE(instance != nullptr);
