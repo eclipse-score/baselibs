@@ -524,6 +524,44 @@ TEST(JsonSerializerTest, ReturnsOutOfRangeForNumberOutsideFieldType)
     EXPECT_EQ(unit.error().UserMessage(), "integer_val");
 }
 
+void ExpectWrongTypeInNestedTypeField(const std::string_view json, const std::string_view field)
+{
+    auto source{JsonParser{}.FromBuffer(json)};
+    ASSERT_TRUE(source.has_value());
+
+    const auto unit{FromJsonAny<NestedType>(std::move(source).value())};
+
+    ASSERT_FALSE(unit.has_value());
+    EXPECT_EQ(unit.error(), Error::kWrongType);
+    EXPECT_EQ(unit.error().UserMessage(), field);
+}
+
+TEST(JsonSerializerTest, ReturnsWrongTypeForNumberInBoolField)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__type_compatibility");
+    RecordProperty("Description",
+                   "Check that deserializing a number into a bool field returns a wrong type error that names the "
+                   "field, also for the numbers 0 and 1.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    ExpectWrongTypeInNestedTypeField(R"({"nested_int": 1, "nested_bool": 0, "nested_array": []})", "nested_bool");
+    ExpectWrongTypeInNestedTypeField(R"({"nested_int": 1, "nested_bool": 1, "nested_array": []})", "nested_bool");
+}
+
+TEST(JsonSerializerTest, ReturnsWrongTypeForBoolInNumberField)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__type_compatibility");
+    RecordProperty("Description",
+                   "Check that deserializing a boolean into a number field returns a wrong type error that names the "
+                   "field.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    ExpectWrongTypeInNestedTypeField(R"({"nested_int": false, "nested_bool": true, "nested_array": []})", "nested_int");
+    ExpectWrongTypeInNestedTypeField(R"({"nested_int": true, "nested_bool": true, "nested_array": []})", "nested_int");
+}
+
 TEST(JsonSerializerTest, ReturnsErrorForStringInBoolField)
 {
     RecordProperty("TestType", "control-flow-analysis");  // data flow

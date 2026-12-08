@@ -239,13 +239,15 @@ User friendly API for information exchange
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
+   :version: 2
    :satisfied_by: comp__baselibs_json_wrapper[version==1]
 
    The public API shall enforce strict type compatibility. When a user requests a value, the API shall
    validate that the requested return type is compatible with the type and value of the stored JSON data.
 
    Note: This includes checking if the stored value exceeds the range of the expected type.
+
+   Note: Booleans and numbers are not compatible with each other.
 
 .. comp_req:: Out-of-range error
    :id: comp_req__json__out_of_range_error
