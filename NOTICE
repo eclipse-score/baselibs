@@ -64,3 +64,12 @@ nst/JSONTestSuite is provided under the MIT License, Copyright (c) 2016 Nicolas 
 The license text is part of the downloaded archive.
 
 [2] https://github.com/nst/JSONTestSuite
+
+## fast_float
+
+The decimal-to-floating-point conversion in score/json uses fast_float [3].
+The library is downloaded at build time and is not part of this repository.
+fast_float is available under the Apache License 2.0, MIT License, or Boost Software License 1.0.
+The license texts are part of the downloaded archive.
+
+[3] https://github.com/fastfloat/fast_float

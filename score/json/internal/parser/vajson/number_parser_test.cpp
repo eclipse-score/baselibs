@@ -14,6 +14,8 @@
 
 #include "gtest/gtest.h"
 
+#include <array>
+
 namespace score
 {
 namespace json
@@ -52,6 +54,39 @@ TEST(NumberParserTest, IsHexDigitAcceptsOnlyHexadecimalDigits)
     ASSERT_FALSE(internal::util::IsHexDigit('G'));
     ASSERT_FALSE(internal::util::IsHexDigit('x'));
     ASSERT_FALSE(internal::util::IsHexDigit('\0'));
+}
+
+TEST(NumberParserTest, ParsesDoubleWithinNonTerminatedView)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty(
+        "Description",
+        "A number ending at the view boundary is parsed without a terminator or consuming following digits.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    const std::array<char, 4U> input{'1', '.', '5', '9'};
+    const auto bounded{internal::util::NumberParser::ParseDouble(StringView{input.data(), 3U})};
+    ASSERT_TRUE(bounded.has_value());
+    EXPECT_EQ(bounded.value(), 1.5);
+
+    const auto complete{internal::util::NumberParser::ParseDouble(StringView{input.data(), input.size()})};
+    ASSERT_TRUE(complete.has_value());
+    EXPECT_EQ(complete.value(), 1.59);
+}
+
+TEST(NumberParserTest, RejectsInvalidAndIncompleteDoubleConversions)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description",
+                   "Empty, invalid, and partially consumed tokens are rejected rather than being accepted as zero.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    for (const StringView input : {"", "invalid", "1e", "1.5x"})
+    {
+        EXPECT_FALSE(internal::util::NumberParser::ParseDouble(input).has_value());
+    }
 }
 
 }  // namespace unit_test

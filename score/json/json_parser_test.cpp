@@ -12,6 +12,7 @@
  ********************************************************************************/
 #include "score/json/json_parser.h"
 
+#include "score/json/json_writer.h"
 #include "score/quality/compiler_warnings/warnings.h"
 
 #include <gmock/gmock.h>
@@ -20,6 +21,7 @@
 #include <sys/stat.h>
 
 #include <algorithm>
+#include <clocale>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -1297,6 +1299,78 @@ TEST_F(JsonParserTest, FromBufferParsesDoubleLimits)
 
     // Then the correct values are returned
     CheckReturnedValues<double>(min, max);
+}
+
+TEST_F(JsonParserTest, FromBufferParsesShortAndPlainDecimalDoubleLimitsExactly)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description",
+                   "Both signs of the double limit are recovered exactly from short scientific notation and "
+                   "Rust-style plain decimal notation.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    const std::string plain_decimal{"17976931348623157" + std::string(292U, '0')};
+    for (const double sign : {1.0, -1.0})
+    {
+        const std::string prefix{sign < 0.0 ? "-" : ""};
+        for (const std::string& magnitude : {std::string{"1.7976931348623157e+308"}, plain_decimal})
+        {
+            const auto root{JsonParser{}.FromBuffer("{\"number\":" + prefix + magnitude + "}")};
+            ASSERT_TRUE(root.has_value()) << prefix << magnitude;
+            const auto value{GetNumberOfObject<double>(root.value(), "number")};
+            ASSERT_TRUE(value.has_value());
+            EXPECT_EQ(value.value(), sign * std::numeric_limits<double>::max());
+        }
+    }
+}
+
+TEST_F(JsonParserTest, LargeDoublesRoundTripExactly)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization, comp_req__json__serialization");
+    RecordProperty("Description",
+                   "Writing and parsing both signs of the double limit and one third of that limit recovers "
+                   "the original value exactly.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    const double maximum{std::numeric_limits<double>::max()};
+    for (const double original : {maximum, -maximum, maximum / 3.0, -maximum / 3.0})
+    {
+        Object object{};
+        object["number"] = Any{original};
+        const auto text{JsonWriter{}.ToBuffer(object)};
+        ASSERT_TRUE(text.has_value());
+        const auto root{JsonParser{}.FromBuffer(text.value())};
+        ASSERT_TRUE(root.has_value()) << text.value();
+        const auto value{GetNumberOfObject<double>(root.value(), "number")};
+        ASSERT_TRUE(value.has_value());
+        EXPECT_EQ(value.value(), original) << text.value();
+    }
+}
+
+TEST_F(JsonParserTest, FromBufferParsesDecimalArrayIndependentOfLocale)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description", "The JSON array [1.5] parses correctly under a comma-decimal numeric locale.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    const std::string previous_locale{std::setlocale(LC_NUMERIC, nullptr)};
+    if (std::setlocale(LC_NUMERIC, "de_DE.UTF-8") == nullptr)
+    {
+        GTEST_SKIP() << "Locale de_DE.UTF-8 is not installed.";
+    }
+    const auto root{JsonParser{}.FromBuffer("[1.5]")};
+    const char* const restored_locale{std::setlocale(LC_NUMERIC, previous_locale.c_str())};
+    ASSERT_NE(restored_locale, nullptr);
+    ASSERT_TRUE(root.has_value());
+    const auto list{root->As<List>()};
+    ASSERT_TRUE(list.has_value());
+    ASSERT_EQ(list->get().size(), 1U);
+    const auto value{list->get().front().As<double>()};
+    ASSERT_TRUE(value.has_value());
+    EXPECT_EQ(value.value(), 1.5);
 }
 
 }  // namespace

@@ -16,7 +16,6 @@
 #ifndef SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_NUMBER_H
 #define SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_NUMBER_H
 
-#include <cmath>
 #include <cstdint>
 #include <limits>
 #include <type_traits>
@@ -102,7 +101,7 @@ class JsonNumber final
     ///                  Floating point type to convert to.
     /// @return          The Optional containing the floating point number if the conversion was successful, or empty.
     /// @context         ANY
-    /// @pre             -
+    /// @pre             The floating-point rounding mode must be round-to-nearest.
     /// @threadsafe      FALSE
     /// @reentrant       FALSE
     /// @synchronous     TRUE
@@ -121,9 +120,11 @@ class JsonNumber final
         Optional<Float> result{};
         if (!internal::util::HasHexadecimalPrefix(this->view_))
         {
-            internal::util::NumberParser parser{};
-            const double conversion_result{parser.Double(this->view_)};
-            result = this->ExtractIfFloatingSuccessful<Float>(conversion_result, parser.End());
+            const Optional<double> conversion_result{internal::util::NumberParser::ParseDouble(this->view_)};
+            if (conversion_result.has_value())
+            {
+                result = JsonNumber::Cast<Float>(conversion_result.value());
+            }
         }
         return result;
     }
@@ -171,40 +172,6 @@ class JsonNumber final
         {
             static_cast<void>(opt.emplace(TargetType(number)));
         }
-        return opt;
-    }
-
-    /// @brief           Checks if the parsed token format is valid
-    /// @param[in]       end
-    ///                  The end-pointer that is used to verify the parse.
-    /// @return          True if parsing consumed the whole token.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
-    auto ParseFormatSuccessful(const char* end) const noexcept -> bool
-    {
-        return end == this->view_.cend();
-    }
-
-    template <typename Float>
-    auto ParseFloatingSuccessful(const char* end, const double conversion_result) const noexcept -> bool
-    {
-        // Some libc implementations set ERANGE for near-limit finite values; accept those when representable.
-        return (this->ParseFormatSuccessful(end) && std::isfinite(conversion_result) &&
-                JsonNumber::Cast<Float>(conversion_result).has_value());
-    }
-
-    template <typename TargetType>
-    auto ExtractIfFloatingSuccessful(double num, const char* end) const noexcept -> Optional<TargetType>
-    {
-        Optional<TargetType> opt{};
-
-        if (this->ParseFloatingSuccessful<TargetType>(end, num))
-        {
-            opt = JsonNumber::Cast<TargetType>(num);
-        }
-
         return opt;
     }
 
