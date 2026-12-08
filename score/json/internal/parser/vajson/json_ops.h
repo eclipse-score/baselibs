@@ -24,16 +24,10 @@
 #include <string>
 #include <string_view>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
+namespace score::json::internal::parser
 {
 class JsonData;
 
-namespace internal
-{
 /// @brief           A handler for operations on a JsonData object
 /// @details         Not thread-safe.
 ///                  Objects that refer to the same JsonData must not be used concurrently.
@@ -124,9 +118,6 @@ class JsonOps final
     std::reference_wrapper<JsonData> data_;
 };
 
-}  // namespace internal
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_OPS_H

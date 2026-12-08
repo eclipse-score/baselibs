@@ -22,7 +22,7 @@
 #include <string>
 #include <string_view>
 
-namespace score::json::vajson::internal
+namespace score::json::internal::writer
 {
 /// @brief An escaped JSON string type
 class EscapedJsonString
@@ -142,6 +142,6 @@ inline auto operator<<(std::ostream& os, EscapedJsonString string) noexcept -> s
     return os;
 }
 
-}  // namespace score::json::vajson::internal
+}  // namespace score::json::internal::writer
 
 #endif  // SCORE_JSON_INTERNAL_WRITER_VAJSON_ESCAPED_JSON_STRING_H

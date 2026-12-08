@@ -27,11 +27,7 @@
 #include "score/json/internal/parser/vajson/number_parser.h"
 #include "score/json/internal/parser/vajson/types.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
+namespace score::json::internal::parser
 {
 /// @brief           A representation of a parsed JSON number
 /// @details         Not thread-safe.
@@ -83,10 +79,10 @@ class JsonNumber final
     /// - Otherwise:
     ///   - Return an error.
     /// @endinternal
-    template <typename Integer, std::enable_if_t<internal::IsInt<Integer>::value>* = nullptr>
+    template <typename Integer, std::enable_if_t<IsInt<Integer>::value>* = nullptr>
     auto As() const noexcept -> Optional<Integer>
     {
-        return internal::util::NumberParser::ParseInteger<Integer>(this->view_);
+        return NumberParser::ParseInteger<Integer>(this->view_);
     }
 
     /// @brief           Tries to convert the number to a floating point type
@@ -106,9 +102,9 @@ class JsonNumber final
     auto As() const noexcept -> Optional<Float>
     {
         Optional<Float> result{};
-        if (!internal::util::HasHexadecimalPrefix(this->view_))
+        if (!HasHexadecimalPrefix(this->view_))
         {
-            internal::util::NumberParser parser{};
+            NumberParser parser{};
             const double conversion_result{parser.Double(this->view_)};
             result = this->ExtractIfFloatingSuccessful<Float>(conversion_result, parser.End());
         }
@@ -233,23 +229,23 @@ class JsonNumber final
         }
         else
         {
-            is_valid = skip_digits(internal::util::IsDigit);
+            is_valid = skip_digits(IsDigit);
         }
 
         if (is_hexadecimal)
         {
-            is_valid = skip_digits(internal::util::IsHexDigit);
+            is_valid = skip_digits(IsHexDigit);
         }
         else
         {
             if (skip_one_of("."))
             {
-                is_valid = skip_digits(internal::util::IsDigit) && is_valid;
+                is_valid = skip_digits(IsDigit) && is_valid;
             }
             if (skip_one_of("eE"))
             {
                 static_cast<void>(skip_one_of("+-"));
-                is_valid = skip_digits(internal::util::IsDigit) && is_valid;
+                is_valid = skip_digits(IsDigit) && is_valid;
             }
         }
         return is_valid && rest.empty();
@@ -259,8 +255,6 @@ class JsonNumber final
     StringView view_;
 };
 
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_NUMBER_H

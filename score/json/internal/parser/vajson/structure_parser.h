@@ -26,13 +26,7 @@
 #include "score/json/internal/parser/vajson/structure_validator.h"
 #include "score/json/internal/parser/vajson/types.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace internal
+namespace score::json::internal::parser
 {
 
 /// @brief           A SAX-style JSON parser that reports each JSON element to the callbacks of the derived class.
@@ -252,8 +246,5 @@ class StructureParser
     StructureValidator structure_validator_{};
 };
 
-}  // namespace internal
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_STRUCTURE_PARSER_H

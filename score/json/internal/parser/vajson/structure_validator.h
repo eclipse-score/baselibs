@@ -21,7 +21,7 @@
 
 #include "score/result/result.h"
 
-namespace score::json::vajson::internal
+namespace score::json::internal::parser
 {
 
 /// @brief           Checks the order of the tokens of a JSON document
@@ -112,6 +112,6 @@ class StructureValidator final
     bool comma_pending_{false};
 };
 
-}  // namespace score::json::vajson::internal
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_STRUCTURE_VALIDATOR_H

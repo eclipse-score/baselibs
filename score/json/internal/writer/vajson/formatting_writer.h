@@ -22,7 +22,7 @@
 #include <ostream>
 #include <string_view>
 
-namespace score::json::vajson
+namespace score::json::internal::writer
 {
 /// @brief Writes the structural characters of a JSON document, cf. RFC 8259 section 2
 /// @details In compact mode no insignificant whitespace is emitted.
@@ -132,6 +132,6 @@ class FormattingWriter final
     bool container_empty_{false};
 };
 
-}  // namespace score::json::vajson
+}  // namespace score::json::internal::writer
 
 #endif  // SCORE_JSON_INTERNAL_WRITER_VAJSON_FORMATTING_WRITER_H

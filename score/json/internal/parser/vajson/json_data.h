@@ -23,16 +23,9 @@
 #include <cstddef>
 #include <vector>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace internal
+namespace score::json::internal::parser
 {
 class JsonOps;
-}  // namespace internal
 
 /// @brief           A JSON data representation
 /// @details         Handles the data state, such as the current position in the document.
@@ -101,7 +94,7 @@ class JsonData final
 
   private:
     /// @brief           Class JsonOps must have access to the unread input but no other classes
-    friend class internal::JsonOps;  // VECTOR SL AutosarC++17_10-A11.3.1: MD_JSON_AutosarC++17_10-A11.3.1_json_ops
+    friend class JsonOps;  // VECTOR SL AutosarC++17_10-A11.3.1: MD_JSON_AutosarC++17_10-A11.3.1_json_ops
 
     /// @brief           Initializes a JSON data object that owns its document
     /// @param[in]       document
@@ -128,8 +121,6 @@ class JsonData final
     String current_buffer_{};
 };
 
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_DATA_H

@@ -27,13 +27,7 @@
 #include "score/json/internal/parser/vajson/types.h"
 #include "score/language/futurecpp/include/score/optional.hpp"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 // Unqualified access to gtest classes.
 using namespace ::testing;  // NOLINT(build/namespaces)
@@ -253,7 +247,7 @@ void ExpectOutOfRangeRejected(const ::std::string& underflow, const std::string&
 // General & Misc Tests
 
 /// @brief           Tests that a failed conversion does not affect the next conversion
-/// @trace           score::json::vajson::JsonNumber::New
+/// @trace           score::json::internal::parser::JsonNumber::New
 TEST(JsonNumberTest, FailedConversionDoesNotAffectNextConversion)
 {
     Optional<std::uint64_t> result_64{NewAs<std::uint64_t>("0x1FFFFFFFFFFFFFFFF")};
@@ -284,7 +278,7 @@ TEST(JsonNumberTest, FailedConversionDoesNotAffectNextConversion)
 /// - Assert that a single minus sign is detected as invalid.
 /// - Assert that an empty view is detected as invalid.
 /// - Assert that a number to a negative char is detected as invalid.
-/// @trace           score::json::vajson::JsonNumber::New
+/// @trace           score::json::internal::parser::JsonNumber::New
 TEST(JsonNumberTest, NewRejectsInvalidNumbers)
 {
     {
@@ -333,7 +327,7 @@ class JsonNumberInt8InvalidTest : public NumberTest<std::int8_t>
 };
 
 /// @brief           Test that checks that conversions succeed if valid values are passed
-/// @trace           score::json::vajson::JsonNumber::As
+/// @trace           score::json::internal::parser::JsonNumber::As
 TEST_P(JsonNumberInt8ValidTest, ConvertsToExpectedValue)
 {
     auto actual{ActualSigned()};
@@ -358,7 +352,7 @@ INSTANTIATE_TEST_SUITE_P(ValidInt8,
                                 I8Value("127", 127)));
 
 /// @brief           Test that checks that conversions fail if invalid values are passed
-/// @trace           score::json::vajson::JsonNumber::As
+/// @trace           score::json::internal::parser::JsonNumber::As
 TEST_P(JsonNumberInt8InvalidTest, RejectsConversion)
 {
     auto actual{ActualSigned()};
@@ -394,7 +388,7 @@ class JsonNumberUint8InvalidTest : public NumberTest<std::uint8_t>
 };
 
 /// @brief           Test that checks that conversions succeed if valid values are passed
-/// @trace           score::json::vajson::JsonNumber::As
+/// @trace           score::json::internal::parser::JsonNumber::As
 TEST_P(JsonNumberUint8ValidTest, ConvertsToExpectedValue)
 {
     auto actual{ActualUnsigned()};
@@ -454,7 +448,7 @@ class JsonNumberDoubleInvalidTest : public NumberTest<double>
 };
 
 /// @brief           Test that checks that conversions succeed if valid values are passed
-/// @trace           score::json::vajson::JsonNumber::As
+/// @trace           score::json::internal::parser::JsonNumber::As
 TEST_P(JsonNumberDoubleValidTest, ConvertsToExpectedValue)
 {
     auto actual{ActualFloat()};
@@ -481,7 +475,7 @@ INSTANTIATE_TEST_SUITE_P(ValidDouble,
                                 DoubleValue::Nonzeroed("-0.1E+2;", -10)));
 
 /// @brief           Test that checks that conversions fail if invalid values are passed
-/// @trace           score::json::vajson::JsonNumber::As
+/// @trace           score::json::internal::parser::JsonNumber::As
 TEST_P(JsonNumberDoubleInvalidTest, RejectsConversion)
 {
     auto actual{ActualFloat()};
@@ -756,7 +750,4 @@ TEST(JsonNumberTest, HexadecimalIntegersDoNotConvertToFloatingPoint)
     EXPECT_FALSE(ParseNumberAs<double>("0x1FFFFFFFFFFFFFFFF").has_value());
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

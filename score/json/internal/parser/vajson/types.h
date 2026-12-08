@@ -22,11 +22,7 @@
 #include "score/language/safecpp/string_view/zstring_view.h"
 #include "score/optional.hpp"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
+namespace score::json::internal::parser
 {
 /// @brief            Unqualified access to Optional
 /// @tparam          T                  Type of value.
@@ -45,8 +41,6 @@ using String = std::string;
 /// @brief           Short form for creating a StringView
 using std::literals::string_view_literals::operator""sv;
 
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_TYPES_H

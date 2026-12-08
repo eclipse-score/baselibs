@@ -34,13 +34,7 @@
 #include "score/json/internal/parser/vajson/structure_validator.h"
 #include "score/json/internal/parser/vajson/types.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace internal
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -708,7 +702,4 @@ auto StructureParser::GetNumber(const char first) noexcept -> CStringView
     return this->GetJsonDocument().GetCurrentString();
 }
 
-}  // namespace internal
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

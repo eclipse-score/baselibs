@@ -30,13 +30,7 @@
 #include <system_error>
 #include <type_traits>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace internal
+namespace score::json::internal::parser
 {
 /// @brief            Checks if type is an integer
 /// @details         Does not apply for bool.
@@ -44,8 +38,6 @@ namespace internal
 template <typename T>
 using IsInt = std::conjunction<std::negation<std::is_same<T, bool>>, std::is_integral<T>>;
 
-namespace util
-{
 /// @brief Helper function to check if character is a digit, in ASCII/UTF-8.
 inline auto IsDigit(const char chr) noexcept -> bool
 {
@@ -186,10 +178,6 @@ class NumberParser
     char* end_{nullptr};
 };
 
-}  // namespace util
-}  // namespace internal
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_NUMBER_PARSER_H
