@@ -478,8 +478,8 @@ class JsonSerializer<std::vector<T>>
     }
 };
 
-// Specialization for fields wrapped in std::optional. It's basically a noop, providing an empty Any in the
-// serialization case so that empty fields aren't serialized at all.
+// Specialization for fields wrapped in std::optional. An empty optional is serialized as null, which a struct omits.
+// Null deserializes to an empty optional.
 template <typename T>
 class JsonSerializer<std::optional<T>>
 {
@@ -501,6 +501,10 @@ class JsonSerializer<std::optional<T>>
 
     [[nodiscard]] static Result<std::optional<T>> FromAny(Any any)
     {
+        if (any.As<Null>().has_value())
+        {
+            return std::optional<T>{};
+        }
         if (auto val = JsonSerializer<T>::FromAny(std::move(any)))
         {
             return std::optional<T>{std::move(val).value()};

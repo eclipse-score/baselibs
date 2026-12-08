@@ -416,6 +416,10 @@ the field type into an `std::optional` to indicate that deserialization should
 not fail if the field is missing. If there is no data for that field, its value
 will be `std::nullopt`.
 
+A JSON `null` deserializes to `std::nullopt` for any `std::optional`, also for list entries and top-level values.
+`null` for a non-optional type other than `Any` fails with `kWrongType`.
+On serialization, an empty `std::optional` struct field is omitted, and any other empty `std::optional` is written as `null`.
+
 If deserialization fails, the error code tells the cause, e.g. `kKeyNotFound`, `kWrongType` or `kOutOfRange`.
 The user message of the error names the innermost field that failed, also inside nested structs, vectors and optionals.
 For example, deserializing `{"width": 10, "height": -1, "unit": "px"}` into `Size` returns `kOutOfRange` with the user message `height`.

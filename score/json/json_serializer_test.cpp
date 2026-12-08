@@ -720,6 +720,108 @@ TEST(JsonSerializerTest, ReturnsErrorForOptionalWithMismatchingType)
     EXPECT_EQ(unit.error(), Error::kWrongType);
 }
 
+TEST(JsonSerializerTest, RoundTripsEmptyOptionalListEntry)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__null_to_empty_optional");
+    RecordProperty("Description",
+                   "Check that a list with an empty optional entry, which is serialized as null, deserializes back "
+                   "to an empty optional entry.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    // Given a list with an empty optional entry, which has no key to omit and is therefore serialized as null
+    const std::vector<std::optional<std::uint32_t>> expected{1U, std::nullopt};
+    auto serialized{ToJsonAny(std::vector<std::optional<std::uint32_t>>{expected})};
+    const auto list = serialized.As<List>();
+    ASSERT_TRUE(list.has_value());
+    ASSERT_EQ(list->get().size(), 2U);
+    ASSERT_TRUE(list->get().at(1).As<Null>().has_value());
+
+    // When deserializing the serialized list
+    const auto unit{FromJsonAny<std::vector<std::optional<std::uint32_t>>>(std::move(serialized))};
+
+    // Then the null entry is an empty optional again
+    ASSERT_TRUE(unit.has_value());
+    EXPECT_EQ(unit.value(), expected);
+}
+
+TEST(JsonSerializerTest, DeserializesNullAsEmptyTopLevelOptional)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__null_to_empty_optional");
+    RecordProperty("Description", "Check that a top-level null deserializes into an empty optional number.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    // Given the JSON document null
+    auto source = "null"_json;
+
+    // When deserializing it into an optional number
+    const auto unit{FromJsonAny<std::optional<std::uint32_t>>(std::move(source))};
+
+    // Then no error occurred and the optional is empty
+    ASSERT_TRUE(unit.has_value());
+    EXPECT_FALSE(unit->has_value());
+}
+
+TEST(JsonSerializerTest, DeserializesNullOptionalFieldAsNullopt)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__null_to_empty_optional");
+    RecordProperty("Description", "Check that an optional struct field whose JSON value is null deserializes empty.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    // Given a JSON where the optional field is null
+    auto source = R"({"mandatory_val": 42, "optional_val": null})"_json;
+
+    // When deserializing the JSON into the struct
+    const auto unit{FromJsonAny<TypeWithOptionalValue>(std::move(source))};
+
+    // Then no error occurred and the optional field is empty, the same as for a missing key
+    ASSERT_TRUE(unit.has_value());
+    EXPECT_EQ(unit->mandatory_val, 42);
+    EXPECT_FALSE(unit->optional_val.has_value());
+}
+
+TEST(JsonSerializerTest, DeserializesNullAsEmptyOptionalAny)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__null_to_empty_optional");
+    RecordProperty("Description",
+                   "Check that null deserializes into an empty optional also if the optional accepts any JSON value, "
+                   "including null.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    // Given the JSON document null
+    auto source = "null"_json;
+
+    // When deserializing it into an optional that accepts any JSON value, including null
+    const auto unit{FromJsonAny<std::optional<Any>>(std::move(source))};
+
+    // Then the optional is empty instead of holding null
+    ASSERT_TRUE(unit.has_value());
+    EXPECT_FALSE(unit->has_value());
+}
+
+TEST(JsonSerializerTest, ReturnsErrorForNullInMandatoryField)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__type_compatibility");
+    RecordProperty("Description",
+                   "Check that null for a mandatory number field fails with a wrong-type error naming the field.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    // Given a JSON where the mandatory number field is null
+    auto source = R"({"mandatory_val": null})"_json;
+
+    // When deserializing the JSON into the struct
+    const auto unit{FromJsonAny<TypeWithOptionalValue>(std::move(source))};
+
+    // Then this fails with a WrongType error naming the field
+    ASSERT_FALSE(unit.has_value());
+    EXPECT_EQ(unit.error(), Error::kWrongType);
+    EXPECT_EQ(unit.error().UserMessage(), "mandatory_val");
+}
+
 TEST(JsonSerializerTest, SerializesConstantStruct)
 {
     RecordProperty("TestType", "interface-test");
