@@ -175,16 +175,15 @@ for (const auto& element : my_array_result.value().get())
 
 `score::json` supports the following arithmetic types:
 
-- Unsigned: `bool`, `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`
+- Boolean: `bool`
+- Unsigned: `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`
 - Signed: `int8_t`, `int16_t`, `int32_t`, `int64_t`
 - Floating point: `float`, `double`
 
-An element can be converted into the requested type if it can be represented
-identically in that type without loss of information. If the value lies outside
-the range of the requested type, a `kOutOfRange` error is returned. Otherwise a
-`kWrongType` error is returned, e.g. in case of a precision loss. To access the value
-you can use the `As<ArithmeticType>()` method on instances of `score::json::Any`
-and `score::json::Number`:
+If the value lies outside the range of the requested type, a `kOutOfRange` error is returned.
+If the value lies within the range but cannot be converted, e.g. a fractional value requested as an integer type, a `kWrongType` error is returned.
+Requesting a floating-point value as `float` can lose precision.
+To access the value, use the `As<T>()` method, where `T` is one of the types above, on instances of `score::json::Any` and `score::json::Number`:
 
 ```c++
 const auto integer = element.As<std::int64_t>();
@@ -332,7 +331,7 @@ Where available, the user message of the error names the reason.
 |-----------------|---------------|
 | `kParsingError` | The input is not valid JSON, or it holds data the data model cannot represent, e.g. duplicate member names. |
 | `kIoError`      | A JSON file cannot be opened, read, written, or committed. |
-| `kWrongType`    | A value is requested as a type it does not have or cannot be converted to without loss. |
+| `kWrongType`    | A value is requested as a type it does not have or cannot be converted to, e.g. a fractional number as an integer type. |
 | `kOutOfRange`   | A number is requested as a type whose range does not include it. |
 | `kKeyNotFound`  | An object has no member with the requested name. |
 | `kInvalidValue` | A value has the expected type, but its content is not accepted, e.g. NaN or infinity cannot be written as JSON. |
