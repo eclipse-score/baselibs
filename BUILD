@@ -12,7 +12,7 @@
 # *******************************************************************************
 
 load("@score_docs_as_code//:docs.bzl", "docs")
-load(":qemu.bzl", "qemu_aarch64")
+load("//tools/qemu_emulator_wrapper:qemu.bzl", "qemu_aarch64")
 
 exports_files([
     ".clang-tidy",
@@ -157,4 +157,6 @@ genrule(
 # resolves the workspace root through MODULE.bazel at report time.
 exports_files(["MODULE.bazel"])
 
-qemu_aarch64()
+qemu_aarch64(
+    visibility = ["//tools/qemu_emulator_wrapper:__pkg__"],
+)

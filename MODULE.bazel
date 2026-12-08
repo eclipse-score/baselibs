@@ -222,6 +222,22 @@ bazel_dep(name = "aspect_rules_lint", version = "2.5.0", dev_dependency = True)
 bazel_dep(name = "score_qnx_unit_tests", version = "0.3.0", dev_dependency = True)
 bazel_dep(name = "toolchains_llvm", version = "1.8.0", dev_dependency = True)
 
+# Hermetic QEMU user-mode emulation for cross-compiled Linux tests.
+bazel_dep(name = "rules_qemu", version = "0.4.0", dev_dependency = True)
+
+qemu = use_extension("@rules_qemu//qemu/extension:qemu.bzl", "qemu", dev_dependency = True)
+use_repo(
+    qemu,
+    "qemu_prebuilts",
+    "qemu_system_toolchains",
+    "qemu_user_toolchains",
+)
+
+register_toolchains(
+    "@qemu_user_toolchains//:all",
+    dev_dependency = True,
+)
+
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm", dev_dependency = True)
 llvm.toolchain(
     extra_known_features = [
