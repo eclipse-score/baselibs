@@ -87,35 +87,35 @@ Here is an excerpt from the [example code](./examples/json_object.cpp) for JSON 
 
 ```c++
 // Access the root element of the document as an object/dictionary type.
-auto const& obj_result = root.value().As<score::json::Object>();
+const auto& obj_result = root.value().As<score::json::Object>();
 if (!obj_result.has_value())
 {
     score::mw::log::LogError() << "Error: root element is not an object.";
-    return root.error();
+    return -1;
 }
-auto const& obj = obj_result.value().get();
+const auto& obj = obj_result.value().get();
 
 // Iterating over a dictionary elements with key and value
-for (auto const& element : obj)
+for (const auto& element : obj)
 {
     if (element.second.As<std::string>().has_value())
     {
-        score::mw::log::LogError() << element.first.GetAsStringView()                          // key
-                                 << ": " << element.second.As<std::string>().value().get();  // value
+        score::mw::log::LogInfo() << element.first.GetAsStringView().data()                   // key
+                                  << ": " << element.second.As<std::string>().value().get();  // value
     }
 }
 
 // JSON objects can be used just like a std::map.
-auto const foo = obj.find("key");
+const auto foo = obj.find("key");
 if (foo == obj.end())
 {
-    score::mw::log::LogError() << "Failed to find 'key' in object.";
-    return root.error();
+    score::mw::log::LogInfo() << "Failed to find 'key' in object.";
+    return -1;
 }
-auto const foo_value = foo->second.As<bool>();
+const auto foo_value = foo->second.As<bool>();
 if (foo_value.has_value())
 {
-    score::mw::log::LogError() << "key: " << foo_value.value();
+    score::mw::log::LogInfo() << "key: " << foo_value.value();
 }
 ```
 
@@ -131,7 +131,7 @@ const auto my_array_iter = obj.find("my_array");
 if (my_array_iter == obj.end())
 {
     score::mw::log::LogError() << "Error: could not find my_array.";
-    return root.error();
+    return -1;
 }
 
 // Check that my_array is in fact a JSON list/array.
@@ -139,7 +139,7 @@ const auto my_array_result = my_array_iter->second.As<score::json::List>();
 if (!my_array_result.has_value())
 {
     score::mw::log::LogError() << "Error: my_array is not a list.";
-    return root.error();
+    return -1;
 }
 
 // Iterate over my_array
@@ -148,25 +148,25 @@ for (const auto& element : my_array_result.value().get())
     const auto integer = element.As<std::int64_t>();
     if (integer.has_value())
     {
-        score::mw::log::LogError() << integer.value();
+        score::mw::log::LogInfo() << integer.value();
     }
 
     const auto& message = element.As<std::string>();
     if (message.has_value())
     {
-        score::mw::log::LogError() << message.value().get();
+        score::mw::log::LogInfo() << message.value().get();
     }
 
     const auto null = element.As<score::json::Null>();
     if (null.has_value())
     {
-        score::mw::log::LogError() << "Null";
+        score::mw::log::LogInfo() << "Null";
     }
 
     const auto pi = element.As<float>();
-    if (null.has_value())
+    if (pi.has_value())
     {
-        score::mw::log::LogError() << pi.value();
+        score::mw::log::LogInfo() << pi.value();
     }
 }
 ```
