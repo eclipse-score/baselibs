@@ -27,6 +27,7 @@ cc_library(
         "thread_load_tracking_token.h",
         "work_load.h",
     ],
+    deprecation = "Deprecated and will be removed with no replacement.",
     features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
@@ -34,6 +35,7 @@ cc_library(
     ],
     deps = [
         "@score_baselibs//score/language/futurecpp",
+        "@score_baselibs//score/quality/compiler_warnings",
     ],
 )
 
@@ -47,5 +49,6 @@ cc_gtest_unit_test(
     ],
     deps = [
         ":thread_load_tracking",
+        "@score_baselibs//score/quality/compiler_warnings",
     ],
 )
