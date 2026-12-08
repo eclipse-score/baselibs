@@ -303,12 +303,10 @@ TEST_F(SocketTestFixture, TestAcceptAndConnect)
 
 TEST_F(SocketTestFixture, AcceptedSocketHasCloseOnExecSet)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__accepted_socket_close_on_exec");
-    RecordProperty(
-        "Description",
-        "An accepted socket has close-on-exec set, so it is not inherited by processes created via execve()");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that accept returns a socket with close-on-exec set.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given a connected client
     // When the server accepts the connection
@@ -323,13 +321,12 @@ TEST_F(SocketTestFixture, AcceptedSocketHasCloseOnExecSet)
 
 TEST_F(SocketTestFixture, AcceptedSocketHasSameBlockingModeAsPlainAccept)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__accept_blocking_mode");
-    RecordProperty("Description",
-                   "Accepting with close-on-exec does not change the O_NONBLOCK state of the accepted socket: it is "
-                   "the same as with a plain accept(). On QNX it is taken from the listening socket, on Linux it "
-                   "is never taken from it");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that accept on a non-blocking listening socket gives the same blocking mode as a plain accept().");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given a non-blocking listening socket with a connected client
     ASSERT_NO_FATAL_FAILURE(TestSocket());
@@ -379,8 +376,8 @@ TEST_F(SocketTestFixture, AcceptOnSocketThatIsNotListeningReturnsInvalidArgument
     RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
     RecordProperty("Description",
                    "Check that accept() on a bound socket that is not listening returns EINVAL, the error of the OS.");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given a valid socket that is bound but not listening
     ASSERT_NO_FATAL_FAILURE(TestSocket());

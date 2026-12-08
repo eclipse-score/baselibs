@@ -203,10 +203,10 @@ TEST_F(UnistdFixture, PipeOpensWithoutError)
 
 TEST_F(UnistdFixture, PipeCreatesDescriptorsWithCloseOnExec)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__pipe_close_on_exec");
-    RecordProperty("Description", "Both ends of a pipe must not be inherited by processes created via execve()");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that pipe creates both ends with close-on-exec set.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given two descriptors for the pipe ends
     int32_t fds[2] = {-1, -1};
@@ -227,10 +227,11 @@ TEST_F(UnistdFixture, PipeCreatesDescriptorsWithCloseOnExec)
 
 TEST_F(UnistdFixture, Pipe2WithNoFlagsCreatesInheritableBlockingDescriptors)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__pipe_creation_flags");
-    RecordProperty("Description", "pipe2 without flags leaves close-on-exec and non-blocking unset on both ends");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that pipe2 without flags creates both ends without close-on-exec and without non-blocking.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given two descriptors for the pipe ends
     int32_t fds[2] = {-1, -1};
@@ -257,10 +258,10 @@ TEST_F(UnistdFixture, Pipe2WithNoFlagsCreatesInheritableBlockingDescriptors)
 
 TEST_F(UnistdFixture, Pipe2WithCloseOnExecAndNonBlockingSetsBothFlagsOnBothEnds)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__pipe_creation_flags");
-    RecordProperty("Description", "pipe2 applies the requested close-on-exec and non-blocking flags to both ends");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that pipe2 with close-on-exec and non-blocking sets both flags on both ends.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given two descriptors for the pipe ends
     int32_t fds[2] = {-1, -1};
@@ -287,10 +288,10 @@ TEST_F(UnistdFixture, Pipe2WithCloseOnExecAndNonBlockingSetsBothFlagsOnBothEnds)
 
 TEST_F(UnistdFixture, Pipe2WithUnknownFlagReturnsInvalidArgument)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__pipe_unsupported_flags");
-    RecordProperty("Description", "pipe2 rejects a flag other than kCloseOnExec and kNonBlocking with EINVAL");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that pipe2 with an unsupported flag returns EINVAL and creates no pipe.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Given a flag value that is not a combination of the supported flags
     constexpr auto kUnknownFlag{static_cast<Unistd::PipeFlag>(4U)};

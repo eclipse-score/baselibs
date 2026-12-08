@@ -54,12 +54,10 @@ struct InotifyTest : ::testing::Test
 
 TEST_F(InotifyTest, InotifyInstanceHasCloseOnExecSet)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__inotify_close_on_exec");
-    RecordProperty(
-        "Description",
-        "An inotify instance has close-on-exec set, so it is not inherited by processes created via execve()");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that inotify_init creates an instance with close-on-exec set.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given an inotify instance created with inotify_init() in SetUp()
     ASSERT_TRUE(fd.has_value());
@@ -74,10 +72,12 @@ TEST_F(InotifyTest, InotifyInstanceHasCloseOnExecSet)
 
 TEST_F(InotifyTest, InotifyInit1WithNoFlagsCreatesInheritableBlockingInstance)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__inotify_creation_flags");
-    RecordProperty("Description", "inotify_init1 without flags leaves close-on-exec and non-blocking unset");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that inotify_init1 without flags creates an instance without close-on-exec and without non-blocking.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // When creating an instance without flags
     const auto instance{score::os::Inotify::instance().inotify_init1(score::os::Inotify::InitFlag::kNone)};
@@ -95,10 +95,10 @@ TEST_F(InotifyTest, InotifyInit1WithNoFlagsCreatesInheritableBlockingInstance)
 
 TEST_F(InotifyTest, InotifyInit1WithCloseOnExecAndNonBlockingSetsBothFlags)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__inotify_creation_flags");
-    RecordProperty("Description", "inotify_init1 applies the requested close-on-exec and non-blocking flags");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that inotify_init1 with close-on-exec and non-blocking sets both flags.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // When creating an instance with close-on-exec and non-blocking
     const auto instance{score::os::Inotify::instance().inotify_init1(score::os::Inotify::InitFlag::kCloseOnExec |
@@ -117,10 +117,10 @@ TEST_F(InotifyTest, InotifyInit1WithCloseOnExecAndNonBlockingSetsBothFlags)
 
 TEST_F(InotifyTest, InotifyInit1WithUnknownFlagReturnsInvalidArgument)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__osal__inotify_unsupported_flags");
-    RecordProperty("Description", "inotify_init1 rejects a flag other than kCloseOnExec and kNonBlocking with EINVAL");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that inotify_init1 with an unsupported flag returns EINVAL.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Given a flag value that is not a combination of the supported flags
     constexpr auto kUnknownFlag{static_cast<score::os::Inotify::InitFlag>(4U)};
