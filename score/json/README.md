@@ -205,14 +205,18 @@ access the underlying string:
 const auto str = element.As<std::string>();
 if (str.has_value())
 {
-    score::mw::log::LogError() << integer.value().get();
+    score::mw::log::LogError() << str.value().get();
 }
 ```
 
 The alternative is getting it directly as `std::string_view`:
 
-```C++
-std::string_view str = element.As<std::string_view>();
+```c++
+const auto str = element.As<std::string_view>();
+if (str.has_value())
+{
+    score::mw::log::LogError() << str.value();
+}
 ```
 
 **Note** that the lifetime of any returned `reference_wrapper` and `string_view`
