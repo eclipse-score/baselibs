@@ -15,7 +15,7 @@
 .. document:: VaJson Requirements
     :id: doc__vajson_requirements
     :status: draft
-    :version: 1
+    :version: 2
     :safety: ASIL_B
     :security: YES
     :realizes: wp__requirements_comp[version==1]
@@ -96,4 +96,4 @@ Safety Impact
    :version: 1
    :satisfied_by: comp__baselibs_vajson[version==1]
 
-   The VaJson library shall be ASIL-B compliant.
+   VaJson shall be ASIL-B compliant.

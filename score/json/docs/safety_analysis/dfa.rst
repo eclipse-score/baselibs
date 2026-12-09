@@ -19,16 +19,15 @@ DFA (Dependent Failure Analysis)
 .. document:: JSON DFA
    :id: doc__json_dfa
    :status: draft
-   :version: 1
+   :version: 3
    :safety: ASIL_B
    :security: NO
    :realizes: wp__sw_component_dfa[version==1]
 
-.. note:: Use the content of the document to describe e.g. why a fault model is not applicable for the diagram.
+The analysis covers communication between the JSON-Wrapper and vaJson, which are compiled into the same library and share one memory space.
+The used libraries are the C++ standard library, futurecpp, safecpp, result and filesystem.
+The libraries from score_baselibs are covered by their own safety analyses.
 
-The DFA for the component JSON is performed.
-To show evidence that all failure initiators are considered, the applicability has to be filled out in the following tables.
-For all applicable failure initiators, the DFA has to be performed.
 
 Dependent Failure Initiators
 ----------------------------
@@ -36,8 +35,8 @@ Dependent Failure Initiators
 Shared resources
 ^^^^^^^^^^^^^^^^
 
-The dependent failure initiators related to shared resources are not applicable for the component.
-The shared resources will be considered in the platform DFA.
+The dependent failure initiators related to shared resources are not applicable for the component. The shared resources
+are considered in the platform and feature DFA.
 
 Communication between the two elements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -54,32 +53,32 @@ Receiving function is affected by information that is false, lost, sent multiple
     - Rationale
   * - CO_01_01
     - Information passed via argument through a function call, or via writing/reading a variable being global to the two software functions (data flow)
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - Yes
+    - The wrapper receives parser callback arguments and calls used libraries, :need:`comp_saf_dfa__json__callback_events`, :need:`comp_saf_dfa__json__ffi`
   * - CO_01_02
     - Data or message corruption / repetition / loss / delay / masquerading or incorrect addressing of information
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - Callback values can be corrupted or omitted between vaJson and the wrapper, :need:`comp_saf_dfa__json__callback_events`
   * - CO_01_03
     - Insertion / sequence of information
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - Callback events can be inserted, omitted or reordered, :need:`comp_saf_dfa__json__callback_events`
   * - CO_01_04
     - Corruption of information, inconsistent data
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - Inconsistent key, value or container events can produce an incorrect data model, :need:`comp_saf_dfa__json__callback_events`
   * - CO_01_05
     - Asymmetric information sent from a sender to multiple receivers, so that not all defined receivers have the same information
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - One callback stream has one receiver.
   * - CO_01_06
     - Information from a sender received by only a subset of the receivers
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - One callback stream has one receiver.
   * - CO_01_07
     - Blocking access to a communication channel
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - The callback interface is synchronous and has no independently shared channel.
 
 Shared information inputs
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -96,20 +95,20 @@ Same information input used by multiple functions.
     - Rationale
   * - SI_01_02
     - Configuration data
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - Floating-point parsing depends on the process numeric locale, :need:`comp_saf_dfa__json__numeric_locale`
   * - SI_01_03
     - Constants, or variables, being global to the two software functions
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - The process numeric locale is shared global state that can change floating-point parsing, :need:`comp_saf_dfa__json__numeric_locale`
   * - SI_01_04
     - Basic software passes data (read from hardware register and converted into logical information) to two applications software functions
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - JSON and used libraries are not sharing HW related data.
   * - SI_01_05
     - Data / function parameter arguments / messages delivered by software function to more than one other function
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not expected for JSON and used libraries.
 
 Unintended impact
 ^^^^^^^^^^^^^^^^^
@@ -126,68 +125,123 @@ Unintended impacts to function due to various failures.
     - Rationale
   * - UI_01_01
     - Memory miss-allocation and leaks
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not a specific json topic, therefore covered at platform DFA.
   * - UI_01_02
     - Read/Write access to memory allocated to another software element
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - JSON and used libraries are in same memory space so the memory could be corrupted, :need:`comp_saf_dfa__json__ffi`
   * - UI_01_03
     - Stack/Buffer under-/overflow
     - yes
-    - :need:`comp_saf_dfa__json__nesting_depth`
+    - Deeply nested parsed or application-created trees can exhaust stack during recursive writer traversal, :need:`comp_saf_dfa__json__nesting_depth`
   * - UI_01_04
     - Deadlocks
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not a specific json topic, therefore covered at feature level.
   * - UI_01_05
     - Livelocks
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not a specific json topic, therefore covered at feature level.
   * - UI_01_06
     - Blocking of execution
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - JSON operations execute in the caller's thread and may block, :need:`comp_saf_dfa__json__execution`
   * - UI_01_07
     - Incorrect allocation of execution time
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Execution time allocated by (external) OS on platform level, should be covered centrally at platform level.
   * - UI_01_08
     - Incorrect execution flow
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Execution flow controlled by (external) OS on platform level, should be covered centrally at platform level.
   * - UI_01_09
     - Incorrect synchronization between software elements
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - JSON and used libraries have no synchronization needs.
   * - UI_01_10
     - CPU time depletion
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - yes
+    - Recursive traversal or a non-terminating operation may consume the caller's CPU time, :need:`comp_saf_dfa__json__execution`
   * - UI_01_11
     - Memory depletion
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - Not a specific json topic, therefore covered at platform DFA.
   * - UI_01_12
     - Other HW unavailability
-    - <yes | no>
-    - <Rationale if not applicable, otherwise link to filled out DFA>
+    - no
+    - No special HW used for baselibs.
+
+
 
 DFA
 ===
+
 For all identified applicable failure initiators, the DFA is performed in the following section.
+
+.. comp_saf_dfa:: JSON component FFI
+   :violates: comp_arc_sta__baselibs__json[version==6]
+   :id: comp_saf_dfa__json__ffi
+   :failure_id: CO_01_01,UI_01_02
+   :failure_effect: A used library can return incorrect data or corrupt JSON state in the shared memory space.
+   :mitigated_by: aou_req__json__external_libraries[version==1]
+   :sufficient: yes
+   :status: draft
+   :version: 2
+
+   Libraries outside score_baselibs, including the C++ standard library, are required to be provided at least as ASIL_B.
+
+.. comp_saf_dfa:: JSON parser callback events
+   :violates: comp_arc_sta__baselibs__json[version==6]
+   :id: comp_saf_dfa__json__callback_events
+   :failure_id: CO_01_01,CO_01_02,CO_01_03,CO_01_04
+   :failure_effect: Missing, corrupted, duplicated or misordered parser events can cause the wrapper to build a data model that differs from the input.
+   :mitigated_by: comp_req__json__deserialization[version==1], comp_req__json__user_format[version==1]
+   :sufficient: no
+   :status: draft
+   :version: 1
+
+   The structure validator checks input grammar and callback errors are propagated to the caller.
+   Tests verify nominal event sequences and parsed values, but no measure is established to detect arbitrary corruption at this internal interface.
+   Mitigation for a faulty callback stream remains unresolved.
+
+.. comp_saf_dfa:: JSON numeric locale
+   :violates: comp_arc_sta__baselibs__json[version==6]
+   :id: comp_saf_dfa__json__numeric_locale
+   :failure_id: SI_01_02,SI_01_03
+   :failure_effect: A process numeric locale other than the C locale can change floating-point number conversion.
+   :mitigated_by: aou_req__json__numeric_locale[version==1]
+   :sufficient: yes
+   :status: draft
+   :version: 1
+
+   The library does not enforce a locale for the process.
+   The integrator shall maintain the C numeric locale while parsing JSON floating-point numbers.
+
+.. comp_saf_dfa:: JSON execution monitoring
+   :violates: comp_arc_sta__baselibs__json[version==6]
+   :id: comp_saf_dfa__json__execution
+   :failure_id: UI_01_06,UI_01_10
+   :failure_effect: A JSON operation can block the caller or consume excessive execution time.
+   :mitigated_by: aou_req__platform__flow_monitoring[version==1]
+   :sufficient: yes
+   :status: draft
+   :version: 1
+
+   JSON operations execute in the calling thread.
+   Platform flow monitoring covers blocking or excessive execution time when the application has timing requirements.
 
 .. comp_saf_dfa:: JSON excessive nesting depth
    :violates: comp_arc_sta__baselibs__json[version==6]
    :id: comp_saf_dfa__json__nesting_depth
    :failure_id: UI_01_03
    :failure_effect: Recursive destruction, cloning, comparison or serialization of a deeply nested JSON tree, including destruction of a partially parsed tree, overflows the thread stack.
-   :mitigated_by: comp_req__json__maximum_nesting_depth[version==1], aou_req__json__stack_budget[version==1]
+   :mitigated_by: comp_req__json__maximum_nesting_depth[version==1], aou_req__json__stack_budget[version==2]
    :sufficient: yes
-   :status: valid
-   :version: 1
+   :status: draft
+   :version: 2
 
    The JSON parser rejects input that is nested deeper than 64 levels before inserting the excessive container into the tree, so parsed trees are at most 64 levels deep.
    The limit is a policy value, not a platform-qualified stack bound.
-   Therefore the system integrator validates the stack consumption at this depth on the deployed platform and toolchain.
-   Trees that the application constructs or modifies itself are not limited by the parser.
+   Therefore the system integrator validates stack consumption at this depth on the deployed platform and toolchain.
+   The system integrator also bounds application-created or modified trees to the validated depth before recursive operations.
