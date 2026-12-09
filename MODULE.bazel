@@ -179,7 +179,10 @@ bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
 bazel_dep(name = "google_benchmark", version = "1.9.5")
 bazel_dep(name = "download_utils", version = "1.2.2")
 bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "rules_foreign_cc", version = "0.15.1")
 bazel_dep(name = "openssl", version = "3.5.5.bcr.4")
+
+register_toolchains("@rules_foreign_cc//toolchains:preinstalled_pkgconfig_toolchain")
 
 ## Configure the Rust toolchain
 
@@ -243,9 +246,15 @@ deb = use_repo_rule("@download_utils//download/deb:defs.bzl", "download_deb")
 
 archive = use_repo_rule("@download_utils//download/archive:defs.bzl", "download_archive")
 
-# acl is vendored from upstream source instead of a prebuilt, arch-pinned Ubuntu .deb
-# (see third_party/acl/acl.BUILD and score/os/BUILD's `:acl` target) to avoid the
-# recurring -fPIC/arch breakage tracked by eclipse-score/baselibs#172, #496, #78.
+archive(
+    name = "acl-attr-headers",
+    build = "//third_party/acl:attr.BUILD",
+    integrity = "sha256-8ul7CrfOKTaBq3AZFXZhkNYHodun+uinGBOBULcApws=",
+    strip_prefix = "attr-2.5.2",
+    urls = ["https://download.savannah.nongnu.org/releases/attr/attr-2.5.2.tar.xz"],
+    visibility = ["//visibility:public"],
+)
+
 archive(
     name = "acl-src",
     build = "//third_party/acl:acl.BUILD",
