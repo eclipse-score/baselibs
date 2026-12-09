@@ -17,7 +17,6 @@
 
 #include "gtest/gtest.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
 namespace score
@@ -52,22 +51,20 @@ class DynamicNumberParser final : public StructureParserStub
 
 /// Test that numbers are counted — integer array.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Number, Dynamic__IntegerArray)
+TEST(StructureParserNumberTest, CallsOnNumberForEachInteger)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[1,2,3,4,5]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNumberParser parser{data.value()};
+    JsonData data{std::string_view{"[1,2,3,4,5]"}};
+    DynamicNumberParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.number_, 5U);
 }
 
 /// Test that numbers are counted — float array.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Number, Dynamic__FloatArray)
+TEST(StructureParserNumberTest, CallsOnNumberForEachFloatingPointNumber)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[1.0,-1.5,3.14]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNumberParser parser{data.value()};
+    JsonData data{std::string_view{"[1.0,-1.5,3.14]"}};
+    DynamicNumberParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.number_, 3U);
 }

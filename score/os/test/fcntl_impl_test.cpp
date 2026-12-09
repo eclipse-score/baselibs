@@ -110,11 +110,11 @@ class FcntlImplTest : public ::testing::Test
 
 TEST_F(FcntlImplTest, KFileSetStatusFlagsFailsWithWrongCommand)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest KFile Set Status Flags Fails With Wrong Command");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that calling the three-argument fcntl with kFileGetStatusFlags returns kInvalidArgument.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto command{Fcntl::Command::kFileGetStatusFlags};
     const Fcntl::Open open_flags{};
@@ -125,11 +125,10 @@ TEST_F(FcntlImplTest, KFileSetStatusFlagsFailsWithWrongCommand)
 
 TEST_F(FcntlImplTest, CommandKFileSetStatusFlagsSetsFlags)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Command KFile Set Status Flags Sets Flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that fcntl with kFileSetStatusFlags sets O_NONBLOCK on the file descriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const Fcntl::Command command{Fcntl::Command::kFileSetStatusFlags};
     const auto open_flags{Fcntl::Open::kNonBlocking};
@@ -143,11 +142,11 @@ TEST_F(FcntlImplTest, CommandKFileSetStatusFlagsSetsFlags)
 
 TEST_F(FcntlImplTest, CommandKFileSetStatusFlagsFailsWithInvalidFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Command KFile Set Status Flags Fails With Invalid File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that setting status flags on a closed file descriptor returns kBadFileDescriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ::close(file_descriptor_);
 
@@ -160,11 +159,11 @@ TEST_F(FcntlImplTest, CommandKFileSetStatusFlagsFailsWithInvalidFileDescriptor)
 
 TEST_F(FcntlImplTest, KFileGetStatusFlagsFailsWithWrongCommand)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest KFile Get Status Flags Fails With Wrong Command");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that calling the two-argument fcntl with kFileSetStatusFlags returns kInvalidArgument.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto command{Fcntl::Command::kFileSetStatusFlags};
     const auto fcntl_result = score::os::Fcntl::instance().fcntl(file_descriptor_, command);
@@ -174,11 +173,11 @@ TEST_F(FcntlImplTest, KFileGetStatusFlagsFailsWithWrongCommand)
 
 TEST_F(FcntlImplTest, CommandKFileSetStatusFlagsGetsFlags)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Command KFile Set Status Flags Gets Flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that fcntl with kFileGetStatusFlags returns the descriptor's current status flags.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto command{Fcntl::Command::kFileGetStatusFlags};
     const auto fcntl_result = score::os::Fcntl::instance().fcntl(file_descriptor_, command);
@@ -191,11 +190,11 @@ TEST_F(FcntlImplTest, CommandKFileSetStatusFlagsGetsFlags)
 
 TEST_F(FcntlImplTest, CommandKFileGetStatusFlagsFailsWithInvalidFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Command KFile Get Status Flags Fails With Invalid File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that getting status flags on a closed file descriptor returns kBadFileDescriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ::close(file_descriptor_);
 
@@ -207,11 +206,11 @@ TEST_F(FcntlImplTest, CommandKFileGetStatusFlagsFailsWithInvalidFileDescriptor)
 
 TEST_F(FcntlImplTest, OpenSucceeds)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Open Succeeds");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that opening an existing file with kReadOnly returns a valid file descriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto open_flags{Fcntl::Open::kReadOnly};
     const auto result = score::os::Fcntl::instance().open(filename_, open_flags);
@@ -223,11 +222,10 @@ TEST_F(FcntlImplTest, OpenSucceeds)
 
 TEST_F(FcntlImplTest, OpenFailsWithInvalidPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Open Fails With Invalid Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that opening a nonexistent file path returns kNoSuchFileOrDirectory.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto open_flags{Fcntl::Open::kReadOnly};
     const auto invalid_filename{"invalid"};
@@ -238,11 +236,11 @@ TEST_F(FcntlImplTest, OpenFailsWithInvalidPath)
 
 TEST_F(FcntlImplTest, OpenWithModeSucceeds)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Open With Mode Succeeds");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that creating a new file with open and mode flags returns a valid file descriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto open_flags{Fcntl::Open::kReadOnly | Fcntl::Open::kCreate | Fcntl::Open::kExclusive};
     const auto status_flags{Stat::Mode::kReadUser | Stat::Mode::kWriteUser};
@@ -257,11 +255,11 @@ TEST_F(FcntlImplTest, OpenWithModeSucceeds)
 
 TEST_F(FcntlImplTest, OpenWithModeFailsWithInvalidPath)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Open With Mode Fails With Invalid Path");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that opening an existing file with kCreate and kExclusive returns kObjectExists.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto open_flags{Fcntl::Open::kReadOnly | Fcntl::Open::kCreate | Fcntl::Open::kExclusive};
     const auto status_flags{Stat::Mode::kReadUser | Stat::Mode::kWriteUser};
@@ -272,11 +270,10 @@ TEST_F(FcntlImplTest, OpenWithModeFailsWithInvalidPath)
 
 TEST_F(FcntlImplTest, PosixFallocateSucceedsWithValidFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Posix Fallocate Succeeds With Valid File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that posix_fallocate extends a valid file to the requested length.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const off_t offset{0};
     const off_t length{200};
@@ -289,11 +286,11 @@ TEST_F(FcntlImplTest, PosixFallocateSucceedsWithValidFileDescriptor)
 
 TEST_F(FcntlImplTest, PosixFallocateFailsWithInvalidFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Posix Fallocate Fails With Invalid File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that calling posix_fallocate on a closed file descriptor returns kBadFileDescriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ::close(file_descriptor_);
     const off_t offset{0};
@@ -305,11 +302,11 @@ TEST_F(FcntlImplTest, PosixFallocateFailsWithInvalidFileDescriptor)
 
 TEST_F(FcntlImplTest, FlockFailsWithInvalidFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Flock Fails With Invalid File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that acquiring a shared flock on a closed file descriptor returns kBadFileDescriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ::close(file_descriptor_);
     const auto result = score::os::Fcntl::instance().flock(file_descriptor_, Fcntl::Operation::kLockShared);
@@ -319,11 +316,11 @@ TEST_F(FcntlImplTest, FlockFailsWithInvalidFileDescriptor)
 
 TEST_F(FcntlImplTest, FlockFailsWithKUnLock)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Flock Fails With KUn Lock");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that unlocking a closed file descriptor with flock returns kBadFileDescriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ::close(file_descriptor_);
     const auto result = score::os::Fcntl::instance().flock(file_descriptor_, Fcntl::Operation::kUnLock);
@@ -333,11 +330,10 @@ TEST_F(FcntlImplTest, FlockFailsWithKUnLock)
 
 TEST_F(FcntlImplTest, FlockSucceedsWithValidFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Flock Succeeds With Valid File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that acquiring a shared flock on an open file descriptor succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = score::os::Fcntl::instance().flock(file_descriptor_, Fcntl::Operation::kLockShared);
     ASSERT_TRUE(result.has_value());
@@ -345,12 +341,11 @@ TEST_F(FcntlImplTest, FlockSucceedsWithValidFileDescriptor)
 
 TEST_F(FcntlImplTest, FlockSucceedsWithValidFileDescriptorAndWithExclusiveUnLockCombination)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
     RecordProperty("Description",
-                   "FcntlImplTest Flock Succeeds With Valid File Descriptor And With Exclusive Un Lock Combination");
+                   "Check that acquiring a non-blocking exclusive flock on an open file descriptor succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = score::os::Fcntl::instance().flock(
         file_descriptor_, Fcntl::Operation::kLockExclusive | Fcntl::Operation::kLockNB);
@@ -359,11 +354,11 @@ TEST_F(FcntlImplTest, FlockSucceedsWithValidFileDescriptorAndWithExclusiveUnLock
 
 TEST_F(FcntlImplTest, FlockFailsWhenTryToObtainExclusiveLockTwice)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Flock Fails When Try To Obtain Exclusive Lock Twice");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that a non-blocking exclusive flock fails when another process holds an exclusive lock.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto ret = fork();
     ASSERT_NE(ret, -1) << "Fork failed";
@@ -388,11 +383,11 @@ TEST_F(FcntlImplTest, FlockFailsWhenTryToObtainExclusiveLockTwice)
 
 TEST_F(FcntlImplTest, FlockFailsWhenTryToObtainExclusiveLockAndSharedLock)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Flock Fails When Try To Obtain Exclusive Lock And Shared Lock");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that a non-blocking shared flock fails when another process holds an exclusive lock.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto ret = fork();
     ASSERT_NE(ret, -1) << "Fork failed";
@@ -417,11 +412,11 @@ TEST_F(FcntlImplTest, FlockFailsWhenTryToObtainExclusiveLockAndSharedLock)
 
 TEST_F(FcntlImplTest, FlockSucceedsWhenTryToObtainSharedLockTwice)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FcntlImplTest Flock Succeeds When Try To Obtain Shared Lock Twice");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that a non-blocking shared flock succeeds when another process holds a shared lock.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto ret = fork();
     ASSERT_NE(ret, -1) << "Fork failed";

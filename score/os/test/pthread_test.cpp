@@ -61,10 +61,11 @@ void* thread_func(void*)
 
 TEST_F(PthreadNameTest, SetNameSucceeds)
 {
-    RecordProperty("Description", "PthreadNameTest Set Name Succeeds");
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("TestType", "requirements-based");  // test requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that setname_np sets the calling thread name observable via POSIX pthread_getname_np.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     Pthread::instance().self();
 
@@ -75,10 +76,11 @@ TEST_F(PthreadNameTest, SetNameSucceeds)
 
 TEST_F(PthreadNameTest, GetNameSucceeds)
 {
-    RecordProperty("Description", "PthreadNameTest Get Name Succeeds");
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("TestType", "requirements-based");  // test requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that getname_np retrieves the thread name previously set via POSIX pthread_setname_np.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_EQ(::pthread_setname_np(pthread_self(), expected), 0);
     EXPECT_TRUE(Pthread::instance().getname_np(Pthread::instance().self(), actual, length).has_value());
@@ -87,10 +89,10 @@ TEST_F(PthreadNameTest, GetNameSucceeds)
 
 TEST_F(PthreadNameTest, GetCpuClockIdSucceeds)
 {
-    RecordProperty("Description", "PthreadNameTest Get Cpu Clock Id Succeeds");
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("TestType", "requirements-based");  // test requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getcpuclockid returns a valid CPU clock ID for the calling thread.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     clockid_t clock_id{};
     auto result = Pthread::instance().getcpuclockid(Pthread::instance().self(), &clock_id);
@@ -103,11 +105,10 @@ TEST_F(PthreadNameTest, GetCpuClockIdSucceeds)
 
 TEST_F(PthreadNameTest, GetCpuClockIdFails)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadNameTest Get Cpu Clock Id Fails");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that getcpuclockid returns an error for a thread that has already exited.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_t thread;
 
@@ -128,10 +129,11 @@ TEST_F(PthreadNameTest, GetCpuClockIdFails)
 
 TEST_F(PthreadNameTest, SetNameFailsWhenNameTooLong)
 {
-    RecordProperty("Description", "PthreadNameTest Set Name Fails When Name Too Long");
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("TestType", "requirements-based");  // test requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that setname_np returns an error on Linux when the thread name exceeds the maximum length.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     std::array<char, length + 1U> name_too_long{};
     name_too_long.fill('1');
@@ -155,10 +157,12 @@ TEST_F(PthreadNameTest, SetNameFailsWhenNameTooLong)
 
 TEST_F(PthreadNameTest, GetNameFailsWhenBufferTooSmall)
 {
-    RecordProperty("Description", "PthreadNameTest Get Name Fails When Buffer Too Small");
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("TestType", "requirements-based");  // test requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that getname_np returns an error on Linux when the output buffer is too small for the thread name.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto write_result = Pthread::instance().setname_np(Pthread::instance().self(), expected);
     ASSERT_TRUE(write_result.has_value());
@@ -180,12 +184,6 @@ TEST_F(PthreadNameTest, GetNameFailsWhenBufferTooSmall)
 
 TEST(PthreadTestingInstanceTest, RestoresOriginalAfterSettingTestingInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadTestingInstanceTest Restores Original After Setting Testing Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const Pthread* instance = &Pthread::instance();
 
     MockPthread mock_pthread;
@@ -218,35 +216,22 @@ class PthreadMockTest : public Test
 
 TEST_F(PthreadMockTest, SetNameCallsPOSIXAPI)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMockTest Set Name Calls POSIXAPI");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     EXPECT_CALL(mock_pthread, setname_np);
     Pthread::instance().setname_np(Pthread::instance().self(), expected);
 }
 
 TEST_F(PthreadMockTest, GetNameCallsPOSIXAPI)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMockTest Get Name Calls POSIXAPI");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     EXPECT_CALL(mock_pthread, getname_np);
     Pthread::instance().getname_np(Pthread::instance().self(), actual, length);
 }
 
 TEST(PthreadCondAttrTest, Init)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadCondAttrTest Init");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that condattr_init initializes a condition variable attribute object.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_condattr_t attr{};
     const auto result = Pthread::instance().condattr_init(&attr);
@@ -255,11 +240,10 @@ TEST(PthreadCondAttrTest, Init)
 
 TEST(PthreadCondAttrTest, SetPSharedSetsNewAttribute)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadCondAttrTest Set PShared Sets New Attribute");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that condattr_setpshared sets the process-shared flag observable via POSIX.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_condattr_t attr{};
     const std::int32_t pshared{PTHREAD_PROCESS_SHARED};
@@ -273,11 +257,10 @@ TEST(PthreadCondAttrTest, SetPSharedSetsNewAttribute)
 
 TEST(PthreadCondAttrTest, SetPSharedFailsWhenNewAttributeUnknown)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadCondAttrTest Set PShared Fails When New Attribute Unknown");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that condattr_setpshared with an unknown pshared value fails with EINVAL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_condattr_t attr{};
     const std::int32_t invalid_pshared{5};
@@ -288,11 +271,10 @@ TEST(PthreadCondAttrTest, SetPSharedFailsWhenNewAttributeUnknown)
 
 TEST(PthreadCondAttrTest, Destroy)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadCondAttrTest Destroy");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that condattr_destroy destroys a condition variable attribute object.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_condattr_t attr{};
     const auto result = Pthread::instance().condattr_destroy(&attr);
@@ -301,11 +283,10 @@ TEST(PthreadCondAttrTest, Destroy)
 
 TEST(PthreadCondTest, Init)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadCondTest Init");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that cond_init initializes a condition variable with attributes.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_cond_t cond{};
     pthread_condattr_t attr{};
@@ -315,11 +296,10 @@ TEST(PthreadCondTest, Init)
 
 TEST(PthreadCondTest, Destroy)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadCondTest Destroy");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that cond_destroy destroys a condition variable and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_cond_t cond{};
     const auto result = Pthread::instance().cond_destroy(&cond);
@@ -328,11 +308,10 @@ TEST(PthreadCondTest, Destroy)
 
 TEST(PthreadMutexAttrTest, Init)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMutexAttrTest Init");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mutexattr_init initializes a mutex attribute object and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_mutexattr_t attr{};
     const auto result = Pthread::instance().mutexattr_init(&attr);
@@ -341,11 +320,10 @@ TEST(PthreadMutexAttrTest, Init)
 
 TEST(PthreadMutexAttrTest, SetPSharedSetsNewAttribute)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMutexAttrTest Set PShared Sets New Attribute");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mutexattr_setpshared sets the process-shared flag observable via POSIX.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_mutexattr_t attr{};
     const std::int32_t pshared{PTHREAD_PROCESS_SHARED};
@@ -359,11 +337,10 @@ TEST(PthreadMutexAttrTest, SetPSharedSetsNewAttribute)
 
 TEST(PthreadMutexAttrTest, SetPSharedFailsWhenNewAttributeUnknown)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMutexAttrTest Set PShared Fails When New Attribute Unknown");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mutexattr_setpshared with an unknown pshared value fails with EINVAL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_mutexattr_t attr{};
     const std::int32_t invalid_pshared{5};
@@ -374,11 +351,10 @@ TEST(PthreadMutexAttrTest, SetPSharedFailsWhenNewAttributeUnknown)
 
 TEST(PthreadMutexAttrTest, Destroy)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMutexAttrTest Destroy");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mutexattr_destroy destroys a mutex attribute object and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_mutexattr_t attr{};
     const auto result = Pthread::instance().mutexattr_destroy(&attr);
@@ -387,11 +363,10 @@ TEST(PthreadMutexAttrTest, Destroy)
 
 TEST(PthreadMutexTest, Init)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMutexTest Init");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mutex_init initializes a mutex with attributes and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_mutex_t mutex{};
     pthread_mutexattr_t attr{};
@@ -401,11 +376,10 @@ TEST(PthreadMutexTest, Init)
 
 TEST(PthreadMutexTest, Destroy)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMutexTest Destroy");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that mutex_destroy destroys an unlocked mutex and succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_mutex_t mutex{};
     const auto result = Pthread::instance().mutex_destroy(&mutex);
@@ -414,11 +388,11 @@ TEST(PthreadMutexTest, Destroy)
 
 TEST(PthreadMutexTest, DestroyFailsIfMutexLockedByOtherThread)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadMutexTest Destroy Fails If Mutex Locked By Other Thread");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that mutex_destroy fails with EBUSY when the mutex is locked by another thread.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // TSAN is rightly complaining that we try to destroy a locked mutex. But this behavior is the core of the test.
     // If a user tries to destroy a mutex that is still locked, he should get an error as intended by POSIX. This test
@@ -454,11 +428,12 @@ TEST(PthreadMutexTest, DestroyFailsIfMutexLockedByOtherThread)
 
 TEST(PthreadSchedParamTest, SetSchedParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadSchedParamTest Set Sched Param");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that pthread_setschedparam configures the scheduling policy and priority of a running thread.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::promise<pthread_t> thread_id_promise{};
     std::promise<void> destroy_promise{};
@@ -486,11 +461,11 @@ TEST(PthreadSchedParamTest, SetSchedParam)
 
 TEST(PthreadSchedParamTest, SetSchedParamFailsWithInvalidThread)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadSchedParamTest Set Sched Param Fails With Invalid Thread");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that pthread_setschedparam fails with ESRCH for a thread that has already exited.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::promise<pthread_t> thread_id_promise{};
     std::promise<void> destroy_promise{};
@@ -513,11 +488,12 @@ TEST(PthreadSchedParamTest, SetSchedParamFailsWithInvalidThread)
 
 TEST(PthreadSchedParamTest, GetSchedParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadSchedParamTest Get Sched Param");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that pthread_getschedparam retrieves the scheduling policy and priority of a running thread.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::promise<pthread_t> thread_id_promise{};
     std::promise<void> destroy_promise{};
@@ -553,11 +529,11 @@ TEST(PthreadSchedParamTest, GetSchedParam)
 
 TEST(PthreadSchedParamTest, GetSchedParamFailsWithJoinedThread)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PthreadSchedParamTest Get Sched Param Fails With Joined Thread");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that pthread_getschedparam fails with ESRCH for a thread that has already exited.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::promise<pthread_t> thread_id_promise{};
     std::promise<void> destroy_promise{};

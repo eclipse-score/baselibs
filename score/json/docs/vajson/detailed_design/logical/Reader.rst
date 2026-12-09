@@ -27,6 +27,11 @@ Reader
 
       Contains the logic for a SAX-style JSON parser based on dynamic polymorphism.
 
+    .. Unit:: StructureValidator
+      :safety: ASIL_D
+
+      Contains the logic to check the order of the tokens of a JSON document.
+
 ..
     LogicalUnit:: Util
     :trace: DSGN-JSON-Reader-Deserialization, DSGN-JSON-Reader-Encoding, DSGN-JSON-Reader-Number-Formatting
@@ -41,16 +46,6 @@ Reader
 
       Contains the logic for operations on a JSON file.
 
-    .. Unit:: DepthCounter
-      :safety: ASIL_D
-
-      Contains the logic to track the nesting depth.
-
-    .. Unit:: OptChar
-      :safety: ASIL_D
-
-      Contains a union over end of file and a character.
-
     .. Unit:: JsonNumber
       :safety: ASIL_D
 
@@ -60,21 +55,6 @@ Reader
       :safety: ASIL_D
 
       Contains the logic to parse strings as numbers.
-
-    .. Unit:: JsonErrc
-      :safety: ASIL_D
-
-      Contains the vaJson error codes.
-
-    .. Unit:: JsonErrorDomain
-      :safety: ASIL_D
-
-      Contains the vaJson error domain.
-
-    .. Unit:: JsonException
-      :safety: ASIL_D
-
-      Contains the vaJson exception type.
 
     .. uml:: diagrams/Util.puml
 
@@ -103,26 +83,27 @@ StructureParser
             - {abstract} virtual auto OnString(CStringView) -> ParserResult
             - {abstract} virtual auto OnKey(CStringView) -> ParserResult
             - {abstract} virtual auto OnStartObject() -> ParserResult
-            - {abstract} virtual auto OnEndObject(std::size_t) -> ParserResult
+            - {abstract} virtual auto OnEndObject() -> ParserResult
             - {abstract} virtual auto OnStartArray() -> ParserResult
-            - {abstract} virtual auto OnEndArray(std::size_t) -> ParserResult
+            - {abstract} virtual auto OnEndArray() -> ParserResult
           }
-
-          class OptChar {}
 
           class JsonOps {}
 
           class JsonData {}
+
+          class StructureValidator {}
         }
       }
     }
 
     StructureParser --> JsonOps
 
+    StructureParser --> StructureValidator
+
     StructureParser --> JsonData
 
     JsonOps --> JsonData
-    JsonOps --> OptChar
     @enduml
 
 JsonData
@@ -140,17 +121,13 @@ JsonData
         }
 
         class JsonData {
-          + {static} auto FromFile(StringView path) -> Result<JsonData>
-          + {static} auto FromBuffer(StringView buffer) -> Result<JsonData>
+          + JsonData(StringView document)
+          + {static} auto FromFile(StringView path, std::size_t max_size) -> Result<JsonData>
         }
-
-        class DepthCounter {}
       }
     }
 
     JsonOps --> JsonData
-
-    JsonData --> DepthCounter
 
     @enduml
 
@@ -165,13 +142,6 @@ Util
       package "score" {
         package "json" {
           package "vajson" {
-            enum JsonErrc {
-              kInvalidJson,
-              kStreamFailure
-            }
-
-            class JsonErrorDomain {}
-
             class NumberParser {}
 
             class JsonNumber {
@@ -192,7 +162,5 @@ Util
       JsonNumber --> NumberParser
 
       Reader -down-> JsonNumber
-      Reader -down-> JsonErrorDomain
-      Reader -down-> JsonErrc
 
     @enduml

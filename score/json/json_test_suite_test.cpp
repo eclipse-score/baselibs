@@ -52,35 +52,13 @@ struct KnownDeviation
     std::string_view reason;
 };
 
-constexpr std::string_view kCommaReason{
-    "Trailing commas and missing values are accepted, but RFC 8259 forbids them (#840)."};
 constexpr std::string_view kNumberReason{"Hexadecimal integers are accepted as a deliberate extension."};
 
 /// Files for which the parser currently returns the opposite of the expected outcome.
 /// The test asserts the opposite outcome, so fixing the parser requires removing the file from this list.
-constexpr std::array<KnownDeviation, 14U> kKnownDeviations{{
-    {"n_array_comma_and_number.json", kCommaReason},
-    {"n_array_double_comma.json", kCommaReason},
-    {"n_array_double_extra_comma.json", kCommaReason},
-    {"n_array_extra_comma.json", kCommaReason},
-    {"n_array_just_comma.json", kCommaReason},
-    {"n_array_missing_value.json", kCommaReason},
-    {"n_array_number_and_comma.json", kCommaReason},
-    {"n_array_number_and_several_commas.json", kCommaReason},
-    {"n_object_lone_continuation_byte_in_key_and_trailing_comma.json", kCommaReason},
-    {"n_object_several_trailing_commas.json", kCommaReason},
-    {"n_object_trailing_comma.json", kCommaReason},
-    {"n_object_two_commas_in_a_row.json", kCommaReason},
+constexpr std::array<KnownDeviation, 2U> kKnownDeviations{{
     {"n_number_hex_1_digit.json", kNumberReason},
     {"n_number_hex_2_digits.json", kNumberReason},
-}};
-
-/// Deeply nested files that currently crash the test binary with a segmentation fault, so they are skipped.
-/// The nesting depth limit in #788 is expected to fix these, then remove both entries.
-constexpr std::string_view kStackOverflowReason{"Stack overflow when the deeply nested parse tree is destroyed."};
-constexpr std::array<KnownDeviation, 2U> kCrashingFiles{{
-    {"n_structure_100000_opening_arrays.json", kStackOverflowReason},
-    {"n_structure_open_array_object.json", kStackOverflowReason},
 }};
 
 template <typename Container>
@@ -167,11 +145,6 @@ TEST_P(JsonTestSuiteTest, FromBufferMatchesExpectedOutcome)
                    "without crashing.");
 
     const std::string name{FileName(GetParam())};
-    if (const auto* const crash{Find(kCrashingFiles, name)}; crash != nullptr)
-    {
-        RecordProperty("KnownDeviation", std::string{crash->reason});
-        GTEST_SKIP() << name << " crashes the parser: " << crash->reason;
-    }
     const std::string content{ReadFile(GetParam())};
 
     const auto result{JsonParser{}.FromBuffer(content)};
@@ -193,25 +166,46 @@ TEST_P(JsonTestSuiteTest, FromBufferMatchesExpectedOutcome)
     }
 }
 
+/// Converts a corpus file name into an underscore-free test name, e.g. n_number_1.0e+.json into NNumber1Dot0ePlus.
 std::string TestName(const ::testing::TestParamInfo<std::string>& info)
 {
-    constexpr std::string_view kHexDigits{"0123456789abcdef"};
+    constexpr std::string_view kHexDigits{"0123456789ABCDEF"};
     const std::string file_name{FileName(info.param)};
     std::string name{};
+    bool starts_word{true};
     for (const char c : file_name.substr(0U, file_name.size() - std::string_view{".json"}.size()))
     {
         const auto byte{static_cast<unsigned char>(c)};
-        if (std::isalnum(byte) || (c == '_'))
+        if (std::isalnum(byte) != 0)
         {
-            name.push_back(c);
+            name.push_back(starts_word ? static_cast<char>(std::toupper(byte)) : c);
+            starts_word = false;
+            continue;
         }
-        else
+        // Spell out symbols instead of dropping them, so that, e.g., 1.0e+ and 1.0e- stay distinct test names.
+        switch (c)
         {
-            // Escape instead of replacing so that, e.g., 1.0e+ and 1.0e- stay distinct test names.
-            name.push_back('_');
-            name.push_back(kHexDigits[byte >> 4U]);
-            name.push_back(kHexDigits[byte & 0xFU]);
+            case '_':
+                break;
+            case '+':
+                name += "Plus";
+                break;
+            case '-':
+                name += "Minus";
+                break;
+            case '.':
+                name += "Dot";
+                break;
+            case '#':
+                name += "Hash";
+                break;
+            default:
+                name.push_back('X');
+                name.push_back(kHexDigits[byte >> 4U]);
+                name.push_back(kHexDigits[byte & 0xFU]);
+                break;
         }
+        starts_word = true;
     }
     return name;
 }

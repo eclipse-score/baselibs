@@ -17,7 +17,6 @@
 
 #include "gtest/gtest.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
 namespace score
@@ -37,61 +36,55 @@ using DynamicAnyParser = StructureParserStub;
 
 /// Test that vaJson can parse a simple integer value.
 /// @trace           CREQ-Json-Deserialization
-TEST(UT__Parser__Valid, Dynamic__ParseInt)
+TEST(StructureParserValidTest, AcceptsNumber)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"42"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{"42"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
 /// Test that vaJson can parse a simple boolean value.
 /// @trace           CREQ-Json-Deserialization
-TEST(UT__Parser__Valid, Dynamic__ParseBool)
+TEST(StructureParserValidTest, AcceptsBool)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"true"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{"true"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
 /// Test that vaJson can parse a null value.
 /// @trace           CREQ-Json-Deserialization
-TEST(UT__Parser__Valid, Dynamic__ParseNull)
+TEST(StructureParserValidTest, AcceptsNull)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"null"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{"null"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
 /// Test that vaJson can parse a JSON object.
 /// @trace           CREQ-Json-Deserialization
-TEST(UT__Parser__Valid, Dynamic__ParseObject)
+TEST(StructureParserValidTest, AcceptsObject)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"key": 42, "flag": true, "name": "test"})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"key": 42, "flag": true, "name": "test"})"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
 /// Test that vaJson can parse a JSON array.
 /// @trace           CREQ-Json-Deserialization
-TEST(UT__Parser__Valid, Dynamic__ParseArray)
+TEST(StructureParserValidTest, AcceptsArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"([1, 2, 3, null, true, false, "str"])"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{R"([1, 2, 3, null, true, false, "str"])"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 
 /// Test that vaJson can parse a nested JSON structure.
 /// @trace           CREQ-Json-Deserialization
-TEST(UT__Parser__Valid, Dynamic__ParseNested)
+TEST(StructureParserValidTest, AcceptsNestedContainers)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a": [1, {"b": 2}], "c": null})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicAnyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a": [1, {"b": 2}], "c": null})"}};
+    DynamicAnyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
 }
 

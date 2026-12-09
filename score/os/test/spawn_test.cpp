@@ -44,11 +44,12 @@ class SpawnTest : public ::testing::Test
 
 TEST_F(SpawnTest, posix_spawnattr_setflags_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setflags_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setflags sets POSIX_SPAWN_SETSIGDEF on a valid spawn attributes object "
+                   "and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::int16_t set_flags{POSIX_SPAWN_SETSIGDEF};
 
@@ -63,11 +64,12 @@ TEST_F(SpawnTest, posix_spawnattr_setflags_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getflags_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getflags_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getflags retrieves the previously configured POSIX_SPAWN_SETSIGDEF flag "
+                   "and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::int16_t set_flags{POSIX_SPAWN_SETSIGDEF};
     ASSERT_EQ(::posix_spawnattr_setflags(&attr, set_flags), 0);
@@ -81,11 +83,11 @@ TEST_F(SpawnTest, posix_spawnattr_getflags_success)
 
 TEST(SpawnImpl, posix_spawnattr_getflags_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getflags_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getflags on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::int16_t set_flags{POSIX_SPAWN_SETSIGDEF};
     posix_spawnattr_t attr;
@@ -102,11 +104,11 @@ TEST(SpawnImpl, posix_spawnattr_getflags_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setflags_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setflags_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setflags with an invalid flag mask (-1) returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto invalid_flag{-1};
     const auto result = score::os::Spawn::instance().posix_spawnattr_setflags(&attr, invalid_flag);
@@ -119,11 +121,12 @@ TEST_F(SpawnTest, posix_spawnattr_setflags_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_sigsetdefault_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_sigsetdefault_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setsigdefault stores SIGUSR1 in the spawn attributes default signal set "
+                   "and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -141,11 +144,12 @@ TEST_F(SpawnTest, posix_spawnattr_sigsetdefault_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getsigdefault_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getsigdefault_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getsigdefault retrieves the configured SIGUSR1 default signal set and "
+                   "returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -162,11 +166,11 @@ TEST_F(SpawnTest, posix_spawnattr_getsigdefault_success)
 
 TEST(SpawnImpl, posix_spawnattr_setsigdefault_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setsigdefault_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setsigdefault on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -182,11 +186,11 @@ TEST(SpawnImpl, posix_spawnattr_setsigdefault_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getsigdefault_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getsigdefault_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getsigdefault on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -206,11 +210,12 @@ TEST(SpawnImpl, posix_spawnattr_getsigdefault_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setsigmask_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setsigmask_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setsigmask stores SIGUSR1 in the spawn attributes signal mask and "
+                   "returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -228,11 +233,11 @@ TEST_F(SpawnTest, posix_spawnattr_setsigmask_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getsigmask_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getsigmask_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getsigmask retrieves the configured SIGUSR1 signal mask and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -249,11 +254,11 @@ TEST_F(SpawnTest, posix_spawnattr_getsigmask_success)
 
 TEST(SpawnImpl, posix_spawnattr_setsigmask_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setsigmask_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setsigmask on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -269,11 +274,11 @@ TEST(SpawnImpl, posix_spawnattr_setsigmask_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getsigmask_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getsigmask_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getsigmask on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -293,11 +298,12 @@ TEST(SpawnImpl, posix_spawnattr_getsigmask_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setpgroup_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setpgroup_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setpgroup stores the given process group ID in the spawn attributes "
+                   "object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pid_t pid{4};
     ASSERT_EQ(::posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETPGROUP), 0);
@@ -313,11 +319,11 @@ TEST_F(SpawnTest, posix_spawnattr_setpgroup_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getpgroup_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getpgroup_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getpgroup retrieves the configured process group ID and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pid_t pid{4};
     ASSERT_TRUE(score::os::Spawn::instance().posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETPGROUP).has_value());
@@ -332,11 +338,11 @@ TEST_F(SpawnTest, posix_spawnattr_getpgroup_success)
 
 TEST(SpawnImpl, posix_spawnattr_setpgroup_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setpgroup_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setpgroup on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pid_t pid{4};
     posix_spawnattr_t attr;
@@ -349,11 +355,11 @@ TEST(SpawnImpl, posix_spawnattr_setpgroup_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getpgroup_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getpgroup_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getpgroup on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -366,11 +372,12 @@ TEST(SpawnImpl, posix_spawnattr_getpgroup_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setschedparam_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setschedparam_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setschedparam stores the scheduling priority in the spawn attributes "
+                   "object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct sched_param set_param;
     set_param.sched_priority = 4;
@@ -385,11 +392,12 @@ TEST_F(SpawnTest, posix_spawnattr_setschedparam_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getschedparam_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getschedparam_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getschedparam retrieves the configured scheduling priority and returns "
+                   "0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct sched_param set_param;
     set_param.sched_priority = 4;
@@ -404,11 +412,11 @@ TEST_F(SpawnTest, posix_spawnattr_getschedparam_success)
 
 TEST(SpawnImpl, posix_spawnattr_setschedparam_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setschedparam_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setschedparam on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -422,11 +430,11 @@ TEST(SpawnImpl, posix_spawnattr_setschedparam_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getschedparam_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getschedparam_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getschedparam on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -439,11 +447,12 @@ TEST(SpawnImpl, posix_spawnattr_getschedparam_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setschedpolicy_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setschedpolicy_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setschedpolicy stores the scheduling policy in the spawn attributes "
+                   "object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::int32_t set_policy{1};
     ASSERT_EQ(::posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSCHEDULER), 0);
@@ -459,11 +468,12 @@ TEST_F(SpawnTest, posix_spawnattr_setschedpolicy_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getschedpolicy_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getschedpolicy_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getschedpolicy retrieves the configured scheduling policy and returns "
+                   "0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::int32_t set_policy{1};
     ASSERT_EQ(::posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSCHEDULER), 0);
@@ -478,11 +488,12 @@ TEST_F(SpawnTest, posix_spawnattr_getschedpolicy_success)
 
 TEST(SpawnImpl, posix_spawnattr_getschedpolicy_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getschedpolicy_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that posix_spawnattr_getschedpolicy on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::int32_t set_policy{1};
     posix_spawnattr_t attr;
@@ -499,11 +510,11 @@ TEST(SpawnImpl, posix_spawnattr_getschedpolicy_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setschedpolicy_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setschedpolicy_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setschedpolicy with an invalid policy (-1) returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t get_policy{};
     ASSERT_EQ(::posix_spawnattr_getschedpolicy(&attr, &get_policy), 0);
@@ -516,11 +527,11 @@ TEST_F(SpawnTest, posix_spawnattr_setschedpolicy_failure)
 
 TEST(SpawnImpl, posix_spawn_file_actions_init_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawn_file_actions_init_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawn_file_actions_init initializes a file actions object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawn_file_actions_t file_actions;
     const auto result = score::os::Spawn::instance().posix_spawn_file_actions_init(&file_actions);
@@ -532,11 +543,12 @@ TEST(SpawnImpl, posix_spawn_file_actions_init_success)
 
 TEST(SpawnImpl, posix_spawn_file_actions_destroy_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawn_file_actions_destroy_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawn_file_actions_destroy destroys an initialized file actions object and "
+                   "returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawn_file_actions_t file_actions;
     ASSERT_EQ(::posix_spawn_file_actions_init(&file_actions), 0);
@@ -548,11 +560,12 @@ TEST(SpawnImpl, posix_spawn_file_actions_destroy_success)
 
 TEST(SpawnImpl, posix_spawn_file_actions_addclose_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawn_file_actions_addclose_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawn_file_actions_addclose with an invalid file descriptor (-1) returns an "
+                   "error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     posix_spawn_file_actions_t file_actions;
     ASSERT_EQ(::posix_spawn_file_actions_init(&file_actions), 0);
@@ -562,11 +575,12 @@ TEST(SpawnImpl, posix_spawn_file_actions_addclose_failure)
 
 TEST(SpawnImpl, posix_spawn_file_actions_addopen_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawn_file_actions_addopen_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawn_file_actions_addopen adds an open action for a valid descriptor and path "
+                   "and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawn_file_actions_t file_actions;
     ASSERT_EQ(::posix_spawn_file_actions_init(&file_actions), 0);
@@ -584,11 +598,12 @@ TEST(SpawnImpl, posix_spawn_file_actions_addopen_success)
 
 TEST(SpawnImpl, posix_spawn_file_actions_addclose_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawn_file_actions_addclose_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawn_file_actions_addclose adds a close action for a valid descriptor and "
+                   "succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawn_file_actions_t file_actions;
     ASSERT_EQ(::posix_spawn_file_actions_init(&file_actions), 0);
@@ -603,11 +618,12 @@ TEST(SpawnImpl, posix_spawn_file_actions_addclose_success)
 
 TEST(SpawnImpl, posix_spawn_file_actions_addopen_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawn_file_actions_addopen_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawn_file_actions_addopen on an uninitialized file actions object returns an "
+                   "error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawn_file_actions_t file_actions;
     const std::int32_t new_fd{3};
@@ -620,11 +636,12 @@ TEST(SpawnImpl, posix_spawn_file_actions_addopen_failure)
 
 TEST(SpawnImpl, posix_spawn_file_actions_adddup2_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawn_file_actions_adddup2_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawn_file_actions_adddup2 adds a dup2 action for valid file descriptors and "
+                   "returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawn_file_actions_t file_actions;
     ASSERT_EQ(::posix_spawn_file_actions_init(&file_actions), 0);
@@ -642,11 +659,12 @@ TEST(SpawnImpl, posix_spawn_file_actions_adddup2_success)
 
 TEST(SpawnImpl, posix_spawn_file_actions_adddup2_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawn_file_actions_adddup2_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawn_file_actions_adddup2 with an invalid target descriptor (-1) returns an "
+                   "error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     posix_spawn_file_actions_t file_actions;
     const std::int32_t filedes{};
@@ -658,11 +676,12 @@ TEST(SpawnImpl, posix_spawn_file_actions_adddup2_failure)
 
 TEST_F(SpawnTest, Spawn_succcess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest Spawn_succcess");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawn launches /bin/ls with initialized file actions and attributes, returns 0, "
+                   "and yields a positive child PID that exits cleanly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pid_t pid{0};
     char path[] = "/bin/ls";
@@ -683,11 +702,12 @@ TEST_F(SpawnTest, Spawn_succcess)
 
 TEST_F(SpawnTest, Spawn_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest Spawn_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawn with an uninitialized file actions object returns an error and leaves the "
+                   "PID unchanged.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pid_t pid{-1};
     char path[] = "/bin/ls";
@@ -702,11 +722,12 @@ TEST_F(SpawnTest, Spawn_failure)
 
 TEST_F(SpawnTest, Spawnp_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest Spawnp_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnp launches /bin/ls with initialized file actions and attributes, returns 0, "
+                   "and yields a positive child PID that exits cleanly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pid_t pid{0};
     char path[] = "/bin/ls";
@@ -727,11 +748,12 @@ TEST_F(SpawnTest, Spawnp_success)
 
 TEST_F(SpawnTest, Spawnp_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest Spawnp_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnp with an uninitialized file actions object returns an error and leaves the "
+                   "PID unchanged.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pid_t pid{-1};
     char path[] = "/bin/ls";
@@ -747,11 +769,12 @@ TEST_F(SpawnTest, Spawnp_failure)
 #if defined(__QNX__)
 TEST_F(SpawnTest, posix_spawnattr_setxflags_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setxflags_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setxflags stores extended spawn flags on a valid attributes object and "
+                   "returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_flags{POSIX_SPAWN_SETSIGMASK};
     const auto set_result = score::os::Spawn::instance().posix_spawnattr_setxflags(&attr, set_flags);
@@ -765,11 +788,11 @@ TEST_F(SpawnTest, posix_spawnattr_setxflags_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getxflags_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getxflags_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getxflags retrieves the configured extended spawn flags and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_flags{POSIX_SPAWN_SETSIGMASK};
     ASSERT_EQ(::posix_spawnattr_setxflags(&attr, set_flags), 0);
@@ -783,11 +806,11 @@ TEST_F(SpawnTest, posix_spawnattr_getxflags_success)
 
 TEST(SpawnImpl, posix_spawnattr_setxflags_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setxflags_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setxflags on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_flags{POSIX_SPAWN_SETSIGMASK};
 
@@ -801,11 +824,11 @@ TEST(SpawnImpl, posix_spawnattr_setxflags_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getxflags_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getxflags_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getxflags on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -819,11 +842,11 @@ TEST(SpawnImpl, posix_spawnattr_getxflags_failure)
 
 TEST_F(SpawnTest, pthread_spawnattr_getrunmask_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getrunmask_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that pthread_spawnattr_getrunmask_np retrieves the configured CPU runmask and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint64_t set_runmask{1};
     ASSERT_EQ(::pthread_spawnattr_setrunmask_np(&attr, set_runmask), 0);
@@ -837,11 +860,12 @@ TEST_F(SpawnTest, pthread_spawnattr_getrunmask_success)
 
 TEST_F(SpawnTest, pthread_spawnattr_setrunmask_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setrunmask_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that pthread_spawnattr_setrunmask_np stores the CPU runmask on a valid spawn attributes "
+                   "object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint64_t set_runmask{1};
     const auto set_result = score::os::Spawn::instance().pthread_spawnattr_setrunmask_np(&attr, set_runmask);
@@ -855,11 +879,12 @@ TEST_F(SpawnTest, pthread_spawnattr_setrunmask_success)
 
 TEST(SpawnImpl, pthread_spawnattr_setrunmask_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setrunmask_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that pthread_spawnattr_setrunmask_np on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint64_t set_runmask{1};
 
@@ -873,11 +898,12 @@ TEST(SpawnImpl, pthread_spawnattr_setrunmask_failure)
 
 TEST(SpawnImpl, pthread_spawnattr_getrunmask_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getrunmask_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that pthread_spawnattr_getrunmask_np on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -891,11 +917,11 @@ TEST(SpawnImpl, pthread_spawnattr_getrunmask_failure)
 #else   // QNX_7 code below
 TEST_F(SpawnTest, posix_spawnattr_getrunmask_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getrunmask_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getrunmask retrieves the configured CPU runmask and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_runmask{1};
     ASSERT_EQ(::posix_spawnattr_setrunmask(&attr, set_runmask), 0);
@@ -909,11 +935,12 @@ TEST_F(SpawnTest, posix_spawnattr_getrunmask_success)
 
 TEST_F(SpawnTest, posix_spawnattr_setrunmask_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setrunmask_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setrunmask stores the CPU runmask on a valid spawn attributes object "
+                   "and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_runmask{1};
     const auto set_result = score::os::Spawn::instance().posix_spawnattr_setrunmask(&attr, set_runmask);
@@ -927,11 +954,11 @@ TEST_F(SpawnTest, posix_spawnattr_setrunmask_success)
 
 TEST(SpawnImpl, posix_spawnattr_setrunmask_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setrunmask_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setrunmask on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_runmask{1};
 
@@ -945,11 +972,11 @@ TEST(SpawnImpl, posix_spawnattr_setrunmask_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getrunmask_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getrunmask_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getrunmask on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -963,11 +990,11 @@ TEST(SpawnImpl, posix_spawnattr_getrunmask_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setsigignore_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setsigignore_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setsigignore stores SIGUSR1 in the ignored signal set and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -988,11 +1015,12 @@ TEST_F(SpawnTest, posix_spawnattr_setsigignore_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getsigignore_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getsigignore_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getsigignore retrieves the configured SIGUSR1 ignored signal set and "
+                   "returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t set_sigset;
     ::sigemptyset(&set_sigset);
@@ -1012,11 +1040,11 @@ TEST_F(SpawnTest, posix_spawnattr_getsigignore_success)
 
 TEST(SpawnImpl, posix_spawnattr_setsigignore_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setsigignore_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setsigignore on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1031,11 +1059,11 @@ TEST(SpawnImpl, posix_spawnattr_setsigignore_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getsigignore_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getsigignore_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getsigignore on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1049,11 +1077,12 @@ TEST(SpawnImpl, posix_spawnattr_getsigignore_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setstackmax_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setstackmax_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setstackmax stores the maximum stack size on a valid spawn attributes "
+                   "object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_size{1};
     const auto set_result = score::os::Spawn::instance().posix_spawnattr_setstackmax(&attr, set_size);
@@ -1067,11 +1096,11 @@ TEST_F(SpawnTest, posix_spawnattr_setstackmax_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getstackmax_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getstackmax_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getstackmax retrieves the configured maximum stack size and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_size{1};
     ASSERT_EQ(::posix_spawnattr_setstackmax(&attr, set_size), 0);
@@ -1085,11 +1114,11 @@ TEST_F(SpawnTest, posix_spawnattr_getstackmax_success)
 
 TEST(SpawnImpl, posix_spawnattr_setstackmax_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setstackmax_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setstackmax on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1102,11 +1131,11 @@ TEST(SpawnImpl, posix_spawnattr_setstackmax_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getstackmax_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getstackmax_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getstackmax on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1121,11 +1150,12 @@ TEST(SpawnImpl, posix_spawnattr_getstackmax_failure)
 #if (_NTO_VERSION <= 710)
 TEST_F(SpawnTest, posix_spawnattr_setnode_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setnode_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setnode stores the target node identifier on a valid spawn attributes "
+                   "object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_node{1};
     const auto set_result = score::os::Spawn::instance().posix_spawnattr_setnode(&attr, set_node);
@@ -1139,11 +1169,11 @@ TEST_F(SpawnTest, posix_spawnattr_setnode_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getnode_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getnode_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getnode retrieves the configured target node identifier and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_node{1};
     ASSERT_EQ(::posix_spawnattr_setnode(&attr, set_node), 0);
@@ -1157,11 +1187,11 @@ TEST_F(SpawnTest, posix_spawnattr_getnode_success)
 #endif
 TEST(SpawnImpl, posix_spawnattr_setnode_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setnode_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setnode on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1174,11 +1204,11 @@ TEST(SpawnImpl, posix_spawnattr_setnode_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getnode_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getnode_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getnode on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1191,11 +1221,12 @@ TEST(SpawnImpl, posix_spawnattr_getnode_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setcred_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setcred_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setcred stores the UID and GID on a valid spawn attributes object and "
+                   "returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const uid_t set_uid{1};
     const gid_t set_gid{1};
@@ -1212,11 +1243,11 @@ TEST_F(SpawnTest, posix_spawnattr_setcred_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getcred_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getcred_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getcred retrieves the configured UID and GID and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const uid_t set_uid{1};
     const gid_t set_gid{1};
@@ -1233,11 +1264,11 @@ TEST_F(SpawnTest, posix_spawnattr_getcred_success)
 
 TEST(SpawnImpl, posix_spawnattr_setcred_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setcred_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setcred on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1251,11 +1282,11 @@ TEST(SpawnImpl, posix_spawnattr_setcred_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getcred_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getcred_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getcred on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     const uid_t set_uid{1};
@@ -1274,11 +1305,12 @@ TEST(SpawnImpl, posix_spawnattr_getcred_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_settypeid_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_settypeid_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_settypeid stores the security type ID on a valid spawn attributes "
+                   "object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_type_id{1};
     const auto set_result = score::os::Spawn::instance().posix_spawnattr_settypeid(&attr, set_type_id);
@@ -1292,11 +1324,11 @@ TEST_F(SpawnTest, posix_spawnattr_settypeid_success)
 
 TEST_F(SpawnTest, posix_spawnattr_gettypeid_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_gettypeid_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_gettypeid retrieves the configured security type ID and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_type_id{1};
     ASSERT_EQ(::posix_spawnattr_settypeid(&attr, set_type_id), 0);
@@ -1310,11 +1342,11 @@ TEST_F(SpawnTest, posix_spawnattr_gettypeid_success)
 
 TEST(SpawnImpl, posix_spawnattr_settypeid_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_settypeid_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_settypeid on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1327,11 +1359,11 @@ TEST(SpawnImpl, posix_spawnattr_settypeid_failure)
 
 TEST(SpawnImpl, posix_spawnattr_gettypeid_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_gettypeid_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_gettypeid on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     const std::uint32_t set_type_id{1};
@@ -1347,11 +1379,12 @@ TEST(SpawnImpl, posix_spawnattr_gettypeid_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setasid_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setasid_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setasid sets the address space ID on a valid spawn attributes object "
+                   "and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint32_t set_asid{1};
     const auto set_result = score::os::Spawn::instance().posix_spawnattr_setasid(&attr, set_asid);
@@ -1361,11 +1394,11 @@ TEST_F(SpawnTest, posix_spawnattr_setasid_success)
 
 TEST(SpawnImpl, posix_spawnattr_setasid_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setasid_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setasid on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1378,11 +1411,12 @@ TEST(SpawnImpl, posix_spawnattr_setasid_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setaslr_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setaslr_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setaslr stores the ASLR setting on a valid spawn attributes object and "
+                   "returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const posix_spawnattr_aslr_t set_aslr = {};
     const auto set_result = score::os::Spawn::instance().posix_spawnattr_setaslr(&attr, set_aslr);
@@ -1396,11 +1430,11 @@ TEST_F(SpawnTest, posix_spawnattr_setaslr_success)
 
 TEST_F(SpawnTest, posix_spawnattr_getaslr_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_getaslr_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getaslr retrieves the configured ASLR setting and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const posix_spawnattr_aslr_t set_aslr = {};
     ASSERT_EQ(::posix_spawnattr_setaslr(&attr, set_aslr), 0);
@@ -1414,11 +1448,11 @@ TEST_F(SpawnTest, posix_spawnattr_getaslr_success)
 
 TEST(SpawnImpl, posix_spawnattr_setaslr_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setaslr_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setaslr on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1431,11 +1465,11 @@ TEST(SpawnImpl, posix_spawnattr_setaslr_failure)
 
 TEST(SpawnImpl, posix_spawnattr_getaslr_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_getaslr_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_getaslr on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     const posix_spawnattr_aslr_t set_aslr = {};
@@ -1450,11 +1484,12 @@ TEST(SpawnImpl, posix_spawnattr_getaslr_failure)
 
 TEST_F(SpawnTest, posix_spawnattr_setcwd_np_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest posix_spawnattr_setcwd_np_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setcwd_np sets the working directory descriptor on a valid spawn "
+                   "attributes object and returns 0.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::int32_t dirfd{1};
     const auto result = score::os::Spawn::instance().posix_spawnattr_setcwd_np(&attr, dirfd);
@@ -1464,11 +1499,11 @@ TEST_F(SpawnTest, posix_spawnattr_setcwd_np_success)
 
 TEST(SpawnImpl, posix_spawnattr_setcwd_np_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnImpl posix_spawnattr_setcwd_np_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_spawnattr_setcwd_np on a destroyed spawn attributes object returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr;
     ASSERT_EQ(::posix_spawnattr_init(&attr), 0);
@@ -1481,11 +1516,11 @@ TEST(SpawnImpl, posix_spawnattr_setcwd_np_failure)
 
 TEST_F(SpawnTest, spawn_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest spawn_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that spawn launches /bin/ls and returns a child process ID that exits cleanly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t fd_count{0};
     const std::int32_t* fd_map{nullptr};
@@ -1504,11 +1539,10 @@ TEST_F(SpawnTest, spawn_success)
 
 TEST_F(SpawnTest, spawn_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest spawn_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that spawn with a non-existent executable path returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char path[] = "/nonexistent/executable";
     std::int32_t fd_count{0};
@@ -1523,11 +1557,11 @@ TEST_F(SpawnTest, spawn_failure)
 
 TEST_F(SpawnTest, spawnp_success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest spawnp_success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that spawnp launches /bin/ls and returns a child process ID that exits cleanly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t fd_count{0};
     const std::int32_t* fd_map{nullptr};
@@ -1546,11 +1580,10 @@ TEST_F(SpawnTest, spawnp_success)
 
 TEST_F(SpawnTest, spawnp_failure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SpawnTest spawnp_failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that spawnp with a non-existent executable path returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char file[] = "/nonexistent/executable";
     std::int32_t fd_count{0};

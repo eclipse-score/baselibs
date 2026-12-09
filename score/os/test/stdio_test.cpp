@@ -24,11 +24,11 @@ namespace
 
 TEST(FOpenTest, ReturnsValidFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FOpenTest Returns Valid File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that fopen opens a file with write mode and returns a non-null FILE stream pointer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto filename{"test"};
     const auto mode{"w"};
@@ -39,11 +39,10 @@ TEST(FOpenTest, ReturnsValidFileDescriptor)
 
 TEST(FOpenTest, ReturnsErrorWithWrongMode)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FOpenTest Returns Error With Wrong Mode");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that fopen with an invalid mode string fails and returns kInvalidArgument.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto filename{"test"};
     const auto mode{"bs"};
@@ -54,11 +53,11 @@ TEST(FOpenTest, ReturnsErrorWithWrongMode)
 
 TEST(FCloseTest, ReturnsBlankValueIfSuccessful)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FCloseTest Returns Blank Value If Successful");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that fclose closes an open FILE stream and returns a successful blank result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto filename{"test"};
     const auto mode{"w"};
@@ -71,11 +70,10 @@ TEST(FCloseTest, ReturnsBlankValueIfSuccessful)
 
 TEST(FCloseTest, ReturnsErrorWithInvalidFileDescriptor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FCloseTest Returns Error With Invalid File Descriptor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that fclose with an invalid FILE pointer fails and returns kInvalidArgument.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
 #if defined(GTEST_OS_LINUX)
     GTEST_SKIP() << "::fclose() is not POSIX compliant with glibc on Linux - any error causes an abort";
@@ -89,11 +87,10 @@ TEST(FCloseTest, ReturnsErrorWithInvalidFileDescriptor)
 
 TEST(RemoveTest, ReturnsBlankValueIfSuccessful)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "RemoveTest Returns Blank Value If Successful");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that remove deletes an existing file and returns a successful blank result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto filename{"test"};
     const auto mode{"w"};
@@ -109,11 +106,11 @@ TEST(RemoveTest, ReturnsBlankValueIfSuccessful)
 
 TEST(RemoveTest, ReturnsErrorIfFileDoesNotExist)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "RemoveTest Returns Error If File Does Not Exist");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that remove on a non-existent filename fails and returns kNoSuchFileOrDirectory.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto filename{"test-invalid-file"};
     const auto remove_result = score::os::Stdio::instance().remove(filename);
@@ -123,11 +120,11 @@ TEST(RemoveTest, ReturnsErrorIfFileDoesNotExist)
 
 TEST(RenameTest, ReturnsBlankValueIfSuccessful)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "RenameTest Returns Blank Value If Successful");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that rename moves an existing file to a new path and returns a successful blank result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto filename{"test"};
     const auto mode{"w"};
@@ -147,11 +144,11 @@ TEST(RenameTest, ReturnsBlankValueIfSuccessful)
 
 TEST(RenameTest, ReturnsErrorIfNameInvalid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "RenameTest Returns Error If Name Invalid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that rename with a non-existent source filename fails and returns kNoSuchFileOrDirectory.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto filename{"invalid-test"};
     const auto new_filename{"invalid_test"};
@@ -162,11 +159,11 @@ TEST(RenameTest, ReturnsErrorIfNameInvalid)
 
 TEST(POpenTest, ReturnsValidPipe)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "POpenTest Returns Valid Pipe");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that popen executes a command in read mode and returns a pipe yielding its stdout output.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto cmd{"echo 1"};
     const auto mode{"r"};
@@ -184,11 +181,10 @@ TEST(POpenTest, ReturnsValidPipe)
 
 TEST(POpenTest, ReturnsErrorWithInvalidMode)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "POpenTest Returns Error With Invalid Mode");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that popen with an invalid mode fails and returns kInvalidArgument.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto cmd{"echo 1"};
     const auto mode{"x"};
@@ -199,11 +195,11 @@ TEST(POpenTest, ReturnsErrorWithInvalidMode)
 
 TEST(PCloseTest, ProvidesReturnCodeOfPipeCommand)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PCloseTest Provides Return Code Of Pipe Command");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that pclose closes a pipe stream and returns the wait status containing the exit code.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto cmd{"exit 1"};
     const auto mode{"r"};
@@ -219,11 +215,10 @@ TEST(PCloseTest, ProvidesReturnCodeOfPipeCommand)
 
 TEST(FileNoTest, CanTranslateFileDescriptorOfStream)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FileNoTest Can Translate File Descriptor Of Stream");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that fileno returns the underlying file descriptor STDIN_FILENO for stdin.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = score::os::Stdio::instance().fileno(stdin);
     ASSERT_TRUE(result.has_value());
@@ -232,11 +227,10 @@ TEST(FileNoTest, CanTranslateFileDescriptorOfStream)
 
 TEST(FileNoTest, ReturnsErrorForInvalidFileStream)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FileNoTest Returns Error For Invalid File Stream");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that fileno with a null FILE stream pointer returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
 #if defined(GTEST_OS_LINUX)
     GTEST_SKIP() << "::fileno() is not POSIX compliant with glibc on Linux - any error causes an abort";

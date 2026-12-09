@@ -39,6 +39,67 @@ General Requirements
    The JSON-Library shall provide a service to deserialize JSON data according to RFC8259, i.e.
    parse and check for well-formedness.
 
+.. comp_req:: JSON maximum nesting depth
+   :id: comp_req__json__maximum_nesting_depth
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==2]
+   :covers: aou_req__json__stack_budget[version==1]
+
+   The JSON parser shall return a parsing error for JSON data that is nested deeper than 64 levels.
+
+.. comp_req:: JSON nesting depth counting
+   :id: comp_req__json__nesting_depth_counting
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==2]
+
+   The JSON parser shall count only the arrays and objects along a root-to-value path, including the root container, as nesting depth.
+
+.. comp_req:: JSON nesting depth limit inclusion
+   :id: comp_req__json__nesting_depth_inclusive
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==2]
+
+   The JSON parser shall accept JSON data whose nesting depth is lower than or equal to 64.
+
+.. comp_req:: JSON nesting depth file parsing
+   :id: comp_req__json__nesting_depth_file
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==2]
+
+   The JSON parser shall apply the maximum nesting depth defined in :need:`comp_req__json__maximum_nesting_depth` to JSON data parsed from files in the same way as to JSON data parsed from buffers.
+
+.. comp_req:: JSON nesting depth independence
+   :id: comp_req__json__nesting_depth_independence
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==2]
+
+   The JSON parser shall not let rejected input affect the nesting depth budget of subsequent parse calls.
+
 .. comp_req:: JSON Serialization
    :id: comp_req__json__serialization
    :reqtype: Functional
@@ -92,6 +153,55 @@ General Requirements
 
    The JSON-Library shall report the reason of a parsing error together with the parsing error.
 
+.. comp_req:: I/O error
+   :id: comp_req__json__io_error
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   The JSON-Library shall report a failure to read or write a JSON file as an I/O error.
+
+.. comp_req:: Regular files only
+   :id: comp_req__json__regular_file
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   The JSON-Library shall report reading JSON data from a path that does not refer to a regular file as an I/O error.
+
+.. comp_req:: Failing field of a deserialization error
+   :id: comp_req__json__deserialization_error_field
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When converting JSON data into a user type fails, the JSON-Library shall report the name of the innermost field
+   that failed together with the error.
+
+.. comp_req:: Maximum file size
+   :id: comp_req__json__max_file_size
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   The JSON-Library shall report reading JSON data from a file larger than 64 MiB as an I/O error.
+
 User friendly API for information exchange
 ==========================================
 
@@ -137,6 +247,19 @@ User friendly API for information exchange
 
    Note: This includes checking if the stored value exceeds the range of the expected type.
 
+.. comp_req:: Out-of-range error
+   :id: comp_req__json__out_of_range_error
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When a user requests a number as a type whose range does not include the number, the public API shall report an
+   out-of-range error.
+
 Full testability for the user facing API
 ========================================
 
@@ -171,6 +294,19 @@ Safety Impact
 
 AoU Requirements
 =================
+.. aou_req:: JSON stack budget
+   :id: aou_req__json__stack_budget
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+
+   The system integrator shall validate the maximum nesting depth defined in :need:`comp_req__json__maximum_nesting_depth` against the available thread stack for parsing cleanup, destruction, cloning, comparison and serialization on the deployed platform and toolchain.
+
+   Note: The maximum nesting depth is not a platform-qualified stack bound.
+   The parser limit does not constrain manually constructed or subsequently modified trees, document size, container width or heap consumption.
+
 .. aou_req:: JSON data integrity
    :id: aou_req__json__data_integrity
    :reqtype: Non-Functional

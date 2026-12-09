@@ -277,41 +277,84 @@ class FilesystemFixtureWithoutMocks : public ::testing::Test
 
 TEST_F(FilesystemFixture, StatusFindsRegularFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Status reports a regular file with user read, write and execute permissions for a stat "
+                   "mode of S_IFREG | S_IRWXU.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatusEqual(S_IFREG | S_IRWXU, {FileType::kRegular, Perms::kReadWriteExecUser});
 }
 
 TEST_F(FilesystemFixture, StatusFindsDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that Status reports a directory with the read-others permission for a stat mode of S_IFDIR | S_IROTH.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatusEqual(S_IFDIR | S_IROTH, {FileType::kDirectory, Perms::kReadOthers});
 }
 
 TEST_F(FilesystemFixture, StatusFindsBlockDevice)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Status reports a block device with group read and execute permissions for a stat mode "
+                   "of S_IFBLK | S_IRGRP | S_IXGRP.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatusEqual(S_IFBLK | S_IRGRP | S_IXGRP, {FileType::kBlock, Perms::kReadGroup | Perms::kExecGroup});
 }
 
 TEST_F(FilesystemFixture, StatusFindsCharDevice)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Status reports a character device without permissions for a stat mode of S_IFCHR.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatusEqual(S_IFCHR, {FileType::kCharacter, Perms::kNone});
 }
 
 TEST_F(FilesystemFixture, StatusFindsFifo)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Status reports a FIFO without permissions for a stat mode of S_IFIFO.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatusEqual(S_IFIFO, {FileType::kFifo, Perms::kNone});
 }
 
 TEST_F(FilesystemFixture, StatusFindsSocket)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Status reports a socket without permissions for a stat mode of S_IFSOCK.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatusEqual(S_IFSOCK, {FileType::kSocket, Perms::kNone});
 }
 
 TEST_F(FilesystemFixture, StatusFindsUnkownType)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Status reports an unknown file type with the read-others permission when the stat mode "
+                   "carries no file type bits.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatusEqual(S_IROTH, {FileType::kUnknown, Perms::kReadOthers});
 }
 
 TEST_F(FilesystemFixture, NoPermissionsForStat)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Status returns an error when the underlying stat call fails with EACCES.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(EACCES);
 
     const auto status = unit_.Status("/foo/bar");
@@ -321,6 +364,12 @@ TEST_F(FilesystemFixture, NoPermissionsForStat)
 
 TEST_F(FilesystemFixture, FileNotFound)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that Status returns a value with file type kNotFound and unknown permissions when stat reports ENOENT.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ENOENT);
 
     const auto status = unit_.Status("/foo/bar");
@@ -332,6 +381,10 @@ TEST_F(FilesystemFixture, FileNotFound)
 
 TEST_F(FilesystemFixture, AnyOtherError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Status returns an error when the underlying stat call fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP);
 
     const auto status = unit_.Status("/foo/bar");
@@ -341,6 +394,10 @@ TEST_F(FilesystemFixture, AnyOtherError)
 
 TEST_F(FilesystemFixture, ExistsWhileFileExists)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Exists returns true when stat reports a regular file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFREG});
 
     const auto result = unit_.Exists("/foo/bar");
@@ -351,6 +408,11 @@ TEST_F(FilesystemFixture, ExistsWhileFileExists)
 
 TEST_F(FilesystemFixture, ExistsWithUnkownFileType)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Exists returns true when stat succeeds with a mode of unknown file type.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{});
 
     const auto result = unit_.Exists("/foo/bar");
@@ -361,6 +423,10 @@ TEST_F(FilesystemFixture, ExistsWithUnkownFileType)
 
 TEST_F(FilesystemFixture, ExistsWhileFileDoesNotExists)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Exists returns a value of false when stat reports ENOENT.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ENOENT);
 
     const auto result = unit_.Exists("/foo/bar");
@@ -371,6 +437,10 @@ TEST_F(FilesystemFixture, ExistsWhileFileDoesNotExists)
 
 TEST_F(FilesystemFixture, ExistsWithOtherError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Exists returns an error when the underlying stat call fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP);
 
     const auto result = unit_.Exists("/foo/bar");
@@ -380,6 +450,12 @@ TEST_F(FilesystemFixture, ExistsWithOtherError)
 
 TEST_F(FilesystemFixture, RetrieveLastTime)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that LastWriteTime returns the modification time reported by stat as a system clock time point.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(time_t{42});
 
     const auto time = unit_.LastWriteTime("/foo/bar");
@@ -390,6 +466,11 @@ TEST_F(FilesystemFixture, RetrieveLastTime)
 
 TEST_F(FilesystemFixture, RetrieveLastTimeFailure)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that LastWriteTime returns an error when the underlying stat call fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP);
 
     const auto time = unit_.LastWriteTime("/foo/bar");
@@ -399,6 +480,10 @@ TEST_F(FilesystemFixture, RetrieveLastTimeFailure)
 
 TEST_F(FilesystemFixture, WeaklyCanonicalForExistedAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that WeaklyCanonical returns the realpath of an existing absolute path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectRealpathWith("/tmp/from", "/tmp/from");
 
     const auto path = unit_.WeaklyCanonical("/tmp/from");
@@ -409,6 +494,12 @@ TEST_F(FilesystemFixture, WeaklyCanonicalForExistedAbsolutePath)
 
 TEST_F(FilesystemFixture, WeaklyCanonicalForNonExistedAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that WeaklyCanonical returns a non-existing absolute path unchanged when realpath reports "
+                   "ENOENT for it and for the root.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectRealpathWith("/foo/bar", ENOENT);
     ExpectRealpathWith("/", ENOENT);
 
@@ -420,6 +511,12 @@ TEST_F(FilesystemFixture, WeaklyCanonicalForNonExistedAbsolutePath)
 
 TEST_F(FilesystemFixture, WeaklyCanonicalForPartlyNonExistedAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that WeaklyCanonical resolves the existing root and normalizes the non-existing remainder so "
+                   "that '/foo/./bar' becomes '/foo/bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectRealpathWith("/foo/./bar", ENOENT);
     ExpectRealpathWith("/", "/");
     ExpectRealpathWith("/foo", ENOENT);
@@ -432,6 +529,12 @@ TEST_F(FilesystemFixture, WeaklyCanonicalForPartlyNonExistedAbsolutePath)
 
 TEST_F(FilesystemFixture, WeaklyCanonicalForRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that WeaklyCanonical makes a relative path absolute using the current directory and returns "
+                   "its realpath.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectGetcwdWith("/tmp");
     ExpectRealpathWith("/tmp/./foo/bar", "/tmp/foo/bar");
 
@@ -443,6 +546,12 @@ TEST_F(FilesystemFixture, WeaklyCanonicalForRelativePath)
 
 TEST_F(FilesystemFixture, WeaklyCanonicalForNonExistedRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that WeaklyCanonical makes a non-existing relative path absolute using the current directory "
+                   "and normalizes it to '/tmp/foo/bar'.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectGetcwdWith("/tmp");
     ExpectRealpathWith("/tmp/foo/./bar", ENOENT);
     ExpectRealpathWith("/tmp/foo", ENOENT);
@@ -455,6 +564,12 @@ TEST_F(FilesystemFixture, WeaklyCanonicalForNonExistedRelativePath)
 
 TEST_F(FilesystemFixture, WeaklyCanonicalForFailedCurrentPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that WeaklyCanonical returns an error for a relative path when the current directory cannot "
+                   "be retrieved.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*unistd_mock_, getcwd(_, _))
         .WillRepeatedly(
             Return(score::cpp::unexpected<score::os::Error>{score::os::Error::createFromErrno(ENAMETOOLONG)}));
@@ -466,6 +581,10 @@ TEST_F(FilesystemFixture, WeaklyCanonicalForFailedCurrentPath)
 
 TEST_F(FilesystemFixture, WeaklyCanonicalForEmptyPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that WeaklyCanonical returns an empty path for an empty input path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto path = unit_.WeaklyCanonical("");
 
     ASSERT_TRUE(path.has_value());
@@ -474,6 +593,10 @@ TEST_F(FilesystemFixture, WeaklyCanonicalForEmptyPath)
 
 TEST_F(FilesystemFixture, GetCurrentPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CurrentPath returns the working directory reported by getcwd.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*unistd_mock_, getcwd(_, _))
         .WillOnce(Return(score::cpp::expected<char*, os::Error>{const_cast<char*>("/foo/bar")}));
 
@@ -485,6 +608,10 @@ TEST_F(FilesystemFixture, GetCurrentPath)
 
 TEST_F(FilesystemFixture, SetCurrentPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CurrentPath with a path argument succeeds when chdir succeeds.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/foo/bar"};
     EXPECT_CALL(*unistd_mock_, chdir(path.CStr())).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
 
@@ -495,6 +622,11 @@ TEST_F(FilesystemFixture, SetCurrentPath)
 
 TEST_F(FilesystemFixture, SetCurrentPathFailed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CurrentPath with a path argument returns an error when chdir fails with ENOENT.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path path{"/foo/bar"};
     EXPECT_CALL(*unistd_mock_, chdir(path.CStr()))
         .WillOnce(Return(score::cpp::unexpected<os::Error>{score::os::Error::createFromErrno(ENOENT)}));
@@ -508,6 +640,11 @@ using FilesystemCopyFile = FilesystemFixture;
 
 TEST_F(FilesystemCopyFile, ErrorWhileAccessingFrom)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile returns kFromFileDoesNotExist when stat of the source file fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting that an error occurs while accessing the FROM file
     ExpectStatWith(ELOOP, "/tmp/from");
 
@@ -521,6 +658,12 @@ TEST_F(FilesystemCopyFile, ErrorWhileAccessingFrom)
 
 TEST_F(FilesystemCopyFile, TryingToCopyNotAFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile returns kFromFileDoesNotExist when the source is a block device instead of a "
+                   "regular file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting that we try to copy not a file (Bulk-Device in this case)
     ExpectStatWith(mode_t{S_IFBLK});
 
@@ -534,6 +677,12 @@ TEST_F(FilesystemCopyFile, TryingToCopyNotAFile)
 
 TEST_F(FilesystemCopyFile, ErrorWhileAccessingTo)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile with kOverwriteExisting returns kCouldNotAccessFileDuringCopy when stat of the "
+                   "destination fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting that an error occurs while accessing the to file
     ExpectStatWith(mode_t{S_IFREG}, "/tmp/from");
     ExpectStatWith(ELOOP, "/tmp/to");
@@ -548,6 +697,11 @@ TEST_F(FilesystemCopyFile, ErrorWhileAccessingTo)
 
 TEST_F(FilesystemCopyFile, ModesOfSourceFileIsCopiedtoDestination)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile succeeds and gives the destination file the same mode as the source file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile(".");
     stat_mock_->restore_instance();
@@ -562,6 +716,11 @@ TEST_F(FilesystemCopyFile, ModesOfSourceFileIsCopiedtoDestination)
 
 TEST_F(FilesystemCopyFile, FileContentsAreEqual)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile succeeds and the destination file contains the same text as the source file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile("Hello World!");
     stat_mock_->restore_instance();
@@ -576,6 +735,11 @@ TEST_F(FilesystemCopyFile, FileContentsAreEqual)
 
 TEST_F(FilesystemCopyFile, CopyEmptyFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile succeeds for an empty source file and the destination file is empty.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile("");
     stat_mock_->restore_instance();
@@ -590,6 +754,12 @@ TEST_F(FilesystemCopyFile, CopyEmptyFile)
 
 TEST_F(FilesystemCopyFile, FullDisk)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile returns kCopyFailed when the destination stream is in a bad state because the "
+                   "disk is full.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile("");
     stat_mock_->restore_instance();
@@ -617,6 +787,12 @@ TEST_F(FilesystemCopyFile, FullDisk)
 
 TEST_F(FilesystemCopyFile, SettingPermissionsFails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CopyFile returns kCouldNotSetPermissions when chmod of the destination fails with EBADF.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile("");
 
@@ -638,6 +814,11 @@ TEST_F(FilesystemCopyFile, SettingPermissionsFails)
 
 TEST_F(FilesystemCopyFile, OpeningInputStreamFails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile returns kCouldNotAccessFileDuringCopy when the source file cannot be opened.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given that no real file exists
 
     // Expecting that at first that from exists and to does not
@@ -654,6 +835,12 @@ TEST_F(FilesystemCopyFile, OpeningInputStreamFails)
 
 TEST_F(FilesystemCopyFile, OpeningOutputStreamFails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile returns kCouldNotAccessFileDuringCopy when the destination file cannot be "
+                   "opened because its directory does not exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile("");
 
@@ -671,6 +858,12 @@ TEST_F(FilesystemCopyFile, OpeningOutputStreamFails)
 
 TEST_F(FilesystemCopyFile, DestExistsAndNotFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CopyFile with kOverwriteExisting returns kCopyFailed when the destination is a directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file and directory
     PrepareDummyFile("");
     ExpectStatWith(mode_t{S_IFREG}, "/tmp/from");
@@ -686,6 +879,11 @@ TEST_F(FilesystemCopyFile, DestExistsAndNotFile)
 
 TEST_F(FilesystemCopyFile, DestExistsAndNoOptions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile with kNone returns kCopyFailed when the destination already exists.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a file that was already copied
     PrepareDummyFile("");
     stat_mock_->restore_instance();
@@ -701,6 +899,12 @@ TEST_F(FilesystemCopyFile, DestExistsAndNoOptions)
 
 TEST_F(FilesystemCopyFile, DestExistsAndSkipsExisting)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CopyFile with kSkipExisting succeeds without error when the destination already exists.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a file that was already copied
     PrepareDummyFile("");
     stat_mock_->restore_instance();
@@ -715,6 +919,11 @@ TEST_F(FilesystemCopyFile, DestExistsAndSkipsExisting)
 
 TEST_F(FilesystemCopyFile, DestExistsAndOverwrite)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile with kOverwriteExisting replaces the content of an existing destination file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a file where the destination exists
     PrepareDummyFile("42");
     stat_mock_->restore_instance();
@@ -731,6 +940,11 @@ TEST_F(FilesystemCopyFile, DestExistsAndOverwrite)
 
 TEST_F(FilesystemCopyFile, DestExistsAndUpdateExisting)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile with kUpdateExisting replaces the destination when the source file is newer.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a file that is newer then an already existing destination
     PrepareDummyFile("");
     std::ignore = unit_.CopyFile("/tmp/from", "/tmp/to");
@@ -748,6 +962,12 @@ TEST_F(FilesystemCopyFile, DestExistsAndUpdateExisting)
 
 TEST_F(FilesystemCopyFile, UpdateExistingFailedOnFirstLastWriteTime)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile with kUpdateExisting returns an error when stat fails while reading the last "
+                   "write time of the first file.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given
     ::testing::InSequence seq{};
     auto set_mode = [](auto, auto& buffer, auto) {
@@ -771,6 +991,12 @@ TEST_F(FilesystemCopyFile, UpdateExistingFailedOnFirstLastWriteTime)
 
 TEST_F(FilesystemCopyFile, UpdateExistingFailedOnSecondLastWriteTime)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile with kUpdateExisting returns an error when stat fails while reading the last "
+                   "write time of the second file.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given
     ::testing::InSequence seq{};
     auto set_mode = [](auto, auto& buffer, auto) {
@@ -792,6 +1018,12 @@ TEST_F(FilesystemCopyFile, UpdateExistingFailedOnSecondLastWriteTime)
 
 TEST_F(FilesystemCopyFile, DestExistsAndUpdateExistingNotNecessary)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile with kUpdateExisting returns kFileNotCopied when the destination is not older "
+                   "than the source.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a file that is older than an already existing destination
     PrepareDummyFile("");
     stat_mock_->restore_instance();
@@ -807,6 +1039,12 @@ TEST_F(FilesystemCopyFile, DestExistsAndUpdateExistingNotNecessary)
 
 TEST_F(FilesystemCopyFile, SimulateRaceConditionOnSourceFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile returns kCouldNotAccessFileDuringCopy when the source file vanishes after "
+                   "copying and before the permissions are set.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ::testing::InSequence seq{};
 
     // Given a dummy file
@@ -883,6 +1121,12 @@ TEST_F(FilesystemCopyFile, DestinationReplacedByFifoAfterStatusCheckIsRejectedWi
 
 TEST_F(FilesystemCopyFile, BadSrcFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CopyFile with kOverwriteExisting returns an error when the source stream is in a bad state.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile("");
     stat_mock_->restore_instance();
@@ -908,6 +1152,12 @@ TEST_F(FilesystemCopyFile, BadSrcFile)
 
 TEST_F(FilesystemCopyFile, BadDestFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CopyFile with kOverwriteExisting returns an error when the destination stream is in a bad state.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile("");
     stat_mock_->restore_instance();
@@ -933,6 +1183,11 @@ TEST_F(FilesystemCopyFile, BadDestFile)
 
 TEST_F(FilesystemCopyFile, ErrorForInappropriateOption)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopyFile returns an error when called with the unsupported option kDirectoriesOnly.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a dummy file
     PrepareDummyFile("Hello World!");
     stat_mock_->restore_instance();
@@ -947,6 +1202,11 @@ TEST_F(FilesystemCopyFile, ErrorForInappropriateOption)
 
 TEST_F(FilesystemFixture, CreateDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateDirectory succeeds when the path does not exist and mkdir succeeds.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting no error on mkdir
     ExpectStatWith(ENOENT);
     EXPECT_CALL(*stat_mock_, mkdir(_, _)).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
@@ -960,6 +1220,10 @@ TEST_F(FilesystemFixture, CreateDirectory)
 
 TEST_F(FilesystemFixture, CreateDirectoryThatAlreadyExists)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CreateDirectory succeeds when the path already exists as a directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // the directory is already exists
     ExpectStatWith(mode_t{S_IFDIR});
 
@@ -972,6 +1236,12 @@ TEST_F(FilesystemFixture, CreateDirectoryThatAlreadyExists)
 
 TEST_F(FilesystemFixture, CreateDirectoryReturnsSuccessWhenPathAlreadyExistsAndIsADirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CreateDirectory succeeds when mkdir reports EEXIST and the existing path is a directory.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting mkdir returns an error that the path already exists
     EXPECT_CALL(*stat_mock_, mkdir(_, _))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EEXIST))));
@@ -988,6 +1258,12 @@ TEST_F(FilesystemFixture, CreateDirectoryReturnsSuccessWhenPathAlreadyExistsAndI
 
 TEST_F(FilesystemFixture, CreateDirectoryReturnsErrorWhenPathAlreadyExistsAndIsNotADirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateDirectory returns kCouldNotCreateDirectory when mkdir reports EEXIST and the "
+                   "existing path is a regular file.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting mkdir returns an error that the path already exists
     EXPECT_CALL(*stat_mock_, mkdir(_, _))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EEXIST))));
@@ -1005,6 +1281,12 @@ TEST_F(FilesystemFixture, CreateDirectoryReturnsErrorWhenPathAlreadyExistsAndIsN
 
 TEST_F(FilesystemFixture, CreateDirectoryReturnsErrorWhenMkdirAndStatFails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateDirectory returns kCouldNotCreateDirectory when mkdir reports EEXIST and stat of "
+                   "the existing path fails with EIO.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*stat_mock_, stat(_, _, true))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EIO))));
@@ -1021,6 +1303,12 @@ TEST_F(FilesystemFixture, CreateDirectoryReturnsErrorWhenMkdirAndStatFails)
 
 TEST_F(FilesystemFixture, CreateDirectoryReturnsErrorWhenPathAlreadyExistsAndIsDirectoryFails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateDirectory returns kCouldNotCreateDirectory when mkdir reports EEXIST and the "
+                   "existence check then reports ENOENT.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting mkdir returns an error that the path already exists
     EXPECT_CALL(*stat_mock_, mkdir(_, _))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EEXIST))));
@@ -1038,6 +1326,11 @@ TEST_F(FilesystemFixture, CreateDirectoryReturnsErrorWhenPathAlreadyExistsAndIsD
 
 TEST_F(FilesystemFixture, CreateDirectoryReturnsErrorWhenPathDoesNotExistAndUnderlyingCreateDirectoryFails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateDirectory returns kCouldNotCreateDirectory when mkdir fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting an error on mkdir
     EXPECT_CALL(*stat_mock_, mkdir(_, _))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(ELOOP))));
@@ -1052,6 +1345,12 @@ TEST_F(FilesystemFixture, CreateDirectoryReturnsErrorWhenPathDoesNotExistAndUnde
 
 TEST_F(FilesystemFixture, CreateDirectoriesWithAllPathsExistent)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateDirectories succeeds without creating anything when all directories of the path "
+                   "already exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting that all paths exist
     ExpectStatWith(mode_t{S_IFDIR}, "/foo");
     ExpectStatWith(mode_t{S_IFDIR}, "/foo/bar");
@@ -1065,6 +1364,10 @@ TEST_F(FilesystemFixture, CreateDirectoriesWithAllPathsExistent)
 
 TEST_F(FilesystemFixture, CreateDirectoriesWithEmptyPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CreateDirectories returns kCouldNotCreateDirectory for an empty path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // When creating a directory
     const auto result = unit_.CreateDirectories("");
 
@@ -1075,6 +1378,12 @@ TEST_F(FilesystemFixture, CreateDirectoriesWithEmptyPath)
 
 TEST_F(FilesystemFixture, CreateMissingParentDirectoriesAbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CreateDirectories creates the missing parent and the target directory of an absolute path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting that the parent path does not exist, that the parent path is also created
     EXPECT_CALL(*stat_mock_, mkdir(StrEq("/foo"), _)).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
     EXPECT_CALL(*stat_mock_, mkdir(StrEq("/foo/bar"), _)).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
@@ -1090,6 +1399,12 @@ TEST_F(FilesystemFixture, CreateMissingParentDirectoriesAbsolutePath)
 
 TEST_F(FilesystemFixture, CreateMissingParentDirectoriesRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CreateDirectories creates the missing parent and the target directory of a relative path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting that the parent path does not exist, that the parent path is also created
     EXPECT_CALL(*stat_mock_, mkdir(StrEq("foo"), _)).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
     EXPECT_CALL(*stat_mock_, mkdir(StrEq("foo/bar"), _)).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
@@ -1105,6 +1420,12 @@ TEST_F(FilesystemFixture, CreateMissingParentDirectoriesRelativePath)
 
 TEST_F(FilesystemFixture, CreateParentDirectoriesWhileMkdirFailed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CreateDirectories returns an error when mkdir of the missing parent directory fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting that mkdir failed
     ExpectStatWith(ENOENT, "foo");
     EXPECT_CALL(*stat_mock_, mkdir(StrEq("foo"), _))
@@ -1119,6 +1440,12 @@ TEST_F(FilesystemFixture, CreateParentDirectoriesWhileMkdirFailed)
 
 TEST_F(FilesystemFixture, CreateDirectoriesWithSeparatorAtPathEnd)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateDirectories creates the missing parent and the target directory when the path "
+                   "ends with a separator.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Expecting that the parent path does not exist, that the parent path is also created
     EXPECT_CALL(*stat_mock_, mkdir(StrEq("foo"), _)).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
     EXPECT_CALL(*stat_mock_, mkdir(StrEq("foo/bar"), _)).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
@@ -1136,6 +1463,10 @@ using TempDirectory = FilesystemFixture;
 
 TEST_F(TempDirectory, CanGetTmpDirDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that TempDirectoryPath returns the value of TMPDIR when it is set.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EnvVariableExist("TMPDIR");
     const auto tmp_path = unit_.TempDirectoryPath();
 
@@ -1144,6 +1475,10 @@ TEST_F(TempDirectory, CanGetTmpDirDirectory)
 
 TEST_F(TempDirectory, CanGetTmpDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that TempDirectoryPath returns the value of TMP when TMPDIR is not set.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EnvVariableDoesNotExist("TMPDIR");
     EnvVariableExist("TMP");
     const auto tmp_path = unit_.TempDirectoryPath();
@@ -1153,6 +1488,11 @@ TEST_F(TempDirectory, CanGetTmpDirectory)
 
 TEST_F(TempDirectory, CanGetTempDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that TempDirectoryPath returns the value of TEMP when TMPDIR and TMP are not set.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EnvVariableDoesNotExist("TMPDIR");
     EnvVariableDoesNotExist("TMP");
     EnvVariableExist("TEMP");
@@ -1163,6 +1503,11 @@ TEST_F(TempDirectory, CanGetTempDirectory)
 
 TEST_F(TempDirectory, CanGetTempDirDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that TempDirectoryPath returns the value of TEMPDIR when TMPDIR, TMP and TEMP are not set.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EnvVariableDoesNotExist("TMPDIR");
     EnvVariableDoesNotExist("TMP");
     EnvVariableDoesNotExist("TEMP");
@@ -1174,6 +1519,12 @@ TEST_F(TempDirectory, CanGetTempDirDirectory)
 
 TEST_F(TempDirectory, NoEnvExists)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that TempDirectoryPath returns '/tmp' when none of the temporary directory environment "
+                   "variables is set.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EnvVariableDoesNotExist("TMPDIR");
     EnvVariableDoesNotExist("TMP");
     EnvVariableDoesNotExist("TEMP");
@@ -1187,6 +1538,12 @@ using Permissions = FilesystemFixture;
 
 TEST_F(Permissions, DoesntTryToChangeSamePermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Permissions with kReplace does not call fchmodat when the requested permissions equal "
+                   "the current ones.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IRUSR | S_IWUSR});
     ExpectNoFcmodat();
     const auto result = unit_.Permissions("/foo/bar", Perms::kReadUser | Perms::kWriteUser, PermOptions::kReplace);
@@ -1196,6 +1553,12 @@ TEST_F(Permissions, DoesntTryToChangeSamePermissions)
 
 TEST_F(Permissions, OverWritesAnyPreviousPermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that Permissions with kReplace sets exactly the requested permissions and drops the previous ones.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IRUSR | S_IWUSR});
     ExpectFcmodat(Perms::kReadOthers);
     const auto result = unit_.Permissions("/foo/bar", Perms::kReadOthers, PermOptions::kReplace);
@@ -1205,6 +1568,11 @@ TEST_F(Permissions, OverWritesAnyPreviousPermissions)
 
 TEST_F(Permissions, AddsPermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Permissions with kAdd sets the union of the current and the requested permissions.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IRUSR | S_IWUSR});
     ExpectFcmodat(Perms::kReadOthers | Perms::kReadUser | Perms::kWriteUser);
 
@@ -1215,6 +1583,11 @@ TEST_F(Permissions, AddsPermissions)
 
 TEST_F(Permissions, RemovePermissions)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Permissions with kRemove clears the requested permissions and keeps the others.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IRUSR | S_IROTH});
     ExpectFcmodat(Perms::kReadUser);
 
@@ -1225,6 +1598,11 @@ TEST_F(Permissions, RemovePermissions)
 
 TEST_F(Permissions, ReceiveStatNotPossible)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Permissions returns kCouldNotChangePermissions when stat of the path fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP);
 
     const auto result = unit_.Permissions("/foo/bar", Perms::kReadOthers, PermOptions::kAdd);
@@ -1235,6 +1613,12 @@ TEST_F(Permissions, ReceiveStatNotPossible)
 
 TEST_F(Permissions, UnkownOption)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that Permissions returns kCouldNotChangePermissions when called with an undefined permission option.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IRUSR});
     const auto result = unit_.Permissions("/foo/bar", Perms::kReadOthers, static_cast<PermOptions>(42));
 
@@ -1244,6 +1628,11 @@ TEST_F(Permissions, UnkownOption)
 
 TEST_F(Permissions, FchmodatReturnsError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Permissions returns kCouldNotChangePermissions when fchmodat fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IRUSR});
     EXPECT_CALL(*stat_mock_, fchmodat(_, _, _, _))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(ELOOP))));
@@ -1255,6 +1644,12 @@ TEST_F(Permissions, FchmodatReturnsError)
 
 TEST_F(Permissions, FollowSymlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that Permissions without kNoFollow follows symbolic links in both the stat and the fchmodat call.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // expect calls which follow symlink
     EXPECT_CALL(*stat_mock_, stat(_, _, true)).Times(1);
     EXPECT_CALL(*stat_mock_, stat(_, _, false)).Times(0);
@@ -1268,6 +1663,12 @@ TEST_F(Permissions, FollowSymlink)
 
 TEST_F(Permissions, NoFollowSymlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Permissions with kNoFollow does not follow symbolic links in either the stat or the "
+                   "fchmodat call.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // expect calls which NO follow symlink
     EXPECT_CALL(*stat_mock_, stat(_, _, true)).Times(0);
     EXPECT_CALL(*stat_mock_, stat(_, _, false)).Times(1);
@@ -1310,6 +1711,10 @@ class Remove : public FilesystemFixture
 
 TEST_F(Remove, CanRemoveSingleFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Remove succeeds when the underlying remove call succeeds.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*stdio_mock_, remove(StrEq("/foo/bar"))).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
 
     const auto result = unit_.Remove("/foo/bar");
@@ -1319,6 +1724,11 @@ TEST_F(Remove, CanRemoveSingleFile)
 
 TEST_F(Remove, CanNotRemoveSingleFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Remove returns an error when the underlying remove call fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*stdio_mock_, remove(StrEq("/foo/bar")))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(ELOOP))));
 
@@ -1331,6 +1741,10 @@ using RemoveAll = Remove;
 
 TEST_F(RemoveAll, CanRemoveSingleFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that RemoveAll removes a single regular file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFREG}, "/foo/bar/file.txt", false);
     EXPECT_CALL(*stdio_mock_, remove(StrEq("/foo/bar/file.txt")))
         .WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
@@ -1342,6 +1756,11 @@ TEST_F(RemoveAll, CanRemoveSingleFile)
 
 TEST_F(RemoveAll, ErrorDuringRemovingSingleFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that RemoveAll returns an error when removing a single regular file fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFREG}, "/foo/bar/file.txt", false);
     EXPECT_CALL(*stdio_mock_, remove(StrEq("/foo/bar/file.txt")))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(ELOOP))));
@@ -1353,6 +1772,12 @@ TEST_F(RemoveAll, ErrorDuringRemovingSingleFile)
 
 TEST_F(RemoveAll, CanRemoveFolderRecursive)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that RemoveAll removes a directory tree with the contained file first, then the "
+                   "subdirectory, then the top directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a sub-directory and a file
     filesystem_.emplace("/foo/bar/file.txt");
     ExpectStatWith(mode_t{S_IFREG}, "/foo/bar/file.txt", true);
@@ -1384,6 +1809,12 @@ TEST_F(RemoveAll, CanRemoveFolderRecursive)
 
 TEST_F(RemoveAll, FailsOnDirectoryRemoval)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that RemoveAll returns an error when removing a directory fails with EACCES, while still "
+                   "removing the contained file.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a sub-directory and a file
     filesystem_.emplace("/foo/bar/file.txt");
     ExpectStatWith(mode_t{S_IFREG}, "/foo/bar/file.txt", true);
@@ -1414,6 +1845,12 @@ TEST_F(RemoveAll, FailsOnDirectoryRemoval)
 
 TEST_F(RemoveAll, FailsOnFileRemoval)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that RemoveAll returns an error when removing the contained file and its parent directories "
+                   "fails with EACCES.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a sub-directory and a file
     filesystem_.emplace("/foo/bar/file.txt");
     ExpectStatWith(mode_t{S_IFREG}, "/foo/bar/file.txt", true);
@@ -1444,6 +1881,12 @@ TEST_F(RemoveAll, FailsOnFileRemoval)
 
 TEST_F(RemoveAll, StatFailsOnFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that RemoveAll returns an error when stat following symbolic links fails with ELOOP for a "
+                   "file inside the directory.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a sub-directory and a file, where the stat of the file fails
     filesystem_.emplace("/foo/file.txt");
     ExpectStatWith(mode_t{S_IFREG}, "/foo/file.txt", false);  // failed in RecursiveDirectoryIterator
@@ -1462,6 +1905,12 @@ TEST_F(RemoveAll, StatFailsOnFile)
 
 TEST_F(RemoveAll, LStatFailsOnFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that RemoveAll returns an error when stat without following symbolic links fails with ELOOP "
+                   "for a file inside the directory.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given a sub-directory and a file, where the stat of the file fails
     filesystem_.emplace("/foo/file.txt");
     ExpectStatWith(mode_t{S_IFREG}, "/foo/file.txt", true);
@@ -1480,6 +1929,10 @@ TEST_F(RemoveAll, LStatFailsOnFile)
 
 TEST_F(RemoveAll, NonExisted)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that RemoveAll returns an error for a path that does not exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // The directory doesn't exist
     ExpectStatWith(ENOENT, "/nonexisted", false);
 
@@ -1492,6 +1945,10 @@ TEST_F(RemoveAll, NonExisted)
 
 TEST_F(RemoveAll, FailedStatOnBaseFolder)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that RemoveAll returns an error when stat of the base path fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP, "/foo", false);
 
     const auto result = unit_.RemoveAll("/foo");
@@ -1503,6 +1960,12 @@ using RemoveAllWithoutMocks = FilesystemFixtureWithoutMocks;
 
 TEST_F(RemoveAllWithoutMocks, SymlinksAreNotFollowed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that RemoveAll removes symbolic links inside a directory tree without following them, "
+                   "leaving the link targets intact.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Given "foo" folder with symlinks to "zzz" folder
     CreateFolder("foo");
     CreateFolder("foo/bar");
@@ -1549,6 +2012,11 @@ class HardLink : public FilesystemFixture
 
 TEST_F(HardLink, Simple)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateHardLink creates a new file with the same content as the existing file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     {
         std::ofstream file(TempFolder() / "from");
         file << "42";
@@ -1563,6 +2031,12 @@ TEST_F(HardLink, Simple)
 
 TEST_F(HardLink, SameData)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that a hard link and its origin share their data so that a change to the origin is visible "
+                   "through the link.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     {
         std::ofstream file(TempFolder() / "from");
         file << "42";
@@ -1582,6 +2056,10 @@ TEST_F(HardLink, SameData)
 
 TEST_F(HardLink, ErrorFromDoesntExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CreateHardLink returns an error when the source file does not exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     unistd_mock_->restore_instance();
 
     auto result = unit_.CreateHardLink(TempFolder() / "nonexisted", TempFolder() / "to");
@@ -1591,6 +2069,10 @@ TEST_F(HardLink, ErrorFromDoesntExist)
 
 TEST_F(HardLink, ErrorFromIsDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CreateHardLink returns an error when the source is a directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     unistd_mock_->restore_instance();
 
     auto result = unit_.CreateHardLink(TempFolder(), TempFolder() / "to");
@@ -1600,6 +2082,10 @@ TEST_F(HardLink, ErrorFromIsDirectory)
 
 TEST_F(HardLink, ErrorToIsAlreadyExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CreateHardLink returns an error when the destination already exists.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     {
         std::ofstream file(TempFolder() / "from");
         file << "42";
@@ -1617,6 +2103,10 @@ TEST_F(HardLink, ErrorToIsAlreadyExist)
 
 TEST_F(HardLink, Count)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that HardLinkCount returns the number of links reported by stat.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*stat_mock_, stat(StrEq("/tmp/from"), _, true)).WillOnce(Invoke([](auto, auto& buffer, auto) {
         buffer.st_nlink = 42U;
@@ -1631,6 +2121,11 @@ TEST_F(HardLink, Count)
 
 TEST_F(HardLink, ErrorCount)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that HardLinkCount returns an error when the underlying stat call fails with EACCES.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*stat_mock_, stat(StrEq("/tmp/from"), _, true))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EACCES))));
 
@@ -1643,6 +2138,10 @@ using IsRegularFileFixture = FilesystemFixture;
 
 TEST_F(IsRegularFileFixture, RegularFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsRegularFile returns true when stat reports a regular file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFREG});
 
     const auto result = unit_.IsRegularFile("/tmp/file");
@@ -1653,6 +2152,10 @@ TEST_F(IsRegularFileFixture, RegularFile)
 
 TEST_F(IsRegularFileFixture, Directory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsRegularFile returns a value of false when stat reports a directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFDIR});
 
     const auto result = unit_.IsRegularFile("/tmp/dir");
@@ -1663,6 +2166,11 @@ TEST_F(IsRegularFileFixture, Directory)
 
 TEST_F(IsRegularFileFixture, NonExisted)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsRegularFile returns a value of false when stat reports ENOENT for the path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ENOENT);
 
     const auto result = unit_.IsRegularFile("/nonexisted");
@@ -1673,6 +2181,11 @@ TEST_F(IsRegularFileFixture, NonExisted)
 
 TEST_F(IsRegularFileFixture, StatusFailed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsRegularFile returns an error when the underlying stat call fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP);
 
     const auto result = unit_.IsRegularFile("/record_with_failed_status");
@@ -1684,6 +2197,10 @@ using IsDirectoryFixture = FilesystemFixture;
 
 TEST_F(IsDirectoryFixture, Directory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsDirectory returns true for a path whose stat mode is a directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFDIR});
 
     const auto result = unit_.IsDirectory("/tmp/dir");
@@ -1694,6 +2211,11 @@ TEST_F(IsDirectoryFixture, Directory)
 
 TEST_F(IsDirectoryFixture, RegularFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsDirectory returns a value of false for a path whose stat mode is a regular file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFREG});
 
     const auto result = unit_.IsDirectory("/tmp/file");
@@ -1704,6 +2226,11 @@ TEST_F(IsDirectoryFixture, RegularFile)
 
 TEST_F(IsDirectoryFixture, NonExisted)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsDirectory returns a value of false when stat reports ENOENT for the path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ENOENT);
 
     const auto result = unit_.IsDirectory("/nonexisted");
@@ -1714,6 +2241,11 @@ TEST_F(IsDirectoryFixture, NonExisted)
 
 TEST_F(IsDirectoryFixture, StatusFailed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsDirectory returns an error when the underlying stat call fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP);
 
     const auto result = unit_.IsDirectory("/record_with_failed_status");
@@ -1723,6 +2255,11 @@ TEST_F(IsDirectoryFixture, StatusFailed)
 
 TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_EmptyDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsEmpty returns true for an existing directory that contains no entries.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("dir");
 
     const auto result = unit_.IsEmpty(TempFolder() / "dir");
@@ -1733,6 +2270,10 @@ TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_EmptyDirectory)
 
 TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_EmptyRegularFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsEmpty returns true for a regular file of size zero.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     WriteFile("from", "");
 
     const auto result = unit_.IsEmpty(TempFolder() / "from");
@@ -1743,6 +2284,10 @@ TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_EmptyRegularFile)
 
 TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_NonEmptyDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsEmpty returns false for a directory that contains a file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("dir");
     WriteFile("dir/from", "");
 
@@ -1754,6 +2299,10 @@ TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_NonEmptyDirectory)
 
 TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_NonEmptyRegularFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsEmpty returns false for a regular file that contains data.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     WriteFile("from", "42");
 
     const auto result = unit_.IsEmpty(TempFolder() / "from");
@@ -1764,6 +2313,10 @@ TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_NonEmptyRegularFile)
 
 TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_NonExisted)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that IsEmpty returns an error for a path that does not exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto result = unit_.IsEmpty("/nonexisted");
 
     ASSERT_FALSE(result.has_value());
@@ -1771,6 +2324,11 @@ TEST_F(FilesystemFixtureWithoutMocks, IsEmpty_NonExisted)
 
 TEST_F(FilesystemFixture, IsEmpty_StatusFailed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsEmpty returns an error when the underlying stat call fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP);
 
     const auto result = unit_.IsEmpty("/record_with_failed_status");
@@ -1780,6 +2338,11 @@ TEST_F(FilesystemFixture, IsEmpty_StatusFailed)
 
 TEST_F(FilesystemFixture, IsEmpty_OpendDirFailed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsEmpty returns an error for an existing directory when opendir fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Directory exists but cannot be opened
     ExpectStatWith(mode_t{S_IFDIR}, "/tmp/dir");
     EXPECT_CALL(*dirent_mock_, opendir(_))
@@ -1792,6 +2355,12 @@ TEST_F(FilesystemFixture, IsEmpty_OpendDirFailed)
 
 TEST_F(FilesystemFixture, IsEmpty_NoDirNofile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsEmpty returns a value of false for a path that is neither a directory nor a regular "
+                   "file, such as a character device.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // Not a directory, not a regular file
     ExpectStatWith(mode_t{S_IFCHR}, "/tmp/dir");
 
@@ -1805,6 +2374,11 @@ using IsSymlinkFixture = FilesystemFixture;
 
 TEST_F(IsSymlinkFixture, Symlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsSymlink returns true when a non-following stat reports a symbolic link for the path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFLNK}, "/tmp/symlink", false);
 
     const auto result = unit_.IsSymlink("/tmp/symlink");
@@ -1815,6 +2389,11 @@ TEST_F(IsSymlinkFixture, Symlink)
 
 TEST_F(IsSymlinkFixture, RegularFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsSymlink returns a value of false when a non-following stat reports a regular file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(mode_t{S_IFREG}, "/tmp/file", false);
 
     const auto result = unit_.IsSymlink("/tmp/file");
@@ -1825,6 +2404,11 @@ TEST_F(IsSymlinkFixture, RegularFile)
 
 TEST_F(IsSymlinkFixture, StatusFailed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsSymlink returns an error when the underlying stat call fails with ELOOP.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ELOOP, "/record_with_failed_status", false);
 
     const auto result = unit_.IsSymlink("/record_with_failed_status");
@@ -1834,6 +2418,11 @@ TEST_F(IsSymlinkFixture, StatusFailed)
 
 TEST_F(IsSymlinkFixture, DoesntExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that IsSymlink returns a value of false when stat reports ENOENT for the path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     ExpectStatWith(ENOENT, "/non-existed", false);
 
     const auto result = unit_.IsSymlink("/non-existed");
@@ -1844,6 +2433,12 @@ TEST_F(IsSymlinkFixture, DoesntExist)
 
 TEST_F(FilesystemFixtureWithoutMocks, Check_Upd_FileSystem_ClearDirContent_Steps)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that for a directory path ending with a separator, the sequence IsDirectory, RemoveAll and "
+                   "CreateDirectories succeeds and leaves the directory existing.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     // This test added to check steps in Upd_FileSystem_ClearDirContent() function
     // in case the path ends with a separator
 
@@ -1876,11 +2471,21 @@ TEST_F(FilesystemFixtureWithoutMocks, Check_Upd_FileSystem_ClearDirContent_Steps
 
 TEST_F(FilesystemFixture, AbsoluteForEmptyPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Absolute returns an empty path when called with an empty path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_STREQ(unit_.Absolute("").value().CStr(), "");
 }
 
 TEST_F(FilesystemFixture, AbsoluteForAbsolutePaths)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that Absolute returns absolute paths unchanged, including those with dot and dot-dot elements.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_STREQ(unit_.Absolute("/").value().CStr(), "/");
     EXPECT_STREQ(unit_.Absolute("/foo").value().CStr(), "/foo");
     EXPECT_STREQ(unit_.Absolute("/foo/bar").value().CStr(), "/foo/bar");
@@ -1890,6 +2495,12 @@ TEST_F(FilesystemFixture, AbsoluteForAbsolutePaths)
 
 TEST_F(FilesystemFixture, AbsoluteForRelativePaths)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Absolute prepends the current working directory, mocked as /current/path, to relative "
+                   "paths without normalizing them.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*unistd_mock_, getcwd(_, _))
         .WillRepeatedly(Return(score::cpp::expected<char*, os::Error>{const_cast<char*>("/current/path")}));
 
@@ -1902,6 +2513,11 @@ TEST_F(FilesystemFixture, AbsoluteForRelativePaths)
 
 TEST_F(FilesystemFixture, AbsoluteForError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Absolute for a relative path returns an error when getcwd fails with EACCES.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*unistd_mock_, getcwd(_, _))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EACCES))));
 
@@ -1912,11 +2528,21 @@ TEST_F(FilesystemFixture, AbsoluteForError)
 
 TEST_F(FilesystemFixtureWithoutMocks, CanonicalForEmptyPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Canonical returns an error for an empty path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_FALSE(unit_.Canonical("").has_value());
 }
 
 TEST_F(FilesystemFixtureWithoutMocks, CanonicalForRelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Canonical resolves relative paths such as '.', '..', a file and a folder with trailing "
+                   "slash to their absolute normalized form.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     SetCurrentPath(TempFolder());
     WriteFile("file", "");
     CreateFolder("folder");
@@ -1929,11 +2555,20 @@ TEST_F(FilesystemFixtureWithoutMocks, CanonicalForRelativePath)
 
 TEST_F(FilesystemFixtureWithoutMocks, CanonicalForNonexistedPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that Canonical returns an error for a path that does not exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_FALSE(unit_.Canonical("/non-existed").has_value());
 }
 
 TEST_F(FilesystemFixture, CanonicalForFailedGetCurrentPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Canonical for a relative path returns an error when getcwd fails with EACCES.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*unistd_mock_, getcwd(_, _))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EACCES))));
 
@@ -1942,6 +2577,12 @@ TEST_F(FilesystemFixture, CanonicalForFailedGetCurrentPath)
 
 TEST_F(FilesystemFixtureWithoutMocks, CanonicalForFileSymlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that Canonical resolves a symbolic link to a file into the absolute path of the link target.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     SetCurrentPath(TempFolder());
     WriteFile("file", "");
     ASSERT_EQ(::symlink("./file", "./symlink"), 0);
@@ -1951,6 +2592,12 @@ TEST_F(FilesystemFixtureWithoutMocks, CanonicalForFileSymlink)
 
 TEST_F(FilesystemFixtureWithoutMocks, CanonicalForFolderSymlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that Canonical resolves a symbolic link to a folder, referenced with a trailing '/.', into "
+                   "the absolute path of the target folder.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     SetCurrentPath(TempFolder());
 
     CreateFolder("folder");
@@ -1963,6 +2610,12 @@ using CreateSymlink = FilesystemFixtureWithoutMocks;
 
 TEST_F(CreateSymlink, RelativePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateSymlink with a relative target succeeds and that reading through the link yields "
+                   "the content of the target file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     SetCurrentPath(TempFolder());
     WriteFile("target", "42");
 
@@ -1974,6 +2627,12 @@ TEST_F(CreateSymlink, RelativePath)
 
 TEST_F(CreateSymlink, AbsolutePath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateSymlink with an absolute target succeeds and that reading through the link yields "
+                   "the content of the target file.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     WriteFile("target", "42");
 
     auto result = unit_.CreateSymlink(TempFolder() / "target", TempFolder() / "symlink");
@@ -1984,6 +2643,12 @@ TEST_F(CreateSymlink, AbsolutePath)
 
 TEST_F(CreateSymlink, SameFilename)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that a symbolic link follows a target that is removed and recreated under the same name, so "
+                   "reading the link returns the new content.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     WriteFile("target", "42");
 
     auto result = unit_.CreateSymlink(TempFolder() / "target", TempFolder() / "symlink");
@@ -1999,6 +2664,10 @@ TEST_F(CreateSymlink, SameFilename)
 
 TEST_F(CreateSymlink, NoErrorFromNonExisted)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CreateSymlink succeeds when the link target does not exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     SetCurrentPath(TempFolder());
     ASSERT_FALSE(unit_.Exists("./nonexisted").value());
 
@@ -2009,6 +2678,12 @@ TEST_F(CreateSymlink, NoErrorFromNonExisted)
 
 TEST_F(CreateSymlink, SymlinkToDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that CreateSymlink succeeds for a directory target and that the link is then reported as a directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("folder");
 
     auto result = unit_.CreateSymlink(TempFolder() / "folder", TempFolder() / "symlink");
@@ -2019,6 +2694,11 @@ TEST_F(CreateSymlink, SymlinkToDirectory)
 
 TEST_F(CreateSymlink, ErrorIfAlreadyExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CreateSymlink returns an error when a file already exists at the link path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     WriteFile("target", "");
     WriteFile("symlink", "");
 
@@ -2031,6 +2711,11 @@ using SymlinkStatusFixture = FilesystemFixtureWithoutMocks;
 
 TEST_F(SymlinkStatusFixture, TargetExists)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that SymlinkStatus reports the file type kSymlink for a link whose target exists.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     WriteFile("target", "");
     const Path symlink_path = TempFolder() / "symlink";
     EXPECT_TRUE(unit_.CreateSymlink(TempFolder() / "target", symlink_path));
@@ -2043,6 +2728,12 @@ TEST_F(SymlinkStatusFixture, TargetExists)
 
 TEST_F(SymlinkStatusFixture, TargetDoesntExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that SymlinkStatus reports the file type kSymlink for a dangling link whose target does not exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path target_path = TempFolder() / "non-existed";
     ASSERT_FALSE(unit_.Exists(target_path).value());
     const Path symlink_path = TempFolder() / "symlink";
@@ -2058,6 +2749,12 @@ using StatusFixture = FilesystemFixtureWithoutMocks;
 
 TEST_F(StatusFixture, TargetDoesntExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that Status on a dangling symbolic link follows the link and reports the file type kNotFound.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path target_path = TempFolder() / "non-existed";
     ASSERT_FALSE(unit_.Exists(target_path).value());
     const Path symlink_path = TempFolder() / "symlink";
@@ -2073,6 +2770,11 @@ using ReadSymlinkFixture = FilesystemFixtureWithoutMocks;
 
 TEST_F(SymlinkStatusFixture, SymlinkExists)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that ReadSymlink returns the stored target path 'foo/bar' of an existing symbolic link.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path symlink_path = TempFolder() / "symlink";
     EXPECT_TRUE(unit_.CreateSymlink("foo/bar", symlink_path));
 
@@ -2084,6 +2786,10 @@ TEST_F(SymlinkStatusFixture, SymlinkExists)
 
 TEST_F(SymlinkStatusFixture, SymlinkDoesNotExist)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that ReadSymlink returns an error when no symbolic link exists at the path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path symlink_path = TempFolder() / "symlink";
 
     const auto result = unit_.ReadSymlink(symlink_path);
@@ -2093,6 +2799,12 @@ TEST_F(SymlinkStatusFixture, SymlinkDoesNotExist)
 
 TEST_F(SymlinkStatusFixture, BufferTooSmall)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty(
+        "Description",
+        "Check that ReadSymlink returns an error mentioning a too small buffer when readlink fills the whole buffer.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     os::MockGuard<os::UnistdMock> unistd_mock{};
     EXPECT_CALL(*unistd_mock, readlink(_, _, _)).WillOnce(Invoke([](const char*, char*, const std::size_t bufsize) {
         return bufsize;
@@ -2108,6 +2820,10 @@ using CreateDirectorySymlinkFixture = FilesystemFixtureWithoutMocks;
 
 TEST_F(CreateDirectorySymlinkFixture, SymlinkToFolder)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CreateDirectorySymlink succeeds for an existing folder as target.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("foo");
 
     const auto result = unit_.CreateDirectorySymlink(TempFolder() / "foo", TempFolder() / "symlink");
@@ -2117,6 +2833,10 @@ TEST_F(CreateDirectorySymlinkFixture, SymlinkToFolder)
 
 TEST_F(CreateDirectorySymlinkFixture, EmptySymlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CreateDirectorySymlink returns an error when the target path is empty.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     CreateFolder("foo");
 
     const auto result = unit_.CreateDirectorySymlink("", TempFolder() / "symlink");
@@ -2128,6 +2848,12 @@ using CopySymlinkFixture = FilesystemFixtureWithoutMocks;
 
 TEST_F(CopySymlinkFixture, NoError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopySymlink succeeds and that the new link holds the same target path 'foo/bar' as the "
+                   "source link.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path from = TempFolder() / "from";
     EXPECT_TRUE(unit_.CreateSymlink("foo/bar", from));
     const Path to = TempFolder() / "to";
@@ -2141,6 +2867,10 @@ TEST_F(CopySymlinkFixture, NoError)
 
 TEST_F(CopySymlinkFixture, ErrorDueToNonExisted)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description", "Check that CopySymlink returns an error when the source link does not exist.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const auto result = unit_.CopySymlink(TempFolder() / "from-non-existed", TempFolder() / "to");
 
     EXPECT_FALSE(result.has_value());
@@ -2148,6 +2878,11 @@ TEST_F(CopySymlinkFixture, ErrorDueToNonExisted)
 
 TEST_F(CopySymlinkFixture, ErrorDueToAlreadyExisted)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that CopySymlink returns an error when a file already exists at the destination path.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     const Path from = TempFolder() / "from";
     EXPECT_TRUE(unit_.CreateSymlink("foo/bar", from));
     const Path to = TempFolder() / "to";
@@ -2162,6 +2897,12 @@ using WeaklyCanonicalFixture = FilesystemFixtureWithoutMocks;
 
 TEST_F(WeaklyCanonicalFixture, CanResolveSymbolicLink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__api_abstraction");
+    RecordProperty("Description",
+                   "Check that WeaklyCanonical resolves a symbolic link in the existing prefix of a path and appends "
+                   "the non-existing remainder unchanged.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     SetCurrentPath(TempFolder());
     CreateFolder("foo");
     CreateSymboliclink("foo", "link-to-foo");

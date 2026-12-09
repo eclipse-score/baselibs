@@ -18,12 +18,10 @@
 #ifndef SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_OPS_H
 #define SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_OPS_H
 
-#include "score/functional.hpp"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
-#include "score/json/internal/parser/vajson/opt_char.h"
-#include "score/json/internal/parser/vajson/reader_config.h"
-#include "score/json/internal/parser/vajson/reader_fwd.h"
+#include "score/result/result.h"
 #include <functional>
+#include <optional>
+#include <string>
 #include <string_view>
 
 namespace score
@@ -32,6 +30,8 @@ namespace json
 {
 namespace vajson
 {
+class JsonData;
+
 namespace internal
 {
 /// @brief           A handler for operations on a JsonData object
@@ -84,7 +84,7 @@ class JsonOps final
 
     /// @brief           Tries to take the character at the current position and moves the cursor to the next character
     /// @return          The character if inside the document, or the error.
-    /// @error           score::json::vajson::JsonErrc::kInvalidJson
+    /// @error           score::json::Error::kParsingError
     ///                  if the document has ended
     /// @context         ANY
     /// @pre             -
@@ -117,7 +117,7 @@ class JsonOps final
     /// @param[in]       error_msg
     ///                  in case the check fails. Must live until the error object is evaluated.
     /// @return          The empty Result if the string was found, or the error.
-    /// @error           score::json::vajson::JsonErrc::kInvalidJson
+    /// @error           score::json::Error::kParsingError
     ///                  if the passed string is empty or it could not be found.
     /// @context         ANY
     /// @pre             -
@@ -144,16 +144,17 @@ class JsonOps final
     /// @reentrant       FALSE
     auto SkipWhitespace() noexcept -> bool;
 
-    /// @brief            Reads characters as long as the delimiter is not found and executes the action for each span
-    /// of characters @param[in]       delimiter                  to decide if the character should be skipped.
-    /// @param[in]       callback                  Callback to call per view.
-    /// @return          Either EOF or the delimiter that was found.
+    /// @brief           Consumes the characters up to the first delimiter and appends them to a buffer
+    /// @param[in]       delimiter
+    ///                  The characters that end the read. The delimiter itself is not consumed.
+    /// @param[in,out]   buffer
+    ///                  The buffer to append the consumed characters to.
+    /// @return          The delimiter that was found, or an empty optional if the document has ended.
     /// @context         ANY
-    /// @pre             callback does not throw exceptions.
+    /// @pre             -
     /// @threadsafe      FALSE
     /// @reentrant       FALSE
-    auto ReadUntil(std::string_view delimiter,
-                   const score::cpp::move_only_function<void(std::string_view)>& callback) noexcept -> Result<OptChar>;
+    auto ReadUntil(std::string_view delimiter, std::string& buffer) noexcept -> std::optional<char>;
 
     /// @brief           Returns a reference to the Json file
     /// @return          Reference to the Json file.

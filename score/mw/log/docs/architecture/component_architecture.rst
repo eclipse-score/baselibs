@@ -62,7 +62,7 @@ A component can optional also consist of lower level components to further struc
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :belongs_to: feat__logging
+   :belongs_to: feat__log_and_trace
 
 .. comp_arc_sta:: Log Frontend (Static View)
    :id: comp_arc_sta__log__static_view

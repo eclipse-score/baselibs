@@ -16,8 +16,8 @@
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
 #include "gtest/gtest.h"
+#include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
 namespace score
@@ -50,12 +50,12 @@ class DynamicObjectParser final : public StructureParserStub
         return ParserState::kRunning;
     }
 
-    auto OnEndObject(std::size_t) noexcept -> ParserResult override
+    auto OnEndObject() noexcept -> ParserResult override
     {
         this->end_ += 1;
         if (this->balance_ == 0)
         {
-            return score::MakeUnexpected(JsonErrc::kInvalidJson, "EndObject called too often");
+            return score::MakeUnexpected(Error::kParsingError, "EndObject called too often");
         }
         this->balance_ -= 1;
         return ParserResult{ParserState::kRunning};
@@ -73,9 +73,9 @@ class EndObjectParser final : public StructureParserStub
         return ParserState::kRunning;
     }
 
-    auto OnEndObject(std::size_t) noexcept -> ParserResult override
+    auto OnEndObject() noexcept -> ParserResult override
     {
-        return score::MakeUnexpected(JsonErrc::kInvalidJson, "OnEndObject called.");
+        return score::MakeUnexpected(Error::kParsingError, "OnEndObject called.");
     }
 };
 
@@ -87,10 +87,10 @@ class StartObjectParser final : public StructureParserStub
   private:
     auto OnStartObject() noexcept -> ParserResult override
     {
-        return score::MakeUnexpected(JsonErrc::kInvalidJson, "OnStartObject called.");
+        return score::MakeUnexpected(Error::kParsingError, "OnStartObject called.");
     }
 
-    auto OnEndObject(std::size_t) noexcept -> ParserResult override
+    auto OnEndObject() noexcept -> ParserResult override
     {
         return ParserState::kRunning;
     }
@@ -100,11 +100,10 @@ class StartObjectParser final : public StructureParserStub
 
 /// Test object start/end counting — single object.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Object, Dynamic__SingleObject)
+TEST(StructureParserObjectTest, CallsObjectCallbacksForSingleObject)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a":1})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicObjectParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a":1})"}};
+    DynamicObjectParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 1);
     EXPECT_EQ(parser.end_, 1);
@@ -113,11 +112,10 @@ TEST(UT__Parser__Object, Dynamic__SingleObject)
 
 /// Test object start/end counting — nested objects.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Object, Dynamic__NestedObjects)
+TEST(StructureParserObjectTest, CallsObjectCallbacksForNestedObjects)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a":{"b":1},"c":{"d":2}})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicObjectParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a":{"b":1},"c":{"d":2}})"}};
+    DynamicObjectParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 3);
     EXPECT_EQ(parser.end_, 3);
@@ -126,11 +124,10 @@ TEST(UT__Parser__Object, Dynamic__NestedObjects)
 
 /// Test object start/end counting — no objects (only array).
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Object, Dynamic__NoObjects)
+TEST(StructureParserObjectTest, DoesNotCallObjectCallbacksForArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[1,2,3]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicObjectParser parser{data.value()};
+    JsonData data{std::string_view{"[1,2,3]"}};
+    DynamicObjectParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 0);
     EXPECT_EQ(parser.end_, 0);
@@ -139,29 +136,27 @@ TEST(UT__Parser__Object, Dynamic__NoObjects)
 
 /// Tests that when the overridden OnEndObject method returns an error, that error is propagated.
 /// @trace           score::json::vajson::internal::StructureParser::ParseEndObject
-TEST(UT__Parser__Object__Error, Dynamic__OnEndObject)
+TEST(StructureParserObjectTest, PropagatesOnEndObjectError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{R"({})"})};
-    ASSERT_TRUE(doc.has_value());
-    EndObjectParser parser{doc.value()};
+    JsonData doc{std::string_view{R"({})"}};
+    EndObjectParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
-    ASSERT_EQ(parser_result.error(), JsonErrc::kInvalidJson);
+    ASSERT_EQ(parser_result.error(), Error::kParsingError);
     ASSERT_EQ(parser_result.error().UserMessage(), std::string_view{"OnEndObject called."});
 }
 
 /// Tests that when the overridden OnStartObject method returns an error, that error is propagated.
 /// @trace           score::json::vajson::internal::StructureParser::ParseStartObject
-TEST(UT__Parser__Object__Error, Dynamic__OnStartObject)
+TEST(StructureParserObjectTest, PropagatesOnStartObjectError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{R"({})"})};
-    ASSERT_TRUE(doc.has_value());
-    StartObjectParser parser{doc.value()};
+    JsonData doc{std::string_view{R"({})"}};
+    StartObjectParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
-    ASSERT_EQ(parser_result.error(), JsonErrc::kInvalidJson);
+    ASSERT_EQ(parser_result.error(), Error::kParsingError);
     ASSERT_EQ(parser_result.error().UserMessage(), std::string_view{"OnStartObject called."});
 }
 

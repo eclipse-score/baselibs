@@ -29,15 +29,15 @@ Overview
 - :need:`doc__flatbuffers`: FlatBuffers-Library with serialization, read access, and structural
   verification of FlatBuffers data, plus code generation via ``flatc`` for C++, Rust, and Python.
 - :need:`doc__filesystem`: Filesystem manipulation library similar to ``std::filesystem``.
-- :need:`doc__hash`: Hash calculation library supporting cryptographic (SHA-256, SHA-512) and
-  checksum (CRC-32) algorithms via a pluggable interface.
+- :need:`doc__hash`: Provides CRC-32 checksums and SHA hashes (SHA-256, SHA-384, SHA-512).
+  Includes a native SHA-256 implementation for safety-oriented, non-cryptographic data-integrity checks.
 - :need:`doc__futurecpp`: Extends the C++17 Standard Library with features from newer C++ standards up to C++26,
   as well as selected proposals for the C++ Standard Library.
 - :need:`doc__safecpp`: A collection of utilities that helps developers write safer C++ code, including
   overflow-safe arithmetic, scoped callable execution, abort-on-exception enforcement, atomic overflow
   prevention, null-terminated string view utilities, and coverage data preservation in GTest death tests.
 - :need:`doc__memory`: Endianness utilities, size and alignment information, and a ring buffer with construction-time capacity.
-- :need:`doc__os`: OS Abstraction Layer (OSAL) to interface with different POSIX-like operating systems such
+- :need:`doc__osal`: OS Abstraction Layer (OSAL) to interface with different POSIX-like operating systems such
   as Linux and QNX.
 - :need:`doc__result`: Provides a unified approach to error handling without exceptions, conforming to C++23
   ``std::expected``.

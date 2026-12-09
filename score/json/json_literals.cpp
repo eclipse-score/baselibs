@@ -10,27 +10,28 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-/// @file
-/// @brief  Forward declarations of public JSON types.
-#ifndef SCORE_JSON_INTERNAL_PARSER_VAJSON_READER_FWD_H
-#define SCORE_JSON_INTERNAL_PARSER_VAJSON_READER_FWD_H
 
-namespace score
-{
-namespace json
-{
-namespace vajson
+#include "score/json/json_literals.h"
+
+#include "score/json/json_parser.h"
+
+#include <exception>
+#include <iostream>
+#include <string_view>
+#include <utility>
+
+namespace score::json::literals
 {
 
-/// @brief           Forward declaration for JsonData
-class JsonData;
-
-namespace internal
+auto operator""_json(const char* const data, const std::size_t size) -> Any
 {
-/// @brief           Forward declaration for JsonOps
-class JsonOps;
-}  // namespace internal
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
-#endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_READER_FWD_H
+    auto result{JsonParser{}.FromBuffer(std::string_view{data, size})};
+    if (!result.has_value())
+    {
+        std::cerr << "JSON could not be parsed: " << result.error() << '\n';
+        std::terminate();
+    }
+    return std::move(result).value();
+}
+
+}  // namespace score::json::literals

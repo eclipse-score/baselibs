@@ -39,11 +39,11 @@ struct TimerTest : ::testing::Test
 
 TEST_F(TimerTest, timer_create_succeed_for_realtime_clock_nullptr_event)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Create Succeed For Realtime Clock Nullptr Event");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that TimerImpl::TimerCreate succeeds with CLOCK_REALTIME and a null sigevent pointer.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = timer_->TimerCreate(CLOCK_REALTIME, nullptr);
     EXPECT_TRUE(result.has_value());
@@ -51,11 +51,11 @@ TEST_F(TimerTest, timer_create_succeed_for_realtime_clock_nullptr_event)
 
 TEST_F(TimerTest, timer_create_succeed_for_realtime_clock_real_struct_event)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Create Succeed For Realtime Clock Real Struct Event");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that TimerImpl::TimerCreate succeeds with CLOCK_REALTIME and a valid sigevent structure.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = timer_->TimerCreate(CLOCK_REALTIME, &event_);
     EXPECT_TRUE(result.has_value());
@@ -63,11 +63,11 @@ TEST_F(TimerTest, timer_create_succeed_for_realtime_clock_real_struct_event)
 
 TEST_F(TimerTest, timer_create_fail_for_invalid_clock)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Create Fail For Invalid Clock");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that TimerImpl::TimerCreate returns kInvalidArgument when given an invalid clock ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto result = timer_->TimerCreate(kInvalidId, &event_);
 
@@ -77,11 +77,11 @@ TEST_F(TimerTest, timer_create_fail_for_invalid_clock)
 
 TEST_F(TimerTest, timer_settime_succeed_for_realtime_clock_nullptr_event)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Settime Succeed For Realtime Clock Nullptr Event");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that TimerImpl::TimerSettime succeeds for a CLOCK_REALTIME timer with TIMER_ABSTIME.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto timer_id = timer_->TimerCreate(CLOCK_REALTIME, nullptr);
     const auto result = timer_->TimerSettime(timer_id.value(), TIMER_ABSTIME, &expiration_time_, nullptr);
@@ -92,11 +92,11 @@ TEST_F(TimerTest, timer_settime_succeed_for_realtime_clock_nullptr_event)
 
 TEST_F(TimerTest, timer_settime_fail_for_invalid_clock_id)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Settime Fail For Invalid Clock Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that TimerImpl::TimerSettime returns kInvalidArgument when given an invalid timer ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto result = timer_->TimerSettime(kInvalidId, TIMER_ABSTIME, &expiration_time_, nullptr);
 
@@ -106,11 +106,11 @@ TEST_F(TimerTest, timer_settime_fail_for_invalid_clock_id)
 
 TEST_F(TimerTest, timer_destroy_succeed_for_created_monotonic_clock_timer)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Destroy Succeed For Created Monotonic Clock Timer");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that TimerImpl::TimerDestroy succeeds when destroying a created CLOCK_MONOTONIC timer.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto timer_id = timer_->TimerCreate(CLOCK_MONOTONIC, nullptr);
     const auto result = timer_->TimerDestroy(timer_id.value());
@@ -121,11 +121,11 @@ TEST_F(TimerTest, timer_destroy_succeed_for_created_monotonic_clock_timer)
 
 TEST_F(TimerTest, timer_destroy_fail_for_invalid_clock_id)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Destroy Fail For Invalid Clock Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that TimerImpl::TimerDestroy returns kInvalidArgument when given an invalid timer ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto result = timer_->TimerDestroy(kInvalidId);
 
@@ -135,11 +135,11 @@ TEST_F(TimerTest, timer_destroy_fail_for_invalid_clock_id)
 
 TEST_F(TimerTest, timer_settime_fail_after_timer_destroy)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Settime Fail After Timer Destroy");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that TimerImpl::TimerSettime returns kInvalidArgument when called on a destroyed timer ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto timer_id = timer_->TimerCreate(CLOCK_REALTIME, nullptr);
     timer_->TimerDestroy(timer_id.value());

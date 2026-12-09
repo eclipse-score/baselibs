@@ -16,10 +16,9 @@
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
 #include "gtest/gtest.h"
+#include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
-#include <utility>
 
 namespace score
 {
@@ -57,7 +56,7 @@ class ErrorNullParser final : public StructureParserStub
   private:
     auto OnNull() noexcept -> ParserResult override
     {
-        return score::MakeUnexpected(JsonErrc::kInvalidJson, "OnNull called.");
+        return score::MakeUnexpected(Error::kParsingError, "OnNull called.");
     }
 };
 
@@ -65,62 +64,56 @@ class ErrorNullParser final : public StructureParserStub
 
 /// Test that null is counted — single null value.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Null, Dynamic__SingleNull)
+TEST(StructureParserNullTest, CallsOnNullForNull)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"null"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNullParser parser{data.value()};
+    JsonData data{std::string_view{"null"}};
+    DynamicNullParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.null_, 1U);
 }
 
 /// Test that null is counted — multiple null values.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Null, Dynamic__MultipleNulls)
+TEST(StructureParserNullTest, CallsOnNullForEachNullInArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[null,null,null]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNullParser parser{data.value()};
+    JsonData data{std::string_view{"[null,null,null]"}};
+    DynamicNullParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.null_, 3U);
 }
 
 /// Test that no nulls are counted when not present.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Null, Dynamic__NoNulls)
+TEST(StructureParserNullTest, DoesNotCallOnNullForBool)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"true"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNullParser parser{data.value()};
+    JsonData data{std::string_view{"true"}};
+    DynamicNullParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.null_, 0U);
 }
 
 /// Test that parsing fails if 'null' is used as key without quotation marks.
 /// @trace           score::json::vajson::internal::StructureParser::ParseValue
-TEST(UT__Parser__Null, Dynamic__WrongFormat)
+TEST(StructureParserNullTest, RejectsNullAsKey)
 {
-    auto result{JsonData::FromBuffer(std::string_view{R"({null:123})"})};
-    ASSERT_TRUE(result.has_value());
-    JsonData data{std::move(result).value()};
+    JsonData data{std::string_view{R"({null:123})"}};
 
     DynamicNullParser parser{data};
     const auto parse_result{parser.Parse()};
     ASSERT_FALSE(parse_result.has_value());
-    ASSERT_EQ(parse_result.error(), JsonErrc::kInvalidJson);
+    ASSERT_EQ(parse_result.error(), Error::kParsingError);
 }
 
 /// Tests that when the overridden OnNull method returns an error, that error is propagated.
 /// @trace           score::json::vajson::internal::StructureParser::ParseNull
-TEST(UT__Parser__Null, Dynamic__OnNull__Error)
+TEST(StructureParserNullTest, PropagatesOnNullError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{"null"})};
-    ASSERT_TRUE(doc.has_value());
-    ErrorNullParser parser{doc.value()};
+    JsonData doc{std::string_view{"null"}};
+    ErrorNullParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
-    ASSERT_EQ(parser_result.error(), JsonErrc::kInvalidJson);
+    ASSERT_EQ(parser_result.error(), Error::kParsingError);
     ASSERT_EQ(parser_result.error().UserMessage(), std::string_view{"OnNull called."});
 }
 

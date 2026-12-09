@@ -32,6 +32,12 @@ TYPED_TEST_SUITE_P(CastTest);
 
 TYPED_TEST_P(CastTest, CastMinimumWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that casting the minimum shared range value between supported types preserves it.");
+
     using TypePair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -55,6 +61,12 @@ TYPED_TEST_P(CastTest, CastMinimumWorks)
 
 TYPED_TEST_P(CastTest, CastMaximumWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that casting the maximum shared range value between supported types preserves it.");
+
     using TypePair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -87,6 +99,11 @@ INSTANTIATE_TYPED_TEST_SUITE_P(UnsignedSignedTypes, CastTest, WithBothModesPairs
 
 TEST(CastErrorMinimumExceededTest, CastMinimumLimitExceededReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that casting below the destination minimum reports an error.");
+
     const auto min = std::numeric_limits<std::int16_t>::lowest();
     const auto value_to_be_cast = static_cast<std::int32_t>(min) - 1;
 
@@ -97,6 +114,11 @@ TEST(CastErrorMinimumExceededTest, CastMinimumLimitExceededReturnsError)
 
 TEST(CastErrorMaximumExceededTest, CastMaximumLimitExceededReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that casting above the destination maximum reports an error.");
+
     const auto max = std::numeric_limits<std::int16_t>::max();
     const auto value_to_be_cast = static_cast<std::int32_t>(max) + 1;
 
@@ -118,6 +140,11 @@ TYPED_TEST_SUITE(FloatingToFloatingTest, ReturnModes, /* unused */);
 
 TYPED_TEST(FloatingToFloatingTest, CanCastNan)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that casting NaN between floating-point types preserves NaN.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -129,6 +156,12 @@ TYPED_TEST(FloatingToFloatingTest, CanCastNan)
 
 TYPED_TEST(FloatingToFloatingTest, CanCastInfinity)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that casting positive infinity between floating-point types preserves infinity.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -140,6 +173,11 @@ TYPED_TEST(FloatingToFloatingTest, CanCastInfinity)
 
 TYPED_TEST(FloatingToFloatingTest, CanCastNegativeInfinity)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that casting negative infinity preserves its sign and infinite value.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -152,6 +190,12 @@ TYPED_TEST(FloatingToFloatingTest, CanCastNegativeInfinity)
 
 TYPED_TEST(FloatingToFloatingTest, CanCastFromDoubleToFloatWhenNotLoosingPrecision)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that an exactly representable double value casts to float without error.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -162,6 +206,12 @@ TYPED_TEST(FloatingToFloatingTest, CanCastFromDoubleToFloatWhenNotLoosingPrecisi
 
 TEST(FloatingToFloatingErrorTest, ExceedingMaximumOfResultTypeWillReturnError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that a floating-point value just above the destination maximum reports an error.");
+
     const auto max_float = static_cast<double>(std::numeric_limits<float>::max());
     const auto exceeding_float = std::nextafter(max_float, std::numeric_limits<double>::max());
     const auto result = Cast<float>(exceeding_float);
@@ -171,6 +221,11 @@ TEST(FloatingToFloatingErrorTest, ExceedingMaximumOfResultTypeWillReturnError)
 
 TEST(FloatingToFloatingErrorTest, ExceedingMinimumOfResultTypeWillReturnError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that a floating-point value below the destination minimum reports an error.");
+
     const auto min_float = static_cast<double>(std::numeric_limits<float>::lowest());
     const auto exceeding_float = std::nextafter(min_float, std::numeric_limits<double>::lowest());
     const auto result = Cast<float>(exceeding_float);
@@ -180,6 +235,11 @@ TEST(FloatingToFloatingErrorTest, ExceedingMinimumOfResultTypeWillReturnError)
 
 TEST(FloatingToFloatingErrorTest, CastFromDoubleToFloatWillReturnErrorWhenLoosingPrecision)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that casting a value requiring implicit rounding reports an error.");
+
     const auto min_float = std::numeric_limits<float>::min();
     const auto exceeding_float = std::nextafter(static_cast<double>(min_float), std::numeric_limits<double>::lowest());
     const auto result = Cast<float>(exceeding_float);
@@ -197,6 +257,11 @@ TYPED_TEST_SUITE(FloatingToIntegralTest, ReturnModes, /* unused */);
 
 TYPED_TEST(FloatingToIntegralTest, CanCastIntegralValue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that an exactly integral floating-point value casts to an integer.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -207,6 +272,13 @@ TYPED_TEST(FloatingToIntegralTest, CanCastIntegralValue)
 
 TEST(FloatingToIntegralErrorTest, CastExceedingMinimumWillReturnError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty(
+        "Description",
+        "Check that a negative floating-point value outside the unsigned destination range reports an error.");
+
     const double to_be_casted{-std::numeric_limits<double>::min()};
     const auto result = Cast<std::uint8_t>(to_be_casted);
     ASSERT_FALSE(result.has_value());
@@ -215,6 +287,12 @@ TEST(FloatingToIntegralErrorTest, CastExceedingMinimumWillReturnError)
 
 TEST(FloatingToIntegralErrorTest, CastExceedingMaximumWillReturnError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that a floating-point value above the integer destination maximum reports an error.");
+
     const double to_be_casted{static_cast<double>(std::numeric_limits<std::uint8_t>::max()) + 1.0};
     const auto result = Cast<std::uint8_t>(to_be_casted);
     ASSERT_FALSE(result.has_value());
@@ -223,6 +301,11 @@ TEST(FloatingToIntegralErrorTest, CastExceedingMaximumWillReturnError)
 
 TEST(FloatingToIntegralErrorTest, CastingNonIntegralValueReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that casting a non-integral floating-point value reports implicit rounding.");
+
     const double integral_float{3.0};
     const auto non_integral_float = std::nextafter(integral_float, std::numeric_limits<double>::lowest());
     const auto result = Cast<std::uint8_t>(non_integral_float);
@@ -232,6 +315,11 @@ TEST(FloatingToIntegralErrorTest, CastingNonIntegralValueReturnsError)
 
 TEST(FloatingToIntegralErrorTest, CastingNanReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that casting NaN to an integer reports an error.");
+
     const auto nan{std::numeric_limits<double>::quiet_NaN()};
     const auto result = Cast<std::uint8_t>(nan);
     ASSERT_FALSE(result.has_value());
@@ -240,6 +328,11 @@ TEST(FloatingToIntegralErrorTest, CastingNanReturnsError)
 
 TEST(FloatingToIntegralErrorTest, CastingPositiveInfinityReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that casting positive infinity to an integer reports an error.");
+
     const auto infinity{std::numeric_limits<double>::infinity()};
     const auto result = Cast<std::uint8_t>(infinity);
     ASSERT_FALSE(result.has_value());
@@ -248,6 +341,11 @@ TEST(FloatingToIntegralErrorTest, CastingPositiveInfinityReturnsError)
 
 TEST(FloatingToIntegralErrorTest, CastingNegativeInfinityReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that casting negative infinity to an integer reports an error.");
+
     const auto infinity{-std::numeric_limits<double>::infinity()};
     const auto result = Cast<std::uint8_t>(infinity);
     ASSERT_FALSE(result.has_value());
@@ -264,6 +362,12 @@ TYPED_TEST_SUITE(IntegralToFloatingTest, ReturnModes, /* unused */);
 
 TYPED_TEST(IntegralToFloatingTest, CastingRepresentableValueReturnsCastedValue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that casting a representable integer to floating point preserves its value.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -274,6 +378,13 @@ TYPED_TEST(IntegralToFloatingTest, CastingRepresentableValueReturnsCastedValue)
 
 TEST(IntegralToFloatingErrorTest, CastingUnrepresentableValueReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty(
+        "Description",
+        "Check that casting an integer not exactly representable in the floating-point type reports an error.");
+
     const auto unrepresentable_value{std::numeric_limits<std::uint64_t>::max()};
     const auto result = Cast<double>(unrepresentable_value);
     ASSERT_FALSE(result.has_value());

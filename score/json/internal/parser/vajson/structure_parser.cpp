@@ -22,15 +22,16 @@
 #include <cstdint>
 #include <cstring>
 #include <iterator>
+#include <optional>
 #include <string>
 #include <string_view>
 
-#include "score/json/internal/parser/vajson/depth_counter.h"
+#include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
 #include "score/json/internal/parser/vajson/json_number.h"
 #include "score/json/internal/parser/vajson/json_ops.h"
 #include "score/json/internal/parser/vajson/parser_state.h"
+#include "score/json/internal/parser/vajson/structure_validator.h"
 #include "score/json/internal/parser/vajson/types.h"
 
 namespace score
@@ -193,7 +194,7 @@ auto StructureParser::Parse() noexcept -> Result<void>
     ParserResult result{ParserState::kRunning};
     if (!this->json_ops_.SkipWhitespace())
     {
-        result = score::MakeUnexpected(JsonErrc::kInvalidJson, "StructureParser::Parse: Document is empty.");
+        result = score::MakeUnexpected(Error::kParsingError, "StructureParser::Parse: Document is empty.");
     }
 
     // Run parser
@@ -202,11 +203,6 @@ auto StructureParser::Parse() noexcept -> Result<void>
         result = this->ParseValue();
     }
     return result.transform([](ParserState) noexcept {});
-}
-
-auto StructureParser::GetState() noexcept -> DepthCounter&
-{
-    return this->GetJsonDocument().GetState();
 }
 
 auto StructureParser::GetJsonDocument() noexcept -> JsonData&
@@ -226,7 +222,7 @@ auto StructureParser::ParseNull() noexcept -> ParserResult
 
     return (this->json_ops_.CheckString("ull"sv, "StructureParser::ParseNull: Expected 'null'"sv))
         .and_then([this](void) noexcept {
-            return this->GetState().AddValue();
+            return this->structure_validator_.AddValue();
         })
         .and_then([this](void) noexcept {
             return this->OnNull();
@@ -245,7 +241,7 @@ auto StructureParser::ParseTrue() noexcept -> ParserResult
 
     return (this->json_ops_.CheckString("rue"sv, "StructureParser::ParseTrue: Expected 'true'"sv))
         .and_then([this](void) noexcept {
-            return this->GetState().AddValue();
+            return this->structure_validator_.AddValue();
         })
         .and_then([this](void) noexcept {
             return this->OnBool(true);
@@ -263,7 +259,7 @@ auto StructureParser::ParseFalse() noexcept -> ParserResult
 
     return (this->json_ops_.CheckString("alse"sv, "StructureParser::ParseFalse: Expected 'false'"sv))
         .and_then([this](void) noexcept {
-            return this->GetState().AddValue();
+            return this->structure_validator_.AddValue();
         })
         .and_then([this](void) noexcept {
             return this->OnBool(false);
@@ -281,7 +277,7 @@ auto StructureParser::ParseFalse() noexcept -> ParserResult
 /// @endinternal
 auto StructureParser::ParseNumber(const char cur) noexcept -> ParserResult
 {
-    return (this->GetState().AddValue())
+    return (this->structure_validator_.AddValue())
         .and_then([this, cur](void) noexcept {
             return JsonNumber::New(this->GetNumber(cur));
         })
@@ -319,13 +315,13 @@ auto StructureParser::ParseUnescapedString(CStringView string) noexcept -> Parse
 
     if (this->json_ops_.Skip(':'))
     {
-        result = this->GetState().AddKey().and_then([this, &string](void) noexcept {
+        result = this->structure_validator_.AddKey().and_then([this, &string]() noexcept {
             return this->OnKey(string);
         });
     }
     else
     {
-        result = this->GetState().AddValue().and_then([this, &string](void) noexcept {
+        result = this->structure_validator_.AddValue().and_then([this, &string]() noexcept {
             return this->OnString(string);
         });
     }
@@ -335,7 +331,7 @@ auto StructureParser::ParseUnescapedString(CStringView string) noexcept -> Parse
 
 /// @internal
 /// - Read the string until either an escape sequence or a string termination occurs.
-///   Return an error if the read characters contain an unescaped control character.
+///   Return an error if the read characters contain an unescaped control character, or if the document has ended.
 /// - While all operations are successful & an escape sequence is encountered
 ///  - Unescape the character sequence
 ///  - And read the string until either an escape sequence or a string termination occurs.
@@ -348,61 +344,45 @@ auto StructureParser::ReadJsonString() noexcept -> Result<CStringView>
 
     const auto reader{[this, &buffer]() noexcept {
         const auto unescaped_begin{static_cast<String::difference_type>(buffer.size())};
-        Result<OptChar> result{this->json_ops_.ReadUntil(R"("\)"sv,
-
-                                                         [&buffer](StringView buf) noexcept {
-                                                             static_cast<void>(buffer.append(buf.begin(), buf.end()));
-                                                         })};
+        const std::optional<char> delimiter{this->json_ops_.ReadUntil(R"("\)"sv, buffer)};
+        Result<char> result{score::MakeUnexpected(Error::kParsingError, "ReadJsonString: Runaway string.")};
         if (std::any_of(std::next(buffer.cbegin(), unescaped_begin), buffer.cend(), IsControlCharacter))
         {
             result =
-                score::MakeUnexpected(JsonErrc::kInvalidJson, "ReadJsonString: Unescaped control character in string!");
+                score::MakeUnexpected(Error::kParsingError, "ReadJsonString: Unescaped control character in string!");
+        }
+        else if (delimiter.has_value())
+        {
+            result = Result<char>{delimiter.value()};
+        }
+        else
+        {
+            // The document has ended inside the string, result already holds the runaway string error.
         }
         return result;
     }};
 
-    Result<OptChar> ret_val{reader()};
-    while (ret_val.has_value())
+    Result<char> ret_val{reader()};
+    while (ret_val.has_value() && (ret_val.value() == '\\'))
     {
-        if (!(*ret_val == '\\'))
-        {
-            break;
-        }
-        // We encountered an escape.
-
         // Take the backslash itself
-
         static_cast<void>(this->json_ops_.Move());
 
-        // Unescape the escaped character
-
-        ret_val = this->json_ops_
-
-                      .TryTake()
+        // Unescape the escaped character and read on
+        ret_val = this->json_ops_.TryTake()
                       .and_then([this, &buffer](const char escaped) noexcept {
                           return this->Unescape(escaped, buffer);
                       })
                       .and_then([&reader]() noexcept {
-                          // And retry
-
                           return reader();
                       });
     }
 
-    return ret_val
-        .and_then([](const OptChar opt) noexcept {
-            Result<OptChar> result{score::MakeUnexpected(JsonErrc::kInvalidJson, "ReadJsonString: Runaway string.")};
-            if (opt.HasValue())
-            {
-                static_cast<void>(result.emplace(opt));
-            }
-            return result;
-        })
-        // Take the " character
-        .transform([this](OptChar) noexcept {
-            static_cast<void>(this->json_ops_.Move());
-            return this->GetJsonDocument().GetCurrentString();
-        });
+    // Take the " character
+    return ret_val.transform([this](char) noexcept {
+        static_cast<void>(this->json_ops_.Move());
+        return this->GetJsonDocument().GetCurrentString();
+    });
 }
 
 /// @internal
@@ -454,7 +434,7 @@ auto StructureParser::UnescapeCodePoint() noexcept -> Result<std::uint32_t>
         }
         else if (IsLowSurrogate(code_unit))
         {
-            ret_val = score::MakeUnexpected(JsonErrc::kInvalidJson,
+            ret_val = score::MakeUnexpected(Error::kParsingError,
                                             "Unicode escape: Low surrogate is not preceded by a high surrogate!");
         }
         else
@@ -472,14 +452,14 @@ auto StructureParser::UnescapeCodePoint() noexcept -> Result<std::uint32_t>
 /// @endinternal
 auto StructureParser::ReadLowSurrogate() noexcept -> Result<std::uint32_t>
 {
-    Result<std::uint32_t> ret_val{score::MakeUnexpected(JsonErrc::kInvalidJson, kMissingLowSurrogate)};
+    Result<std::uint32_t> ret_val{score::MakeUnexpected(Error::kParsingError, kMissingLowSurrogate)};
 
     if (this->json_ops_.Skip('\\') && this->json_ops_.Skip('u'))
     {
         ret_val = this->ReadCodeUnit();
         if (ret_val.has_value() && (!IsLowSurrogate(ret_val.value())))
         {
-            ret_val = score::MakeUnexpected(JsonErrc::kInvalidJson, kMissingLowSurrogate);
+            ret_val = score::MakeUnexpected(Error::kParsingError, kMissingLowSurrogate);
         }
     }
 
@@ -495,7 +475,7 @@ auto StructureParser::ReadCodeUnit() noexcept -> Result<std::uint32_t>
     std::uint32_t code_unit{0U};
     bool valid{true};
     Result<std::uint32_t> ret_val{
-        score::MakeUnexpected(JsonErrc::kInvalidJson, "Unicode escape: Expected a hexadecimal digit!")};
+        score::MakeUnexpected(Error::kParsingError, "Unicode escape: Expected a hexadecimal digit!")};
 
     for (std::size_t index{0U}; (index < kHexDigitsPerEscape) && valid; ++index)
     {
@@ -503,7 +483,7 @@ auto StructureParser::ReadCodeUnit() noexcept -> Result<std::uint32_t>
         if (!taken.has_value())
         {
             ret_val = score::MakeUnexpected(
-                JsonErrc::kInvalidJson, "Unicode escape: Unexpected end of input while reading hexadecimal digits!");
+                Error::kParsingError, "Unicode escape: Unexpected end of input while reading hexadecimal digits!");
             valid = false;
         }
         else
@@ -558,49 +538,47 @@ auto StructureParser::UnescapeChar(const char escaped) noexcept -> Result<char>
             break;
         default:
 
-            ret_val = score::MakeUnexpected(JsonErrc::kInvalidJson, "Unknown escape sequence!");
+            ret_val = score::MakeUnexpected(Error::kParsingError, "Unknown escape sequence!");
             break;
     }
     return ret_val;
 }
 
 /// @internal
-/// - If an object can be added to the stack:
+/// - If an object may start at the current position:
 ///   - Call the OnStartObject callback and return its Result.
 /// - Otherwise:
 ///   - Return an error.
 /// @endinternal
 auto StructureParser::ParseStartObject() noexcept -> ParserResult
 {
-    return this->GetState().AddObject().and_then([this]() noexcept {
+    return this->structure_validator_.OpenObject().and_then([this]() noexcept {
         return this->OnStartObject();
     });
 }
 
 /// @internal
-/// - Move the position in the file past the closing brace.
-/// - Pop the Object from the ItemStack.
-/// - If the pop object call was successful:
-///   - Call the OnStartObject callback with the number of parsed keys and return its Result.
+/// - If the innermost open container is an object that may end at the current position:
+///   - Call the OnEndObject callback and return its Result.
 /// - Otherwise:
 ///   - Return an error.
 /// @endinternal
 auto StructureParser::ParseEndObject() noexcept -> ParserResult
 {
-    return this->GetState().PopObject().and_then([this](std::size_t count) noexcept {
-        return this->OnEndObject(count);
+    return this->structure_validator_.CloseObject().and_then([this]() noexcept {
+        return this->OnEndObject();
     });
 }
 
 /// @internal
-/// - If an array can be added to the stack:
+/// - If an array may start at the current position:
 ///   - Call the OnStartArray callback and return its Result.
 /// - Otherwise:
 ///   - Return an error.
 /// @endinternal
 auto StructureParser::ParseStartArray() noexcept -> ParserResult
 {
-    return this->GetState().AddArray().and_then(
+    return this->structure_validator_.OpenArray().and_then(
 
         [this](void) noexcept {
             return this->OnStartArray();
@@ -608,17 +586,15 @@ auto StructureParser::ParseStartArray() noexcept -> ParserResult
 }
 
 /// @internal
-/// - Move the position in the file past the closing bracket.
-/// - Pop the Array from the ItemStack.
-/// - If the pop array call was successful:
-///   - Call the OnEndArray callback with the number of parsed elements and return its Result.
+/// - If the innermost open container is an array that may end at the current position:
+///   - Call the OnEndArray callback and return its Result.
 /// - Otherwise:
 ///   - Return an error.
 /// @endinternal
 auto StructureParser::ParseEndArray() noexcept -> ParserResult
 {
-    return this->GetState().PopArray().and_then([this](std::size_t count) noexcept {
-        return this->OnEndArray(count);
+    return this->structure_validator_.CloseArray().and_then([this]() noexcept {
+        return this->OnEndArray();
     });
 }
 
@@ -630,18 +606,16 @@ auto StructureParser::ParseEndArray() noexcept -> ParserResult
 /// @endinternal
 auto StructureParser::ParseComma() noexcept -> ParserResult
 {
-    ParserResult result{ParserState::kRunning};
-    if (!this->GetState().AddComma())
-    {
-        result = score::MakeUnexpected(JsonErrc::kInvalidJson, "StructureParser::ParseComma: Unexpected comma.");
-    }
-    return result;
+    return this->structure_validator_.AddComma().transform([]() noexcept {
+        return ParserState::kRunning;
+    });
 }
 
 /// @internal
 /// - Skip all whitespace characters.
-/// - If the document has ended and the ItemStack is empty:
-///   - Return kFinished.
+/// - If the document has ended:
+///   - If the document consists of exactly one complete value, return kFinished.
+///   - Otherwise return an error.
 /// - If there are still characters in the document:
 ///   - Parse the next character.
 ///   - Determine the expected type to follow based on the parsed character.
@@ -656,7 +630,9 @@ auto StructureParser::ParseValue() noexcept -> ParserResult
 
     if (!this->json_ops_.SkipWhitespace())
     {
-        result = this->GetState().CheckEndOfFile();
+        result = this->structure_validator_.CheckEndOfDocument().transform([]() noexcept {
+            return ParserState::kFinished;
+        });
     }
 
     if (result == ParserState::kRunning)
@@ -708,7 +684,7 @@ auto StructureParser::ParseValue() noexcept -> ParserResult
                 break;
             default:
 
-                result = score::MakeUnexpected(JsonErrc::kInvalidJson, "ParseValue: Got unknown JSON token.");
+                result = score::MakeUnexpected(Error::kParsingError, "ParseValue: Got unknown JSON token.");
                 break;
         }
     }
@@ -726,13 +702,7 @@ auto StructureParser::GetNumber(const char first) noexcept -> CStringView
 
     buffer.push_back(first);
 
-    static_cast<void>(this->json_ops_
-
-                          .ReadUntil(StringView{kLimiterChars},
-                                     [&buffer](StringView ch) noexcept {
-                                         static_cast<void>(buffer.append(ch.begin(), ch.end()));
-                                     })
-                          .value());
+    static_cast<void>(this->json_ops_.ReadUntil(kLimiterChars, buffer));
 
     // Create a string view from the number-string
     return this->GetJsonDocument().GetCurrentString();

@@ -10,8 +10,8 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-#ifndef SCORE_LIB_JSON_JSON_SERIALIZER_H
-#define SCORE_LIB_JSON_JSON_SERIALIZER_H
+#ifndef SCORE_JSON_JSON_SERIALIZER_H
+#define SCORE_JSON_JSON_SERIALIZER_H
 
 #include "score/json/json_parser.h"
 
@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <optional>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -33,7 +34,7 @@ namespace score::json
 template <typename T, typename = void>
 class JsonSerializer;
 
-/// Converts a JSON hierarchy into a type that can be deserialized from JSON.
+/// @brief Converts a JSON hierarchy into a type that can be deserialized from JSON.
 ///
 /// If the given JSON hierarchy does not fit to the given type, an error is returned. This can happen mainly for two
 /// reasons: Either the inner types could not be deserialized because their type didn't match, or a field that is not
@@ -42,22 +43,22 @@ class JsonSerializer;
 /// For structures to be deserialized, it needs to be visitable. This requires the macro SCORE_STRUCT_VISITABLE to be
 /// used with the given type and all attributes that shall be deserialized need to be passed to the macro.
 ///
-/// \tparam T The type to deserialize. The type needs to be default-constructible.
-/// \param any The JSON hierarchy to deserialize.
-/// \return A result containing the deserialized object, or an error if deserialization failed.
+/// @tparam T The type to deserialize. The type needs to be default-constructible.
+/// @param any The JSON hierarchy to deserialize.
+/// @return A result containing the deserialized object, or an error if deserialization failed.
 template <typename T>
 [[nodiscard]] inline Result<T> FromJsonAny(Any any)
 {
     return JsonSerializer<T>::FromAny(std::move(any));
 }
 
-/// Converts a type that can be serialized into JSON into a JSON hierarchy.
+/// @brief Converts a type that can be serialized into JSON into a JSON hierarchy.
 ///
 /// For structures to be serialized, it needs to be visitable. This requires the macro SCORE_STRUCT_VISITABLE to be
 /// used with the given type and all attributes that shall be serialized need to be passed to the macro.
 ///
-/// \tparam T The type to serialize.
-/// \return The JSON hierarchy representing the given type.
+/// @tparam T The type to serialize.
+/// @return The JSON hierarchy representing the given type.
 template <typename T>
 [[nodiscard]] inline Any ToJsonAny(T&& val)
 {
@@ -167,6 +168,41 @@ struct HasFromAny<T, std::void_t<decltype(T::FromAny(Any{}))>> : std::true_type
 {
 };
 
+/// User messages of the errors reported if a JSON value is not of the container type expected for a visitable struct
+/// or a vector.
+inline constexpr std::string_view kExpectedObject{"Expected an object"};
+inline constexpr std::string_view kExpectedList{"Expected a list"};
+
+/// Helper template to determine whether the JsonSerializer of a type reports deserialization errors that already name
+/// the failing field of a nested struct.
+template <typename T, typename = void>
+struct NamesFailingField : std::false_type
+{
+};
+
+template <typename T>
+struct NamesFailingField<T, std::enable_if_t<JsonSerializer<T>::kNamesFailingField>> : std::true_type
+{
+};
+
+/// Names the field in the error of its deserialization, unless the error names a field of a nested struct already.
+template <typename Field>
+inline result::Error NameFailingField(const result::Error& error, const char* const field_name)
+{
+    // This is a false positive from coverity. Apparently, "if constexpr" is unknown to this tool.
+    // coverity[autosar_cpp14_a7_1_8_violation]
+    // coverity[autosar_cpp14_m6_4_1_violation]
+    if constexpr (NamesFailingField<Field>::value)
+    {
+        // Only a JSON value of the wrong container type fails without naming a field of the nested struct.
+        if ((error.UserMessage() != kExpectedObject) && (error.UserMessage() != kExpectedList))
+        {
+            return error;
+        }
+    }
+    return error.WithUserMessage(field_name);
+}
+
 /// Data used during deserialization of a struct.
 struct DeserializeAsJson
 {
@@ -206,8 +242,9 @@ inline void JsonDeserializeStructImpl(DeserializeAsJson& visitor, Field& field, 
         }
         else
         {
-            // Annotate with the failing field name; field_name is a static const char* from struct_visitable.
-            score::cpp::ignore = visitor.error.emplace(field_content.error().WithUserMessage(field_name));
+            // field_name is a static const char* from struct_visitable.
+            score::cpp::ignore = visitor.error.emplace(
+                NameFailingField<score::cpp::remove_cvref_t<Field>>(field_content.error(), field_name));
         }
     }
     else
@@ -237,7 +274,7 @@ inline void visit_as_struct(DeserializeAsJson& visitor, T&&, Fields&... fields)
 
 }  // namespace detail
 
-/// Class template that defines how a given type can be serialized and deserialized to JSON.
+/// @brief Class template that defines how a given type can be serialized and deserialized to JSON.
 ///
 /// This class template needs to be specialized for each type that can be serialized or deserialized from JSON.
 ///
@@ -250,8 +287,8 @@ inline void visit_as_struct(DeserializeAsJson& visitor, T&&, Fields&... fields)
 /// It is also ok to specialize JsonSerializer for custom types if this is more suited to your needs, e.g. if you cannot
 /// or do not want to add the required extra methods.
 ///
-/// \tparam T The type to serialize or deserialize.
-/// \tparam Enabled An SFINAE parameter that can be used to enable/disable certain specializations based on type
+/// @tparam T The type to serialize or deserialize.
+/// @tparam Enabled An SFINAE parameter that can be used to enable/disable certain specializations based on type
 /// properties.
 template <typename T, typename Enabled>
 class JsonSerializer
@@ -269,10 +306,11 @@ class JsonSerializer
     }
 };
 
-/// This is the definition of the base case which assumes it is a visitable structure. For a structure to be visitable,
-/// the macro SCORE_STRUCT_VISITABLE has to be used and all the attributes that shall be serializable or deserializable
-/// need to be passed. It then serializes and deserializes all attributes of the struct in the sequence of their
-/// appearance in the SCORE_STRUCT_VISITABLE macro.
+/// @brief This is the definition of the base case which assumes it is a visitable structure.
+///
+/// For a structure to be visitable, the macro SCORE_STRUCT_VISITABLE has to be used and all the attributes that shall
+/// be serializable or deserializable need to be passed. It then serializes and deserializes all attributes of the
+/// struct in the sequence of their appearance in the SCORE_STRUCT_VISITABLE macro.
 ///
 /// This specialization is only used if the visitable type does _not_ have ToAny and/or FromAny. If at least one of
 /// these methods is present, the general case is used which forwards the call to these methods of the type.
@@ -284,6 +322,9 @@ class JsonSerializer<
                      !(detail::serializer::HasToAny<T>::value || detail::deserializer::HasFromAny<T>::value)>>
 {
   public:
+    /// Deserialization errors name the failing field of the struct.
+    static constexpr bool kNamesFailingField{true};
+
     template <typename U>
     [[nodiscard]] static Any ToAny(U&& obj)
     {
@@ -310,7 +351,7 @@ class JsonSerializer<
         }
         else
         {
-            return MakeUnexpected<T>(obj.error());
+            return MakeUnexpected<T>(obj.error().WithUserMessage(detail::deserializer::kExpectedObject));
         }
     }
 };
@@ -335,7 +376,9 @@ class JsonSerializer<N, std::enable_if_t<std::is_arithmetic_v<N> && !std::is_sam
             }
             else
             {
-                return MakeUnexpected(Error::kWrongType, "Number not convertible to expected arithmetic type");
+                // Keeps the error code, which tells a value out of range from a lossy conversion.
+                return MakeUnexpected<N>(
+                    val.error().WithUserMessage("Number not convertible to expected arithmetic type"));
             }
         }
         else
@@ -396,6 +439,8 @@ template <typename T>
 class JsonSerializer<std::vector<T>>
 {
   public:
+    /// Deserialization errors name the failing field of a nested struct if those of T do.
+    static constexpr bool kNamesFailingField{detail::deserializer::NamesFailingField<T>::value};
     [[nodiscard]] static Any ToAny(const std::vector<T>& vec)
     {
         List json_list{};
@@ -421,14 +466,14 @@ class JsonSerializer<std::vector<T>>
                 }
                 else
                 {
-                    return MakeUnexpected(Error::kWrongType, "List entry not of expected type");
+                    return MakeUnexpected<std::vector<T>>(val.error());
                 }
             }
             return result;
         }
         else
         {
-            return MakeUnexpected(Error::kWrongType, "Expected a list");
+            return MakeUnexpected(Error::kWrongType, detail::deserializer::kExpectedList);
         }
     }
 };
@@ -439,6 +484,8 @@ template <typename T>
 class JsonSerializer<std::optional<T>>
 {
   public:
+    /// Deserialization errors name the failing field of a nested struct if those of T do.
+    static constexpr bool kNamesFailingField{detail::deserializer::NamesFailingField<T>::value};
     template <typename U = std::optional<T>>
     [[nodiscard]] static Any ToAny(U&& opt)
     {
@@ -460,7 +507,7 @@ class JsonSerializer<std::optional<T>>
         }
         else
         {
-            return MakeUnexpected(Error::kWrongType, "Optional value not of expected type");
+            return MakeUnexpected<std::optional<T>>(val.error());
         }
     }
 };
@@ -483,4 +530,4 @@ class JsonSerializer<Any>
 
 }  // namespace score::json
 
-#endif  // SCORE_LIB_JSON_JSON_SERIALIZER_H
+#endif  // SCORE_JSON_JSON_SERIALIZER_H

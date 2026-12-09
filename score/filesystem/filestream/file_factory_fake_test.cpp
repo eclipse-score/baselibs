@@ -54,11 +54,6 @@ TEST(FileFactoryFakeTest, FailedToOpenStringStream)
 
 TEST(FileFactoryFakeTest, AtomicUpdateOfFailedStreamKeepsContent)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__filesystem__mock_fake");
-    RecordProperty("Description",
-                   "Check that the fake keeps the previous content when an atomic update stream has failed.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "error-guessing");
 
     SimpleStringStreamCollection collection{};
     FileFactoryFake unit{collection};
@@ -76,11 +71,6 @@ TEST(FileFactoryFakeTest, AtomicUpdateOfFailedStreamKeepsContent)
 
 TEST(FileFactoryFakeTest, AtomicUpdateKeepsContentOfStreamFailingAfterClose)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__filesystem__mock_fake");
-    RecordProperty("Description",
-                   "Check that the fake keeps the content committed by Close() when the stream fails afterwards.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "error-guessing");
 
     SimpleStringStreamCollection collection{};
     FileFactoryFake unit{collection};
@@ -98,10 +88,6 @@ TEST(FileFactoryFakeTest, AtomicUpdateKeepsContentOfStreamFailingAfterClose)
 
 TEST(FileFactoryFakeTest, OpenRegularFileReadsStringStream)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__filesystem__mock_fake");
-    RecordProperty("Description", "Check that the fake opens a stream of the collection as a regular file.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SimpleStringStreamCollection collection{};
     FileFactoryFake unit{collection};
@@ -117,10 +103,6 @@ TEST(FileFactoryFakeTest, OpenRegularFileReadsStringStream)
 
 TEST(FileFactoryFakeTest, OpenRegularFileFailsToOpenStringStream)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__filesystem__mock_fake");
-    RecordProperty("Description", "Check that the fake returns an error when the stream cannot be opened.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "error-guessing");
 
     BadStringStreamCollection bad_collection{};  // LCOV_EXCL_LINE
     FileFactoryFake unit{bad_collection};

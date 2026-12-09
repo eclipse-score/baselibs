@@ -16,13 +16,22 @@ on:
     - cron: "0 3 * * *"
   workflow_dispatch:
 permissions:
+  actions: write
   contents: write
+  issues: write
+  pull-requests: write
   pages: write
   id-token: write
 jobs:
-  docs-cleanup:
-    uses: eclipse-score/cicd-workflows/.github/workflows/docs-cleanup.yml@33842dcb0a19ca700d159101a34a7f078bada023
+  daily-cleanup:
+    uses: eclipse-score/cicd-workflows/.github/workflows/daily.yml@2d1dc93f0edb9f99dbcce4c0065d31d73996f04a
+    with:
+      skip-stale-prs: true
+      skip-docs-link-check: true
     permissions:
+      actions: write
       contents: write
+      issues: write
+      pull-requests: write
       pages: write
       id-token: write

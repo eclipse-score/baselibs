@@ -33,11 +33,12 @@ struct ThreadCtlTest : ::testing::Test
 
 TEST_F(ThreadCtlTest, succeed_reading_current_thread_name)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Succeed Reading Current Thread Name");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ThreadCtlImpl::ThreadCtlExt succeeds when querying the current thread name with "
+                   "_NTO_TCTL_NAME.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const pid_t pid{0};
     const int32_t tid{0};
@@ -51,11 +52,12 @@ TEST_F(ThreadCtlTest, succeed_reading_current_thread_name)
 
 TEST_F(ThreadCtlTest, fails_on_invalid_pid_tid_combination)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Fails On Invalid Pid Tid Combination");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ThreadCtlImpl::ThreadCtlExt returns a failure result for an invalid process and thread "
+                   "ID combination.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const pid_t pid{1};
     const int32_t tid{0};

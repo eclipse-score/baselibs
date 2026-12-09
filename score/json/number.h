@@ -37,9 +37,9 @@ using ArithmeticType = std::variant<std::uint8_t,
                                     float,
                                     double>;
 
-/// \brief Represents a JSON number
+/// @brief Represents a JSON number
 ///
-/// \details enables the conversion from a JSON number string to a C++ arithmetic type.
+/// @details enables the conversion from a JSON number string to a C++ arithmetic type.
 /// Supported arithmetic types:
 /// - Unsigned integers: uint64_t, uint32_t, uint16_t, uint8_t
 /// - Signed integers: int64_t, int32_t, int16_t, int8_t

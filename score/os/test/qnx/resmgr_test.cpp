@@ -19,11 +19,12 @@ namespace
 
 TEST(ResMgrTest, ResMgrMsgWriteFails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Res Mgr Msg Write Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ResMgrImpl::resmgr_msgwrite returns a failure result for a zeroed resource manager "
+                   "context and null message buffer.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::os::ResMgrImpl resmgr;
     resmgr_context_t ctp;

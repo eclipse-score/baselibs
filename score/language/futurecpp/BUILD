@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 load("//score/language/futurecpp:copts.bzl", "SCORE_LANGUAGE_FUTURECPP_ASSERT_DEFINES", "SCORE_LANGUAGE_FUTURECPP_TEST_COPTS", "SCORE_LANGUAGE_FUTURECPP_TEST_LINKOPTS")
 

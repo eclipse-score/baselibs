@@ -29,11 +29,10 @@ namespace test
 
 TEST(CommandToInteger, kFileGetStatusFlags)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "CommandToInteger k File Get Status Flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that CommandToInteger maps kFileGetStatusFlags to native F_GETFL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::CommandToInteger(Fcntl::Command::kFileGetStatusFlags);
     ASSERT_TRUE(result.has_value());
@@ -42,11 +41,10 @@ TEST(CommandToInteger, kFileGetStatusFlags)
 
 TEST(CommandToInteger, kFileSetStatusFlags)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "CommandToInteger k File Set Status Flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that CommandToInteger maps kFileSetStatusFlags to native F_SETFL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::CommandToInteger(Fcntl::Command::kFileSetStatusFlags);
     ASSERT_TRUE(result.has_value());
@@ -55,11 +53,10 @@ TEST(CommandToInteger, kFileSetStatusFlags)
 
 TEST(CommandToInteger, kInvalid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "CommandToInteger k Invalid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that CommandToInteger returns kInvalidArgument for kInvalid.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::CommandToInteger(Fcntl::Command::kInvalid);
     ASSERT_FALSE(result.has_value());
@@ -68,11 +65,10 @@ TEST(CommandToInteger, kInvalid)
 
 TEST(IntegerToOpenFlag, Translate_O_RDONLY)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_RDONLY");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_RDONLY to Fcntl::Open::kReadOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_RDONLY);
     EXPECT_EQ(result, Fcntl::Open::kReadOnly);
@@ -80,11 +76,10 @@ TEST(IntegerToOpenFlag, Translate_O_RDONLY)
 
 TEST(IntegerToOpenFlag, Translate_O_WRONLY)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_WRONLY");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_WRONLY to Fcntl::Open::kWriteOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_WRONLY);
     EXPECT_EQ(result, Fcntl::Open::kWriteOnly);
@@ -92,11 +87,10 @@ TEST(IntegerToOpenFlag, Translate_O_WRONLY)
 
 TEST(IntegerToOpenFlag, Translate_O_RDWR)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_RDWR");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_RDWR to Fcntl::Open::kReadWrite.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_RDWR);
     EXPECT_EQ(result, Fcntl::Open::kReadWrite);
@@ -104,11 +98,10 @@ TEST(IntegerToOpenFlag, Translate_O_RDWR)
 
 TEST(IntegerToOpenFlag, Translate_O_CREAT)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_CREAT");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_CREAT to kCreate with kReadOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_CREAT);
     // Open flags have always an access mode. If none is explicitly set it is readonly
@@ -117,11 +110,10 @@ TEST(IntegerToOpenFlag, Translate_O_CREAT)
 
 TEST(IntegerToOpenFlag, Translate_O_CLOEXEC)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_CLOEXEC");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_CLOEXEC to kCloseOnExec with kReadOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_CLOEXEC);
     // Open flags have always an access mode. If none is explicitly set it is readonly
@@ -130,11 +122,10 @@ TEST(IntegerToOpenFlag, Translate_O_CLOEXEC)
 
 TEST(IntegerToOpenFlag, Translate_O_NONBLOCK)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_NONBLOCK");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_NONBLOCK to kNonBlocking with kReadOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_NONBLOCK);
     // Open flags have always an access mode. If none is explicitly set it is readonly
@@ -143,11 +134,10 @@ TEST(IntegerToOpenFlag, Translate_O_NONBLOCK)
 
 TEST(IntegerToOpenFlag, Translate_O_EXCL)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_EXCL");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_EXCL to kExclusive with kReadOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_EXCL);
     // Open flags have always an access mode. If none is explicitly set it is readonly
@@ -156,11 +146,10 @@ TEST(IntegerToOpenFlag, Translate_O_EXCL)
 
 TEST(IntegerToOpenFlag, Translate_O_TRUNC)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_TRUNC");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_TRUNC to kTruncate with kReadOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_TRUNC);
     // Open flags have always an access mode. If none is explicitly set it is readonly
@@ -169,11 +158,10 @@ TEST(IntegerToOpenFlag, Translate_O_TRUNC)
 
 TEST(IntegerToOpenFlag, Translate_O_DIRECTORY)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_DIRECTORY");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_DIRECTORY to kDirectory with kReadOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_DIRECTORY);
     // Open flags have always an access mode. If none is explicitly set it is readonly
@@ -182,6 +170,11 @@ TEST(IntegerToOpenFlag, Translate_O_DIRECTORY)
 
 TEST(IntegerToOpenFlag, Translate_O_APPEND)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_APPEND to kAppend with kReadOnly.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_APPEND);
     // Open flags have always an access mode. If none is explicitly set it is readonly
     EXPECT_EQ(result, Fcntl::Open::kAppend | Fcntl::Open::kReadOnly);
@@ -190,11 +183,10 @@ TEST(IntegerToOpenFlag, Translate_O_APPEND)
 #ifdef __linux__
 TEST(IntegerToOpenFlag, Translate_O_SYNC)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate_O_SYNC");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_SYNC to kSynchronized with kReadOnly.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_SYNC);
     // Open flags have always an access mode. If none is explicitly set it is readonly
@@ -204,11 +196,10 @@ TEST(IntegerToOpenFlag, Translate_O_SYNC)
 
 TEST(IntegerToOpenFlag, TranslateMultiple)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "IntegerToOpenFlag Translate Multiple");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that IntegerToOpenFlag maps O_RDWR | O_CREAT to kReadWrite | kCreate.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::IntegerToOpenFlag(O_RDWR | O_CREAT);
     // Open flags have always an access mode. If none is explicitly set it is readonly
@@ -217,11 +208,10 @@ TEST(IntegerToOpenFlag, TranslateMultiple)
 
 TEST(OpenFlagToInteger, TranslateKReadOnly)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KRead Only");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kReadOnly to O_RDONLY.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kReadOnly);
     EXPECT_EQ(result, O_RDONLY);
@@ -229,11 +219,10 @@ TEST(OpenFlagToInteger, TranslateKReadOnly)
 
 TEST(OpenFlagToInteger, TranslateKWriteOnly)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KWrite Only");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kWriteOnly to O_WRONLY.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kWriteOnly);
     EXPECT_EQ(result, O_WRONLY);
@@ -241,11 +230,10 @@ TEST(OpenFlagToInteger, TranslateKWriteOnly)
 
 TEST(OpenFlagToInteger, TranslateKReadWrite)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KRead Write");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kReadWrite to O_RDWR.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kReadWrite);
     EXPECT_EQ(result, O_RDWR);
@@ -253,11 +241,10 @@ TEST(OpenFlagToInteger, TranslateKReadWrite)
 
 TEST(OpenFlagToInteger, TranslateKCreate)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KCreate");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kCreate to O_CREAT.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kCreate);
     EXPECT_EQ(result, O_CREAT);
@@ -265,11 +252,10 @@ TEST(OpenFlagToInteger, TranslateKCreate)
 
 TEST(OpenFlagToInteger, TranslateKCloseOnExec)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KClose On Exec");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kCloseOnExec to O_CLOEXEC.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kCloseOnExec);
     EXPECT_EQ(result, O_CLOEXEC);
@@ -277,11 +263,10 @@ TEST(OpenFlagToInteger, TranslateKCloseOnExec)
 
 TEST(OpenFlagToInteger, TranslateKNonBlocking)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KNon Blocking");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kNonBlocking to O_NONBLOCK.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kNonBlocking);
     EXPECT_EQ(result, O_NONBLOCK);
@@ -289,11 +274,10 @@ TEST(OpenFlagToInteger, TranslateKNonBlocking)
 
 TEST(OpenFlagToInteger, TranslateKExclusive)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KExclusive");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kExclusive to O_EXCL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kExclusive);
     EXPECT_EQ(result, O_EXCL);
@@ -301,11 +285,10 @@ TEST(OpenFlagToInteger, TranslateKExclusive)
 
 TEST(OpenFlagToInteger, TranslateKTruncate)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KTruncate");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kTruncate to O_TRUNC.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kTruncate);
     EXPECT_EQ(result, O_TRUNC);
@@ -313,11 +296,10 @@ TEST(OpenFlagToInteger, TranslateKTruncate)
 
 TEST(OpenFlagToInteger, TranslateKDirectory)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KDirectory");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kDirectory to O_DIRECTORY.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kDirectory);
     EXPECT_EQ(result, O_DIRECTORY);
@@ -325,6 +307,11 @@ TEST(OpenFlagToInteger, TranslateKDirectory)
 
 TEST(OpenFlagToInteger, TranslatekAppend)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kAppend to O_APPEND.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kAppend);
     EXPECT_EQ(result, O_APPEND);
 }
@@ -332,11 +319,10 @@ TEST(OpenFlagToInteger, TranslatekAppend)
 #ifdef __linux__
 TEST(OpenFlagToInteger, TranslateKSynchronized)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OpenFlagToInteger Translate KSynchronized");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that OpenFlagToInteger maps Fcntl::Open::kSynchronized to O_SYNC.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = internal::fcntl_helper::OpenFlagToInteger(Fcntl::Open::kSynchronized);
     EXPECT_EQ(result, O_SYNC);
@@ -345,12 +331,6 @@ TEST(OpenFlagToInteger, TranslateKSynchronized)
 
 TEST(fcntl, DefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "fcntl Default Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const auto default_instance = score::os::Fcntl::Default();
     ASSERT_TRUE(default_instance != nullptr);
     EXPECT_NO_THROW(std::ignore = dynamic_cast<score::os::FcntlImpl*>(default_instance.get()));
@@ -358,12 +338,6 @@ TEST(fcntl, DefaultShallReturnImplInstance)
 
 TEST(fcntl, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "fcntl PMRDefault Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto instance = score::os::Fcntl::Default(memory_resource);
     ASSERT_TRUE(instance != nullptr);
@@ -372,12 +346,6 @@ TEST(fcntl, PMRDefaultShallReturnImplInstance)
 
 TEST(fcntl, CanGetInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "fcntl Can Get Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     EXPECT_NO_FATAL_FAILURE(Fcntl::instance());
 }
 

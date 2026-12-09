@@ -11,6 +11,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
+"""Compiler warning features for the OS abstraction layer targets."""
+
 COMPILER_WARNING_FEATURES = [
     "strict_warnings",
 ]

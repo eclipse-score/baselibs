@@ -65,6 +65,12 @@ class DirectoryIteratorFixture : public ::testing::Test
 
 TEST_F(DirectoryIteratorFixture, DefaultConstructedEqualEnd)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that a default constructed DirectoryIterator equals the end iterator of an iterator opened "
+                   "on an existing directory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     DirectoryIterator unit{"/"};
 
     EXPECT_EQ(DirectoryIterator{}, end(unit));
@@ -72,6 +78,12 @@ TEST_F(DirectoryIteratorFixture, DefaultConstructedEqualEnd)
 
 TEST_F(DirectoryIteratorFixture, IterateRangeBased)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that a range-based for loop over a directory with three files visits exactly three paths "
+                   "that belong to the created files.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     DirectoryIterator unit{Path{"/tmp/directory_iterator_test"}};
 
     std::vector<Path> found_paths{};
@@ -87,6 +99,12 @@ TEST_F(DirectoryIteratorFixture, IterateRangeBased)
 
 TEST_F(DirectoryIteratorFixture, IterateNonExistingDirectory)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that constructing a DirectoryIterator on a non-existing directory yields the end iterator, "
+                   "an empty path, no value and the error kNoSuchFileOrDirectory.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     DirectoryIterator unit{Path{"/tmp/directory_iterator_test_not_existing"}};
 
     EXPECT_EQ(unit, end(DirectoryIterator{}));
@@ -97,6 +115,12 @@ TEST_F(DirectoryIteratorFixture, IterateNonExistingDirectory)
 
 TEST_F(DirectoryIteratorFixture, CanDereferenceIterator)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that dereferencing a DirectoryIterator on a populated directory returns an entry whose path "
+                   "is one of the existing files.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     DirectoryIterator unit{Path{"/tmp/directory_iterator_test"}};
 
     const auto& entry = *unit;
@@ -106,6 +130,12 @@ TEST_F(DirectoryIteratorFixture, CanDereferenceIterator)
 
 TEST_F(DirectoryIteratorFixture, DefaultConstructedIsEmpty)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that a default constructed DirectoryIterator holds an empty path, has a value and reports an "
+                   "error code corresponding to no error.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     DirectoryIterator unit{};
 
     EXPECT_EQ(unit->GetPath(), Path{});
@@ -116,6 +146,12 @@ TEST_F(DirectoryIteratorFixture, DefaultConstructedIsEmpty)
 
 TEST_F(DirectoryIteratorFixture, DefaultConstructedIsSafeToIncrement)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that incrementing a default constructed DirectoryIterator is safe and leaves it equal to a "
+                   "default constructed iterator.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     DirectoryIterator unit{};
 
     score::cpp::ignore = ++unit;
@@ -125,6 +161,10 @@ TEST_F(DirectoryIteratorFixture, DefaultConstructedIsSafeToIncrement)
 
 TEST_F(DirectoryIteratorFixture, DefaultConstructedIsSafeToDereference)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description", "Check that dereferencing a default constructed DirectoryIterator does not throw.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     DirectoryIterator unit{};
 
     EXPECT_NO_THROW(*unit);
@@ -132,6 +172,12 @@ TEST_F(DirectoryIteratorFixture, DefaultConstructedIsSafeToDereference)
 
 TEST_F(DirectoryIteratorFixture, ReaddirError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__directory_iterators");
+    RecordProperty("Description",
+                   "Check that incrementing a DirectoryIterator when readdir fails with EBADF leaves the iterator "
+                   "without a value and stores the EBADF error.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     DirectoryIterator unit{Path{"/tmp/directory_iterator_test"}};
 
     {

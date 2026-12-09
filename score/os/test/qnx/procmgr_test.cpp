@@ -64,23 +64,18 @@ struct ProcMgrRealImplDaemonTest : public Test
 
 TEST_F(ProcMgrImplTest, procmgr_ability)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Ability");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     EXPECT_CALL(procmgrmock, procmgr_ability(kCurrentPid, PROCMGR_AID_EOL));
     score::os::ProcMgr::instance().procmgr_ability(kCurrentPid, PROCMGR_AID_EOL);
 }
 
 TEST_F(ProcMgrImplTest, procmgr_subrange_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Subrange Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_ability returns a failure result when PROCMGR_AOP_SUBRANGE is "
+                   "passed without subrange arguments.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = procmgr.procmgr_ability(kCurrentPid, PROCMGR_AID_EOL | PROCMGR_AOP_SUBRANGE);
     EXPECT_FALSE(result.has_value());
@@ -88,11 +83,12 @@ TEST_F(ProcMgrImplTest, procmgr_subrange_fails)
 
 TEST_F(ProcMgrImplTest, procmgr_generic_invalid_pid_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Generic Invalid Pid Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_ability returns a failure result when invoked with an invalid "
+                   "process ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto result = procmgr.procmgr_ability(kInvalidPid, PROCMGR_AID_EOL);
     EXPECT_FALSE(result.has_value());
@@ -100,11 +96,12 @@ TEST_F(ProcMgrImplTest, procmgr_generic_invalid_pid_fails)
 
 TEST_F(ProcMgrImplTest, procmgr_invalid_ability_fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Invalid Ability Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_ability returns a failure result when given an invalid ability "
+                   "flag combination.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = procmgr.procmgr_ability(
         kCurrentPid, PROCMGR_ADN_ROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_PUBLIC_CHANNEL | PROCMGR_AID_UNCREATED);
@@ -113,11 +110,12 @@ TEST_F(ProcMgrImplTest, procmgr_invalid_ability_fails)
 
 TEST_F(ProcMgrImplTest, procmgr_generic_succeeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Generic Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_ability succeeds for the current process with valid generic "
+                   "ability flags.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = procmgr.procmgr_ability(kCurrentPid, PROCMGR_ADN_ROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_EOL);
     EXPECT_TRUE(result.has_value());
@@ -125,11 +123,12 @@ TEST_F(ProcMgrImplTest, procmgr_generic_succeeds)
 
 TEST_F(ProcMgrImplTest, procmgr_specific_succeeds)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Specific Succeeds");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_ability succeeds for the current process when allowing "
+                   "PROCMGR_AID_PUBLIC_CHANNEL.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result =
         procmgr.procmgr_ability(kCurrentPid, PROCMGR_ADN_ROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_PUBLIC_CHANNEL);
@@ -138,11 +137,12 @@ TEST_F(ProcMgrImplTest, procmgr_specific_succeeds)
 
 TEST_F(ProcMgrImplTest, procmgr_ability_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Ability Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that the subrange overload of ProcMgrImpl::procmgr_ability succeeds for the current process "
+                   "with valid subrange parameters.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = procmgr.procmgr_ability(
         kCurrentPid,
@@ -156,11 +156,12 @@ TEST_F(ProcMgrImplTest, procmgr_ability_success)
 
 TEST_F(ProcMgrImplTest, procmgr_ability_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Ability Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that the subrange overload of ProcMgrImpl::procmgr_ability returns kNoSuchProcess for an "
+                   "invalid process ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto result = procmgr.procmgr_ability(kInvalidPid, PROCMGR_AID_EOL, 0U, 0U, 0U, PROCMGR_AID_EOL);
     EXPECT_FALSE(result.has_value());
@@ -169,11 +170,12 @@ TEST_F(ProcMgrImplTest, procmgr_ability_failure)
 
 TEST_F(ProcMgrRealImplDaemonTest, procmgr_daemon_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Daemon Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_daemon forwards status and flags to the underlying syscall and "
+                   "returns success when the syscall returns zero.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(daemon_raw_mock_,
                 procmgr_daemon(kCurrentPid,
@@ -189,11 +191,12 @@ TEST_F(ProcMgrRealImplDaemonTest, procmgr_daemon_success)
 
 TEST_F(ProcMgrRealImplDaemonTest, procmgr_daemon_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Daemon Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_daemon returns a failure result with kUnexpected when the "
+                   "underlying syscall returns -1.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(daemon_raw_mock_, procmgr_daemon(kCurrentPid, 0U)).WillOnce(Return(-1));
 
@@ -206,11 +209,12 @@ TEST_F(ProcMgrRealImplDaemonTest, procmgr_daemon_failure)
 
 TEST_F(ProcMgrRealImplDaemonTest, procmgr_event_notify_add_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Event Notify Add Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_event_notify_add returns a failure result with kUnexpected when "
+                   "the underlying syscall returns -1.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigevent event{};
     event.sigev_notify = SIGEV_PULSE;
@@ -226,11 +230,12 @@ TEST_F(ProcMgrRealImplDaemonTest, procmgr_event_notify_add_failure)
 
 TEST_F(ProcMgrRealImplDaemonTest, procmgr_event_notify_add_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Event Notify Add Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_event_notify_add forwards flags and event to the underlying "
+                   "syscall and returns the registration handle on success.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigevent event{};
     event.sigev_notify = SIGEV_PULSE;
@@ -251,11 +256,12 @@ TEST_F(ProcMgrRealImplDaemonTest, procmgr_event_notify_add_success)
 
 TEST_F(ProcMgrRealImplDaemonTest, procmgr_event_notify_delete_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Event Notify Delete Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_event_notify_delete delegates handle deletion to the underlying "
+                   "syscall and returns success when it returns zero.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigevent event{};
     event.sigev_notify = SIGEV_PULSE;
@@ -273,11 +279,13 @@ TEST_F(ProcMgrRealImplDaemonTest, procmgr_event_notify_delete_success)
 
 TEST_F(ProcMgrRealImplDaemonTest, procmgr_event_notify_delete_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Event Notify Delete Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_event_notify_delete succeeds on the first deletion and returns a "
+                   "failure result when deleting an already deleted handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigevent event{};
     event.sigev_notify = SIGEV_PULSE;
@@ -300,11 +308,12 @@ TEST_F(ProcMgrRealImplDaemonTest, procmgr_event_notify_delete_failure)
 
 TEST_F(ProcMgrImplTest, procmgr_event_notify_add_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Event Notify Add Failure with Nullptr Event");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_event_notify_add returns a failure result when passed a null "
+                   "sigevent pointer.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Pass nullptr to trigger error
     auto result = procmgr.procmgr_event_notify_add(PROCMGR_EVENT_PROCESS_DEATH, nullptr);
@@ -313,11 +322,12 @@ TEST_F(ProcMgrImplTest, procmgr_event_notify_add_failure)
 
 TEST_F(ProcMgrImplTest, procmgr_value_notify_add_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Value Notify Add Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_value_notify_add succeeds when registering a valid value "
+                   "notification for PROCMGR_VALUE_FREE_MEM.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigevent event{};
     event.sigev_notify = SIGEV_PULSE;
@@ -328,11 +338,12 @@ TEST_F(ProcMgrImplTest, procmgr_value_notify_add_success)
 
 TEST_F(ProcMgrImplTest, procmgr_value_notify_add_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Value Notify Add Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_value_notify_add returns a failure result when given an invalid "
+                   "value type.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     sigevent event{};
     event.sigev_notify = SIGEV_PULSE;
@@ -344,11 +355,12 @@ TEST_F(ProcMgrImplTest, procmgr_value_notify_add_failure)
 
 TEST_F(ProcMgrImplTest, procmgr_value_notify_add_failure_nullptr_event)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Value Notify Add Failure with Nullptr Event");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_value_notify_add returns a failure result when passed a null "
+                   "sigevent pointer.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto result = procmgr.procmgr_value_notify_add(PROCMGR_VALUE_FREE_MEM, 0, 0, nullptr);
     EXPECT_FALSE(result.has_value());
@@ -356,11 +368,12 @@ TEST_F(ProcMgrImplTest, procmgr_value_notify_add_failure_nullptr_event)
 
 TEST_F(ProcMgrImplTest, procmgr_value_current_success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Value Current Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_value_current succeeds and returns a value for a registered "
+                   "notification ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigevent event{};
     event.sigev_notify = SIGEV_PULSE;
@@ -374,11 +387,12 @@ TEST_F(ProcMgrImplTest, procmgr_value_current_success)
 
 TEST_F(ProcMgrImplTest, procmgr_value_current_failure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Procmgr Value Current Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ProcMgrImpl::procmgr_value_current returns a failure result for an invalid "
+                   "notification ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Use that invalid ID to trigger error
     auto result = procmgr.procmgr_value_current(-999);

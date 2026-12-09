@@ -17,7 +17,6 @@
 
 #include "gtest/gtest.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 #include <string>
 #include <vector>
@@ -55,33 +54,30 @@ class DynamicKeyParser final : public StructureParserStub
 
 /// Test that key callback is called for a single-key object.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Key, Dynamic__SingleKey)
+TEST(StructureParserKeyTest, CallsOnKeyForSingleKey)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"key":42})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicKeyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"key":42})"}};
+    DynamicKeyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.keys, (Keys{Key("key")}));
 }
 
 /// Test that key callbacks are called for a multi-key object.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Key, Dynamic__MultipleKeys)
+TEST(StructureParserKeyTest, CallsOnKeyForEachKeyInOrder)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a":1,"b":2,"c":3})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicKeyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a":1,"b":2,"c":3})"}};
+    DynamicKeyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.keys, (Keys{Key("a"), Key("b"), Key("c")}));
 }
 
 /// Test that key callbacks are collected from a nested object.
 /// @trace           CREQ-Json-EventCallbacks
-TEST(UT__Parser__Key, Dynamic__NestedKeys)
+TEST(StructureParserKeyTest, CallsOnKeyForNestedKeys)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"outer":{"inner":1}})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicKeyParser parser{data.value()};
+    JsonData data{std::string_view{R"({"outer":{"inner":1}})"}};
+    DynamicKeyParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.keys, (Keys{Key("outer"), Key("inner")}));
 }

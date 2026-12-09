@@ -91,7 +91,7 @@ docs(
         },
         {
             "bundle": "//score/os:docs",
-            "mount_at": "baselibs/components/os",
+            "mount_at": "baselibs/components/osal",
         },
         {
             "bundle": "//score/result:docs",
@@ -154,7 +154,7 @@ genrule(
     # any package that has a "source = " line will not be skipped.
     /^source = / { skip = 0 }
     END { if (data != "" && !skip) print data }
-    ' $(location Cargo.lock) > $@
+    ' $(execpath Cargo.lock) > $@
     """,
     visibility = ["//tools:__pkg__"],
 )

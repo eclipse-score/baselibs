@@ -30,6 +30,8 @@ class FloatingPointEnvironmentTest : public ::testing::Test
   protected:
     void SetUp() noexcept override
     {
+        RecordProperty("TestType", "requirements-based");
+        RecordProperty("DerivationTechnique", "requirements-analysis");
 #if defined(VALGRIND)
         GTEST_SKIP() << "Valrgind has some limitations with the FPU and we cannot run the test";
 #endif
@@ -45,11 +47,18 @@ class FloatingPointEnvironmentTest : public ::testing::Test
 
 TEST_F(FloatingPointEnvironmentTest, CanConstructAndDestructWithoutError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that creating and destroying the floating-point environment succeeds.");
+
     EXPECT_NO_FATAL_FAILURE((details::FloatingPointEnvironment{}));
 }
 
 TEST_F(FloatingPointEnvironmentTest, WillCatchError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that the floating-point environment reports an error raised during an operation.");
+
     details::FloatingPointEnvironment floating_point_environment{};
     static_cast<void>(invalid_operation_());
     const auto error = floating_point_environment.Test();
@@ -59,6 +68,9 @@ TEST_F(FloatingPointEnvironmentTest, WillCatchError)
 
 TEST_F(FloatingPointEnvironmentTest, WillNotLeakError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that a captured floating-point error is cleared when the environment ends.");
+
     {
         details::FloatingPointEnvironment floating_point_environment{};
         static_cast<void>(invalid_operation_());
@@ -70,6 +82,10 @@ TEST_F(FloatingPointEnvironmentTest, WillNotLeakError)
 
 TEST_F(FloatingPointEnvironmentTest, ErrorsWillNotLeakIntoEnvironment)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that a prior floating-point error is cleared before evaluating a new operation.");
+
     static_cast<void>(invalid_operation_());
     EXPECT_TRUE(std::fetestexcept(FE_ALL_EXCEPT) || (errno == EDOM) || (errno == ERANGE));
     {
@@ -82,6 +98,10 @@ TEST_F(FloatingPointEnvironmentTest, ErrorsWillNotLeakIntoEnvironment)
 
 TEST_F(FloatingPointEnvironmentTest, CalculateAndVerifyWillReturnCorrectResultWhenModeIsReturnResultOnError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that a valid floating-point operation returns its calculated value in result mode.");
+
     const auto result = valid_operation_();
     const auto verified_result =
         details::FloatingPointEnvironment::CalculateAndVerify<ReturnMode::kReturnResultOnError>(valid_operation_);
@@ -91,6 +111,9 @@ TEST_F(FloatingPointEnvironmentTest, CalculateAndVerifyWillReturnCorrectResultWh
 
 TEST_F(FloatingPointEnvironmentTest, CalculateAndVerifyWillReturnErrorWhenModeIsReturnResultOnError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that a floating-point operation error is returned in result mode.");
+
     const auto verified_result =
         details::FloatingPointEnvironment::CalculateAndVerify<ReturnMode::kReturnResultOnError>(invalid_operation_);
     ASSERT_FALSE(verified_result.has_value());
@@ -99,6 +122,10 @@ TEST_F(FloatingPointEnvironmentTest, CalculateAndVerifyWillReturnErrorWhenModeIs
 
 TEST_F(FloatingPointEnvironmentTest, CalculateAndVerifyWillReturnCorrectValueWhenModeIsAbortOnError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that a valid floating-point operation returns its value in abort-on-error mode.");
+
     // Given, CalculateAndVerify is configured in AbortOnError mode with a valid operation
     const auto result = valid_operation_();
     // When, A valid floating point operation is executed through CalculateAndVerify
@@ -110,6 +137,9 @@ TEST_F(FloatingPointEnvironmentTest, CalculateAndVerifyWillReturnCorrectValueWhe
 
 TEST_F(FloatingPointEnvironmentTest, CalculateAndVerifyWillAbortWhenModeIsAbortOnError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that a floating-point operation error aborts in abort-on-error mode.");
+
     // Given, CalculateAndVerify is configured in AbortOnError mode with an invalid operation
     // When, An invalid floating point operation (division by zero) is executed through CalculateAndVerify
     // Then, The function should call std::abort() instead of returning an error

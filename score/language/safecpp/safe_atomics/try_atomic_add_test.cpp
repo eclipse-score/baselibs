@@ -53,8 +53,15 @@ TYPED_TEST_SUITE(AtomicFetchAddTest, safe_math::IntegerTypes, /*unused*/);
 
 TYPED_TEST(AtomicFetchAddTest, FetchAddingWithoutOverflowWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_atomic");
+    this->RecordProperty("Description",
+                         "Check that adding 15 to atomic value 10 returns 10 and updates the value to 25.");
+
     // When trying to fetch_add a value which would not overflow if fetch_added
     std::atomic<TypeParam> test_value{10};
+    EXPECT_TRUE(test_value.is_lock_free());
     const TypeParam addition_value{15};
     const auto fetch_added_value_result = TryAtomicAdd(test_value, addition_value);
 
@@ -68,6 +75,12 @@ TYPED_TEST(AtomicFetchAddTest, FetchAddingWithoutOverflowWorks)
 
 TYPED_TEST(AtomicFetchAddTest, FetchAddingWithOverflowReturnsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_atomic");
+    this->RecordProperty("Description",
+                         "Check that adding one to the maximum atomic value returns an error and leaves it unchanged.");
+
     // When trying to fetch_add a value which would overflow if fetch_added
     std::atomic<TypeParam> test_value{std::numeric_limits<TypeParam>::max()};
     const TypeParam addition_value{1};
@@ -83,6 +96,13 @@ TYPED_TEST(AtomicFetchAddTest, FetchAddingWithOverflowReturnsError)
 
 TYPED_TEST(AtomicFetchAddTest, WillReTryAtomicAddIfCompareExchangeFails)
 {
+    this->RecordProperty("TestType", "fault-injection");
+    this->RecordProperty("DerivationTechnique", "design-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_atomic");
+    this->RecordProperty(
+        "Description",
+        "Check that a failed compare-exchange is retried and a later successful addition returns the prior value.");
+
     this->GivenAMockedAtomicIndirector();
 
     // Expecting that compare_exchange_strong will be called twice, first returning false then true
@@ -104,6 +124,12 @@ TYPED_TEST(AtomicFetchAddTest, WillReTryAtomicAddIfCompareExchangeFails)
 
 TYPED_TEST(AtomicFetchAddTest, WillReturnErrorIfCompareExchangeFailsNumRetriesTimes)
 {
+    this->RecordProperty("TestType", "fault-injection");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_atomic");
+    this->RecordProperty("Description",
+                         "Check that exhausting five failed compare-exchange attempts reports retry exhaustion.");
+
     this->GivenAMockedAtomicIndirector();
 
     // Expecting that compare_exchange_strong will be called num_retries times which returns false every time

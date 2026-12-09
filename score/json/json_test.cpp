@@ -14,9 +14,46 @@
 #include "score/json/json_parser.h"
 #include "score/json/json_writer.h"
 
+#include <cstddef>
+#include <string>
 #include <string_view>
 
-TEST(JsonTest, ReadWrite)
+TEST(JsonTest, NestedTreeAtMaximumDepthSurvivesRoundTrip)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth_inclusive, comp_req__json__serialization");
+    RecordProperty("Description",
+                   "Check cloning, equality and both writer formats for a mixed tree at the maximum depth.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    constexpr std::size_t kMaxNestingDepth{64U};
+    std::string input{"0"};
+    for (std::size_t depth{0U}; depth < kMaxNestingDepth; ++depth)
+    {
+        const bool is_array{depth % 2U == 0U};
+        input.insert(0U, is_array ? "[" : R"({"value":)");
+        input.push_back(is_array ? ']' : '}');
+    }
+    const score::json::JsonParser parser{};
+    const auto root{parser.FromBuffer(input)};
+    ASSERT_TRUE(root.has_value());
+    const auto cloned{root.value().CloneByValue()};
+    EXPECT_EQ(root.value(), cloned);
+
+    for (const auto formatting : {score::json::Formatting::kCompact, score::json::Formatting::kPrettyPrint})
+    {
+        score::json::JsonWriter writer{score::json::FileSyncMode::kUnsynced,
+                                       score::filesystem::kUseTargetFileUID | score::filesystem::kUseTargetFileGID,
+                                       formatting};
+        const auto buffer{writer.ToBuffer(cloned)};
+        ASSERT_TRUE(buffer.has_value());
+        const auto reparsed{parser.FromBuffer(buffer.value())};
+        ASSERT_TRUE(reparsed.has_value());
+        EXPECT_EQ(reparsed.value(), root.value());
+    }
+}
+
+TEST(JsonTest, ReadsBackWrittenObject)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -68,7 +105,7 @@ TEST(JsonTest, ReadWrite)
               4);
 }
 
-TEST(JsonTest, ReadWriteEmptyMemberName)
+TEST(JsonTest, ReadsBackWrittenEmptyMemberNames)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization, comp_req__json__deserialization");
     RecordProperty("Description",
@@ -140,7 +177,7 @@ TEST(JsonTest, RejectsUnescapedControlCharacters)
     EXPECT_FALSE(score::json::JsonParser{}.FromBuffer(std::string_view{"{\"value\":\"a\0b\"}", 15U}).has_value());
 }
 
-TEST(JsonTest, ReadWriteEscapedCharacters)
+TEST(JsonTest, ReadsBackWrittenEscapedCharacters)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization, comp_req__json__deserialization");
     RecordProperty("Description",

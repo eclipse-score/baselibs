@@ -66,7 +66,7 @@ inline Result<RV> GetAttribute(const Result<std::reference_wrapper<const json::O
 
 }  // namespace detail
 
-/// \brief Convenience method to get attributes from json::Object
+/// @brief Convenience method to get attributes from json::Object
 ///
 /// The object must be passed as std::cref(object) (or as the Result of a previous GetAttribute /
 /// Any::As<Object>() call, which is forwarded together with its error). Taking a reference wrapper instead of a
@@ -80,7 +80,7 @@ auto GetAttribute(T object, const std::string_view& key) noexcept
     return detail::GetAttribute<V>(object, key);
 }
 
-/// \brief Convenience method to get attributes from json::Object (variant for Objects and Lists)
+/// @brief Convenience method to get attributes from json::Object (variant for Objects and Lists)
 template <typename V,
           std::enable_if_t<std::is_same<V, List>::value || std::is_same<V, Object>::value, bool> = true,
           typename T,

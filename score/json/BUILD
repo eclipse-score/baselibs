@@ -11,27 +11,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
-load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
 load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 LIB_JSON_VISIBILITY = ["//visibility:public"]
-
-# No-op, kept only so consumers who still pass --base_library on the command line or in their
-# .bazelrc don't get a hard "no such target" build failure. vaJson is the only parser backend;
-# this flag no longer selects anything. Remove in the next breaking release.
-string_flag(
-    name = "base_library",
-    build_setting_default = "vajson",
-    deprecation = "base_library no longer has any effect, vaJson is the only parser backend. " +
-                  "Remove this flag from your build configuration; it will be deleted in a future release.",
-    values = [
-        "vajson",
-        "nlohmann",
-    ],
-)
 
 cc_library(
     name = "model",
@@ -47,13 +32,6 @@ cc_library(
         "null.h",
         "number.h",
         "object.h",
-        # Deprecated forwarding headers, kept so existing includes keep compiling.
-        # Remove them in a future breaking release.
-        "internal/model/any.h",
-        "internal/model/error.h",
-        "internal/model/null.h",
-        "internal/model/number.h",
-        "internal/model/object.h",
     ],
     features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
@@ -108,6 +86,7 @@ cc_library(
     features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         "@score_baselibs//score/json/internal/parser/vajson",
+        "@score_baselibs//score/language/futurecpp",
     ],
     tags = ["FFI"],
     deps = [
@@ -137,7 +116,7 @@ cc_library(
 cc_library(
     name = "json",
     features = COMPILER_WARNING_FEATURES,
-    tags = ["FUSA"],
+    tags = ["FFI"],
     visibility = LIB_JSON_VISIBILITY,
     deps = [
         ":json_parser_impl",
@@ -193,7 +172,18 @@ cc_library(
     ],
 )
 
-cc_test(
+cc_library(
+    name = "json_literals",
+    testonly = True,
+    srcs = ["json_literals.cpp"],
+    hdrs = ["json_literals.h"],
+    features = COMPILER_WARNING_FEATURES,
+    implementation_deps = [":json_parser_impl"],
+    visibility = LIB_JSON_VISIBILITY,
+    deps = [":model"],
+)
+
+cc_gtest_unit_test(
     name = "model_test",
     srcs = [
         "any_test.cpp",
@@ -201,38 +191,43 @@ cc_test(
         "number_test.cpp",
         "object_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + ["aborts_upon_exception"],
-    tags = ["unit"],
+    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/json:__pkg__",
     ],
-    deps = [
-        ":model",
-        "@googletest//:gtest_main",
-    ],
+    deps = [":model"],
 )
 
-cc_test(
+cc_gtest_unit_test(
     name = "json_test",
     srcs = [
         "json_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + ["aborts_upon_exception"],
-    tags = ["unit"],
+    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/json:__pkg__",
     ],
-    deps = [
-        ":json",
-        "@googletest//:gtest_main",
-    ],
+    deps = [":json"],
 )
 
 cc_gtest_unit_test(
     name = "json_parser_test",
     srcs = ["json_parser_test.cpp"],
     features = COMPILER_WARNING_FEATURES,
-    deps = [":json"],
+    deps = [
+        ":json",
+        "@score_baselibs//score/quality/compiler_warnings",
+    ],
+)
+
+cc_gtest_unit_test(
+    name = "json_literals_test",
+    srcs = ["json_literals_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
+    deps = [
+        ":json_literals",
+        ":model",
+    ],
 )
 
 cc_gtest_unit_test(
@@ -256,16 +251,15 @@ cc_gtest_unit_test(
     deps = [":json"],
 )
 
-cc_test(
+cc_gtest_unit_test(
     name = "json_serializer_test",
     srcs = [
         "json_serializer_test.cpp",
     ],
     features = COMPILER_WARNING_FEATURES,
-    tags = ["unit"],
     deps = [
+        ":json_literals",
         ":json_serializer",
-        "@googletest//:gtest_main",
     ],
 )
 

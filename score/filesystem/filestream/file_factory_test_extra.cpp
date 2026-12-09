@@ -80,6 +80,12 @@ class FileFactoryTestExtra : public ::testing::Test
 
 TEST_F(FileFactoryTestExtra, CreateFileStreamUnopenedFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_io");
+    RecordProperty(
+        "Description",
+        "Check that CreateFileStream returns an error when the created file buffer reports that it is not open.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "error-guessing");
     class MockStdioFileBuf : public details::StdioFileBuf
     {
       public:
@@ -95,6 +101,12 @@ TEST_F(FileFactoryTestExtra, CreateFileStreamUnopenedFile)
 
 TEST_F(FileFactoryTestExtra, AtomicUpdateCleansUpWhenCreateFileStreamFails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__atomic_file_update");
+    RecordProperty("Description",
+                   "Check that AtomicUpdate returns kCouldNotOpenFileStream, closes the file descriptor and unlinks "
+                   "the temporary file when the file stream cannot be created.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "error-guessing");
     // In the STDIO_FILEBUF_BASE_TESTING environment, is_open() is a mock that
     // returns 0 (false) by default, causing CreateFileStream to fail.
 
