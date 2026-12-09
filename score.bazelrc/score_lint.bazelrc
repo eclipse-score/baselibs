@@ -34,6 +34,14 @@ build:ruff --aspects=//tools/lint:linters.bzl%ruff_aspect
 build:ruff --output_groups=+rules_lint_human
 build:ruff --@aspect_rules_lint//lint:fail_on_violation=true
 
+# IWYU analysis is opt-in and does not participate in the default lint config.
+build:iwyu --aspects=@bazel_iwyu//:iwyu.bzl%iwyu_aspect
+build:iwyu --output_groups=report
+build:iwyu --extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux
+# Keep the GCC-specific repository warning features out of the Clang-based IWYU invocation.
+build:iwyu --features=-strict_warnings --features=-warnings_as_errors
+build:iwyu --features=-treat_warnings_as_errors
+
 # All lint aspects in one build, for CI. Adding a linter here only means
 # adding a --config line, not duplicating its flags.
 build:lint --config=clang-tidy
