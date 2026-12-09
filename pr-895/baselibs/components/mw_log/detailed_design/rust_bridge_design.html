@@ -419,7 +419,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../hash/index.html">hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hash/index.html">Hash</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../json/index.html">JSON-Library</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../language/index.html">language</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../memory/index.html">Memory</a></li>
@@ -445,13 +445,13 @@
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../../os/index.html">os</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../osal/index.html">Operating System Abstraction Layer (OSAL)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../result/index.html">result</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../scope_exit/index.html">Scope Exit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../utils/index.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utils/index.html">Utils</a></li>
 </ul>
 </div>
 </nav></div>
@@ -546,7 +546,7 @@ Those units are not described in architecture, as they all form a monolithic log
 </section>
 <section id="static-diagrams-for-unit-interactions">
 <h2>Static Diagrams for Unit Interactions<a class="headerlink" href="#static-diagrams-for-unit-interactions" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-4dd0f55c">
+<div class="need_container docutils container" id="SNCB-890ce28d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__log__class_diagram">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -566,6 +566,7 @@ Those units are not described in architecture, as they all form a monolithic log
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_sta__log__class_diagram">comp__log</a></span></span></div>
@@ -596,7 +597,7 @@ Those units are not described in architecture, as they all form a monolithic log
 </section>
 <section id="dynamic-diagrams-for-unit-interactions">
 <h2>Dynamic Diagrams for Unit Interactions<a class="headerlink" href="#dynamic-diagrams-for-unit-interactions" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-344acb11">
+<div class="need_container docutils container" id="SNCB-6df8b62e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__log_op">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -616,6 +617,7 @@ Those units are not described in architecture, as they all form a monolithic log
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__log_op">comp__log</a></span></span></div>
@@ -643,7 +645,7 @@ Those units are not described in architecture, as they all form a monolithic log
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1ea0ae13">
+<div class="need_container docutils container" id="SNCB-884ffac4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__log__log_to_level">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -663,6 +665,7 @@ Those units are not described in architecture, as they all form a monolithic log
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">logging</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__log" title="comp_arc_dyn__log__log_to_level">comp__log</a></span></span></div>

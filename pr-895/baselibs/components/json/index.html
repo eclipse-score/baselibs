@@ -419,7 +419,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hash/index.html">hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hash/index.html">Hash</a></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">JSON-Library</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="requirements/index.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="requirements/chklst_req_inspection.html">Requirement Inspection Checklist</a></li>
@@ -436,13 +436,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../language/index.html">language</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../memory/index.html">Memory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mw_log/index.html">log_frontend</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../os/index.html">os</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../osal/index.html">Operating System Abstraction Layer (OSAL)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../result/index.html">result</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../scope_exit/index.html">Scope Exit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../utils/index.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils/index.html">Utils</a></li>
 </ul>
 </div>
 </nav></div>
@@ -505,7 +505,7 @@
                   
   <section id="json-library">
 <h1>JSON-Library<a class="headerlink" href="#json-library" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-ea584da0">
+<div class="need_container docutils container" id="SNCB-0bd149e5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__json">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -525,6 +525,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">component_request</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/change_management_workproducts.html#wp__cmpt_request">wp__cmpt_request</a></span></span></div>
@@ -617,8 +618,7 @@ For them to reach full coverage, they need to be easily able to mock or fake the
 </section>
 <section id="backwards-compatibility">
 <h2>Backwards Compatibility<a class="headerlink" href="#backwards-compatibility" title="Link to this heading">#</a></h2>
-<p>The public API and the observable behavior of the parser and the writer are unchanged by the consolidation on one parser and one writer implementation.
-The Bazel flag <code class="docutils literal notranslate"><span class="pre">base_library</span></code> is a deprecated no-op that is kept until its planned removal.</p>
+<p>The public API and the observable behavior of the parser and the writer are unchanged by the consolidation on one parser and one writer implementation.</p>
 </section>
 <section id="security-impact">
 <h2>Security Impact<a class="headerlink" href="#security-impact" title="Link to this heading">#</a></h2>

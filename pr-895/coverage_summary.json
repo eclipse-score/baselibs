@@ -78,15 +78,15 @@
     {
       "branches": {
         "percent": 80,
-        "total": 360
+        "total": 368
       },
       "files": {
         "measured": 25,
         "total": 30
       },
       "lines": {
-        "percent": 87,
-        "total": 1425
+        "percent": 89,
+        "total": 1434
       },
       "primary_need_id": "comp__baselibs_flatbuffers"
     },
@@ -107,16 +107,16 @@
     },
     {
       "branches": {
-        "percent": 92,
+        "percent": 93,
         "total": 164
       },
       "files": {
         "measured": 15,
-        "total": 25
+        "total": 20
       },
       "lines": {
-        "percent": 97,
-        "total": 710
+        "percent": 98,
+        "total": 703
       },
       "primary_need_id": "comp__baselibs_json"
     },
@@ -148,7 +148,7 @@
         "percent": null,
         "total": null
       },
-      "primary_need_id": "comp__baselibs_os"
+      "primary_need_id": "comp__baselibs_osal"
     },
     {
       "branches": {
@@ -197,16 +197,16 @@
     },
     {
       "branches": {
-        "percent": 91,
-        "total": 32
+        "percent": 90,
+        "total": 40
       },
       "files": {
-        "measured": 3,
-        "total": 5
+        "measured": 5,
+        "total": 8
       },
       "lines": {
         "percent": 100,
-        "total": 177
+        "total": 258
       },
       "primary_need_id": "comp__baselibs_utils"
     },

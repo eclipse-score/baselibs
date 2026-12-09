@@ -419,7 +419,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../hash/index.html">hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../hash/index.html">Hash</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../index.html">JSON-Library</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../../requirements/index.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../requirements/chklst_req_inspection.html">Requirement Inspection Checklist</a></li>
@@ -450,13 +450,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../language/index.html">language</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../memory/index.html">Memory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../mw_log/index.html">log_frontend</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../os/index.html">os</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../osal/index.html">Operating System Abstraction Layer (OSAL)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../result/index.html">result</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../scope_exit/index.html">Scope Exit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../utils/index.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../utils/index.html">Utils</a></li>
 </ul>
 </div>
 </nav></div>
@@ -531,10 +531,12 @@
                   
   <section id="writer">
 <h1>Writer<a class="headerlink" href="#writer" title="Link to this heading">#</a></h1>
-<p>These are the functionalities of the JSON writer.</p>
+<p>JSON writing is implemented jointly by the JSON-Wrapper and vaJson.
+The JSON-Wrapper traverses the data model, formats numbers and reports file, stream and invalid-number errors.
+vaJson provides the output layout and string escaping described below.</p>
 <section id="layout">
 <h2>Layout<a class="headerlink" href="#layout" title="Link to this heading">#</a></h2>
-<p>The writer writes a JSON document to an output stream in one of two layouts.
+<p>The vaJson writer writes a JSON document to an output stream in one of two layouts.
 The compact layout omits all insignificant whitespace.
 The pretty-printed layout starts each element on a new line, indents nested elements by four spaces per level and
 writes empty objects and arrays as <code class="docutils literal notranslate"><span class="pre">{}</span></code> and <code class="docutils literal notranslate"><span class="pre">[]</span></code>.
@@ -542,20 +544,21 @@ The two layouts differ only in whitespace.</p>
 </section>
 <section id="encoding">
 <h2>Encoding<a class="headerlink" href="#encoding" title="Link to this heading">#</a></h2>
-<p>The writer writes strings and object member names as JSON string literals.
+<p>The vaJson writer writes strings and object member names as JSON string literals.
 It escapes the quotation mark, the reverse solidus and the control characters U+0000 to U+001F.
 Control characters without a two-character escape sequence are written as <code class="docutils literal notranslate"><span class="pre">\uXXXX</span></code> escape sequences.
 All other characters are written unchanged, so that UTF-8 encoded strings stay UTF-8 encoded.</p>
 </section>
 <section id="numbers">
 <h2>Numbers<a class="headerlink" href="#numbers" title="Link to this heading">#</a></h2>
-<p>The writer writes integers and floating-point numbers in decimal notation.
+<p>The JSON-Wrapper writes integers in decimal notation.
+It writes a floating-point number as its shortest representation that reads back to the same value, which may use an exponent.
 A floating-point number that is infinity or not a number has no representation in RFC 8259.
-The writer reports such a number as an error.</p>
+The JSON-Wrapper reports such a number as an error.</p>
 </section>
 <section id="error-reporting">
 <h2>Error reporting<a class="headerlink" href="#error-reporting" title="Link to this heading">#</a></h2>
-<p>The writer reports a failure of the output stream as an error.
+<p>The JSON-Wrapper reports a failure of the output stream as an error.
 It reports a number that has no JSON representation as an error of a different kind.</p>
 </section>
 </section>

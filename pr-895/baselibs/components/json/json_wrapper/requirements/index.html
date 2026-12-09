@@ -419,7 +419,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../hash/index.html">hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hash/index.html">Hash</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">JSON-Library</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../requirements/index.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../requirements/chklst_req_inspection.html">Requirement Inspection Checklist</a></li>
@@ -439,13 +439,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../language/index.html">language</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../memory/index.html">Memory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../mw_log/index.html">log_frontend</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../os/index.html">os</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../osal/index.html">Operating System Abstraction Layer (OSAL)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../result/index.html">result</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../scope_exit/index.html">Scope Exit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utils/index.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utils/index.html">Utils</a></li>
 </ul>
 </div>
 </nav></div>
@@ -514,7 +514,7 @@
                   
   <section id="requirements">
 <h1>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-5fb248a0">
+<div class="need_container docutils container" id="SNCB-fd716cce">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__json_wrapper_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -533,7 +533,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_comp">wp__requirements_comp</a></span></span></div>
 </span></div>
@@ -561,7 +562,7 @@
 “JSON Wrapper” and “vaJson”: both are covered by the requirements documented here. Reasoning is the low number of
 requirements.</p>
 <p>vaJson, being reused from a third-party vendor (Vector), additionally has requirements specific to its parsing
-behavior (e.g. validation, trailing commas, hexadecimal integers, unicode) that do not apply to “JSON Wrapper”.
+behavior (e.g. validation, hexadecimal integers, and Unicode) that do not apply to “JSON Wrapper”.
 Those are documented separately in <a class="reference internal" href="../../vajson/requirements/index.html#doc__vajson_requirements" title="doc__vajson_requirements"><em class="xref need">VaJson Requirements (doc__vajson_requirements)</em></a>.</p>
 <p>So the requirements for “JSON Wrapper” are documented in <a class="reference internal" href="../../requirements/index.html#doc__json_requirements" title="doc__json_requirements"><em class="xref need">JSON Requirements (doc__json_requirements)</em></a>
 (all requirements which are “fulfilled_by” <a class="reference internal" href="../../architecture/index.html#comp__baselibs_json_wrapper" title="comp__baselibs_json_wrapper"><em class="xref need">JSON-Wrapper (comp__baselibs_json_wrapper)</em></a>)</p>

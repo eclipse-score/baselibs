@@ -419,7 +419,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../containers_rust/index.html">containers_rust</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../filesystem/index.html">filesystem</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../flatbuffers/index.html">FlatBuffers-Library</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../hash/index.html">hash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hash/index.html">Hash</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">JSON-Library</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../requirements/index.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../requirements/chklst_req_inspection.html">Requirement Inspection Checklist</a></li>
@@ -444,13 +444,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../language/index.html">language</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../memory/index.html">Memory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../mw_log/index.html">log_frontend</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../os/index.html">os</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../osal/index.html">Operating System Abstraction Layer (OSAL)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../result/index.html">result</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../scope_exit/index.html">Scope Exit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../shared_layout/index.html">Cross-Language Shared-Layout Data Types</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../static_reflection_with_serialization/index.html">static_reflection_with_serialization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../string_manipulation/index.html">String Manipulation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utils/index.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utils/index.html">Utils</a></li>
 </ul>
 </div>
 </nav></div>
@@ -519,47 +519,6 @@
                   
   <section id="safety-analysis-of-vajson">
 <h1>Safety Analysis of vajson<a class="headerlink" href="#safety-analysis-of-vajson" title="Link to this heading">#</a></h1>
-<p>The commented block below is the verbatim safety analysis that Vector created for the standalone VaJson product.
-It is retained as upstream evidence and is not rendered.
-Its identifiers (<code class="docutils literal notranslate"><span class="pre">CREQ-*</span></code>, <code class="docutils literal notranslate"><span class="pre">TSR-*</span></code>, <code class="docutils literal notranslate"><span class="pre">SMI-*</span></code>, <code class="docutils literal notranslate"><span class="pre">DSGN-*</span></code>) and test names belong to the upstream product.
-The S-CORE safety analysis of the JSON component is in <a class="reference internal" href="../../safety_analysis/fmea.html#doc__json_fmea" title="doc__json_fmea"><em class="xref need">JSON FMEA (doc__json_fmea)</em></a> and <a class="reference internal" href="../../safety_analysis/dfa.html#doc__json_dfa" title="doc__json_dfa"><em class="xref need">JSON DFA (doc__json_dfa)</em></a>.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id1">
-<caption><span class="caption-number">Table 37 </span><span class="caption-text">Upstream requirements and their S-CORE counterparts</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
-<colgroup>
-<col style="width: 30.0%" />
-<col style="width: 70.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Upstream ID</p></th>
-<th class="head"><p>S-CORE need</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>CREQ-Json-Validation</p></td>
-<td><p><a class="reference internal" href="../requirements/index.html#comp_req__vajson__validation" title="comp_req__vajson__validation"><em class="xref need">Rejection of malformed JSON (comp_req__vajson__validation)</em></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>CREQ-Json-Deserialization</p></td>
-<td><p><a class="reference internal" href="../../requirements/index.html#comp_req__json__deserialization" title="comp_req__json__deserialization"><em class="xref need">JSON Deserialization (comp_req__json__deserialization)</em></a>, <a class="reference internal" href="../requirements/index.html#comp_req__vajson__trailing_commas" title="comp_req__vajson__trailing_commas"><em class="xref need">JSON Deserialization RFC ex... (comp_req__vajson__trailing_commas)</em></a>,
-<a class="reference internal" href="../requirements/index.html#comp_req__vajson__hex_integers" title="comp_req__vajson__hex_integers"><em class="xref need">JSON Deserialization RFC ex... (comp_req__vajson__hex_integers)</em></a>, <a class="reference internal" href="../requirements/index.html#comp_req__vajson__number_grammar" title="comp_req__vajson__number_grammar"><em class="xref need">JSON Deserialization number... (comp_req__vajson__number_grammar)</em></a></p></td>
-</tr>
-<tr class="row-even"><td><p>CREQ-Json-Unicode</p></td>
-<td><p><a class="reference internal" href="../requirements/index.html#comp_req__vajson__unicode" title="comp_req__vajson__unicode"><em class="xref need">Unicode Support (comp_req__vajson__unicode)</em></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>CREQ-Json-EventCallbacks</p></td>
-<td><p>No dedicated S-CORE requirement; the internal event interface is exercised by the parser unit tests.</p></td>
-</tr>
-<tr class="row-even"><td><p>CREQ-Json-Concurrency</p></td>
-<td><p>No S-CORE requirement.</p></td>
-</tr>
-<tr class="row-odd"><td><p>SMI-JSON-InitializeJSONWithBuffer, SMI-JSON-InitializeJSONWithFilePath</p></td>
-<td><p><a class="reference internal" href="../../requirements/index.html#aou_req__json__data_integrity" title="aou_req__json__data_integrity"><em class="xref need">JSON data integrity (aou_req__json__data_integrity)</em></a></p></td>
-</tr>
-<tr class="row-even"><td><p>SMI-JSON-PRIVATE-* (LibVac, LibOsAbstraction, CharacterConversion)</p></td>
-<td><p>Not applicable; these upstream libraries are not used in S-CORE.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
 <p>Vector created the analysis below for the standalone VaJson product.
 It is retained as upstream evidence for the failure modes of the parsing engine.
 The commented block is the upstream text and is not rendered.
@@ -567,8 +526,8 @@ Its identifiers (<code class="docutils literal notranslate"><span class="pre">CR
 product and do not name S-CORE needs.</p>
 <p>The S-CORE safety analysis of the JSON component, which references the S-CORE requirements and Assumptions of Use,
 is documented in <a class="reference internal" href="../../safety_analysis/fmea.html#doc__json_fmea" title="doc__json_fmea"><em class="xref need">JSON FMEA (doc__json_fmea)</em></a> and <a class="reference internal" href="../../safety_analysis/dfa.html#doc__json_dfa" title="doc__json_dfa"><em class="xref need">JSON DFA (doc__json_dfa)</em></a>.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id2">
-<caption><span class="caption-number">Table 38 </span><span class="caption-text">Mapping of the upstream safety requirements to S-CORE needs</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-number">Table 37 </span><span class="caption-text">Mapping of the upstream safety requirements to S-CORE needs</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 30.0%" />
 <col style="width: 70.0%" />
@@ -583,8 +542,8 @@ is documented in <a class="reference internal" href="../../safety_analysis/fmea.
 <td><p><a class="reference internal" href="../requirements/index.html#comp_req__vajson__validation" title="comp_req__vajson__validation"><em class="xref need">Rejection of malformed JSON (comp_req__vajson__validation)</em></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CREQ-Json-Deserialization</span></code></p></td>
-<td><p><a class="reference internal" href="../../requirements/index.html#comp_req__json__deserialization" title="comp_req__json__deserialization"><em class="xref need">JSON Deserialization (comp_req__json__deserialization)</em></a>, <a class="reference internal" href="../requirements/index.html#comp_req__vajson__trailing_commas" title="comp_req__vajson__trailing_commas"><em class="xref need">JSON Deserialization RFC ex... (comp_req__vajson__trailing_commas)</em></a>,
-<a class="reference internal" href="../requirements/index.html#comp_req__vajson__hex_integers" title="comp_req__vajson__hex_integers"><em class="xref need">JSON Deserialization RFC ex... (comp_req__vajson__hex_integers)</em></a>, <a class="reference internal" href="../requirements/index.html#comp_req__vajson__number_grammar" title="comp_req__vajson__number_grammar"><em class="xref need">JSON Deserialization number... (comp_req__vajson__number_grammar)</em></a></p></td>
+<td><p><a class="reference internal" href="../../requirements/index.html#comp_req__json__deserialization" title="comp_req__json__deserialization"><em class="xref need">JSON Deserialization (comp_req__json__deserialization)</em></a>, <a class="reference internal" href="../requirements/index.html#comp_req__vajson__hex_integers" title="comp_req__vajson__hex_integers"><em class="xref need">JSON Deserialization RFC ex... (comp_req__vajson__hex_integers)</em></a>,
+<a class="reference internal" href="../requirements/index.html#comp_req__vajson__number_grammar" title="comp_req__vajson__number_grammar"><em class="xref need">JSON Deserialization number... (comp_req__vajson__number_grammar)</em></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CREQ-Json-EventCallbacks</span></code></p></td>
 <td><p>No dedicated need.
@@ -601,8 +560,8 @@ The statement that instances do not share state is not an S-CORE requirement.</p
 </tbody>
 </table>
 </div>
-<div class="pst-scrollable-table-container"><table class="table" id="id3">
-<caption><span class="caption-number">Table 39 </span><span class="caption-text">Mapping of the upstream safety manual items to S-CORE needs</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-number">Table 38 </span><span class="caption-text">Mapping of the upstream safety manual items to S-CORE needs</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 30.0%" />
 <col style="width: 70.0%" />
