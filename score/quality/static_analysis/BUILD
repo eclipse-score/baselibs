@@ -16,7 +16,6 @@ load("@score_tools//codeql:defs.bzl", "codeql_analysis")
 codeql_analysis(
     name = "codeql_lint",
     build_configs = ["codeql"],
-    exclude_testonly = True,
     keep_going = True,
     targets = [
         "//score/...",
