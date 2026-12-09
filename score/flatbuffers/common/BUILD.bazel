@@ -12,6 +12,7 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("//score/flatbuffers/bazel:codegen.bzl", "generate_cpp")
 
 exports_files(
@@ -43,6 +44,7 @@ cc_library(
         ":gen_buffer_version_envelope_h",
         ":gen_buffer_version_h",
     ],
+    features = COMPILER_WARNING_FEATURES,
     include_prefix = "score/flatbuffers/common",
     # Headers are flatc-generated, not checked into git; lint findings here aren't actionable.
     tags = ["no-lint"],
@@ -58,6 +60,7 @@ cc_library(
 cc_library(
     name = "buffer_version_generated_bare",
     hdrs = [":gen_buffer_version_h"],
+    features = COMPILER_WARNING_FEATURES,
     strip_include_prefix = "/score/flatbuffers/common",
     # Header is flatc-generated, not checked into git; lint findings here aren't actionable.
     tags = ["no-lint"],
