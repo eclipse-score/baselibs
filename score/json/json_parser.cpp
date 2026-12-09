@@ -38,10 +38,10 @@ namespace
 constexpr std::size_t kMaxNestingDepth{64U};
 
 /// @brief Builds the tree of data elements from the events reported by the vaJson parser.
-class AnyTreeBuilder final : private score::json::vajson::internal::StructureParser
+class AnyTreeBuilder final : private internal::parser::StructureParser
 {
   public:
-    using score::json::vajson::internal::StructureParser::StructureParser;
+    using internal::parser::StructureParser::StructureParser;
 
     /// @brief Parses the data given to the constructor
     /// @return Any as root of the tree, error on error
@@ -89,36 +89,36 @@ class AnyTreeBuilder final : private score::json::vajson::internal::StructurePar
 
     /// @brief Converts the result of Store() into a parser result that keeps its error.
     static auto ToParserResult(const score::Result<score::json::Any*>& result) noexcept
-        -> score::json::vajson::ParserResult
+        -> internal::parser::ParserResult
     {
         if (!result.has_value())
         {
-            return score::MakeUnexpected<score::json::vajson::ParserState>(result.error());
+            return score::MakeUnexpected<internal::parser::ParserState>(result.error());
         }
-        return score::json::vajson::ParserState::kRunning;
+        return internal::parser::ParserState::kRunning;
     }
 
-    auto OnNull() noexcept -> score::json::vajson::ParserResult override;
-    auto OnBool(bool value) noexcept -> score::json::vajson::ParserResult override;
-    auto OnNumber(score::json::vajson::JsonNumber value) noexcept -> score::json::vajson::ParserResult override;
-    auto OnString(score::json::vajson::CStringView value) noexcept -> score::json::vajson::ParserResult override;
-    auto OnKey(score::json::vajson::CStringView key) noexcept -> score::json::vajson::ParserResult override;
+    auto OnNull() noexcept -> internal::parser::ParserResult override;
+    auto OnBool(bool value) noexcept -> internal::parser::ParserResult override;
+    auto OnNumber(internal::parser::JsonNumber value) noexcept -> internal::parser::ParserResult override;
+    auto OnString(internal::parser::CStringView value) noexcept -> internal::parser::ParserResult override;
+    auto OnKey(internal::parser::CStringView key) noexcept -> internal::parser::ParserResult override;
 
     /// @brief Updates the state of the parser to store any newly parsed data in the provided container
     template <typename T>
-    auto StartContainer(T&& value) noexcept -> score::json::vajson::ParserResult;
+    auto StartContainer(T&& value) noexcept -> internal::parser::ParserResult;
 
     /// @brief Updates the state of the parser to store any newly parsed data in the previous container
-    auto EndContainer() noexcept -> score::json::vajson::ParserResult;
+    auto EndContainer() noexcept -> internal::parser::ParserResult;
 
-    auto OnStartObject() noexcept -> score::json::vajson::ParserResult override;
-    auto OnEndObject() noexcept -> score::json::vajson::ParserResult override;
-    auto OnStartArray() noexcept -> score::json::vajson::ParserResult override;
-    auto OnEndArray() noexcept -> score::json::vajson::ParserResult override;
+    auto OnStartObject() noexcept -> internal::parser::ParserResult override;
+    auto OnEndObject() noexcept -> internal::parser::ParserResult override;
+    auto OnStartArray() noexcept -> internal::parser::ParserResult override;
+    auto OnEndArray() noexcept -> internal::parser::ParserResult override;
 
     template <typename... NumberType>
     // NOLINTNEXTLINE(bugprone-exception-escape) an exception terminates, as required by the safety concept
-    auto OnNumber(score::json::vajson::JsonNumber& value) noexcept -> score::json::vajson::ParserResult
+    auto OnNumber(internal::parser::JsonNumber& value) noexcept -> internal::parser::ParserResult
     {
         std::optional<score::json::Number> number{};
         auto try_convert{[&number](auto result) -> bool {
@@ -167,17 +167,17 @@ auto AnyTreeBuilder::GetData() noexcept -> score::Result<score::json::Any>
     return result;
 }
 
-auto AnyTreeBuilder::OnNull() noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnNull() noexcept -> internal::parser::ParserResult
 {
     return ToParserResult(Store(Null{}));
 }
 
-auto AnyTreeBuilder::OnBool(bool value) noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnBool(bool value) noexcept -> internal::parser::ParserResult
 {
     return ToParserResult(Store(value));
 }
 
-auto AnyTreeBuilder::OnNumber(score::json::vajson::JsonNumber value) noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnNumber(internal::parser::JsonNumber value) noexcept -> internal::parser::ParserResult
 {
     // The parser shall try first the unsigned types from smallest to largest.
     // Then it shall try the signed types from smallest to largest.
@@ -187,15 +187,15 @@ auto AnyTreeBuilder::OnNumber(score::json::vajson::JsonNumber value) noexcept ->
     return OnNumber<uint8_t, uint16_t, uint32_t, uint64_t, int8_t, int16_t, int32_t, int64_t, double>(value);
 }
 
-auto AnyTreeBuilder::OnString(score::json::vajson::CStringView value) noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnString(internal::parser::CStringView value) noexcept -> internal::parser::ParserResult
 {
     return ToParserResult(Store(std::string(value)));
 }
 
-auto AnyTreeBuilder::OnKey(score::json::vajson::CStringView key) noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnKey(internal::parser::CStringView key) noexcept -> internal::parser::ParserResult
 {
     last_key_ = std::string(key);
-    return score::json::vajson::ParserState::kRunning;
+    return internal::parser::ParserState::kRunning;
 }
 
 template <typename T>
@@ -203,7 +203,7 @@ template <typename T>
 // not be called implicitly". Since result.has_value() is checked before calling *result,
 // std::bad_optional_access should never be thrown. This is false positive.
 // coverity[autosar_cpp14_a15_5_3_violation : FALSE]
-auto AnyTreeBuilder::StartContainer(T&& value) noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::StartContainer(T&& value) noexcept -> internal::parser::ParserResult
 {
     if (hierarchy_.size() >= kMaxNestingDepth)
     {
@@ -223,34 +223,34 @@ auto AnyTreeBuilder::StartContainer(T&& value) noexcept -> score::json::vajson::
     // coverity[autosar_cpp14_a18_9_2_violation]
     // coverity[autosar_cpp14_a15_5_3_violation : FALSE]
     hierarchy_.push(*result);
-    return score::json::vajson::ParserState::kRunning;
+    return internal::parser::ParserState::kRunning;
 }
 
-auto AnyTreeBuilder::EndContainer() noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::EndContainer() noexcept -> internal::parser::ParserResult
 {
     if (!hierarchy_.empty())  // Check if the stack is not empty
     {
         hierarchy_.pop();
     }
-    return score::json::vajson::ParserState::kRunning;
+    return internal::parser::ParserState::kRunning;
 }
 
-auto AnyTreeBuilder::OnStartObject() noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnStartObject() noexcept -> internal::parser::ParserResult
 {
     return StartContainer(score::json::Object{});
 }
 
-auto AnyTreeBuilder::OnEndObject() noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnEndObject() noexcept -> internal::parser::ParserResult
 {
     return EndContainer();
 }
 
-auto AnyTreeBuilder::OnStartArray() noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnStartArray() noexcept -> internal::parser::ParserResult
 {
     return StartContainer(score::json::List{});
 }
 
-auto AnyTreeBuilder::OnEndArray() noexcept -> score::json::vajson::ParserResult
+auto AnyTreeBuilder::OnEndArray() noexcept -> internal::parser::ParserResult
 {
     return EndContainer();
 }
@@ -265,7 +265,7 @@ auto JsonParser::FromFile(const std::string_view file_path) const noexcept -> sc
 {
     score::Result<Any> result{};
     // NOLINTNEXTLINE(score-banned-function) Tolerated because JsonParser::FromFile is also on the banned function list
-    auto json_data{score::json::vajson::JsonData::FromFile(file_path, kMaxFileSize)};
+    auto json_data{internal::parser::JsonData::FromFile(file_path, kMaxFileSize)};
     if (json_data.has_value())
     {
         result = AnyTreeBuilder{json_data.value()}.GetData();
@@ -280,7 +280,7 @@ auto JsonParser::FromFile(const std::string_view file_path) const noexcept -> sc
 // NOLINTNEXTLINE(bugprone-exception-escape) an exception terminates, as required by the safety concept
 auto JsonParser::FromBuffer(const std::string_view buffer) const noexcept -> score::Result<Any>
 {
-    score::json::vajson::JsonData json_data{buffer};
+    internal::parser::JsonData json_data{buffer};
     return AnyTreeBuilder{json_data}.GetData();
 }
 

@@ -23,13 +23,7 @@
 #include "score/assert.hpp"
 #include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace internal
+namespace score::json::internal::parser
 {
 
 JsonOps::JsonOps(JsonData& json_data) noexcept : data_(json_data) {}
@@ -160,7 +154,4 @@ auto JsonOps::GetInput() & noexcept -> std::string_view&
     return this->GetJsonDocument().GetInput();
 }
 
-}  // namespace internal
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

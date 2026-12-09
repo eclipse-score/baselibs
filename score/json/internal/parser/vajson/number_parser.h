@@ -30,13 +30,7 @@
 #include <system_error>
 #include <type_traits>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace internal
+namespace score::json::internal::parser
 {
 /// @brief            Checks if type is an integer
 /// @details         Does not apply for bool.
@@ -44,8 +38,6 @@ namespace internal
 template <typename T>
 using IsInt = std::conjunction<std::negation<std::is_same<T, bool>>, std::is_integral<T>>;
 
-namespace util
-{
 /// @brief Helper function to check if character is a digit, in ASCII/UTF-8.
 inline auto IsDigit(const char chr) noexcept -> bool
 {
@@ -79,22 +71,17 @@ inline auto HasHexadecimalPrefix(StringView view) noexcept -> bool
 }
 
 /// @brief           A parser for JSON numbers
+/// @details         Not thread-safe.
+///                  ParseInteger() can be called concurrently.
 /// @pre             This class assumes that all leading whitespace has been stripped.
 class NumberParser
 {
   public:
     /// @brief           Constructs a NumberParser
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
     NumberParser() noexcept = default;
 
     /// @brief           Gets a pointer beyond the last parsed character
     /// @return          Pointer beyond the last parsed character.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE, for different this pointer
     auto End() const& noexcept -> const char*
     {
         return end_;
@@ -111,10 +98,6 @@ class NumberParser
     ///                  Number to convert, without leading whitespace.
     /// @return          The Optional containing the converted number if the whole view is an integer that fits into
     ///                  Integer, or empty.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      TRUE
-    /// @reentrant       TRUE
     /// @internal
     /// - Strip the optional minus sign and the hexadecimal prefix.
     /// - Convert the remaining digits to an unsigned magnitude with the explicit base.
@@ -181,10 +164,6 @@ class NumberParser
     /// @param[in]       view
     ///                  to parse.
     /// @return          The parsed number.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
     /// @internal
     /// - Convert the view to a double.
     /// @endinternal
@@ -199,10 +178,6 @@ class NumberParser
     char* end_{nullptr};
 };
 
-}  // namespace util
-}  // namespace internal
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_NUMBER_PARSER_H

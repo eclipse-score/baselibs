@@ -35,9 +35,6 @@ namespace score::json::internal::writer
 namespace
 {
 
-using score::json::vajson::FormattingWriter;
-using score::json::vajson::internal::EscapedJsonString;
-
 void WriteText(std::ostream& out_stream, const std::string_view text) noexcept
 {
     static_cast<void>(out_stream.write(text.data(), static_cast<std::streamsize>(text.size())));
