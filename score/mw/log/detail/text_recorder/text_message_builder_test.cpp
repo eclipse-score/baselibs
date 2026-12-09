@@ -110,6 +110,7 @@ TEST_F(TextMessageBuilderFixture, HeaderShallHaveSpecificElements)
 TEST_F(TextMessageBuilderFixture, HeaderShallContainLocalTimestamp)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
+    RecordProperty("lobster-tracing", "comp_req__log__timestamp_local@1");
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "Header of TextMessageBuilder shall contain a timestamp.");
     RecordProperty("TestingTechnique", "Requirements-based test");

@@ -417,6 +417,7 @@ TEST_F(TextRecorderFixture, LogRawBuffer)
 TEST_F(TextRecorderFixture, LogSlog2Message)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__system_logger");
+    RecordProperty("lobster-tracing", "comp_req__log__system_logger@1");
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "TextRecorder can log LogSlog2Message.");
     RecordProperty("TestingTechnique", "Requirements-based test");
