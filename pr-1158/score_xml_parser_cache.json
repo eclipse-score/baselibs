@@ -24002,7 +24002,7 @@
   {
     "name": "VectorFaultDeathTest__GetOutOfBounds",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1239,
+    "line": 1250,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -24014,7 +24014,7 @@
   {
     "name": "VectorFaultDeathTest__MutateOutOfBounds",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1259,
+    "line": 1270,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -24026,7 +24026,7 @@
   {
     "name": "VectorFaultDeathTest__MutateOffsetOutOfBounds",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1276,
+    "line": 1287,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -24038,7 +24038,7 @@
   {
     "name": "VectorFaultDeathTest__GetMutableObjectOutOfBounds",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1300,
+    "line": 1311,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25322,7 +25322,7 @@
   {
     "name": "VectorGetTest__Scalars",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 115,
+    "line": 126,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25334,7 +25334,7 @@
   {
     "name": "VectorGetTest__Scalars",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 115,
+    "line": 126,
     "need": "comp_req__flatbuffers__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -25346,7 +25346,7 @@
   {
     "name": "VectorEmptyTest__ZeroElements",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 145,
+    "line": 156,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25358,7 +25358,7 @@
   {
     "name": "VectorEmptyTest__ZeroElements",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 145,
+    "line": 156,
     "need": "comp_req__flatbuffers__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -25370,7 +25370,7 @@
   {
     "name": "VectorLengthTest__NullAndNotNull",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 169,
+    "line": 180,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25382,7 +25382,7 @@
   {
     "name": "VectorDeprecatedLengthTest__MatchesSize",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 196,
+    "line": 207,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25394,7 +25394,7 @@
   {
     "name": "VectorMutateTest__InPlace",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 234,
+    "line": 245,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25406,7 +25406,7 @@
   {
     "name": "VectorScalarTypesTest__MinZeroMaxAcrossTypes",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 263,
+    "line": 274,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25418,7 +25418,7 @@
   {
     "name": "VectorScalarTypesTest__MinZeroMaxAcrossTypes",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 263,
+    "line": 274,
     "need": "comp_req__flatbuffers__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -25430,7 +25430,7 @@
   {
     "name": "VectorEnumTest__GetEnum",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 286,
+    "line": 297,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25442,7 +25442,7 @@
   {
     "name": "VectorDataTest__RawAndTypedPointers",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 307,
+    "line": 318,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25454,7 +25454,7 @@
   {
     "name": "VectorDataTest__MutableRawAndTypedPointers",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 329,
+    "line": 340,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25466,7 +25466,7 @@
   {
     "name": "VectorForwardIteratorTest__RangeBased",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 356,
+    "line": 367,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25478,7 +25478,7 @@
   {
     "name": "VectorReverseIteratorTest__RangeBased",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 384,
+    "line": 395,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25490,7 +25490,7 @@
   {
     "name": "VectorReverseIteratorTest__ArrowOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 407,
+    "line": 418,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25502,7 +25502,7 @@
   {
     "name": "VectorMutableIteratorTest__BeginEndRBeginREnd",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 444,
+    "line": 455,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25514,7 +25514,7 @@
   {
     "name": "VectorConstIteratorTest__CbeginCendCrbeginCrend",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 481,
+    "line": 492,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25526,7 +25526,7 @@
   {
     "name": "VectorIteratorTest__DefaultConstructor",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 535,
+    "line": 546,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25538,7 +25538,7 @@
   {
     "name": "VectorIteratorTest__CopyConstructor",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 549,
+    "line": 560,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25550,7 +25550,7 @@
   {
     "name": "VectorIteratorTest__CopyAssignment",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 562,
+    "line": 573,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25562,7 +25562,7 @@
   {
     "name": "VectorIteratorTest__MoveAssignment",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 579,
+    "line": 590,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25574,7 +25574,7 @@
   {
     "name": "VectorIteratorTest__EqualityOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 593,
+    "line": 604,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25586,7 +25586,7 @@
   {
     "name": "VectorIteratorTest__InequalityOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 604,
+    "line": 615,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25598,7 +25598,7 @@
   {
     "name": "VectorIteratorTest__LessThanOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 615,
+    "line": 626,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25610,7 +25610,7 @@
   {
     "name": "VectorIteratorTest__GreaterThanOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 626,
+    "line": 637,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25622,7 +25622,7 @@
   {
     "name": "VectorIteratorTest__LessOrEqualOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 637,
+    "line": 648,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25634,7 +25634,7 @@
   {
     "name": "VectorIteratorTest__GreaterOrEqualOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 649,
+    "line": 660,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25646,7 +25646,7 @@
   {
     "name": "VectorIteratorTest__DifferenceOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 661,
+    "line": 672,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25658,7 +25658,7 @@
   {
     "name": "VectorIteratorTest__DereferenceOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 671,
+    "line": 682,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25670,7 +25670,7 @@
   {
     "name": "VectorIteratorTest__PreIncrementOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 682,
+    "line": 693,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25682,7 +25682,7 @@
   {
     "name": "VectorIteratorTest__PostIncrementOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 695,
+    "line": 706,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25694,7 +25694,7 @@
   {
     "name": "VectorIteratorTest__PreDecrementOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 708,
+    "line": 719,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25706,7 +25706,7 @@
   {
     "name": "VectorIteratorTest__PostDecrementOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 721,
+    "line": 732,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25718,7 +25718,7 @@
   {
     "name": "VectorIteratorTest__PlusOffsetOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 734,
+    "line": 745,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25730,7 +25730,7 @@
   {
     "name": "VectorIteratorTest__PlusEqualsOffsetOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 747,
+    "line": 758,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25742,7 +25742,7 @@
   {
     "name": "VectorIteratorTest__MinusOffsetOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 759,
+    "line": 770,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25754,7 +25754,7 @@
   {
     "name": "VectorIteratorTest__MinusEqualsOffsetOperator",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 772,
+    "line": 783,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25766,7 +25766,7 @@
   {
     "name": "VectorMakeSpanTest__SpanOverData",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 788,
+    "line": 799,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25778,7 +25778,7 @@
   {
     "name": "VectorMakeSpanTest__PointerOverloadNullAndNonNull",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 807,
+    "line": 818,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25790,7 +25790,7 @@
   {
     "name": "VectorMakeSpanTest__MutableSpanOverData",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 830,
+    "line": 841,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25802,7 +25802,7 @@
   {
     "name": "VectorMakeSpanTest__MutablePointerOverloadNullAndNonNull",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 853,
+    "line": 864,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25814,7 +25814,7 @@
   {
     "name": "VectorMakeBytesSpanTest__ByteView",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 881,
+    "line": 892,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25826,7 +25826,7 @@
   {
     "name": "VectorMakeBytesSpanTest__ByteView",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 881,
+    "line": 892,
     "need": "comp_req__flatbuffers__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -25838,7 +25838,7 @@
   {
     "name": "VectorMakeBytesSpanTest__MutableByteView",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 907,
+    "line": 918,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25850,7 +25850,7 @@
   {
     "name": "VectorOfStringsTest__Offsets",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 941,
+    "line": 952,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25862,7 +25862,7 @@
   {
     "name": "VectorOfStringsTest__Offsets",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 941,
+    "line": 952,
     "need": "comp_req__flatbuffers__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -25874,7 +25874,7 @@
   {
     "name": "VectorOfStringsTest__IteratorArrow",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 973,
+    "line": 984,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25886,7 +25886,7 @@
   {
     "name": "VectorMutableObjectTest__GetMutableObjectAndMutateOffset",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1007,
+    "line": 1018,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25898,7 +25898,7 @@
   {
     "name": "Vector64Test__SizeGetAndIterate",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1044,
+    "line": 1055,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25910,7 +25910,7 @@
   {
     "name": "Vector64Test__Empty",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1072,
+    "line": 1083,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25922,7 +25922,7 @@
   {
     "name": "VectorOfAnyTest__SizeAndDataAliasTypedVector",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1089,
+    "line": 1100,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25934,7 +25934,7 @@
   {
     "name": "VectorOfAnyTest__MutableDataAliasesTypedVector",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1109,
+    "line": 1120,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25946,7 +25946,7 @@
   {
     "name": "VectorSingleElementTest__OneElement",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1131,
+    "line": 1142,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25958,7 +25958,7 @@
   {
     "name": "VectorSingleElementTest__OneElement",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1131,
+    "line": 1142,
     "need": "comp_req__flatbuffers__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -25970,7 +25970,7 @@
   {
     "name": "VectorLookupByKeyTest__FindsAndMissesKeys",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1152,
+    "line": 1163,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -25982,7 +25982,7 @@
   {
     "name": "VectorLookupByKeyTest__FindsAndMissesKeys",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1152,
+    "line": 1163,
     "need": "comp_req__flatbuffers__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -25994,7 +25994,7 @@
   {
     "name": "VectorLookupByKeyTest__MutableLookup",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1183,
+    "line": 1194,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -26006,7 +26006,7 @@
   {
     "name": "VectorCastTest__UpcastToBaseTable",
     "file": "score/flatbuffers/details/flatbuffers_vector_test.cpp",
-    "line": 1210,
+    "line": 1221,
     "need": "comp_req__flatbuffers__access",
     "verify_type": "partially",
     "result": "passed",
@@ -39780,9 +39780,69 @@
     "url": ""
   },
   {
+    "name": "JsonSerializerTest__RoundTripsEmptyOptionalListEntry",
+    "file": "score/json/json_serializer_test.cpp",
+    "line": 723,
+    "need": "comp_req__json__null_to_empty_optional",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "JsonSerializerTest__DeserializesNullAsEmptyTopLevelOptional",
+    "file": "score/json/json_serializer_test.cpp",
+    "line": 748,
+    "need": "comp_req__json__null_to_empty_optional",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "JsonSerializerTest__DeserializesNullOptionalFieldAsNullopt",
+    "file": "score/json/json_serializer_test.cpp",
+    "line": 766,
+    "need": "comp_req__json__null_to_empty_optional",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "JsonSerializerTest__DeserializesNullAsEmptyOptionalAny",
+    "file": "score/json/json_serializer_test.cpp",
+    "line": 785,
+    "need": "comp_req__json__null_to_empty_optional",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "JsonSerializerTest__ReturnsErrorForNullInMandatoryField",
+    "file": "score/json/json_serializer_test.cpp",
+    "line": 805,
+    "need": "comp_req__json__type_compatibility",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "NestedFields/JsonSerializerFailingFieldTest__ErrorNamesInnermostFailingField/NestedFieldOfWrongType",
     "file": "score/json/json_serializer_test.cpp",
-    "line": 869,
+    "line": 971,
     "need": "comp_req__json__deserialization_error_field",
     "verify_type": "fully",
     "result": "passed",
@@ -39794,7 +39854,7 @@
   {
     "name": "NestedFields/JsonSerializerFailingFieldTest__ErrorNamesInnermostFailingField/NestedValueNotAnObject",
     "file": "score/json/json_serializer_test.cpp",
-    "line": 869,
+    "line": 971,
     "need": "comp_req__json__deserialization_error_field",
     "verify_type": "fully",
     "result": "passed",
@@ -39806,7 +39866,7 @@
   {
     "name": "NestedFields/JsonSerializerFailingFieldTest__ErrorNamesInnermostFailingField/MissingFieldInListEntry",
     "file": "score/json/json_serializer_test.cpp",
-    "line": 869,
+    "line": 971,
     "need": "comp_req__json__deserialization_error_field",
     "verify_type": "fully",
     "result": "passed",
@@ -39818,7 +39878,7 @@
   {
     "name": "NestedFields/JsonSerializerFailingFieldTest__ErrorNamesInnermostFailingField/ListValueNotAList",
     "file": "score/json/json_serializer_test.cpp",
-    "line": 869,
+    "line": 971,
     "need": "comp_req__json__deserialization_error_field",
     "verify_type": "fully",
     "result": "passed",
@@ -39830,7 +39890,7 @@
   {
     "name": "NestedFields/JsonSerializerFailingFieldTest__ErrorNamesInnermostFailingField/ListEntryNotAnObject",
     "file": "score/json/json_serializer_test.cpp",
-    "line": 869,
+    "line": 971,
     "need": "comp_req__json__deserialization_error_field",
     "verify_type": "fully",
     "result": "passed",
@@ -39842,7 +39902,7 @@
   {
     "name": "NestedFields/JsonSerializerFailingFieldTest__ErrorNamesInnermostFailingField/NumberOutOfRangeInOptional",
     "file": "score/json/json_serializer_test.cpp",
-    "line": 869,
+    "line": 971,
     "need": "comp_req__json__deserialization_error_field",
     "verify_type": "fully",
     "result": "passed",
@@ -39854,7 +39914,7 @@
   {
     "name": "NestedFields/JsonSerializerFailingFieldTest__ErrorNamesInnermostFailingField/OptionalValueNotAnObject",
     "file": "score/json/json_serializer_test.cpp",
-    "line": 869,
+    "line": 971,
     "need": "comp_req__json__deserialization_error_field",
     "verify_type": "fully",
     "result": "passed",
@@ -39866,7 +39926,7 @@
   {
     "name": "NestedFields/JsonSerializerFailingFieldTest__ErrorNamesInnermostFailingField/ExplicitSerializerError",
     "file": "score/json/json_serializer_test.cpp",
-    "line": 869,
+    "line": 971,
     "need": "comp_req__json__deserialization_error_field",
     "verify_type": "fully",
     "result": "passed",
@@ -40910,7 +40970,7 @@
   {
     "name": "JsonDataTest__FromFileAppliesSizeLimitToBytesReadBeyondReportedSize",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 104,
+    "line": 98,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -40922,7 +40982,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint8Range",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 527,
+    "line": 500,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -40934,7 +40994,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint16Range",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 538,
+    "line": 511,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -40946,7 +41006,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint32Range",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 549,
+    "line": 522,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -40958,7 +41018,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint64Range",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 560,
+    "line": 533,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -40970,7 +41030,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt8Range",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 571,
+    "line": 544,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -40982,7 +41042,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt16Range",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 582,
+    "line": 555,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -40994,7 +41054,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt32Range",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 593,
+    "line": 566,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41006,7 +41066,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt64Range",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 604,
+    "line": 577,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41018,7 +41078,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideFloatRange",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 615,
+    "line": 588,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41030,7 +41090,7 @@
   {
     "name": "JsonNumberTest__RejectsValuesOutsideDoubleRange",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 626,
+    "line": 599,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41042,7 +41102,7 @@
   {
     "name": "JsonNumberTest__RejectsIntegerConversionOfNumberWithDecimalPoint",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 637,
+    "line": 610,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41054,7 +41114,7 @@
   {
     "name": "JsonNumberTest__RejectsIntegerConversionOfNumberWithExponent",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 649,
+    "line": 622,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41066,7 +41126,7 @@
   {
     "name": "JsonNumberTest__ConvertsIntegerLiteralToFloatingPoint",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 662,
+    "line": 635,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41078,7 +41138,7 @@
   {
     "name": "JsonNumberTest__ConvertsValuesNearDoubleLimits",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 674,
+    "line": 647,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41090,7 +41150,7 @@
   {
     "name": "JsonNumberTest__RejectsFloatingPointOverflow",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 685,
+    "line": 658,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41102,7 +41162,7 @@
   {
     "name": "JsonNumberTest__AcceptsNumbersMatchingTheGrammar",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 696,
+    "line": 669,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41114,7 +41174,7 @@
   {
     "name": "JsonNumberTest__AcceptsNumbersMatchingTheGrammar",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 696,
+    "line": 669,
     "need": "comp_req__vajson__hex_integers",
     "verify_type": "partially",
     "result": "passed",
@@ -41126,7 +41186,7 @@
   {
     "name": "JsonNumberTest__RejectsNumbersOutsideTheGrammar",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 723,
+    "line": 696,
     "need": "comp_req__vajson__number_grammar",
     "verify_type": "partially",
     "result": "passed",
@@ -41138,7 +41198,7 @@
   {
     "name": "JsonNumberTest__ConvertsHexadecimalIntegersWithinTheTargetRange",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 742,
+    "line": 715,
     "need": "comp_req__vajson__hex_integers",
     "verify_type": "partially",
     "result": "passed",
@@ -41150,7 +41210,7 @@
   {
     "name": "JsonNumberTest__HexadecimalIntegersDoNotConvertToFloatingPoint",
     "file": "score/json/internal/parser/vajson/json_number_test.cpp",
-    "line": 766,
+    "line": 739,
     "need": "comp_req__vajson__hex_integers",
     "verify_type": "partially",
     "result": "passed",
@@ -41162,7 +41222,7 @@
   {
     "name": "NumberParserTest__IsHexDigitAcceptsOnlyHexadecimalDigits",
     "file": "score/json/internal/parser/vajson/number_parser_test.cpp",
-    "line": 37,
+    "line": 31,
     "need": "comp_req__vajson__hex_integers",
     "verify_type": "partially",
     "result": "passed",
@@ -41174,7 +41234,7 @@
   {
     "name": "StructureParserBoolTest__RejectsMalformedLiteralWithReason",
     "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
-    "line": 132,
+    "line": 126,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -41186,7 +41246,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedInput",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 118,
+    "line": 112,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -41198,7 +41258,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 231,
+    "line": 225,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41210,7 +41270,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 231,
+    "line": 225,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -41222,7 +41282,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNonHexadecimalUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 241,
+    "line": 235,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41234,7 +41294,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNonHexadecimalUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 241,
+    "line": 235,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -41246,7 +41306,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneHighSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 251,
+    "line": 245,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41258,7 +41318,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByNonSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 261,
+    "line": 255,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41270,7 +41330,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByOtherEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 271,
+    "line": 265,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41282,7 +41342,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneLowSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 281,
+    "line": 275,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41294,7 +41354,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInString",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 296,
+    "line": 290,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -41306,7 +41366,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": 312,
+    "line": 306,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
     "result": "passed",
@@ -41318,7 +41378,7 @@
   {
     "name": "StructureParserStringTest__DecodesTwoCharacterEscapes",
     "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
-    "line": 111,
+    "line": 105,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41330,7 +41390,7 @@
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapesToUtf8",
     "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
-    "line": 124,
+    "line": 118,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41342,7 +41402,7 @@
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapesAtUtf8LengthBoundaries",
     "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
-    "line": 153,
+    "line": 147,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41354,7 +41414,7 @@
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapeInKey",
     "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
-    "line": 214,
+    "line": 208,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
     "result": "passed",
@@ -41390,7 +41450,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/0",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 83,
+    "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41402,7 +41462,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/1",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 83,
+    "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41414,7 +41474,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/2",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 83,
+    "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41426,7 +41486,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/3",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 83,
+    "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41438,7 +41498,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/4",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 83,
+    "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41450,7 +41510,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/0",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 92,
+    "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41462,7 +41522,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/1",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 92,
+    "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41474,7 +41534,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/2",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 92,
+    "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41486,7 +41546,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/3",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 92,
+    "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41498,7 +41558,7 @@
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/4",
     "file": "score/json/internal/parser/vajson/json_data_test.cpp",
-    "line": 92,
+    "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
     "result": "passed",
@@ -41762,7 +41822,7 @@
   {
     "name": "SerializerTest__RejectsInfiniteDouble",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 237,
+    "line": 234,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41774,7 +41834,7 @@
   {
     "name": "SerializerTest__RejectsNegativeInfiniteFloat",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 252,
+    "line": 249,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41786,7 +41846,7 @@
   {
     "name": "SerializerTest__RejectsNotANumber",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 267,
+    "line": 264,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41798,7 +41858,7 @@
   {
     "name": "SerializerTest__RejectsNotANumberOnStream",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 281,
+    "line": 278,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41810,7 +41870,7 @@
   {
     "name": "SerializerTest__PrettyPrintsNestedAny",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 329,
+    "line": 326,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41822,7 +41882,7 @@
   {
     "name": "SerializerTest__PrettyPrintsMixedNesting",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 457,
+    "line": 454,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41834,7 +41894,7 @@
   {
     "name": "SerializerTest__SerializesMixedNestingCompactly",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 487,
+    "line": 484,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41846,7 +41906,7 @@
   {
     "name": "SerializerTest__SerializesTopLevelScalars",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 501,
+    "line": 498,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41858,7 +41918,7 @@
   {
     "name": "SerializerTest__EscapesObjectKeysInNestedObjects",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 522,
+    "line": 519,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -41870,7 +41930,7 @@
   {
     "name": "SerializerTest__RejectsNonFiniteNumberNestedDeepInsideContainers",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": 537,
+    "line": 534,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
