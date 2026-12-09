@@ -110,7 +110,7 @@ Interfaces
 ----------
 
 .. comp_arc_sta:: Bit Manipulation Public API
-   :id: comp_arc_sta__baselibs__bitmanipulation_public_api
+   :id: comp_arc_sta__baselibs__bit_manipulation_api
    :security: NO
    :safety: ASIL_B
    :status: valid
