@@ -19,7 +19,7 @@ FMEA (Failure Modes and Effects Analysis)
 .. document:: result FMEA
    :id: doc__result_fmea
    :status: valid
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: NO
    :realizes: wp__sw_component_fmea[version==1]
@@ -38,7 +38,7 @@ Failure Mode List
     * - MF_01_01
       - message is not received (is a subset/more precise description of MF_01_05)
       - no
-      - If set result was not received before the get value/error are called, this will lead to an exception/terminate. In case of the get value user defined defaults are provided.
+      - A Result object always holds either a value or an error and is never in an uninitialized state; unchecked access to the inactive state is analyzed under MF_01_06 (:need:`comp_saf_fmea__result__unchecked`), while fallback retrieval operations return a user-provided default.
     * - MF_01_02
       - message received too late (only relevant if delay is a realistic fault)
       - no
@@ -101,7 +101,7 @@ FMEA
 For all identified applicable failure initiators, the FMEA is performed in the following section.
 
 .. comp_saf_fmea:: Result Error Code Cross-Domain Misinterpretation
-   :violates: comp_arc_sta__baselibs__result[version==1]
+   :violates: comp_arc_sta__baselibs__result[version==2]
    :id: comp_saf_fmea__result__error_code
    :fault_id: CO_01_01
    :failure_effect: When retrieving error information, the error code is returned as a domain-agnostic integer. If the user interprets this code under a different error domain than the one that produced it, the error is misidentified, potentially leading to incorrect error reaction.
@@ -115,7 +115,7 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    An Assumption of Use shall ensure the user verifies the error domain before interpreting the error code.
 
 .. comp_saf_fmea:: Result Error Message Lifetime Violation
-   :violates: comp_arc_sta__baselibs__result[version==1]
+   :violates: comp_arc_sta__baselibs__result[version==2]
    :id: comp_saf_fmea__result__error_message_life
    :fault_id: MF_01_05
    :failure_effect: The error message provided during error construction is stored as a non-owning reference. If the referenced data is no longer valid when the user retrieves the error message, accessing it results in undefined behavior.
@@ -131,20 +131,21 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    or a separate AoU should be established for it.
 
 .. comp_saf_fmea:: Result Unchecked Value or Error Access
-   :violates: comp_arc_sta__baselibs__result[version==1]
+   :violates: comp_arc_sta__baselibs__result[version==2]
    :id: comp_saf_fmea__result__unchecked
    :fault_id: MF_01_06
-   :failure_effect: If the user calls value without the result containing a value, or calls error without the result containing an error, the program will terminate. This may occur when the user does not check the state of the result before accessing it.
-   :mitigated_by: aou_req__result__value_handling[version==1], aou_req__result__error_reaction[version==1]
+   :failure_effect: Invoking an unchecked value access operation when the result contains an error, or an unchecked error access operation when the result contains a value, causes deterministic program termination. Checked access operations (fallback retrieval, monadic transformations, and error-handled optional conversions) do not terminate on state mismatch.
+   :mitigated_by: aou_req__result__value_handling[version==2], aou_req__result__error_reaction[version==1]
    :sufficient: yes
    :status: valid
-   :version: 1
+   :version: 2
 
-   If the user accesses the value or the error without first verifying the state of the result,
-   the program will deterministically terminate. The provided Assumptions of Use require the user to check and handle both states before access.
+   Accessing the value (including on a value-less Result) or the error through an unchecked access operation without first verifying the state of the Result causes deterministic program termination, assuming the platform terminates on C++ exceptions.
+   :need:`aou_req__result__value_handling` requires the user to verify the state of a Result object before invoking unchecked value or error access operations.
+   :need:`aou_req__result__error_reaction` requires the user to react to detected error states by transitioning the system to a safe state.
 
 .. comp_saf_fmea:: Result Stop User
-   :violates: comp_arc_sta__baselibs__result[version==1]
+   :violates: comp_arc_sta__baselibs__result[version==2]
    :id: comp_saf_fmea__result__stop_user
    :fault_id: EX_01_06
    :failure_effect: The user provides a transformation or error handling operation to the Result library. If this operation does not terminate (e.g., infinite loop), the calling execution is blocked indefinitely.

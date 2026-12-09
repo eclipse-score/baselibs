@@ -8,8 +8,8 @@ as close as possible with C++17 features.
 > Currently, there are the following divergences from the standard:
 >
 > 1. Limitations to explicitness of constructors due to the smaller feature set of C++17
-> 2. Missing partial template specialization for `template <class E> expected<void, E>`
-> 3. Addition of `[[nodiscard]]` on all observers and monadic/equality operators (intentional divergence)
+> 2. Addition of `[[nodiscard]]` on all observers and monadic/equality operators (intentional divergence)
+> 3. Unchecked observers (`operator*()`, `operator->()`, and `error()`) deterministically terminate instead of exhibiting undefined behavior when called on the inactive state (intentional divergence)
 
 All divergences are highlighted with comments in code.
 
@@ -79,5 +79,4 @@ template <class E>
 expected<void, E>;
 ```
 
-This implementation currently falls short in this regard. There is no partial template specialization as required by the
-standard.
+This implementation provides the `expected<void, E>` partial template specialization as specified by the standard.
