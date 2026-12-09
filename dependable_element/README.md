@@ -63,4 +63,5 @@ bazel build //dependable_element:baselibs_index
 * Source locations in the LOBSTER report use the mounted docnames of `//:docs`
   (`docs/baselibs/components/...`), not the source paths under `score/`.
 * The interfaces are maintained twice: `real_arc_int(_op)` in `architecture/index.rst` and
-  `public_api.puml`; nothing checks that they match.
+  `public_api.puml`. The `comp_arc_sta` holding `public_api.puml` links the operations via
+  `uses`, but nothing checks that they match the diagram.

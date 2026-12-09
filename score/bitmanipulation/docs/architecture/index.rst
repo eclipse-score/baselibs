@@ -109,12 +109,26 @@ Dynamic Architecture
 Interfaces
 ----------
 
-Public API of the component; the architecture validation of the dependable element
-checks it against the static and dynamic views.
+.. comp_arc_sta:: Bit Manipulation Public API
+   :id: comp_arc_sta__baselibs__bitmanipulation_public_api
+   :security: NO
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+   :belongs_to: comp__baselibs_bit_manipulation[version==1]
+   :uses: real_arc_int_op__baselibs__set_bit[version==1], real_arc_int_op__baselibs__clear_bit[version==1],
+          real_arc_int_op__baselibs__toggle_bit[version==1], real_arc_int_op__baselibs__check_bit[version==1],
+          real_arc_int_op__baselibs__get_byte[version==1], real_arc_int_op__baselibs__bitmask_or[version==1],
+          real_arc_int_op__baselibs__bitmask_and[version==1], real_arc_int_op__baselibs__bitmask_xor[version==1],
+          real_arc_int_op__baselibs__bitmask_not[version==1], real_arc_int_op__baselibs__bitmask_or_assign[version==1],
+          real_arc_int_op__baselibs__bitmask_and_assign[version==1]
 
-.. uml:: public_api.puml
-   :scale: 50
-   :align: center
+   Public API of the component; the architecture validation of the dependable element
+   checks it against the static and dynamic views.
+
+   .. uml:: public_api.puml
+      :scale: 50
+      :align: center
 
 .. logic_arc_int_op:: Set Bit
    :id: logic_arc_int_op__baselibs__set_bit

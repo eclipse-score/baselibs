@@ -23,8 +23,8 @@ namespace score::platform {
     class Byte {
         + Byte(upper_half : HalfByte, lower_half : HalfByte)
         + Byte(value : std::uint8_t)
-        + UpperHalfByte() : score::platform::HalfByte <<const>>
-        + LowerHalfByte() : score::platform::HalfByte <<const>>
+        + UpperHalfByte() : HalfByte <<const>>
+        + LowerHalfByte() : HalfByte <<const>>
     }
 
     Byte --> HalfByte
