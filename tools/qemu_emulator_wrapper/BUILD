@@ -11,6 +11,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
+load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
+
 exports_files(
     ["qemu.bzl"],
     visibility = ["//:__pkg__"],
@@ -20,11 +22,16 @@ cc_binary(
     name = "qemu_wrapper_smoke_binary",
     testonly = True,
     srcs = ["qemu_wrapper_smoke_binary.cpp"],
+    features = COMPILER_WARNING_FEATURES,
 )
 
-# The host-side harness launches QEMU itself instead of inheriting --run_under.
+# The host-side harness launches QEMU itself, so override the configured --run_under.
+# Run explicitly with:
+# bazelisk test --config=score-linux-aarch64 --run_under=/usr/bin/env //tools/qemu_emulator_wrapper:qemu_wrapper_smoke_test
 sh_test(
     name = "qemu_wrapper_smoke_test",
+    size = "small",
+    timeout = "short",
     srcs = ["qemu_wrapper_smoke_test.sh"],
     data = [
         ":qemu_wrapper_smoke_binary",

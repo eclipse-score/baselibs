@@ -21,4 +21,4 @@ qemu_wrapper="${RUNFILES_DIR}/${TEST_WORKSPACE}/${QEMU_WRAPPER_RUNFILE}"
 smoke_binary="${RUNFILES_DIR}/${TEST_WORKSPACE}/${SMOKE_BINARY_RUNFILE}"
 
 cd /tmp
-"$qemu_wrapper" "$smoke_binary" "argument with spaces"
+"$qemu_wrapper" "$smoke_binary" "hello world"

@@ -11,9 +11,26 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 
-#include <cstring>
+#include <cstdlib>
+#include <iostream>
+#include <string_view>
 
 int main(int argc, char* argv[])
 {
-    return argc == 2 && std::strcmp(argv[1], "argument with spaces") == 0 ? 0 : 1;
+    if (argc != 2)
+    {
+        std::cerr << "expected 1 argument, got " << (argc - 1) << '\n';
+        return EXIT_FAILURE;
+    }
+
+    constexpr std::string_view expected{"hello world"};
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic): argc confirms argv[1] exists.
+    const std::string_view actual{argv[1]};
+    if (actual != expected)
+    {
+        std::cerr << "expected \"" << expected << "\", got \"" << actual << "\"\n";
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
 }
