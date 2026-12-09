@@ -21,13 +21,10 @@
 #include <string>
 #include <string_view>
 
-namespace score::json
+namespace score::json::internal::writer
 {
 namespace
 {
-
-using internal::writer::SerializeToBuffer;
-using internal::writer::SerializeToStream;
 
 TEST(SerializerTest, SerializesNestedAnyToCompactJson)
 {
@@ -556,4 +553,4 @@ TEST(SerializerTest, RejectsNonFiniteNumberNestedDeepInsideContainers)
     EXPECT_FALSE(SerializeToBuffer(Any{std::move(root)}, Formatting::kCompact).has_value());
 }
 }  // namespace
-}  // namespace score::json
+}  // namespace score::json::internal::writer

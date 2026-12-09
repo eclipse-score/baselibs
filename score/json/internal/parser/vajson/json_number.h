@@ -27,13 +27,10 @@
 #include "score/json/internal/parser/vajson/number_parser.h"
 #include "score/json/internal/parser/vajson/types.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
+namespace score::json::internal::parser
 {
 /// @brief           A representation of a parsed JSON number
+/// @details         Not thread-safe.
 /// @trace           DSGN-JSON-Reader-Number-Formatting
 class JsonNumber final
 {
@@ -44,11 +41,7 @@ class JsonNumber final
     /// @return          A Result containing the number or the error that occurred.
     /// @error           score::json::Error::kParsingError
     ///                  if the number does not match the accepted number grammar
-    /// @context         ANY
     /// @pre             All whitespace must have been stripped.
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
-    /// @synchronous     TRUE
     /// @internal
     /// - If the input is not empty and matches the accepted number grammar:
     ///   - Return the number.
@@ -79,11 +72,6 @@ class JsonNumber final
     /// @tparam          Integer
     ///                  Type of integer to convert to.
     /// @return          The Optional containing the integer if the conversion was successful, or empty.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
-    /// @synchronous     TRUE
     /// @internal
     /// - Convert the decimal or hexadecimal integer to the integer type.
     /// - If the conversion was successful:
@@ -91,21 +79,16 @@ class JsonNumber final
     /// - Otherwise:
     ///   - Return an error.
     /// @endinternal
-    template <typename Integer, std::enable_if_t<internal::IsInt<Integer>::value>* = nullptr>
+    template <typename Integer, std::enable_if_t<IsInt<Integer>::value>* = nullptr>
     auto As() const noexcept -> Optional<Integer>
     {
-        return internal::util::NumberParser::ParseInteger<Integer>(this->view_);
+        return NumberParser::ParseInteger<Integer>(this->view_);
     }
 
     /// @brief           Tries to convert the number to a floating point type
     /// @tparam          Float
     ///                  Floating point type to convert to.
     /// @return          The Optional containing the floating point number if the conversion was successful, or empty.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
-    /// @synchronous     TRUE
     /// @internal
     /// - If the number is a hexadecimal integer:
     ///   - Return an error, since hexadecimal numbers are integers only.
@@ -119,9 +102,9 @@ class JsonNumber final
     auto As() const noexcept -> Optional<Float>
     {
         Optional<Float> result{};
-        if (!internal::util::HasHexadecimalPrefix(this->view_))
+        if (!HasHexadecimalPrefix(this->view_))
         {
-            internal::util::NumberParser parser{};
+            NumberParser parser{};
             const double conversion_result{parser.Double(this->view_)};
             result = this->ExtractIfFloatingSuccessful<Float>(conversion_result, parser.End());
         }
@@ -132,10 +115,6 @@ class JsonNumber final
     /// @brief           Constructs a Number from a StringView
     /// @param[in]       view
     ///                  to parse.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
     explicit constexpr JsonNumber(StringView view) noexcept : view_{view} {}
 
     /// @brief           Casts the passed number to a smaller number type if still valid
@@ -146,10 +125,6 @@ class JsonNumber final
     /// @param[in]       number
     ///                  to cast.
     /// @return          The Optional containing the number if the cast was successful, or empty.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
     /// @internal
     /// - If the number does not exceed the numeric limits of the target type:
     ///   - Cast the number to the target type.
@@ -178,10 +153,6 @@ class JsonNumber final
     /// @param[in]       end
     ///                  The end-pointer that is used to verify the parse.
     /// @return          True if parsing consumed the whole token.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
     auto ParseFormatSuccessful(const char* end) const noexcept -> bool
     {
         return end == this->view_.cend();
@@ -216,10 +187,6 @@ class JsonNumber final
     ///                  frac    = "." 1*DIGIT
     ///                  exp     = ( "e" / "E" ) [ "-" / "+" ] 1*DIGIT
     /// @return          True if the whole number matches the grammar, otherwise false.
-    /// @context         ANY
-    /// @pre             -
-    /// @threadsafe      FALSE
-    /// @reentrant       FALSE
     /// @internal
     /// - Skip an optional minus sign.
     /// - If a hexadecimal prefix follows, skip it and require a non-empty sequence of hexadecimal digits.
@@ -262,23 +229,23 @@ class JsonNumber final
         }
         else
         {
-            is_valid = skip_digits(internal::util::IsDigit);
+            is_valid = skip_digits(IsDigit);
         }
 
         if (is_hexadecimal)
         {
-            is_valid = skip_digits(internal::util::IsHexDigit);
+            is_valid = skip_digits(IsHexDigit);
         }
         else
         {
             if (skip_one_of("."))
             {
-                is_valid = skip_digits(internal::util::IsDigit) && is_valid;
+                is_valid = skip_digits(IsDigit) && is_valid;
             }
             if (skip_one_of("eE"))
             {
                 static_cast<void>(skip_one_of("+-"));
-                is_valid = skip_digits(internal::util::IsDigit) && is_valid;
+                is_valid = skip_digits(IsDigit) && is_valid;
             }
         }
         return is_valid && rest.empty();
@@ -288,8 +255,6 @@ class JsonNumber final
     StringView view_;
 };
 
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_JSON_NUMBER_H

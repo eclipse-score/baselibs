@@ -18,11 +18,7 @@
 
 #include "score/result/result.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
+namespace score::json::internal::parser
 {
 /// @brief           State that is used for every parser event
 enum class ParserState : bool
@@ -33,8 +29,6 @@ enum class ParserState : bool
 
 /// @brief           Return type of most parser functions
 using ParserResult = score::Result<ParserState>;
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_PARSER_STATE_H

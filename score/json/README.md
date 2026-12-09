@@ -80,42 +80,42 @@ This limit does not constrain manually constructed or later-mutated trees, docum
 
 ### Accessing elements from a JSON object
 
-In `score::json`, JSON objects are represented by `std::unordered_map`.
-Thus you can use a JSON object like you would use `std::unordered_map`.
+In `score::json`, a JSON object is represented by a `std::map`, so its members are ordered by key.
+Thus you can use a JSON object like you would use a `std::map`.
 
 Here is an excerpt from the [example code](./examples/json_object.cpp) for JSON objects:
 
 ```c++
 // Access the root element of the document as an object/dictionary type.
-auto const& obj_result = root.value().As<score::json::Object>();
+const auto& obj_result = root.value().As<score::json::Object>();
 if (!obj_result.has_value())
 {
     score::mw::log::LogError() << "Error: root element is not an object.";
-    return root.error();
+    return -1;
 }
-auto const& obj = obj_result.value().get();
+const auto& obj = obj_result.value().get();
 
 // Iterating over a dictionary elements with key and value
-for (auto const& element : obj)
+for (const auto& element : obj)
 {
     if (element.second.As<std::string>().has_value())
     {
-        score::mw::log::LogError() << element.first.GetAsStringView()                          // key
-                                 << ": " << element.second.As<std::string>().value().get();  // value
+        score::mw::log::LogInfo() << element.first.GetAsStringView()                          // key
+                                  << ": " << element.second.As<std::string>().value().get();  // value
     }
 }
 
-// JSON objects be used just like an std::unordered_map.
-auto const foo = obj.find("key");
+// JSON objects can be used just like a std::map.
+const auto foo = obj.find("key");
 if (foo == obj.end())
 {
-    score::mw::log::LogError() << "Failed to find 'key' in object.";
-    return root.error();
+    score::mw::log::LogInfo() << "Failed to find 'key' in object.";
+    return -1;
 }
-auto const foo_value = foo->second.As<bool>();
+const auto foo_value = foo->second.As<bool>();
 if (foo_value.has_value())
 {
-    score::mw::log::LogError() << "key: " << foo_value.value();
+    score::mw::log::LogInfo() << "key: " << foo_value.value();
 }
 ```
 
@@ -131,7 +131,7 @@ const auto my_array_iter = obj.find("my_array");
 if (my_array_iter == obj.end())
 {
     score::mw::log::LogError() << "Error: could not find my_array.";
-    return root.error();
+    return -1;
 }
 
 // Check that my_array is in fact a JSON list/array.
@@ -139,7 +139,7 @@ const auto my_array_result = my_array_iter->second.As<score::json::List>();
 if (!my_array_result.has_value())
 {
     score::mw::log::LogError() << "Error: my_array is not a list.";
-    return root.error();
+    return -1;
 }
 
 // Iterate over my_array
@@ -148,25 +148,25 @@ for (const auto& element : my_array_result.value().get())
     const auto integer = element.As<std::int64_t>();
     if (integer.has_value())
     {
-        score::mw::log::LogError() << integer.value();
+        score::mw::log::LogInfo() << integer.value();
     }
 
     const auto& message = element.As<std::string>();
     if (message.has_value())
     {
-        score::mw::log::LogError() << message.value().get();
+        score::mw::log::LogInfo() << message.value().get();
     }
 
     const auto null = element.As<score::json::Null>();
     if (null.has_value())
     {
-        score::mw::log::LogError() << "Null";
+        score::mw::log::LogInfo() << "Null";
     }
 
     const auto pi = element.As<float>();
-    if (null.has_value())
+    if (pi.has_value())
     {
-        score::mw::log::LogError() << pi.value();
+        score::mw::log::LogInfo() << pi.value();
     }
 }
 ```
@@ -175,16 +175,15 @@ for (const auto& element : my_array_result.value().get())
 
 `score::json` supports the following arithmetic types:
 
-- Unsigned: `bool`, `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`
+- Boolean: `bool`
+- Unsigned: `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`
 - Signed: `int8_t`, `int16_t`, `int32_t`, `int64_t`
 - Floating point: `float`, `double`
 
-An element can be converted into the requested type if it can be represented
-identically in that type without loss of information. If the value lies outside
-the range of the requested type, a `kOutOfRange` error is returned. Otherwise a
-`kWrongType` error is returned, e.g. in case of a precision loss. To access the value
-you can use the `As<ArithmeticType>()` method on instances of `score::json::Any`
-and `score::json::Number`:
+If the value lies outside the range of the requested type, a `kOutOfRange` error is returned.
+If the value lies within the range but cannot be converted, e.g. a fractional value requested as an integer type, a `kWrongType` error is returned.
+Requesting a floating-point value as `float` can lose precision.
+To access the value, use the `As<T>()` method, where `T` is one of the types above, on instances of `score::json::Any` and `score::json::Number`:
 
 ```c++
 const auto integer = element.As<std::int64_t>();
@@ -206,20 +205,22 @@ access the underlying string:
 const auto str = element.As<std::string>();
 if (str.has_value())
 {
-    score::mw::log::LogError() << integer.value().get();
+    score::mw::log::LogError() << str.value().get();
 }
 ```
 
 The alternative is getting it directly as `std::string_view`:
 
-```C++
-std::string_view str = element.As<std::string_view>();
+```c++
+const auto str = element.As<std::string_view>();
+if (str.has_value())
+{
+    score::mw::log::LogError() << str.value();
+}
 ```
 
-**Note** that the lifetime of any returned `reference_wrapper` and `string_view`
-is bound by the lifetime of the JSON `root` object, that is returned e.g. by
-`json::FromFile()`. We have to put the content to another owner if we want to
-access the value after the destruction of the `root` instance.
+**Note** that the lifetime of any returned `reference_wrapper` and `string_view` is bound by the lifetime of the JSON `root` object, that is returned e.g. by `JsonParser::FromFile()`.
+We have to put the content to another owner if we want to access the value after the destruction of the `root` instance.
 
 ### Simplified usage
 
@@ -332,7 +333,7 @@ Where available, the user message of the error names the reason.
 |-----------------|---------------|
 | `kParsingError` | The input is not valid JSON, or it holds data the data model cannot represent, e.g. duplicate member names. |
 | `kIoError`      | A JSON file cannot be opened, read, written, or committed. |
-| `kWrongType`    | A value is requested as a type it does not have or cannot be converted to without loss. |
+| `kWrongType`    | A value is requested as a type it does not have or cannot be converted to, e.g. a fractional number as an integer type. |
 | `kOutOfRange`   | A number is requested as a type whose range does not include it. |
 | `kKeyNotFound`  | An object has no member with the requested name. |
 | `kInvalidValue` | A value has the expected type, but its content is not accepted, e.g. NaN or infinity cannot be written as JSON. |
@@ -416,6 +417,10 @@ the field type into an `std::optional` to indicate that deserialization should
 not fail if the field is missing. If there is no data for that field, its value
 will be `std::nullopt`.
 
+A JSON `null` deserializes to `std::nullopt` for any `std::optional`, also for list entries and top-level values.
+`null` for a non-optional type other than `Any` fails with `kWrongType`.
+On serialization, an empty `std::optional` struct field is omitted, and any other empty `std::optional` is written as `null`.
+
 If deserialization fails, the error code tells the cause, e.g. `kKeyNotFound`, `kWrongType` or `kOutOfRange`.
 The user message of the error names the innermost field that failed, also inside nested structs, vectors and optionals.
 For example, deserializing `{"width": 10, "height": -1, "unit": "px"}` into `Size` returns `kOutOfRange` with the user message `height`.
@@ -468,7 +473,7 @@ Use decimal numbers for documents that must be interoperable with other RFC 8259
 For the most up to date information on Requirements please follow the provided links to CodeBeamer.
 
 Adaptive Platform SW Safety Requirements
-- [The users of the vaJson Library SHALL guarantee the integrity of the data used to initialize the `score::json::vajson::JsonData` buffer.](broken_link_c/issue/6576406)
+- [The users of the vaJson Library SHALL guarantee the integrity of the data used to initialize the `score::json::internal::parser::JsonData` buffer.](broken_link_c/issue/6576406)
 
 [SW Component Requirements](broken_link_c/tracker/566325?workingSetId=-1&layout_name=document&subtreeRoot=5310849)
 - The JSON-Library shall support at least the functional set of RFC-8259.

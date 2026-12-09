@@ -25,13 +25,7 @@
 #include "score/json/internal/parser/vajson/json_ops.h"
 #include "score/json/internal/parser/vajson/types.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 
 constexpr std::size_t kNoSizeLimit{std::numeric_limits<std::size_t>::max()};
@@ -131,7 +125,7 @@ TEST(JsonDataTest, SkipsUtf8Bom)
     const std::string data{'\xEF', '\xBB', '\xBF', 'x'};
 
     JsonData doc{std::string_view{data}};
-    internal::JsonOps ops{doc};
+    JsonOps ops{doc};
     ASSERT_EQ(ops.TryTake(), 'x');
 }
 
@@ -145,7 +139,7 @@ TEST(JsonDataTest, KeepsNonUtf8Bom)
     const std::string data{'\xFE', '\xFF'};
 
     JsonData doc{std::string_view{data}};
-    internal::JsonOps ops{doc};
+    JsonOps ops{doc};
     ASSERT_EQ(ops.TryTake(), '\xFE');
 }
 
@@ -168,7 +162,4 @@ TEST(JsonDataTest, StringBufferHoldsCurrentStringUntilCleared)
     ASSERT_TRUE(doc.GetClearedStringBuffer().empty());
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
