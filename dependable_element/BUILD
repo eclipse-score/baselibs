@@ -18,6 +18,7 @@
 load(
     "@score_tooling//bazel/rules/rules_score:rules_score.bzl",
     "architectural_design",
+    "assumed_system_requirements_spn",
     "component",
     "component_requirements_spn",
     "dependable_element",
@@ -26,10 +27,18 @@ load(
     "unit_design",
 )
 
+# Targets of the feat_req derived_from links; without them the feat_req items carry
+# unknown tracing targets. Holds all platform stkh_req, not only the baselibs ones.
+assumed_system_requirements_spn(
+    name = "assumed_system_requirements",
+    needs = ["@score_platform//:needs_json_file"],
+)
+
 feature_requirements_spn(
     name = "feature_requirements",
     feat_id = "feat__baselibs",
     needs = ["@score_platform//:needs_json_file"],
+    deps = [":assumed_system_requirements"],
 )
 
 # The project-wide needs.json of //:docs holds the component requirements of all bundles.

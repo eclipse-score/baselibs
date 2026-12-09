@@ -1,11 +1,8 @@
 # Dependable element prototype: baselibs / bitmanipulation
 
-Related pull requests (drafts, to be reviewed together):
-
-| Repository | Pull request | Content |
-|---|---|---|
-| score_tooling | [#586](https://github.com/eclipse-score/tooling/pull/586) | rules_score: `*_spn` macros reading requirements from Sphinx-Needs |
-| baselibs | this pull request | dependable element with requirements from Sphinx-Needs |
+Uses the `*_spn` macros of rules_score that read requirements from Sphinx-Needs
+([tooling#586](https://github.com/eclipse-score/tooling/pull/586), released in
+score_tooling 3.2.1).
 
 Proof of concept for using the rules_score `dependable_element` of
 [score_tooling](https://github.com/eclipse-score/tooling) with requirements written as
@@ -22,17 +19,19 @@ flowchart LR
   classDef rs fill:#D5E8D4,stroke:#82B366,color:#000000
   classDef chk fill:#F8CECC,stroke:#B85450,color:#000000
 
-  PLAT["@score_platform<br/>needs.json (feat_req)"]:::gen
+  PLAT["@score_platform<br/>needs.json (stkh_req, feat_req)"]:::gen
   DOCS["//:needs_json_file<br/>needs.json (comp_req)"]:::gen
   PUML["PlantUML<br/>architecture, public API,<br/>unit design"]:::src
   CPP["C++ code + gtest<br/>(lobster-tracing)"]:::src
 
+  ASR["assumed_system_requirements_spn"]:::rs
   FR["feature_requirements_spn<br/>feat_id = feat__baselibs"]:::rs
   CR["component_requirements_spn<br/>comp_id = comp__baselibs_bit_manipulation"]:::rs
   DE["dependable_element baselibs<br/>component, units, architecture"]:::rs
   LOB["LOBSTER<br/>traceability report"]:::chk
   VAL["Validators<br/>design ↔ code ↔ Bazel"]:::chk
 
+  PLAT --> ASR --> FR
   PLAT --> FR --> DE
   DOCS --> CR --> DE
   PUML --> DE
@@ -44,6 +43,9 @@ flowchart LR
 * `feature_requirements_spn` / `component_requirements_spn` convert the `feat_req` /
   `comp_req` needs whose `satisfied_by` names `feat__baselibs` /
   `comp__baselibs_bit_manipulation` into LOBSTER items, like `lobster-trlc` does for TRLC.
+* `derived_from` links become traces (`feat_req` → `stkh_req`, `comp_req` → `feat_req`);
+  `covers` links are not traced. `assumed_system_requirements_spn` provides the `stkh_req`
+  targets of the feature requirements (`deps`).
 * The gtest cases call `RecordProperty("lobster-tracing", "<comp_req id>")`.
 * `dependability_analysis = []` and `maturity = "development"`: traceability gaps are
   reported as warnings.
@@ -56,6 +58,9 @@ bazel build //dependable_element:baselibs_index
 
 ## Known gaps
 
-* `feat_req` → `stkh_req` (`derived_from`) is not traced by the central conversion config.
+* `assumed_system_requirements_spn` has no `satisfied_by` filter: all platform `stkh_req`
+  become ASRs of the element, most of them are reported as not covered (warning).
+* Source locations in the LOBSTER report use the mounted docnames of `//:docs`
+  (`docs/baselibs/components/...`), not the source paths under `score/`.
 * The interfaces are maintained twice: `real_arc_int(_op)` in `architecture/index.rst` and
   `public_api.puml`; nothing checks that they match.

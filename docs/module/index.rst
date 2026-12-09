@@ -55,7 +55,7 @@
 .. mod_view_sta:: Baselibs Dependable Element Static View
    :id: mod_view_sta__baselibs__dependable_element
    :version: 1
-   :belongs_to: mod__baselibs[version==3]
+   :belongs_to: mod__baselibs[version==4]
    :includes: comp__baselibs_bit_manipulation[version==1]
 
    Components and units of the ``baselibs`` dependable element (prototype, currently
