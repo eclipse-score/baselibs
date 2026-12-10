@@ -58,7 +58,6 @@ INSTANTIATE_TEST_SUITE_P(ErrorCodes,
 
 TEST_P(LogDetailErrorFixture, EachErrorShallReturnNonEmptyMessage)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of raising the error codes with a specific error message.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -69,7 +68,6 @@ TEST_P(LogDetailErrorFixture, EachErrorShallReturnNonEmptyMessage)
 
 TEST(LgDetailErrorUnknown, TestUnknownError)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of raising the error codes with a specific error message.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes

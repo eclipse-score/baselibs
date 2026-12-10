@@ -34,10 +34,8 @@ using ::testing::Return;
 
 TEST(WaitFreeStack, AtomicOperationFetchAddForWriteIndex)
 {
-    RecordProperty("Requirement", "SCR-861578");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Check atomic fetch_add function for write_index_.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     using AtomicType = std::size_t;
@@ -57,10 +55,8 @@ TEST(WaitFreeStack, AtomicOperationFetchAddForWriteIndex)
 
 TEST(WaitFreeStack, AtomicShallBeLockFree)
 {
-    RecordProperty("Requirement", "SCR-861578");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Check atomic lock-free.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     ASSERT_TRUE(
@@ -71,12 +67,10 @@ TEST(WaitFreeStack, AtomicShallBeLockFree)
 
 TEST(WaitFreeStack, ConcurrentPushingAndReadingShouldReturnExpectedElements)
 {
-    RecordProperty("Requirement", "SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Ensures that WaitFreeStack shall be capable of performing multiple "
                    "concurrent write operations without endless loops and return the correct data.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     constexpr auto kStackSize = 10UL;
