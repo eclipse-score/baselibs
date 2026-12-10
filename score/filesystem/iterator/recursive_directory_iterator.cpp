@@ -50,14 +50,7 @@ RecursiveDirectoryIterator::RecursiveDirectoryIterator(const Path& path,
                                                        const DirectoryOptions directory_options) noexcept
 {
     directory_options_ = directory_options;
-    if (directory_options == DirectoryOptions::kFollowDirectorySymlink)
-    {
-        follow_directory_symlink_ = true;
-    }
-    else
-    {
-        follow_directory_symlink_ = false;
-    }
+    follow_directory_symlink_ = directory_options == DirectoryOptions::kFollowDirectorySymlink;
 
     score::cpp::ignore = folders_->emplace(DirectoryIterator{path, directory_options});
     if (!folders_->top().HasValue())

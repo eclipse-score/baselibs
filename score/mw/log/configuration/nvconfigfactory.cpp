@@ -238,7 +238,7 @@ INvConfig::ReadResult NvConfigFactory::HandleParseResult(const score::json::Obje
         }
 
         auto id = object_id_iterator->second.As<std::uint32_t>();
-        if (id.has_value() == false)
+        if (!id.has_value())
         {
             return INvConfig::ReadResult::kErrorContent;
         }

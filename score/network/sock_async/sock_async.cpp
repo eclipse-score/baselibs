@@ -117,7 +117,7 @@ void SocketAsync::Read(std::shared_ptr<std::vector<score::cpp::span<std::uint8_t
         ret = score::os::Socket::instance().recvmmsg(
             socket_fd_, msgs.data(), static_cast<std::uint32_t>(msg_count), Socket::MessageFlag::kNone, nullptr);
     }
-    if ((ret.has_value() == false) || (ret.value() < 0))
+    if (!ret.has_value() || ret.value() < 0)
     {
         score::mw::log::LogError(kLogContext) << "Failed to read data";
     }
@@ -156,7 +156,7 @@ void SocketAsync::Write(std::shared_ptr<std::vector<score::cpp::span<std::uint8_
 
         ret = score::os::Socket::instance().sendmsg(socket_fd_, &msg, Socket::MessageFlag::kNone);
     }
-    if ((ret.has_value() == false) || (ret.value() < 0))
+    if (!ret.has_value() || ret.value() < 0)
     {
         score::mw::log::LogError(kLogContext) << "Failed to write data";
     }

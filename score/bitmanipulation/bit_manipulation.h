@@ -105,11 +105,7 @@ template <typename T>
 constexpr bool InRange(const T&, std::size_t position)
 {
     static_assert(std::is_integral<T>::value, "T is not integral. Bit manipulation would be undefined");
-    if (position >= (sizeof(T) * static_cast<std::size_t>(CHAR_BIT)))
-    {
-        return false;
-    }
-    return true;
+    return position < (sizeof(T) * static_cast<std::size_t>(CHAR_BIT));
 }
 
 /// \brief Will set a bit at given position to 1 (true), in a given value
@@ -233,7 +229,7 @@ constexpr std::uint8_t GetByte(const T raw_bytes) noexcept
 {
     constexpr auto NUMBER_OF_BIT_IN_BYTE = 8U;
     static_assert(position < sizeof(T), "Position is not included within raw_bytes");
-    static_assert(std::is_integral<T>::value == true, "T must be native integer arithmetic type");
+    static_assert(std::is_integral<T>::value, "T must be native integer arithmetic type");
     static_assert(sizeof(T) <= sizeof(std::uint64_t), "T must not exceed std::uint64_t");
     // Suppress "AUTOSAR C++14 A4-7-1" rule finding. This rule states: "An integer expression shall not lead to data
     // loss." In this context, data loss is intentional because the goal of this function is to extract only a specific

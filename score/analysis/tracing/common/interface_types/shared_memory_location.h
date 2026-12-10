@@ -33,7 +33,7 @@ struct SharedMemoryLocation
     std::size_t offset_;                 ///< Offset in memory where the data that needs to be traced is stored
 };
 bool operator==(const SharedMemoryLocation& lhs, const SharedMemoryLocation& rhs) noexcept;
-static_assert(std::is_trivial<SharedMemoryLocation>::value == true, "SharedMemoryLocation is not trivial");
+static_assert(std::is_trivial<SharedMemoryLocation>::value, "SharedMemoryLocation is not trivial");
 
 }  // namespace tracing
 }  // namespace analysis

@@ -188,7 +188,7 @@ score::os::UdpSocket::TryReceiveWithAddress(unsigned char* const buffer, const s
                                               // NOLINTEND(cppcoreguidelines-pro-type-reinterpret-cast) see Note 1
                                               &address_length);
 
-    if (result.has_value() == true)
+    if (result.has_value())
     {
         const ssize_t numBytes = *result;
         const Ipv4Address senderAddress = Ipv4Address::CreateFromUint32NetOrder(source_address.sin_addr.s_addr);
@@ -237,7 +237,7 @@ score::os::UdpSocket::TryReceiveMultipleMessagesWithAddress(unsigned char* const
 
     const auto response_result = Socket::instance().recvmmsg(
         file_descriptor_, msgs.data(), static_cast<unsigned int>(vlen), Socket::MessageFlag::kNone, timeout);
-    if (response_result.has_value() == true)
+    if (response_result.has_value())
     {
         score::cpp::pmr::vector<std::tuple<ssize_t, score::os::Ipv4Address>> result;
 

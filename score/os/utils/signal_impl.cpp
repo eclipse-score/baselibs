@@ -102,7 +102,7 @@ score::cpp::expected<std::int32_t, Error> SignalImpl::AddTerminationSignal(sigse
 score::cpp::expected<std::int32_t, Error> SignalImpl::GetCurrentBlockedSignals(sigset_t& signals) const noexcept
 {
     const auto result(SignalImpl::SigEmptySet(signals));
-    if (result.has_value() == false) /* LCOV_EXCL_BR_LINE */
+    if (!result.has_value()) /* LCOV_EXCL_BR_LINE */
     {
         return result;  // LCOV_EXCL_LINE
         /*Not possible to cover through unit test. It is not possible to make sigempty return -1. */
@@ -119,13 +119,13 @@ score::cpp::expected<std::int32_t, Error> SignalImpl::IsSignalBlocked(const std:
 {
     sigset_t signals{};
     auto result(SignalImpl::SigEmptySet(signals));
-    if (result.has_value() == false) /* LCOV_EXCL_BR_LINE */
+    if (!result.has_value()) /* LCOV_EXCL_BR_LINE */
     {
         return result;  // LCOV_EXCL_LINE
         /*Not possible to cover through unit test. It is not possible to make sigempty return -1. */
     }
     result = SignalImpl::GetCurrentBlockedSignals(signals);
-    if (result.has_value() == false) /* LCOV_EXCL_BR_LINE */
+    if (!result.has_value()) /* LCOV_EXCL_BR_LINE */
     {
         return result;  // LCOV_EXCL_LINE
         /*Not possible to cover through unit test. It is not possible to make GetCurrentBlockedSignals return an

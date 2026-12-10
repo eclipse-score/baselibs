@@ -177,7 +177,7 @@ bool Configuration::IsLogLevelEnabled(const LogLevel& log_level,
     {
         max_log_level = context_log_level_result->second;
     }
-    else if (check_for_console == false)
+    else if (!check_for_console)
     {
         max_log_level = default_log_level_;
     }

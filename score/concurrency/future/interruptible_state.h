@@ -74,7 +74,7 @@ class InterruptibleState final : public score::concurrency::detail::TypedBaseInt
         std::enable_if_t<std::is_move_constructible<V>::value && !std::is_lvalue_reference<V>::value, bool> = true>
     bool SetValue(Value&& value)
     {
-        if ((this->TestAndMarkValueAsSet()) == true)
+        if (this->TestAndMarkValueAsSet())
         {
             return false;
         }
@@ -97,7 +97,7 @@ class InterruptibleState final : public score::concurrency::detail::TypedBaseInt
     // coverity[autosar_cpp14_a13_3_1_violation]
     bool SetValue(const Value& value)
     {
-        if ((this->TestAndMarkValueAsSet()) == true)
+        if (this->TestAndMarkValueAsSet())
         {
             return false;
         }
@@ -116,7 +116,7 @@ class InterruptibleState final : public score::concurrency::detail::TypedBaseInt
 
     bool SetError(score::result::Error error)
     {
-        if ((this->TestAndMarkValueAsSet()) == true)
+        if (this->TestAndMarkValueAsSet())
         {
             return false;
         }
@@ -207,7 +207,7 @@ class InterruptibleState<Value&> final : public score::concurrency::detail::Type
 
     bool SetValue(Value& value)
     {
-        if ((this->TestAndMarkValueAsSet()) == true)
+        if (this->TestAndMarkValueAsSet())
         {
             return false;
         }
@@ -226,7 +226,7 @@ class InterruptibleState<Value&> final : public score::concurrency::detail::Type
 
     bool SetError(score::result::Error error)
     {
-        if ((this->TestAndMarkValueAsSet()) == true)
+        if (this->TestAndMarkValueAsSet())
         {
             return false;
         }
