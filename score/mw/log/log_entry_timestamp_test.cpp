@@ -51,8 +51,7 @@ class LogEntryTimestampTest : public ::testing::Test
     }
 
   protected:
-    std::unique_ptr<NiceMock<detail::BackendMock>> backend_ =
-        std::make_unique<NiceMock<detail::BackendMock>>();
+    std::unique_ptr<NiceMock<detail::BackendMock>> backend_ = std::make_unique<NiceMock<detail::BackendMock>>();
     detail::Configuration config_{};
     std::unique_ptr<detail::TextRecorder> recorder_;
     SlotHandle slot_{};
@@ -68,7 +67,9 @@ TEST_F(LogEntryTimestampTest, LogStreamShallAttachNonZeroSteadyTimestamp)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
-    { detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX") << "test message"; }
+    {
+        detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX") << "test message";
+    }
 
     const auto& log_entry = log_record_.GetLogEntry();
     EXPECT_NE(log_entry.timestamp_steady_nsec, 0U)
@@ -84,7 +85,9 @@ TEST_F(LogEntryTimestampTest, LogStreamShallAttachNonZeroSystemTimestamp)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
-    { detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX") << "test message"; }
+    {
+        detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX") << "test message";
+    }
 
     const auto& log_entry = log_record_.GetLogEntry();
     EXPECT_NE(log_entry.timestamp_system_nsec, 0U)
@@ -101,15 +104,15 @@ TEST_F(LogEntryTimestampTest, LogStreamTimestampShallReflectCreationTime)
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto before = static_cast<std::uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::steady_clock::now().time_since_epoch())
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
             .count());
 
-    { detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX") << "test message"; }
+    {
+        detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX") << "test message";
+    }
 
     const auto after = static_cast<std::uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::steady_clock::now().time_since_epoch())
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
             .count());
 
     const auto& log_entry = log_record_.GetLogEntry();
