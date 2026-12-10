@@ -251,9 +251,9 @@ class PeriodicTaskFactory
     // coverity[autosar_cpp14_a0_1_3_violation] false-positive: is used
     constexpr static bool IsReturnOfBoolType()
     {
-        return std::is_same<
+        return std::is_same_v<
             std::invoke_result_t<CallableType, const score::cpp::stop_token&, const typename Clock::time_point>,
-            bool>::value;
+            bool>;
     }
 
     template <typename Clock, typename CallableType, typename... ArgumentTypes>

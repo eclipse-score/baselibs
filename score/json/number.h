@@ -54,7 +54,7 @@ class Number
   public:
     explicit Number(const ArithmeticType& value);
 
-    template <typename T, typename = std::enable_if_t<std::is_arithmetic<T>::value, bool>>
+    template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>, bool>>
     score::Result<T> As() const noexcept;
 
     /// @brief Invokes the visitor with the value in the arithmetic type it is stored as

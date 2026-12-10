@@ -53,12 +53,10 @@ struct is_amp_static_vector<score::cpp::static_vector<std::uint8_t, N>> : std::t
 /// @param offset The offset where the serialized value will be put at
 /// @param swap_bytes Whether to swap the order of the bytes
 
-template <typename T,
-          typename Container,
-          typename = std::enable_if_t<std::is_same<Container, helper::VectorBytes_t>::value>>
+template <typename T, typename Container, typename = std::enable_if_t<std::is_same_v<Container, helper::VectorBytes_t>>>
 void serialize_in_place(Container&, const T&, std::int64_t&, bool = true)
 {
-    static_assert(!std::is_same<Container, helper::VectorBytes_t>::value,
+    static_assert(!std::is_same_v<Container, helper::VectorBytes_t>,
                   "In place serialization is not supported for vectors");
 }
 
@@ -95,7 +93,7 @@ void serialize_in_place(score::cpp::span<std::uint8_t> buffer,
 /// @param swap_bytes Whether to swap the order of the bytes
 template <typename Container,
           typename T,
-          typename = std::enable_if_t<std::is_same<Container, std::vector<std::uint8_t>>::value ||
+          typename = std::enable_if_t<std::is_same_v<Container, std::vector<std::uint8_t>> ||
                                       helper::is_amp_static_vector<Container>::value>>
 [[nodiscard]] score::Result<std::size_t> serialize_and_allocate(Container& buffer,
                                                                 const T& variable,

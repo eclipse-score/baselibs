@@ -79,7 +79,7 @@ void MarkMetaInformationAboutElement(CommonVisitorLogic& visitor, std::size_t co
 /// @return void
 template <typename Container, typename Strategy, typename TypeToSerialize>
 inline auto visit_as(SerializationVisitor<Container, Strategy>& visitor, TypeToSerialize&& value)
-    -> std::enable_if_t<std::is_void<decltype(visitor.Serialize(std::forward<TypeToSerialize>(value)))>::value, void>
+    -> std::enable_if_t<std::is_void_v<decltype(visitor.Serialize(std::forward<TypeToSerialize>(value)))>, void>
 {
     visitor.Serialize(std::forward<TypeToSerialize>(value));
 }
@@ -133,7 +133,7 @@ template <typename Container, typename Strategy, typename TypeToSerialize>
 // of Serialization and Deserialization and hence no issues are caused.
 // coverity[autosar_cpp14_a13_3_1_violation]
 inline auto visit_as(DeSerializationVisitor<Container, Strategy>& visitor, TypeToSerialize&& value)
-    -> std::enable_if_t<std::is_void<decltype(visitor.DeSerialize(std::forward<TypeToSerialize>(value)))>::value, void>
+    -> std::enable_if_t<std::is_void_v<decltype(visitor.DeSerialize(std::forward<TypeToSerialize>(value)))>, void>
 {
     visitor.DeSerialize(std::forward<TypeToSerialize>(value));
 }

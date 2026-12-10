@@ -142,7 +142,7 @@ constexpr std::array<const char*, sizeof...(Ts)> tuple_to_array(const std::tuple
 
 //=== need to be exposed because of fasinfo hack
 template <typename S, typename T>
-using if_same_struct = std::enable_if_t<std::is_same<S, detail::no_cref_t<T>>::value, std::int32_t>;
+using if_same_struct = std::enable_if_t<std::is_same_v<S, detail::no_cref_t<T>>, std::int32_t>;
 
 template <typename T>
 /*

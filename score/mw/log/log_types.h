@@ -259,7 +259,7 @@ Deviation from Rule A7-1-8:
 Justification:
 - template function, all non-type specifier are placed before type specifier, hence false positive
 */
-template <typename T, typename = std::enable_if_t<std::is_scalar<T>::value>>
+template <typename T, typename = std::enable_if_t<std::is_scalar_v<T>>>
 // coverity[autosar_cpp14_a7_1_8_violation : FALSE] see above
 inline LogRawBuffer MakeLogRawBuffer(const T& value) noexcept
 {
@@ -287,7 +287,7 @@ inline LogRawBuffer MakeLogRawBuffer(const score::cpp::span<T> values)
 {
     // It is used by static_assert to check scalar types.
     // coverity[autosar_cpp14_a0_1_1_violation : FALSE]
-    constexpr const bool kIsEligible = std::is_scalar<T>::value;
+    constexpr const bool kIsEligible = std::is_scalar_v<T>;
     static_assert(kIsEligible, "Only scalar types are allowed for dumping for now.");
 
     using SpanSizeType = typename score::cpp::span<T>::size_type;

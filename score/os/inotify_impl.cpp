@@ -26,7 +26,7 @@ namespace internal
 std::uint32_t EventMaskToInteger(const Inotify::EventMask event_mask) noexcept
 {
     std::uint32_t native_event_masks{};
-    using utype_eventmask = std::underlying_type<Inotify::EventMask>::type;
+    using utype_eventmask = std::underlying_type_t<Inotify::EventMask>;
     if (static_cast<utype_eventmask>(event_mask & Inotify::EventMask::kAccess) != 0U)
     {
         native_event_masks |= static_cast<std::uint32_t>(IN_ACCESS);
