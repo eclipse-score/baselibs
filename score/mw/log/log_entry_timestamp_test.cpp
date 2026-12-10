@@ -61,7 +61,7 @@ class LogEntryTimestampTest : public ::testing::Test
 
 TEST_F(LogEntryTimestampTest, LogStreamShallAttachNonZeroSteadyTimestamp)
 {
-    RecordProperty("Requirement", "comp_req__log__timestamp_local");
+    RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
     RecordProperty("ASIL", "QM");
     RecordProperty("Description",
                    "Verifies that creating a LogStream attaches a non-zero steady timestamp to the log entry.");
@@ -77,7 +77,7 @@ TEST_F(LogEntryTimestampTest, LogStreamShallAttachNonZeroSteadyTimestamp)
 
 TEST_F(LogEntryTimestampTest, LogStreamShallAttachNonZeroSystemTimestamp)
 {
-    RecordProperty("Requirement", "comp_req__log__timestamp_local");
+    RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
     RecordProperty("ASIL", "QM");
     RecordProperty("Description",
                    "Verifies that creating a LogStream attaches a non-zero system timestamp to the log entry.");
@@ -93,7 +93,7 @@ TEST_F(LogEntryTimestampTest, LogStreamShallAttachNonZeroSystemTimestamp)
 
 TEST_F(LogEntryTimestampTest, LogStreamTimestampShallReflectCreationTime)
 {
-    RecordProperty("Requirement", "comp_req__log__timestamp_local");
+    RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
     RecordProperty("ASIL", "QM");
     RecordProperty("Description",
                    "Verifies that the timestamp attached via LogStream is captured at creation time, not later.");
