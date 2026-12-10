@@ -323052,7 +323052,7 @@
   {
     "name": "NumberTest__ConvertsUint8MaxOnlyToTypesThatHoldIt",
     "file": "score/json/number_test.cpp",
-    "line": "86",
+    "line": "87",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323066,7 +323066,7 @@
   {
     "name": "NumberTest__ConvertsUint16MaxOnlyToTypesThatHoldIt",
     "file": "score/json/number_test.cpp",
-    "line": "108",
+    "line": "109",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323080,7 +323080,7 @@
   {
     "name": "NumberTest__ConvertsUint32MaxOnlyToTypesThatHoldIt",
     "file": "score/json/number_test.cpp",
-    "line": "130",
+    "line": "131",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323094,7 +323094,7 @@
   {
     "name": "NumberTest__ConvertsUint64MaxOnlyToTypesThatHoldIt",
     "file": "score/json/number_test.cpp",
-    "line": "152",
+    "line": "153",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323108,7 +323108,7 @@
   {
     "name": "NumberTest__ConvertsInt8ValuesOnlyToTypesThatHoldThem",
     "file": "score/json/number_test.cpp",
-    "line": "231",
+    "line": "232",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323122,7 +323122,7 @@
   {
     "name": "NumberTest__ConvertsInt16ValuesOnlyToTypesThatHoldThem",
     "file": "score/json/number_test.cpp",
-    "line": "249",
+    "line": "250",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323136,7 +323136,7 @@
   {
     "name": "NumberTest__ConvertsInt32ValuesOnlyToTypesThatHoldThem",
     "file": "score/json/number_test.cpp",
-    "line": "267",
+    "line": "268",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323150,7 +323150,7 @@
   {
     "name": "NumberTest__ConvertsInt64ValuesOnlyToTypesThatHoldThem",
     "file": "score/json/number_test.cpp",
-    "line": "285",
+    "line": "286",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323164,7 +323164,7 @@
   {
     "name": "NumberTest__ConvertsFloatValuesOnlyToTypesThatHoldThem",
     "file": "score/json/number_test.cpp",
-    "line": "591",
+    "line": "592",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323178,7 +323178,7 @@
   {
     "name": "NumberTest__ConvertsDoubleValuesOnlyToTypesThatHoldThem",
     "file": "score/json/number_test.cpp",
-    "line": "603",
+    "line": "604",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323192,7 +323192,7 @@
   {
     "name": "NumberTest__ConvertsNanOnlyToFloatingPointTypes",
     "file": "score/json/number_test.cpp",
-    "line": "653",
+    "line": "654",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323206,7 +323206,7 @@
   {
     "name": "NumberTest__ReturnsWrongTypeForNarrowingIntegerConversion",
     "file": "score/json/number_test.cpp",
-    "line": "666",
+    "line": "667",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323220,7 +323220,7 @@
   {
     "name": "NumberTest__ConvertsFloatingPointValuesBeyondExactIntegerRange",
     "file": "score/json/number_test.cpp",
-    "line": "700",
+    "line": "701",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323234,7 +323234,7 @@
   {
     "name": "NumberTest__ReturnsOutOfRangeForValueOutsideRequestedType",
     "file": "score/json/number_test.cpp",
-    "line": "714",
+    "line": "715",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323248,7 +323248,7 @@
   {
     "name": "NumberTest__EqualityComparesTypeAndValue",
     "file": "score/json/number_test.cpp",
-    "line": "764",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323458,7 +323458,7 @@
   {
     "name": "JsonParserDeathTest__JsonLiteralAbortsOnInvalidJson",
     "file": "score/json/json_parser_test.cpp",
-    "line": "245",
+    "line": "246",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323472,7 +323472,7 @@
   {
     "name": "JsonParserDeathTest__JsonLiteralPrintsReasonBeforeAborting",
     "file": "score/json/json_parser_test.cpp",
-    "line": "258",
+    "line": "259",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323486,7 +323486,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "97",
+    "line": "98",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323500,7 +323500,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsInvalidArrayCommaPlacement",
     "file": "score/json/json_parser_test.cpp",
-    "line": "112",
+    "line": "113",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323514,7 +323514,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsInvalidObjectCommaPlacement",
     "file": "score/json/json_parser_test.cpp",
-    "line": "132",
+    "line": "133",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323528,7 +323528,7 @@
   {
     "name": "JsonParserTest__EnforcesMaximumNestingDepth",
     "file": "score/json/json_parser_test.cpp",
-    "line": "152",
+    "line": "153",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323542,7 +323542,7 @@
   {
     "name": "JsonParserTest__CountsOnlyOpenContainers",
     "file": "score/json/json_parser_test.cpp",
-    "line": "176",
+    "line": "177",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323556,7 +323556,7 @@
   {
     "name": "JsonParserTest__ReusesNestingBudgetAfterErrors",
     "file": "score/json/json_parser_test.cpp",
-    "line": "190",
+    "line": "191",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323570,7 +323570,7 @@
   {
     "name": "JsonParserTest__RejectsDeepInputWithoutRetainingState",
     "file": "score/json/json_parser_test.cpp",
-    "line": "212",
+    "line": "213",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323584,7 +323584,7 @@
   {
     "name": "JsonParserTest__JsonLiteralParsesObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "231",
+    "line": "232",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323598,7 +323598,7 @@
   {
     "name": "JsonParserTest__FromFileParsesObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "271",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323612,7 +323612,7 @@
   {
     "name": "JsonParserTest__FromFileReturnsParsingErrorForInvalidJson",
     "file": "score/json/json_parser_test.cpp",
-    "line": "294",
+    "line": "289",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323626,7 +323626,7 @@
   {
     "name": "JsonParserTest__AppliesMaximumNestingDepthToFiles",
     "file": "score/json/json_parser_test.cpp",
-    "line": "357",
+    "line": "346",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323640,7 +323640,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesBoolMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "386",
+    "line": "375",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323654,7 +323654,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesStringMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "403",
+    "line": "392",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323668,7 +323668,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesNullMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "420",
+    "line": "409",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323682,7 +323682,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint64Member",
     "file": "score/json/json_parser_test.cpp",
-    "line": "437",
+    "line": "426",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323696,7 +323696,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesFloatMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "454",
+    "line": "443",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323710,7 +323710,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesNestedObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "475",
+    "line": "464",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323724,7 +323724,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesListMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "492",
+    "line": "481",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323738,7 +323738,7 @@
   {
     "name": "JsonParserTest__IteratesOverAllMembersOfParsedObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "511",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323752,7 +323752,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsObjectValueWithoutKey",
     "file": "score/json/json_parser_test.cpp",
-    "line": "560",
+    "line": "549",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323766,7 +323766,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsBinaryValue",
     "file": "score/json/json_parser_test.cpp",
-    "line": "580",
+    "line": "569",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323780,7 +323780,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsTooLargeNumber",
     "file": "score/json/json_parser_test.cpp",
-    "line": "612",
+    "line": "601",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323794,7 +323794,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsNumberOutsideTheGrammar",
     "file": "score/json/json_parser_test.cpp",
-    "line": "629",
+    "line": "618",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323808,7 +323808,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsHexadecimalNumberExceeding64Bits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "647",
+    "line": "636",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323822,7 +323822,7 @@
   {
     "name": "JsonParserTest__FromFileFailsForNonExistentFile",
     "file": "score/json/json_parser_test.cpp",
-    "line": "662",
+    "line": "651",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323836,7 +323836,7 @@
   {
     "name": "JsonParserTest__FromFileReportsIoErrorWhenFileCannotBeOpened",
     "file": "score/json/json_parser_test.cpp",
-    "line": "674",
+    "line": "663",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323850,7 +323850,7 @@
   {
     "name": "JsonParserTest__FromFileRejectsDirectory",
     "file": "score/json/json_parser_test.cpp",
-    "line": "735",
+    "line": "724",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323864,7 +323864,7 @@
   {
     "name": "JsonParserTest__FromFileRejectsFifoWithoutBlocking",
     "file": "score/json/json_parser_test.cpp",
-    "line": "749",
+    "line": "738",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323878,7 +323878,7 @@
   {
     "name": "JsonParserTest__FromFileRejectsFileAboveMaxFileSize",
     "file": "score/json/json_parser_test.cpp",
-    "line": "767",
+    "line": "756",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323892,7 +323892,7 @@
   {
     "name": "JsonParserTest__FromFileParsesBoolMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "784",
+    "line": "773",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323906,7 +323906,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsDuplicateEscapedMemberName",
     "file": "score/json/json_parser_test.cpp",
-    "line": "855",
+    "line": "844",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323920,7 +323920,7 @@
   {
     "name": "JsonParserTest__FromBufferAcceptsSameMemberNameInDifferentObjects",
     "file": "score/json/json_parser_test.cpp",
-    "line": "870",
+    "line": "859",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323934,7 +323934,7 @@
   {
     "name": "JsonParserTest__FromBufferAcceptsEmptyMemberName",
     "file": "score/json/json_parser_test.cpp",
-    "line": "889",
+    "line": "878",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323948,7 +323948,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesHexadecimalNumbers",
     "file": "score/json/json_parser_test.cpp",
-    "line": "911",
+    "line": "900",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323962,7 +323962,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesTwoByteBuffer",
     "file": "score/json/json_parser_test.cpp",
-    "line": "960",
+    "line": "949",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323976,7 +323976,7 @@
   {
     "name": "JsonParserTest__FromBufferSkipsUtf8Bom",
     "file": "score/json/json_parser_test.cpp",
-    "line": "979",
+    "line": "968",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323990,7 +323990,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesBoolValues",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1051",
+    "line": "1040",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324004,7 +324004,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint8Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1073",
+    "line": "1062",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324018,7 +324018,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint16Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1096",
+    "line": "1085",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324032,7 +324032,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint32Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1119",
+    "line": "1108",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324046,7 +324046,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint64Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1142",
+    "line": "1131",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324060,7 +324060,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesInt8Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1165",
+    "line": "1154",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324074,7 +324074,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesInt16Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1188",
+    "line": "1177",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324088,7 +324088,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesInt32Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1211",
+    "line": "1200",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324102,7 +324102,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesInt64Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1234",
+    "line": "1223",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324116,7 +324116,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesFloatLimits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1256",
+    "line": "1245",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324130,7 +324130,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesDoubleLimits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1279",
+    "line": "1268",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324144,7 +324144,7 @@
   {
     "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/EmptyDocument",
     "file": "score/json/json_parser_test.cpp",
-    "line": "707",
+    "line": "696",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324158,7 +324158,7 @@
   {
     "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/MissingComma",
     "file": "score/json/json_parser_test.cpp",
-    "line": "707",
+    "line": "696",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324172,7 +324172,7 @@
   {
     "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/DuplicateMemberName",
     "file": "score/json/json_parser_test.cpp",
-    "line": "707",
+    "line": "696",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324186,7 +324186,7 @@
   {
     "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/NumberOutOfRange",
     "file": "score/json/json_parser_test.cpp",
-    "line": "707",
+    "line": "696",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324200,7 +324200,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Null",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324214,7 +324214,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Bool",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324228,7 +324228,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Number",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324242,7 +324242,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/String",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324256,7 +324256,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Object",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324270,7 +324270,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/List",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324284,7 +324284,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ScalarThenObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324298,7 +324298,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ScalarThenList",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324312,7 +324312,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ObjectThenScalar",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324326,7 +324326,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ListThenObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324340,7 +324340,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/NotAdjacent",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324354,7 +324354,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/EmptyName",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324368,7 +324368,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/InNestedObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324382,7 +324382,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/InObjectInList",
     "file": "score/json/json_parser_test.cpp",
-    "line": "820",
+    "line": "809",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
