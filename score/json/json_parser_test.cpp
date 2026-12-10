@@ -88,8 +88,9 @@ class JsonParserTest : public testing::Test
     {
         const auto file_path{::testing::TempDir() + std::string{filename}};
         std::ofstream ofstream{file_path};
-        ofstream << json_string.data();
+        ofstream << json_string;
         ofstream.close();
+        EXPECT_FALSE(ofstream.fail()) << "Failed to create test file " << file_path;
         return file_path;
     }
 };
@@ -277,13 +278,7 @@ TEST_F(JsonParserTest, FromFileParsesObject)
     RecordProperty("DerivationTechnique", "equivalence-classes");  // boundary values
     RecordProperty("Priority", "3");
 
-    const std::string file_path{std::tmpnam(nullptr)};
-    std::ofstream file{file_path};
-    if (file.is_open())
-    {
-        file << kJsonInput;
-        file.close();
-    }
+    const auto file_path{CreateJsonFile("from_file_parses_object.json", kJsonInput)};
 
     json::JsonParser json_parser{};
     auto result{json_parser.FromFile(file_path)};
@@ -300,14 +295,8 @@ TEST_F(JsonParserTest, FromFileReturnsParsingErrorForInvalidJson)
     RecordProperty("DerivationTechnique", "error-guessing");
     RecordProperty("Priority", "3");
 
-    const std::string file_path{std::tmpnam(nullptr)};
-    std::ofstream file{file_path};
-    if (file.is_open())
-    {
-        file << kJsonInput;
-        file << "!";  // append garbage
-        file.close();
-    }
+    // Appends garbage after the valid JSON document.
+    const auto file_path{CreateJsonFile("from_file_invalid.json", std::string{kJsonInput} + "!")};
 
     json::JsonParser json_parser{};
     auto result{json_parser.FromFile(file_path)};

@@ -33,7 +33,7 @@ constexpr std::size_t kNoSizeLimit{std::numeric_limits<std::size_t>::max()};
 /// Test that JsonData can open a file.
 TEST(JsonDataTest, FromFileAcceptsExistingFile)
 {
-    const std::string file{"/tmp/vajson_test.json"};
+    const std::string file{::testing::TempDir() + "vajson_test.json"};
     std::FILE* const fp{std::fopen(file.c_str(), "w")};
     ASSERT_NE(fp, nullptr);
     ASSERT_EQ(std::fclose(fp), 0);

@@ -301,7 +301,7 @@ TEST_F(ObjectTest, GetAttributePropagatesErrorThroughChainedCalls)
     EXPECT_FALSE(size.has_value());
 
     const auto width = GetAttribute<std::uint64_t>(size, "width");
-    EXPECT_FALSE(widget.has_value());
+    ASSERT_FALSE(width.has_value());
     ASSERT_EQ(width.error().UserMessage(), "Key was not found on the object");
 }
 
