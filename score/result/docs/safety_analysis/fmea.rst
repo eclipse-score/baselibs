@@ -135,12 +135,13 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :id: comp_saf_fmea__result__unchecked
    :fault_id: MF_01_06
    :failure_effect: Invoking an unchecked value access operation when the result contains an error, or an unchecked error access operation when the result contains a value, causes deterministic program termination. Checked access operations (fallback retrieval, monadic transformations, and error-handled optional conversions) do not terminate on state mismatch.
-   :mitigated_by: aou_req__result__value_handling[version==2], aou_req__result__error_reaction[version==1]
+   :mitigated_by: aou_req__result__value_handling[version==2], aou_req__result__error_reaction[version==1], aou_req__platform__no_exceptions[version==1]
    :sufficient: yes
    :status: valid
    :version: 2
 
-   Accessing the value (including on a value-less Result) or the error through an unchecked access operation without first verifying the state of the Result causes deterministic program termination, assuming the platform terminates on C++ exceptions.
+   Accessing the value (including on a value-less Result) or the error through an unchecked access operation without first verifying the state of the Result causes deterministic program termination.
+   :need:`aou_req__platform__no_exceptions` ensures that any C++ exception leads directly to application termination rather than being caught or handled.
    :need:`aou_req__result__value_handling` requires the user to verify the state of a Result object before invoking unchecked value or error access operations.
    :need:`aou_req__result__error_reaction` requires the user to react to detected error states by transitioning the system to a safe state.
 

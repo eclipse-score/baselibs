@@ -117,6 +117,8 @@ Non-Functional Requirements
 Assumptions of Use (AoU)
 ========================
 
+In addition to the component-specific Assumptions of Use below, the Result library relies on :need:`aou_req__platform__no_exceptions` at the platform level so that any C++ exception leads directly to application termination.
+
 .. aou_req:: Error Domain Implementation
    :id: aou_req__result__error_domain_implementation
    :reqtype: Functional
