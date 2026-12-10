@@ -1906,7 +1906,7 @@
   {
     "name": "AtomicIndirectorRealFixture__CallingFetchAddWithRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "114",
+    "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -1920,7 +1920,21 @@
   {
     "name": "AtomicIndirectorRealFixture__CallingFetchSubWithRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "129",
+    "line": "134",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": null,
+    "DerivationTechnique": null,
+    "result_text": "",
+    "PartiallyVerifies": null,
+    "FullyVerifies": null
+  },
+  {
+    "name": "AtomicIndirectorRealFixture__CallingExchangeWithRealObjectReturnsPreviousValueAndUpdatesAtomic",
+    "file": "score/concurrency/atomic_indirector_test.cpp",
+    "line": "149",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -1934,7 +1948,7 @@
   {
     "name": "AtomicIndirectorRealFixture__CallingCompareExchangeWeakWithRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "186",
+    "line": "232",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -1948,7 +1962,7 @@
   {
     "name": "AtomicIndirectorRealFixture__CallingCompareExchangeStrongWithRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "228",
+    "line": "274",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -1962,7 +1976,7 @@
   {
     "name": "AtomicIndirectorRealFixture__CallingStoreRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "269",
+    "line": "315",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -1976,7 +1990,7 @@
   {
     "name": "AtomicIndirectorRealFixture__CallingIsAlwaysLockFreeRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "303",
+    "line": "349",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -1990,7 +2004,21 @@
   {
     "name": "AtomicIndirectorRealFixture__CallingLoadRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "314",
+    "line": "360",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": null,
+    "DerivationTechnique": null,
+    "result_text": "",
+    "PartiallyVerifies": null,
+    "FullyVerifies": null
+  },
+  {
+    "name": "AtomicIndirectorMockFixture__CallingExchangeWithMockObjectForwardsArgumentsAndReturnsValue",
+    "file": "score/concurrency/atomic_indirector_test.cpp",
+    "line": "168",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -2004,7 +2032,7 @@
   {
     "name": "AtomicIndirectorMockFixture__CallingFetchAddWithRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "144",
+    "line": "190",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -2018,7 +2046,7 @@
   {
     "name": "AtomicIndirectorMockFixture__CallingFetchSubWithRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "165",
+    "line": "211",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -2032,7 +2060,7 @@
   {
     "name": "AtomicIndirectorMockFixture__CallingCompareExchangeWeakWithRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "204",
+    "line": "250",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -2046,7 +2074,7 @@
   {
     "name": "AtomicIndirectorMockFixture__CallingCompareExchangeStrongWithRealObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "246",
+    "line": "292",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -2060,7 +2088,7 @@
   {
     "name": "AtomicIndirectorMockFixture__CallingStoreMockObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "284",
+    "line": "330",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -2074,7 +2102,7 @@
   {
     "name": "AtomicIndirectorMockFixture__CallingLoadMockObjectReturnsCorrectValue",
     "file": "score/concurrency/atomic_indirector_test.cpp",
-    "line": "327",
+    "line": "373",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
