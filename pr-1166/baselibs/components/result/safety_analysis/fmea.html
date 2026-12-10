@@ -503,7 +503,7 @@
                   
   <section id="fmea-failure-modes-and-effects-analysis">
 <h1>FMEA (Failure Modes and Effects Analysis)<a class="headerlink" href="#fmea-failure-modes-and-effects-analysis" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-2b13e28b">
+<div class="need_container docutils container" id="SNCB-64ceda18">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__result_fmea">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -647,7 +647,7 @@
 <section id="fmea">
 <h2>FMEA<a class="headerlink" href="#fmea" title="Link to this heading">#</a></h2>
 <p>For all identified applicable failure initiators, the FMEA is performed in the following section.</p>
-<div class="need_container docutils container" id="SNCB-55231470">
+<div class="need_container docutils container" id="SNCB-4497a448">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_fmea table" id="comp_saf_fmea__result__error_code">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -698,7 +698,7 @@ An Assumption of Use shall ensure the user verifies the error domain before inte
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7c4005e0">
+<div class="need_container docutils container" id="SNCB-537a4917">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_fmea table" id="comp_saf_fmea__result__error_message_life">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -751,7 +751,7 @@ or a separate AoU should be established for it.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-cd661d36">
+<div class="need_container docutils container" id="SNCB-79842863">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_fmea table" id="comp_saf_fmea__result__unchecked">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -777,14 +777,15 @@ or a separate AoU should be established for it.</p></td>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/index.html#aou_req__result__error_reaction" title="comp_saf_fmea__result__unchecked">aou_req__result__error_reaction</a>, <a class="reference internal" href="../requirements/index.html#aou_req__result__value_handling" title="comp_saf_fmea__result__unchecked">aou_req__result__value_handling</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/requirements/platform_assumptions/index.html#aou_req__platform__no_exceptions">aou_req__platform__no_exceptions</a>, <a class="reference internal" href="../requirements/index.html#aou_req__result__error_reaction" title="comp_saf_fmea__result__unchecked">aou_req__result__error_reaction</a>, <a class="reference internal" href="../requirements/index.html#aou_req__result__value_handling" title="comp_saf_fmea__result__unchecked">aou_req__result__value_handling</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="../architecture/index.html#comp_arc_sta__baselibs__result" title="comp_saf_fmea__result__unchecked">comp_arc_sta__baselibs__result</a></span></span></div>
 </span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p>Accessing the value (including on a value-less Result) or the error through an unchecked access operation without first verifying the state of the Result causes deterministic program termination, assuming the platform terminates on C++ exceptions.
+<tr class="content row-odd"><td class="content" colspan="6"><p>Accessing the value (including on a value-less Result) or the error through an unchecked access operation without first verifying the state of the Result causes deterministic program termination.
+<a class="external_link reference external" href="https://eclipse-score.github.io/score/main/requirements/platform_assumptions/index.html#aou_req__platform__no_exceptions">aou_req__platform__no_exceptions</a> ensures that any C++ exception leads directly to application termination rather than being caught or handled.
 <a class="reference internal" href="../requirements/index.html#aou_req__result__value_handling" title="aou_req__result__value_handling"><em class="xref need">Result State Verification B... (aou_req__result__value_handling)</em></a> requires the user to verify the state of a Result object before invoking unchecked value or error access operations.
 <a class="reference internal" href="../requirements/index.html#aou_req__result__error_reaction" title="aou_req__result__error_reaction"><em class="xref need">Error Reaction and Safe State (aou_req__result__error_reaction)</em></a> requires the user to react to detected error states by transitioning the system to a safe state.</p></td>
 </tr>
@@ -802,7 +803,7 @@ or a separate AoU should be established for it.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-776c02b1">
+<div class="need_container docutils container" id="SNCB-d464bc69">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_fmea table" id="comp_saf_fmea__result__stop_user">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
