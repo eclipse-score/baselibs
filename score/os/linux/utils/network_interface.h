@@ -35,8 +35,8 @@ namespace os
 
 using MacAddress = std::array<std::uint8_t, 6>;
 using Ipv4Address = std::array<std::uint8_t, 4>;
-constexpr auto MacSize = std::tuple_size<MacAddress>::value;
-constexpr auto Ipv4Size = std::tuple_size<Ipv4Address>::value;
+constexpr auto MacSize = std::tuple_size_v<MacAddress>;
+constexpr auto Ipv4Size = std::tuple_size_v<Ipv4Address>;
 
 struct LinkStats
 {

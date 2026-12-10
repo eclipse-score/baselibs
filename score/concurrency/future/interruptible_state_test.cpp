@@ -79,35 +79,34 @@ TEST(InterruptibleStateTest, Destruction)
 // can be constructed but not assigned therefore yields a Result that can be constructed but not assigned, which is
 // why the setters construct a fresh object over value_ rather than assigning one. An implementation that assigned
 // instead would stop compiling for the value type asserted on below.
-static_assert(std::is_copy_constructible<testing::NonAssignableType>::value,
+static_assert(std::is_copy_constructible_v<testing::NonAssignableType>,
               "precondition: the non-assignable test type is still copy constructible");
-static_assert(std::is_move_constructible<testing::NonAssignableType>::value,
+static_assert(std::is_move_constructible_v<testing::NonAssignableType>,
               "precondition: the non-assignable test type is still move constructible");
-static_assert(!std::is_copy_assignable<testing::NonAssignableType>::value,
+static_assert(!std::is_copy_assignable_v<testing::NonAssignableType>,
               "precondition: the non-assignable test type must not be copy assignable");
-static_assert(!std::is_move_assignable<testing::NonAssignableType>::value,
+static_assert(!std::is_move_assignable_v<testing::NonAssignableType>,
               "precondition: the non-assignable test type must not be move assignable");
 
-static_assert(std::is_copy_constructible<score::Result<testing::NonAssignableType>>::value,
+static_assert(std::is_copy_constructible_v<score::Result<testing::NonAssignableType>>,
               "the stored result must remain copy constructible for a non-assignable value type");
-static_assert(std::is_move_constructible<score::Result<testing::NonAssignableType>>::value,
+static_assert(std::is_move_constructible_v<score::Result<testing::NonAssignableType>>,
               "the stored result must remain move constructible for a non-assignable value type");
-static_assert(!std::is_copy_assignable<score::Result<testing::NonAssignableType>>::value,
+static_assert(!std::is_copy_assignable_v<score::Result<testing::NonAssignableType>>,
               "assigning the stored result is not available for a non-assignable value type");
-static_assert(!std::is_move_assignable<score::Result<testing::NonAssignableType>>::value,
+static_assert(!std::is_move_assignable_v<score::Result<testing::NonAssignableType>>,
               "assigning the stored result is not available for a non-assignable value type");
 
 // The other edge of the accepted set. Constructing the stored result places no exception requirement on the value
 // type, whereas score::Result<T>::emplace() is constrained on std::is_nothrow_constructible. A value type whose move
 // constructor may throw is therefore accepted by the setters today, and would stop being accepted by an
 // implementation that emplaced into value_ rather than constructing over it.
-static_assert(std::is_move_constructible<testing::ThrowingMoveOnlyType>::value,
+static_assert(std::is_move_constructible_v<testing::ThrowingMoveOnlyType>,
               "precondition: the throwing-move test type is still move constructible");
-static_assert(!std::is_nothrow_move_constructible<testing::ThrowingMoveOnlyType>::value,
+static_assert(!std::is_nothrow_move_constructible_v<testing::ThrowingMoveOnlyType>,
               "precondition: the throwing-move test type must not be nothrow move constructible");
-static_assert(
-    std::is_constructible<score::Result<testing::ThrowingMoveOnlyType>, testing::ThrowingMoveOnlyType&&>::value,
-    "the stored result must remain constructible from a value whose move constructor may throw");
+static_assert(std::is_constructible_v<score::Result<testing::ThrowingMoveOnlyType>, testing::ThrowingMoveOnlyType&&>,
+              "the stored result must remain constructible from a value whose move constructor may throw");
 
 // The two values the setter tests hand to SetValue(). They differ so that a rejected second call can
 // be shown to have left the first value in place, rather than to have overwritten it with an equal

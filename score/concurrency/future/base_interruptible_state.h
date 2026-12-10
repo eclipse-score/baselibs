@@ -121,7 +121,7 @@ class BaseInterruptibleState
         // ever be positive in normal operation. The stdlib specifies that overflows of std::atomic<std::int32_t> are
         // not UB. In later C++ versions they further clarify that operations wrap around. Hence, a post-check whether
         // the incrementation resulted in a negative number will catch overflows.
-        static_assert(std::is_same<std::atomic<std::int32_t>, decltype(reference_count_)>::value, "");
+        static_assert(std::is_same_v<std::atomic<std::int32_t>, decltype(reference_count_)>, "");
 
         // The rule against increment and decrement operators mixed with others on the same line seems to be more
         // applicable to arithmetic operators. Here the only other operator is the member access operator (i.e. the dot

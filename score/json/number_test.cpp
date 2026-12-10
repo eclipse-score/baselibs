@@ -346,7 +346,7 @@ constexpr double GetMaximumIntegerInDouble()
 template <typename FloatingPoint>
 void TestFloatingPointValues(FloatingPoint maximum_integer)
 {
-    bool float_ok = std::is_same<FloatingPoint, float>::value;
+    bool float_ok = std::is_same_v<FloatingPoint, float>;
     bool maximum_int_in_i32_range =
         static_cast<uint64_t>(maximum_integer) <= static_cast<uint64_t>(std::numeric_limits<std::int32_t>::max());
 

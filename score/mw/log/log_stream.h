@@ -395,8 +395,7 @@ LogStream& operator<<(LogStream& out, const std::chrono::duration<Rep, Period>& 
 /// \public
 template <
     typename T = void,
-    typename std::enable_if<((!std::is_same<long long, int64_t>::value) && (sizeof(long long) == sizeof(int64_t))),
-                            T>::type* = nullptr>
+    std::enable_if_t<((!std::is_same_v<long long, int64_t>) && (sizeof(long long) == sizeof(int64_t))), T>* = nullptr>
 // coverity[autosar_cpp14_a13_2_2_violation : FALSE] see above
 inline LogStream& operator<<(LogStream& out, long long value) noexcept
 {
@@ -408,7 +407,7 @@ inline LogStream& operator<<(LogStream& out, long long value) noexcept
 // `using ara::log::score_ext::operator<<;`
 namespace score_ext
 {
-template <typename EnumerationT, std::enable_if_t<std::is_enum<EnumerationT>::value, bool> = true>
+template <typename EnumerationT, std::enable_if_t<std::is_enum_v<EnumerationT>, bool> = true>
 /// \public
 // coverity[autosar_cpp14_a13_2_2_violation : FALSE] see above
 LogStream& operator<<(LogStream& out, EnumerationT enumvalue)
@@ -424,7 +423,7 @@ LogStream& operator<<(LogStream& out, EnumerationT enumvalue)
     */
     // coverity[autosar_cpp14_a5_2_2_violation]
     // coverity[autosar_cpp14_m5_0_4_violation]
-    return (out << +typename std::underlying_type<EnumerationT>::type(enumvalue));
+    return (out << +std::underlying_type_t<EnumerationT>(enumvalue));
 }
 }  // namespace score_ext
 

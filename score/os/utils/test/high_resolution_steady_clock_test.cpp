@@ -41,7 +41,7 @@ TEST(HighResolutionSteadyClock, UnderlyingClock)
 
     // Then HighResolutionSteadyClock's underlying clock must match that one
     constexpr bool underlying_clock_is_set_as_expected =
-        std::is_same<HighResolutionSteadyClock::UnderlyingClock, ExpectedUnderlyingClock>::value;
+        std::is_same_v<HighResolutionSteadyClock::UnderlyingClock, ExpectedUnderlyingClock>;
     EXPECT_TRUE(underlying_clock_is_set_as_expected);
 }
 

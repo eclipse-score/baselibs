@@ -34,7 +34,7 @@ namespace
 template <typename ConcreteRecorder>
 bool IsRecorderOfType(const Recorder& recorder) noexcept
 {
-    static_assert(std::is_base_of<Recorder, ConcreteRecorder>::value,
+    static_assert(std::is_base_of_v<Recorder, ConcreteRecorder>,
                   "Concrete recorder shall be derived from Recorder base class");
 
     return dynamic_cast<const ConcreteRecorder*>(&recorder) != nullptr;

@@ -39,12 +39,12 @@ bool SlotDrainer::MoreSpansAvailableAndLoaded() noexcept
 {
     //  remaining span flushed, try next span:
     const auto span = message_builder_->GetNextSpan();
-    if (span.has_value())
+    const bool has_span{span.has_value()};
+    if (has_span)
     {
         non_blocking_writer_.SetSpan(span.value());
-        return true;
     }
-    return false;
+    return has_span;
 }
 
 score::cpp::expected<SlotDrainer::FlushResult, score::mw::log::detail::Error> SlotDrainer::TryFlushSpans() noexcept

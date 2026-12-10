@@ -140,22 +140,22 @@ TYPED_TEST(InterruptibleFutureTest, CanDefaultConstructInterruptibleFuture)
 
 TYPED_TEST(InterruptibleFutureTest, CanNotCopyConstructInterruptibleFuture)
 {
-    EXPECT_FALSE(std::is_copy_constructible<InterruptibleFuture<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_constructible_v<InterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanNotCopyAssignInterruptibleFuture)
 {
-    EXPECT_FALSE(std::is_copy_assignable<InterruptibleFuture<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_assignable_v<InterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanMoveConstructInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_move_constructible<InterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_constructible_v<InterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanMoveAssignInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_move_assignable<InterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_assignable_v<InterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleFutureTest, Destruction)

@@ -36,7 +36,7 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class Unsigned,
           typename std::enable_if_t<is_unsigned_integral<Unsigned>::value, bool> = true,
           class R = prefer_first_type_t<TempR, std::make_signed_t<Unsigned>>,
-          typename std::enable_if_t<std::is_integral<R>::value, bool> = true>
+          typename std::enable_if_t<std::is_integral_v<R>, bool> = true>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
 // Rationale: There is no code path where the exception would be thrown.
@@ -49,7 +49,7 @@ template <ReturnMode return_mode = kDefaultReturnMode,
 auto Negate(Unsigned value) noexcept -> ModeBasedReturnType<R, return_mode>
 {
     // Special case for value that is not representable in return type before being negated
-    if (std::is_signed<R>::value && CmpEqual(value, Abs(std::numeric_limits<R>::lowest())))
+    if (std::is_signed_v<R> && CmpEqual(value, Abs(std::numeric_limits<R>::lowest())))
     {
         return std::numeric_limits<R>::lowest();
     }
@@ -91,7 +91,7 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class Signed,
           typename std::enable_if_t<is_signed_integral<Signed>::value, bool> = true,
           class R = prefer_first_type_t<TempR, std::make_signed_t<Signed>>,
-          typename std::enable_if_t<std::is_integral<R>::value, bool> = true>
+          typename std::enable_if_t<std::is_integral_v<R>, bool> = true>
 auto Negate(Signed value) noexcept -> ModeBasedReturnType<R, return_mode>
 {
     // LCOV_EXCL_BR_START Tool issue - Branch coverage shows missing coverage for decision, but line coverage proves
@@ -114,12 +114,11 @@ auto Negate(Signed value) noexcept -> ModeBasedReturnType<R, return_mode>
 
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter type.
-template <
-    ReturnMode return_mode = kDefaultReturnMode,
-    class TempR = void,
-    class Floating,
-    class R = prefer_first_type_t<TempR, Floating>,
-    typename std::enable_if_t<std::is_floating_point<Floating>::value && std::is_floating_point<R>::value, bool> = true>
+template <ReturnMode return_mode = kDefaultReturnMode,
+          class TempR = void,
+          class Floating,
+          class R = prefer_first_type_t<TempR, Floating>,
+          typename std::enable_if_t<std::is_floating_point_v<Floating> && std::is_floating_point_v<R>, bool> = true>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
 // Rationale: There is no code path where the exception would be thrown.

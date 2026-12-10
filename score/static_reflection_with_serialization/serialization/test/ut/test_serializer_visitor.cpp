@@ -46,7 +46,7 @@ template <typename T>
 std::size_t check_serialized()
 {
     using S = ::score::common::visitor::serialized_t<alloc_t, T>;
-    static_assert(std::is_standard_layout<S>::value, "serialized type does not fit standard layout requirement");
+    static_assert(std::is_standard_layout_v<S>, "serialized type does not fit standard layout requirement");
     static_assert(alignof(S) == 1, "serialized type does not fit byte alignment requirement");
     return sizeof(S);
 }
@@ -64,7 +64,7 @@ constexpr auto GetNumberOfElementsIndex(const std::size_t index)
 template <typename T>
 constexpr auto GetElementsMaxSize(T& arr)
 {
-    using BufferElementType = typename std::remove_reference<decltype(arr[0])>::type;
+    using BufferElementType = std::remove_reference_t<decltype(arr[0])>;
     return std::numeric_limits<BufferElementType>::max();
 }
 }  // namespace
@@ -273,7 +273,7 @@ TEST(serializer_visitor, serializer)
     using s = serializer_t<real_alloc_t>;
     std::uint8_t buffer[1024];
 
-    using BufferElementType = std::remove_reference<decltype(*buffer)>::type;
+    using BufferElementType = std::remove_reference_t<decltype(*buffer)>;
     constexpr auto max_buffer_element_value = std::numeric_limits<BufferElementType>::max();
 
     std::tuple<int, int> t23in{2, 3};

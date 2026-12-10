@@ -18,8 +18,7 @@
 #include <iostream>
 
 // We need to ensure that this is the case, since otherwise we cannot store it in shared memory.
-static_assert(std::is_standard_layout<score::os::InterprocessMutex>::value,
-              "InterprocessMutex is not of Standard layout");
+static_assert(std::is_standard_layout_v<score::os::InterprocessMutex>, "InterprocessMutex is not of Standard layout");
 
 score::os::InterprocessMutex::InterprocessMutex() noexcept
 {

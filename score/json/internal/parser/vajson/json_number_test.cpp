@@ -35,7 +35,7 @@ using namespace ::testing;  // NOLINT(build/namespaces)
 namespace
 {
 
-template <typename T, std::enable_if_t<std::is_floating_point<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_floating_point_v<T>, bool> = true>
 constexpr inline auto CompareFloat(T lhs, T rhs) noexcept -> bool
 {
     return (std::abs(lhs - rhs) < std::numeric_limits<T>::epsilon());
@@ -172,7 +172,7 @@ template <typename T>
 }
 
 /// @brief           Fixture for all parameterized number tests
-template <typename Num, typename = typename std::enable_if_t<std::is_arithmetic<Num>::value>>
+template <typename Num, typename = typename std::enable_if_t<std::is_arithmetic_v<Num>>>
 class NumberTest : public testing::TestWithParam<TestValue<Num>>
 {
   protected:
@@ -200,21 +200,21 @@ class NumberTest : public testing::TestWithParam<TestValue<Num>>
     }
 
     /// @brief           Gets the actual output from the Conversion function As<Signed>
-    template <typename Signed = Num, typename = typename std::enable_if_t<std::is_signed<Signed>::value>>
+    template <typename Signed = Num, typename = typename std::enable_if_t<std::is_signed_v<Signed>>>
     Optional<Signed> ActualSigned() const
     {
         return NewAs<Signed>(Input());
     }
 
     /// @brief           Gets the actual output from the Conversion function As<Unsigned>
-    template <typename Unsigned = Num, typename = typename std::enable_if_t<std::is_unsigned<Unsigned>::value>>
+    template <typename Unsigned = Num, typename = typename std::enable_if_t<std::is_unsigned_v<Unsigned>>>
     Optional<Unsigned> ActualUnsigned() const
     {
         return NewAs<Unsigned>(Input());
     }
 
     /// @brief           Gets the actual output from the Conversion function As<Float>
-    template <typename Float = Num, typename = typename std::enable_if_t<std::is_floating_point<Float>::value>>
+    template <typename Float = Num, typename = typename std::enable_if_t<std::is_floating_point_v<Float>>>
     Optional<Float> ActualFloat() const
     {
         return NewAs<Float>(Input());
