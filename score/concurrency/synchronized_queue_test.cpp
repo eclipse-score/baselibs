@@ -43,9 +43,10 @@ TEST(SynchronizedQueue, CheckFalseResponseOnPushWhenMaxQueueLengthReached)
 {
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_queue");
     RecordProperty("Description",
-                   "This test check that QueueSender::Push() would return false if queue is full and pushing into the "
-                   "queue is impossible");
+                   "Check that QueueSender::push() returns false for rvalue and const reference insertions once "
+                   "the queue reaches its maximum length.");
 
     const std::int32_t maxQueueLength = 5;
     const std::int32_t push_value = 6;
@@ -74,10 +75,11 @@ TEST(SynchronizedQueue, CheckFalseResponseOnPushWhenMaxQueueLengthReached)
 TEST(SynchronizedQueue, CheckFalseResponseOnPushWhenQueueObjectDoesNotExist)
 {
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_queue");
     RecordProperty("Description",
-                   "This test check that QueueSender::Push() would return false "
-                   "if queue object doesn't exist anymore");
+                   "Check that QueueSender::push() returns false when the associated SynchronizedQueue has been "
+                   "destroyed.");
 
     const std::int32_t maxQueueLength = 5;
     const std::int32_t push_value = 1;
@@ -103,8 +105,10 @@ TEST(SynchronizedQueue, CallPopForEmptyQueue)
 {
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_queue");
     RecordProperty("Description",
-                   "This test check that SynchronizedQueue::Pop() would return nullopt if queue is empty");
+                   "Check that SynchronizedQueue::Pop() returns an empty optional when waiting on an empty queue "
+                   "times out.");
 
     const std::int32_t max_queue_length = 5;
     const auto sleep_duration = 100ms;

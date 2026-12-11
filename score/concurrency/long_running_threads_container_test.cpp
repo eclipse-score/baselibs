@@ -126,17 +126,36 @@ TEST(ThreadPool, StopRequestFunctional)
 
 TEST(ThreadPool, DestructionStopsAndJoinsThreads)
 {
-    // Given a LongRunningThreadsContainer with two threads, that includes one long running tasks
-    LongRunningThreadsContainer unit{};
-    unit.Post([](const score::cpp::stop_token& token) noexcept {
-        while (!token.stop_requested())
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__executor_interface");
+    RecordProperty("Description",
+                   "Check that destroying a LongRunningThreadsContainer requests a stop on a running task and joins "
+                   "its thread.");
+
+    std::atomic<bool> task_started{false};
+    std::atomic<bool> stop_observed{false};
+
+    {
+        // Given a LongRunningThreadsContainer that includes one long running task
+        LongRunningThreadsContainer unit{};
+        unit.Post([&task_started, &stop_observed](const score::cpp::stop_token& token) noexcept {
+            task_started.store(true);
+            while (!token.stop_requested())
+            {
+                std::this_thread::yield();
+            }
+            stop_observed.store(true);
+        });
+
+        while (!task_started.load())
         {
             std::this_thread::yield();
         }
-    });
+    }
 
-    // When destructing it
-    // That it shutdown the threads
+    // When destructing it, the thread is stopped and joined before destruction returns
+    EXPECT_TRUE(stop_observed.load());
 }
 
 TEST(ThreadPool, CanAbortThread)

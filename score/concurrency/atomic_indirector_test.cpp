@@ -118,6 +118,13 @@ class AtomicIndirectorMockFixture : public AtomicIndirectorFixture
 
 TEST_F(AtomicIndirectorRealFixture, CallingFetchAddWithRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorReal::fetch_add() returns the previous value and updates the atomic "
+                   "identically to std::atomic::fetch_add().");
+
     std::atomic<AtomicType> atomic_value{initial_value_};
 
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorReal
@@ -133,6 +140,13 @@ TEST_F(AtomicIndirectorRealFixture, CallingFetchAddWithRealObjectReturnsCorrectV
 
 TEST_F(AtomicIndirectorRealFixture, CallingFetchSubWithRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorReal::fetch_sub() returns the previous value and updates the atomic "
+                   "identically to std::atomic::fetch_sub().");
+
     std::atomic<AtomicType> atomic_value{initial_value_};
 
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorReal
@@ -189,6 +203,13 @@ TEST_F(AtomicIndirectorMockFixture, CallingExchangeWithMockObjectForwardsArgumen
 
 TEST_F(AtomicIndirectorMockFixture, CallingFetchAddWithRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorMock::fetch_add() forwards to the registered mock object and returns "
+                   "its configured value.");
+
     const AtomicType mock_return_value{120};
 
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorMock
@@ -210,6 +231,13 @@ TEST_F(AtomicIndirectorMockFixture, CallingFetchAddWithRealObjectReturnsCorrectV
 
 TEST_F(AtomicIndirectorMockFixture, CallingFetchSubWithRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorMock::fetch_sub() forwards to the registered mock object and returns "
+                   "its configured value.");
+
     const AtomicType mock_return_value{120};
 
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorMock
@@ -231,6 +259,13 @@ TEST_F(AtomicIndirectorMockFixture, CallingFetchSubWithRealObjectReturnsCorrectV
 
 TEST_F(AtomicIndirectorRealFixture, CallingCompareExchangeWeakWithRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorReal::compare_exchange_weak() matches "
+                   "std::atomic::compare_exchange_weak() in return value and resulting state.");
+
     std::atomic<AtomicType> atomic_value{initial_value_};
 
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorReal
@@ -249,6 +284,13 @@ TEST_F(AtomicIndirectorRealFixture, CallingCompareExchangeWeakWithRealObjectRetu
 
 TEST_F(AtomicIndirectorMockFixture, CallingCompareExchangeWeakWithRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorMock::compare_exchange_weak() forwards to the registered mock object "
+                   "and returns its configured result.");
+
     const bool mock_return_value{true};
 
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorMock
@@ -273,6 +315,13 @@ TEST_F(AtomicIndirectorMockFixture, CallingCompareExchangeWeakWithRealObjectRetu
 
 TEST_F(AtomicIndirectorRealFixture, CallingCompareExchangeStrongWithRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorReal::compare_exchange_strong() matches "
+                   "std::atomic::compare_exchange_strong() in return value and resulting state.");
+
     std::atomic<AtomicType> atomic_value{initial_value_};
 
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorReal
@@ -291,6 +340,13 @@ TEST_F(AtomicIndirectorRealFixture, CallingCompareExchangeStrongWithRealObjectRe
 
 TEST_F(AtomicIndirectorMockFixture, CallingCompareExchangeStrongWithRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorMock::compare_exchange_strong() forwards to the registered mock object "
+                   "and returns its configured result.");
+
     const bool mock_return_value{true};
 
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorMock
@@ -314,14 +370,22 @@ TEST_F(AtomicIndirectorMockFixture, CallingCompareExchangeStrongWithRealObjectRe
 
 TEST_F(AtomicIndirectorRealFixture, CallingStoreRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorReal::store() updates the atomic value identically to "
+                   "std::atomic::store().");
+
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorReal
 
     // When calling store on an atomic via the AtomicIndirector base class
     std::atomic<AtomicType> atomic_value{initial_value_};
+    const AtomicType new_value{initial_value_ + sum_value_};
 
-    real_atomic_test_class_.CallStore(sum_value_);
+    real_atomic_test_class_.CallStore(new_value);
 
-    atomic_value.store(sum_value_);
+    atomic_value.store(new_value);
     // Then the return value and state of the atomic value should be the same as when calling
     // std::atomic<T>::load()
     EXPECT_EQ(real_atomic_test_class_.CallLoad(), atomic_value.load());
@@ -329,6 +393,12 @@ TEST_F(AtomicIndirectorRealFixture, CallingStoreRealObjectReturnsCorrectValue)
 
 TEST_F(AtomicIndirectorMockFixture, CallingStoreMockObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorMock::store() forwards the stored value to the registered mock object.");
+
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorMock
 
     const AtomicType mock_store_value{120};
@@ -348,6 +418,12 @@ TEST_F(AtomicIndirectorMockFixture, CallingStoreMockObjectReturnsCorrectValue)
 
 TEST_F(AtomicIndirectorRealFixture, CallingIsAlwaysLockFreeRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorReal::is_always_lock_free matches std::atomic::is_always_lock_free.");
+
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorReal
 
     // When calling islockfree on an atomic via the AtomicIndirector base class
@@ -359,6 +435,12 @@ TEST_F(AtomicIndirectorRealFixture, CallingIsAlwaysLockFreeRealObjectReturnsCorr
 
 TEST_F(AtomicIndirectorRealFixture, CallingLoadRealObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorReal::load() returns the same value as std::atomic::load().");
+
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorReal
 
     std::atomic<AtomicType> atomic_value{initial_value_};
@@ -372,6 +454,13 @@ TEST_F(AtomicIndirectorRealFixture, CallingLoadRealObjectReturnsCorrectValue)
 
 TEST_F(AtomicIndirectorMockFixture, CallingLoadMockObjectReturnsCorrectValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__atomic_indirection");
+    RecordProperty("Description",
+                   "Check that AtomicIndirectorMock::load() forwards to the registered mock object and returns its "
+                   "configured value.");
+
     // Given an AtomicIndirector base class which is templated with AtomicIndirectorMock
 
     // When load should be called on the mock object

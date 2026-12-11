@@ -165,26 +165,52 @@ TYPED_TEST(InterruptibleSharedFutureTest, CanDefaultConstructInterruptibleShared
 
 TYPED_TEST(InterruptibleSharedFutureTest, CanCopyConstructInterruptibleSharedFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description", "Check that InterruptibleSharedFuture is copy-constructible.");
+
     EXPECT_TRUE(std::is_copy_constructible<InterruptibleSharedFuture<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, CanCopyAssignInterruptibleSharedFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description", "Check that InterruptibleSharedFuture is copy-assignable.");
+
     EXPECT_TRUE(std::is_copy_assignable<InterruptibleSharedFuture<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, CanMoveConstructInterruptibleSharedFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description", "Check that InterruptibleSharedFuture is move-constructible.");
+
     EXPECT_TRUE(std::is_move_constructible<InterruptibleSharedFuture<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, CanMoveAssignInterruptibleSharedFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description", "Check that InterruptibleSharedFuture is move-assignable.");
+
     EXPECT_TRUE(std::is_move_assignable<InterruptibleSharedFuture<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, DefaultConstructedInterruptibleSharedFutureIsInvalid)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns false for a default-constructed InterruptibleSharedFuture.");
+
     InterruptibleSharedFuture<TypeParam> future{};
     EXPECT_FALSE(future.Valid());
 }
@@ -206,12 +232,26 @@ TYPED_TEST(InterruptibleSharedFutureTest, Destruction)
 
 TYPED_TEST(InterruptibleSharedFutureTest, MovedFromFutureHasNoStateAfterMoveConstruction)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns false on the source InterruptibleSharedFuture after move "
+                         "construction.");
+
     InterruptibleSharedFuture<TypeParam> moved_to_future{std::move(this->future_)};
     EXPECT_FALSE(this->future_.Valid());
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, MovedFromFutureHasNoStateAfterMoveAssignment)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns false on the source InterruptibleSharedFuture after move "
+                         "assignment.");
+
     InterruptibleSharedFuture<TypeParam> moved_to_future{};
     moved_to_future = std::move(this->future_);
     EXPECT_FALSE(this->future_.Valid());
@@ -219,12 +259,26 @@ TYPED_TEST(InterruptibleSharedFutureTest, MovedFromFutureHasNoStateAfterMoveAssi
 
 TYPED_TEST(InterruptibleSharedFutureTest, MovedToFutureHasStateAfterMoveConstruction)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns true on the target InterruptibleSharedFuture after move "
+                         "construction from a valid shared future.");
+
     InterruptibleSharedFuture<TypeParam> moved_to_future{std::move(this->future_)};
     EXPECT_TRUE(moved_to_future.Valid());
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, MovedToFutureHasStateAfterMoveAssignment)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns true on the target InterruptibleSharedFuture after move "
+                         "assignment from a valid shared future.");
+
     InterruptibleSharedFuture<TypeParam> moved_to_future{};
     moved_to_future = std::move(this->future_);
     EXPECT_TRUE(moved_to_future.Valid());
@@ -232,12 +286,26 @@ TYPED_TEST(InterruptibleSharedFutureTest, MovedToFutureHasStateAfterMoveAssignme
 
 TYPED_TEST(InterruptibleSharedFutureTest, CopiedFromFutureHasStateAfterCopyConstruction)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() remains true on the source InterruptibleSharedFuture after copy "
+                         "construction.");
+
     InterruptibleSharedFuture<TypeParam> copied_to_future{this->future_};
     EXPECT_TRUE(this->future_.Valid());
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, CopiedFromFutureHasStateAfterCopyAssignment)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() remains true on the source InterruptibleSharedFuture after copy "
+                         "assignment.");
+
     InterruptibleSharedFuture<TypeParam> copied_to_future{};
     copied_to_future = this->future_;
     EXPECT_TRUE(this->future_.Valid());
@@ -245,12 +313,26 @@ TYPED_TEST(InterruptibleSharedFutureTest, CopiedFromFutureHasStateAfterCopyAssig
 
 TYPED_TEST(InterruptibleSharedFutureTest, CopiedToFutureHasStateAfterCopyConstruction)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns true on the target InterruptibleSharedFuture after copy "
+                         "construction from a valid shared future.");
+
     InterruptibleSharedFuture<TypeParam> copied_to_future{this->future_};
     EXPECT_TRUE(copied_to_future.Valid());
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, CopiedToFutureHasStateAfterCopyAssignment)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns true on the target InterruptibleSharedFuture after copy "
+                         "assignment from a valid shared future.");
+
     InterruptibleSharedFuture<TypeParam> copied_to_future{};
     copied_to_future = this->future_;
     EXPECT_TRUE(copied_to_future.Valid());
@@ -333,6 +415,13 @@ TYPED_TEST(InterruptibleSharedFutureTest, GetReturnsPromiseBrokenErrorWhenStopRe
 
 TYPED_TEST(InterruptibleSharedFutureTest, GetReturnsValueWhenStopRequestedButPromiseReady)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Get() on a shared future whose promise is already fulfilled returns a value "
+                         "even if a stop was requested.");
+
     score::cpp::stop_source stop_source{};
     stop_source.request_stop();
     InterruptibleSharedFutureTest<TypeParam>::SetPromise(this->promise_);
@@ -361,6 +450,13 @@ TYPED_TEST(InterruptibleSharedFutureTest, GetReturnsValueMultipleTimes)
 
 TYPED_TEST(InterruptibleSharedFutureTest, MultipleSharedFuturesCanGetValue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that two copies of an InterruptibleSharedFuture can both independently retrieve the "
+                         "expected value from the same fulfilled promise.");
+
     score::cpp::stop_token stop_token{};
     InterruptibleSharedFutureTest<TypeParam>::SetPromise(this->promise_);
     auto future_2 = this->future_;
