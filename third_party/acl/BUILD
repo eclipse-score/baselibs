@@ -11,11 +11,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
+exports_files(
+    ["configure.sh"],
+    visibility = ["@acl-src//:__pkg__"],
+)
+
 alias(
     name = "acl",
-    actual = select({
-        "@platforms//cpu:aarch64": "@acl-deb-aarch64//:acl",
-        "//conditions:default": "@acl-deb//:acl",
-    }),
+    actual = "@acl-src//:acl",
     visibility = ["//:__subpackages__"],
 )

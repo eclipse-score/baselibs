@@ -32,6 +32,14 @@ git_override(
 
 Replace the `commit` value with the specific git hash you want to use. This override allows you to depend on any commit from the repository, bypassing the registry resolution.
 
+### Linux ACL Runtime Dependency
+
+When using the Linux ACL wrapper, Baselibs builds libacl for compilation and linking but does not supply it in consumer runfiles.
+The target distro or image integrator must provision a compatible `libacl.so.1` and its runtime dependencies before application startup.
+The typical runtime package is `libacl1` on Debian/Ubuntu and `libacl` on RPM-based distros; verify the package for your target distro.
+Build hosts also need Bash and `pkg-config` on PATH.
+See the [libacl deployment contract](third_party/acl/libacl_import_options.md#deployment-contract) for image provisioning, compatibility checks, and required release gates.
+
 ## Contributing
 
 ### Prerequisites

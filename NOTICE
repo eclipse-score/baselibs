@@ -64,3 +64,24 @@ nst/JSONTestSuite is provided under the MIT License, Copyright (c) 2016 Nicolas 
 The license text is part of the downloaded archive.
 
 [2] https://github.com/nst/JSONTestSuite
+
+## acl
+
+The build compiles libacl from acl 2.4.0 [3] using upstream configure and make rules.
+The generated library is used only for linking; the target system supplies libacl.so.1 at runtime.
+The ACL command-line tools are not built.
+
+libacl is provided under the GNU Lesser General Public License v2.1 (or later).
+The license text can be found in licenses/acl-lgpl.txt.
+
+[3] https://download.savannah.nongnu.org/releases/acl/acl-2.4.0.tar.xz
+
+## attr
+
+The libacl build uses the error-context header from attr 2.5.2 [4].
+No libattr library is compiled or linked by this dependency.
+
+The header is provided under the GNU Lesser General Public License v2.1 (or later).
+The license text can be found in licenses/acl-lgpl.txt.
+
+[4] https://download.savannah.nongnu.org/releases/attr/attr-2.5.2.tar.xz
