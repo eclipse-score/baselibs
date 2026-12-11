@@ -1,0 +1,34 @@
+diff --git a/bazel/iwyu/iwyu.bzl b/bazel/iwyu/iwyu.bzl
+--- a/bazel/iwyu/iwyu.bzl
++++ b/bazel/iwyu/iwyu.bzl
+@@ -10,4 +10,5 @@
+ _C_OR_CPP_HEADER_EXTENSIONS = ["h"] + _CPP_HEADER_EXTENSIONS
+ _CPP_EXTENSIONS = ["cc", "cpp", "cxx"] + _CPP_HEADER_EXTENSIONS
+ _CUDA_EXTENSIONS = ["cu", "cuh"]
++_IWYU_SOURCE_EXTENSIONS = ["c"] + _CPP_EXTENSIONS + ["h"]
+ 
+@@ -53,6 +53,7 @@
+     compilation_context = target[CcInfo].compilation_context
++    source_path = infile.short_path.replace("%", "%25").replace("/", "%2F")
+     outfile = ctx.actions.declare_file(
+-        "{}.{}.iwyu.txt".format(target.label.name, infile.basename),
++        "{}.{}.iwyu.txt".format(target.label.name, source_path),
+     )
+ 
+     # add args specified by iwyu_options, the toolchain, on the command line and rule copts
+@@ -158,10 +158,11 @@
+ def _safe_flags(flags):
+     # Some flags might be used by GCC, but not understood by Clang.
+     # Remove them here, to allow users to run IWYU, without having
+     # a clang toolchain configured (that would produce a good command line with --compiler clang)
+     unsupported_flags = [
+         "-fno-canonical-system-headers",
+         "-fstack-usage",
++        "-z noexecstack",  # Linker-only option is invalid for IWYU's Clang frontend.
+     ]
+ 
+     return [flag for flag in flags if flag not in unsupported_flags]
+@@ -173,2 +174,2 @@
+-    srcs = _rule_sources(ctx)
++    srcs = [src for src in _rule_sources(ctx) if src.extension in _IWYU_SOURCE_EXTENSIONS]
+     if len(srcs) == 0:
