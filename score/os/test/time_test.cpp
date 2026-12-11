@@ -305,8 +305,13 @@ TEST(TimeImplTest, ClockGetCpuClockIdFailsWithInvalidPid)
     clockid_t clock_id{};
     const pid_t current_pid = -1;
 
+    const int saved_errno = errno;
+    errno = EACCES;
     const auto result = Time::instance().clock_getcpuclockid(current_pid, clock_id);
-    EXPECT_FALSE(result.has_value());
+    errno = saved_errno;
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error().GetOsDependentErrorCode(), ESRCH);
 }
 
 TEST(TimeImplTest, TimerCreateWithNullEvent)

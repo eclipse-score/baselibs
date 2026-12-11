@@ -100,7 +100,7 @@ score::cpp::expected<std::int32_t, Error> TimeImpl::clock_getcpuclockid(const pi
     const std::int32_t ret{::clock_getcpuclockid(pid, &clock_id)};
     if (ret != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(Error::createFromErrno(ret));
     }
     return ret;
 }
