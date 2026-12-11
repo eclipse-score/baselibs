@@ -38,6 +38,8 @@ build --credential_helper="*.qnx.com=%workspace%/.github/tools/qnx_credential_he
 # the root module only and so keeps `-Werror` out of the builds of consumers of this module.
 build --features=warnings_as_errors
 build --incompatible_strict_action_env
+# The vendored acl source does not meet the warning level of this repository.
+build --per_file_copt=external/.*acl-src.*@-Wno-error
 
 test --test_output=errors
 

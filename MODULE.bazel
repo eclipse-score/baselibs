@@ -242,20 +242,6 @@ use_repo(llvm, "llvm_toolchain", "llvm_toolchain_llvm")
 deb = use_repo_rule("@download_utils//download/deb:defs.bzl", "download_deb")
 
 deb(
-    name = "acl-deb",
-    build = "//third_party/acl:acl.BUILD",
-    urls = ["https://archive.ubuntu.com/ubuntu/pool/main/a/acl/libacl1-dev_2.3.1-1_amd64.deb"],
-    visibility = ["//visibility:public"],
-)
-
-deb(
-    name = "acl-deb-aarch64",
-    build = "//third_party/acl:acl.BUILD",
-    urls = ["https://ports.ubuntu.com/ubuntu-ports/pool/main/a/acl/libacl1-dev_2.3.1-1_arm64.deb"],
-    visibility = ["//visibility:public"],
-)
-
-deb(
     name = "valgrind-deb",
     build = "//third_party/valgrind:valgrind.BUILD",
     urls = ["https://archive.ubuntu.com/ubuntu/pool/main/v/valgrind/valgrind_3.15.0-1ubuntu9.1_amd64.deb"],
@@ -289,6 +275,18 @@ deb(
 )
 
 download_archive = use_repo_rule("@download_utils//download/archive:defs.bzl", "download_archive")
+
+# libacl built from source, only as the run time library of the acl tests on AArch64 under emulation.
+download_archive(
+    name = "acl-src",
+    build = "//third_party/acl:acl.BUILD",
+    integrity = "sha256-5mETFFbScIoBxhSg9ADhHX0b+utvPnS3W7mAty8BYaM=",
+    strip_prefix = "acl-2.4.0",
+    urls = [
+        "https://download.savannah.nongnu.org/releases/acl/acl-2.4.0.tar.xz",
+        "http://download-mirror.savannah.nongnu.org/releases/acl/acl-2.4.0.tar.xz",
+    ],
+)
 
 # Test corpus for score/json, pinned to the last upstream commit (2024-11-22).
 download_archive(
