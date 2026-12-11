@@ -18,7 +18,7 @@ on:
     types: [checks_requested]
 jobs:
   checks:
-    uses: eclipse-score/cicd-workflows/.github/workflows/on-pr.yml@0bfa9822cc2df460b2172ec18f5acafa65316e68 # main branch as of 21-10-2026
+    uses: eclipse-score/cicd-workflows/.github/workflows/on-pr.yml@200f97be787848974e55d1f4ef5615efbaa97ff8 # on-pr/v0.0.1
     with:
       skip-pre-commit: true
       skip-python-tests: true
