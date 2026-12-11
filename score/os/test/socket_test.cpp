@@ -14,15 +14,19 @@
 
 #include "score/os/unistd.h"
 #include "score/os/version.h"
+#include "score/scope_exit/scope_exit.h"
 
 #include <arpa/inet.h>
+#include <fcntl.h>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 #include <netinet/in.h>
+#include <poll.h>
 #include <sys/socket.h>
 #include <cerrno>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <exception>
 #include <limits>
 #include <thread>
@@ -40,6 +44,7 @@ using namespace ::testing;
 constexpr std::uint16_t kDefaultPortForTesting{61012U};
 constexpr std::string_view kDefaultAddrForTesting{"127.0.0.1"};
 constexpr std::string_view kTextForTesting{"Hello, BMW!"};
+constexpr int kPendingConnectionTimeoutMs{2000};
 
 TEST(MessageFlag, IsDefaultConstructedWithSameValueAsNone)
 {
@@ -148,6 +153,22 @@ struct SocketTestFixture : public Test
             accepted_fd_ = accept_result.value();
             EXPECT_GT(accepted_fd_, 0);
         }
+    }
+
+    void MakeServerSocketNonBlocking()
+    {
+        const int flags{::fcntl(server_fd_, F_GETFL)};
+        ASSERT_NE(flags, -1);
+        ASSERT_NE(::fcntl(server_fd_, F_SETFL, flags | O_NONBLOCK), -1);
+    }
+
+    // Waits until a connection is pending on the listening socket.
+    // A non-blocking accept() fails with EAGAIN until the connection is queued.
+    // This can still happen after connect() has returned on the client side.
+    void WaitForPendingConnection()
+    {
+        pollfd listener{server_fd_, POLLIN, 0};
+        ASSERT_EQ(::poll(&listener, 1U, kPendingConnectionTimeoutMs), 1) << "No connection is pending";
     }
 
     void CreateServerAndClientSockets(int32_t type = SOCK_STREAM)
@@ -278,6 +299,97 @@ TEST_F(SocketTestFixture, TestAcceptAndConnect)
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     CreateServerAndClientSockets();
+}
+
+TEST_F(SocketTestFixture, AcceptedSocketHasCloseOnExecSet)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that accept returns a socket with close-on-exec set.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Given a connected client
+    // When the server accepts the connection
+    CreateServerAndClientSockets();
+
+    // Then the accepted socket has close-on-exec set
+    ASSERT_NE(accepted_fd_, -1);
+    const int flags{::fcntl(accepted_fd_, F_GETFD)};
+    ASSERT_NE(flags, -1);
+    EXPECT_NE(flags & FD_CLOEXEC, 0);
+}
+
+TEST_F(SocketTestFixture, AcceptedSocketHasSameBlockingModeAsPlainAccept)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that accept on a non-blocking listening socket gives the same blocking mode as a plain accept().");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Given a non-blocking listening socket with a connected client
+    ASSERT_NO_FATAL_FAILURE(TestSocket());
+    InitAddr();
+    ASSERT_NO_FATAL_FAILURE(TestBind());
+    ASSERT_NO_FATAL_FAILURE(TestListen());
+    ASSERT_NO_FATAL_FAILURE(MakeServerSocketNonBlocking());
+    ASSERT_NO_FATAL_FAILURE(TestClientSocket());
+    InitServerAddr();
+    ASSERT_NO_FATAL_FAILURE(TestConnect());
+    ASSERT_NO_FATAL_FAILURE(WaitForPendingConnection());
+
+    // When the server accepts the connection
+    ASSERT_NO_FATAL_FAILURE(TestAccept());
+
+    // Then the accepted socket is non-blocking on QNX and blocking on Linux
+    ASSERT_NE(accepted_fd_, -1);
+    const int accepted_flags{::fcntl(accepted_fd_, F_GETFL)};
+    ASSERT_NE(accepted_flags, -1);
+#ifdef __QNX__
+    EXPECT_NE(accepted_flags & O_NONBLOCK, 0);
+#else
+    EXPECT_EQ(accepted_flags & O_NONBLOCK, 0);
+#endif
+
+    // And a plain accept() on the same listening socket gives the same O_NONBLOCK state
+    const int second_client_fd{::socket(AF_INET, SOCK_STREAM, 0)};
+    ASSERT_NE(second_client_fd, -1);
+    score::utils::ScopeExit<> close_second_client{[this, second_client_fd]() noexcept {
+        unistd_.close(second_client_fd);
+    }};
+    ASSERT_EQ(::connect(second_client_fd, reinterpret_cast<sockaddr*>(&server_addr_), sizeof(sockaddr_in)), 0);
+    ASSERT_NO_FATAL_FAILURE(WaitForPendingConnection());
+    // NOLINTNEXTLINE(score-banned-function): Socket::accept() is compared with the C library function.
+    const int plain_accepted_fd{::accept(server_fd_, nullptr, nullptr)};
+    ASSERT_NE(plain_accepted_fd, -1) << "accept() failed: " << std::strerror(errno);
+    score::utils::ScopeExit<> close_plain_accepted{[this, plain_accepted_fd]() noexcept {
+        unistd_.close(plain_accepted_fd);
+    }};
+    const int plain_accepted_flags{::fcntl(plain_accepted_fd, F_GETFL)};
+    ASSERT_NE(plain_accepted_flags, -1);
+    EXPECT_EQ(plain_accepted_flags & O_NONBLOCK, accepted_flags & O_NONBLOCK);
+}
+
+TEST_F(SocketTestFixture, AcceptOnSocketThatIsNotListeningReturnsInvalidArgument)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that accept() on a bound socket that is not listening returns EINVAL, the error of the OS.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Given a valid socket that is bound but not listening
+    ASSERT_NO_FATAL_FAILURE(TestSocket());
+    InitAddr();
+    ASSERT_NO_FATAL_FAILURE(TestBind());
+
+    // When accepting a connection on it
+    const auto accept_result{instance_.accept(server_fd_, nullptr, nullptr)};
+
+    // Then the error of the OS is returned
+    ASSERT_FALSE(accept_result.has_value());
+    EXPECT_EQ(accept_result.error(), Error::createFromErrno(EINVAL));
 }
 
 TEST_F(SocketTestFixture, ConnectToInvalidAddressShouldFail)
@@ -920,6 +1032,7 @@ TEST_F(SocketTestFixture, TestAcceptFailure)
     auto accept_result = instance_.accept(server_fd_, reinterpret_cast<sockaddr*>(&client_addr_), &sock_size);
     server_fd_ = -1;
     ASSERT_FALSE(accept_result.has_value());
+    EXPECT_EQ(accept_result.error(), Error::createFromErrno(EBADF));
 }
 
 }  // namespace

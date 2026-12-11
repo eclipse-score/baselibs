@@ -201,6 +201,112 @@ TEST_F(UnistdFixture, PipeOpensWithoutError)
     EXPECT_TRUE(val.has_value());
 }
 
+TEST_F(UnistdFixture, PipeCreatesDescriptorsWithCloseOnExec)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that pipe creates both ends with close-on-exec set.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Given two descriptors for the pipe ends
+    int32_t fds[2] = {-1, -1};
+
+    // When creating a pipe
+    ASSERT_TRUE(unit_->pipe(&fds[0]).has_value());
+
+    // Then both ends have close-on-exec set
+    const int read_end_flags{::fcntl(fds[0], F_GETFD)};
+    const int write_end_flags{::fcntl(fds[1], F_GETFD)};
+    ::close(fds[0]);
+    ::close(fds[1]);
+    ASSERT_NE(read_end_flags, -1);
+    ASSERT_NE(write_end_flags, -1);
+    EXPECT_NE(read_end_flags & FD_CLOEXEC, 0);
+    EXPECT_NE(write_end_flags & FD_CLOEXEC, 0);
+}
+
+TEST_F(UnistdFixture, Pipe2WithNoFlagsCreatesInheritableBlockingDescriptors)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that pipe2 without flags creates both ends without close-on-exec and without non-blocking.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Given two descriptors for the pipe ends
+    int32_t fds[2] = {-1, -1};
+
+    // When creating a pipe without flags
+    ASSERT_TRUE(unit_->pipe2(&fds[0], Unistd::PipeFlag::kNone).has_value());
+
+    // Then neither close-on-exec nor non-blocking is set on both ends
+    const int read_end_fd_flags{::fcntl(fds[0], F_GETFD)};
+    const int write_end_fd_flags{::fcntl(fds[1], F_GETFD)};
+    const int read_end_status_flags{::fcntl(fds[0], F_GETFL)};
+    const int write_end_status_flags{::fcntl(fds[1], F_GETFL)};
+    ::close(fds[0]);
+    ::close(fds[1]);
+    ASSERT_NE(read_end_fd_flags, -1);
+    ASSERT_NE(write_end_fd_flags, -1);
+    ASSERT_NE(read_end_status_flags, -1);
+    ASSERT_NE(write_end_status_flags, -1);
+    EXPECT_EQ(read_end_fd_flags & FD_CLOEXEC, 0);
+    EXPECT_EQ(write_end_fd_flags & FD_CLOEXEC, 0);
+    EXPECT_EQ(read_end_status_flags & O_NONBLOCK, 0);
+    EXPECT_EQ(write_end_status_flags & O_NONBLOCK, 0);
+}
+
+TEST_F(UnistdFixture, Pipe2WithCloseOnExecAndNonBlockingSetsBothFlagsOnBothEnds)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that pipe2 with close-on-exec and non-blocking sets both flags on both ends.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Given two descriptors for the pipe ends
+    int32_t fds[2] = {-1, -1};
+
+    // When creating a pipe with close-on-exec and non-blocking
+    ASSERT_TRUE(unit_->pipe2(&fds[0], Unistd::PipeFlag::kCloseOnExec | Unistd::PipeFlag::kNonBlocking).has_value());
+
+    // Then both flags are set on both ends
+    const int read_end_fd_flags{::fcntl(fds[0], F_GETFD)};
+    const int write_end_fd_flags{::fcntl(fds[1], F_GETFD)};
+    const int read_end_status_flags{::fcntl(fds[0], F_GETFL)};
+    const int write_end_status_flags{::fcntl(fds[1], F_GETFL)};
+    ::close(fds[0]);
+    ::close(fds[1]);
+    ASSERT_NE(read_end_fd_flags, -1);
+    ASSERT_NE(write_end_fd_flags, -1);
+    ASSERT_NE(read_end_status_flags, -1);
+    ASSERT_NE(write_end_status_flags, -1);
+    EXPECT_NE(read_end_fd_flags & FD_CLOEXEC, 0);
+    EXPECT_NE(write_end_fd_flags & FD_CLOEXEC, 0);
+    EXPECT_NE(read_end_status_flags & O_NONBLOCK, 0);
+    EXPECT_NE(write_end_status_flags & O_NONBLOCK, 0);
+}
+
+TEST_F(UnistdFixture, Pipe2WithUnknownFlagReturnsInvalidArgument)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that pipe2 with an unsupported flag returns EINVAL and creates no pipe.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    // Given a flag value that is not a combination of the supported flags
+    constexpr auto kUnknownFlag{static_cast<Unistd::PipeFlag>(4U)};
+    int32_t fds[2] = {-1, -1};
+
+    // When creating a pipe with it
+    const auto result{unit_->pipe2(&fds[0], kUnknownFlag)};
+
+    // Then no pipe is created and the error is EINVAL
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), Error::createFromErrno(EINVAL));
+    EXPECT_EQ(fds[0], -1);
+    EXPECT_EQ(fds[1], -1);
+}
+
 TEST_F(UnistdFixture, DupReturnsErrorIfPassInvalidFd)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
