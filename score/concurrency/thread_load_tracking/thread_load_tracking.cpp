@@ -12,12 +12,17 @@
  ********************************************************************************/
 #include "score/concurrency/thread_load_tracking/thread_load_tracking.h"
 
+#include "score/quality/compiler_warnings/warnings.h"
+
 #include "score/math.hpp"
 
 namespace score
 {
 namespace concurrency
 {
+
+DISABLE_WARNING_PUSH
+DISABLE_WARNING_DEPRECATED
 
 ThreadLoadTracking::ThreadLoadTracking(GetTimePointFunction get_time_now)
     : mutex_{}, wait_duration_{}, work_duration_{}, get_time_now_{std::move(get_time_now)}
@@ -82,6 +87,8 @@ WorkLoad ThreadLoadTracking::Calculate() noexcept
 
     return result;
 }
+
+DISABLE_WARNING_POP
 
 }  // namespace concurrency
 }  // namespace score
