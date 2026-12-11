@@ -12,6 +12,7 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 load("//score/flatbuffers/bazel:codegen.bzl", "generate_cpp")
 
@@ -38,6 +39,7 @@ cc_library(
         "@flatbuffers//:include/flatbuffers/vector_downward.h",
         "@flatbuffers//:include/flatbuffers/verifier.h",
     ],
+    features = COMPILER_WARNING_FEATURES,
     strip_include_prefix = "/include",
     # This target's headers are all vendored from the upstream @flatbuffers repo, so linting
     # them here would flag issues we cannot fix locally. This also skips linting the single
@@ -63,6 +65,7 @@ cc_library(
         "load_buffer.hpp",
         "version_reader.hpp",
     ],
+    features = COMPILER_WARNING_FEATURES,
     # version_reader.cpp transitively includes vendored @flatbuffers headers and flatc-generated
     # headers (see the buffer_version_envelope/buffer_version_generated_bare deps below). Since the
     # clang-tidy aspect's header filter is derived from this target's own header directory, it also
@@ -87,6 +90,7 @@ cc_test(
     name = "buffer_version_info_unit_test",
     size = "small",
     srcs = ["details/buffer_version_info_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":flatbufferutils",
@@ -98,6 +102,7 @@ cc_test(
     name = "error_unit_test",
     size = "small",
     srcs = ["details/error_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":flatbufferutils",
@@ -109,6 +114,7 @@ cc_test(
     name = "idl_parser_unit_test",
     size = "small",
     srcs = ["details/idl_parser_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":flatbufferscpp",
@@ -120,6 +126,7 @@ cc_test(
     name = "load_buffer_unit_test",
     size = "small",
     srcs = ["details/load_buffer_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":flatbufferutils",
@@ -134,6 +141,7 @@ cc_test(
     name = "version_reader_unit_test",
     size = "small",
     srcs = ["details/version_reader_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":flatbufferutils",
@@ -146,6 +154,7 @@ cc_test(
     name = "load_buffer_test",
     size = "small",
     srcs = ["test/load_buffer_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":flatbufferutils",
         "@googletest//:gtest_main",
@@ -173,6 +182,7 @@ cc_test(
         "details/flatbuffers_vector_test.cpp",
         ":gen_vector_lookup_fixture_h",
     ],
+    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":flatbufferscpp",
         "@googletest//:gtest_main",
@@ -200,6 +210,7 @@ cc_test(
         "//score/flatbuffers/test/testdata:gen_versioned_min_range_buffer_bin",
         "//score/flatbuffers/test/testdata:gen_versioned_no_identifier_buffer_bin",
     ],
+    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":flatbufferutils",
         "//score/flatbuffers/common:buffer_version_envelope",
