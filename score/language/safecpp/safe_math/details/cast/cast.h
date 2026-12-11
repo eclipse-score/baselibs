@@ -33,8 +33,8 @@ namespace details
 
 template <class R,
           class T,
-          typename std::enable_if_t<(std::is_integral<T>::value || std::is_floating_point<T>::value) &&
-                                        (std::is_integral<R>::value || std::is_floating_point<R>::value),
+          typename std::enable_if_t<(std::is_integral_v<T> || std::is_floating_point_v<T>) &&
+                                        (std::is_integral_v<R> || std::is_floating_point_v<R>),
                                     bool> = true>
 constexpr bool IsOutsideBoundsOfR(const T value) noexcept
 {
@@ -46,8 +46,8 @@ constexpr bool IsOutsideBoundsOfR(const T value) noexcept
 template <ReturnMode return_mode,
           class R,
           class T,
-          typename std::enable_if_t<(std::is_integral<T>::value || std::is_floating_point<T>::value) &&
-                                        (std::is_integral<R>::value || std::is_floating_point<R>::value),
+          typename std::enable_if_t<(std::is_integral_v<T> || std::is_floating_point_v<T>) &&
+                                        (std::is_integral_v<R> || std::is_floating_point_v<R>),
                                     bool> = true>
 constexpr auto CastWithBoundsCheck(T value) noexcept -> ModeBasedReturnType<R, return_mode>
 {
@@ -66,17 +66,16 @@ constexpr auto CastWithBoundsCheck(T value) noexcept -> ModeBasedReturnType<R, r
 template <ReturnMode return_mode = kDefaultReturnMode,
           class R,
           class T,
-          typename std::enable_if_t<(std::is_integral<T>::value && std::is_integral<R>::value), bool> = true>
+          typename std::enable_if_t<(std::is_integral_v<T> && std::is_integral_v<R>), bool> = true>
 constexpr auto Cast(T value) noexcept -> ModeBasedReturnType<R, return_mode>
 {
     return details::CastWithBoundsCheck<return_mode, R>(value);
 }
 
-template <
-    ReturnMode return_mode = kDefaultReturnMode,
-    class R,
-    class T,
-    typename std::enable_if_t<(std::is_floating_point<T>::value && std::is_floating_point<R>::value), bool> = true>
+template <ReturnMode return_mode = kDefaultReturnMode,
+          class R,
+          class T,
+          typename std::enable_if_t<(std::is_floating_point_v<T> && std::is_floating_point_v<R>), bool> = true>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
 // Rationale: There is no code path where the exception would be thrown.
@@ -116,7 +115,7 @@ constexpr auto Cast(T value) noexcept -> ModeBasedReturnType<R, return_mode>
 template <ReturnMode return_mode = kDefaultReturnMode,
           class R,
           class T,
-          typename std::enable_if_t<(std::is_floating_point<T>::value && std::is_integral<R>::value), bool> = true>
+          typename std::enable_if_t<(std::is_floating_point_v<T> && std::is_integral_v<R>), bool> = true>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
 // Rationale: There is no code path where the exception would be thrown.
@@ -149,7 +148,7 @@ constexpr auto Cast(T value) noexcept -> ModeBasedReturnType<R, return_mode>
 template <ReturnMode return_mode = kDefaultReturnMode,
           class R,
           class T,
-          typename std::enable_if_t<(std::is_integral<T>::value && std::is_floating_point<R>::value), bool> = true>
+          typename std::enable_if_t<(std::is_integral_v<T> && std::is_floating_point_v<R>), bool> = true>
 constexpr auto Cast(T value) noexcept -> ModeBasedReturnType<R, return_mode>
 {
     static_assert(std::numeric_limits<R>::is_iec559, "Result type must follow IEEE 754");

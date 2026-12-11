@@ -26,9 +26,8 @@ namespace serialization
 {
 
 template <typename InputIterator>
-using RequireInputIterator =
-    std::enable_if_t<std::is_convertible<typename std::iterator_traits<InputIterator>::iterator_category,
-                                         std::input_iterator_tag>::value>;
+using RequireInputIterator = std::enable_if_t<
+    std::is_convertible_v<typename std::iterator_traits<InputIterator>::iterator_category, std::input_iterator_tag>>;
 
 // Special type for supporting n-byte length-prefixed vector of data
 template <typename T, typename LengthT, typename Allocator = score::cpp::pmr::polymorphic_allocator<T>>

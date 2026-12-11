@@ -98,7 +98,7 @@ class JsonNumber final
     /// - Otherwise:
     ///   - Return an error.
     /// @endinternal
-    template <typename Float, std::enable_if_t<std::is_floating_point<Float>::value>* = nullptr>
+    template <typename Float, std::enable_if_t<std::is_floating_point_v<Float>>* = nullptr>
     auto As() const noexcept -> Optional<Float>
     {
         Optional<Float> result{};

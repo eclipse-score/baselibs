@@ -29,8 +29,7 @@ namespace score::containers
 
 template <typename ElementType,
           typename Allocator,
-          typename std::enable_if<!std::is_same<Allocator, test::FancyPointerAllocator<ElementType>>::value,
-                                  bool>::type = true>
+          std::enable_if_t<!std::is_same_v<Allocator, test::FancyPointerAllocator<ElementType>>, bool> = true>
 Allocator GetAllocator(score::cpp::pmr::memory_resource&)
 {
     return Allocator();
@@ -38,8 +37,7 @@ Allocator GetAllocator(score::cpp::pmr::memory_resource&)
 
 template <typename ElementType,
           typename Allocator,
-          typename std::enable_if<std::is_same<Allocator, test::FancyPointerAllocator<ElementType>>::value,
-                                  bool>::type = true>
+          std::enable_if_t<std::is_same_v<Allocator, test::FancyPointerAllocator<ElementType>>, bool> = true>
 Allocator GetAllocator(score::cpp::pmr::memory_resource& memory_resource)
 {
     return test::FancyPointerAllocator<ElementType>{memory_resource};

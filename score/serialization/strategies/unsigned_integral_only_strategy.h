@@ -31,10 +31,10 @@ namespace serialization
 namespace helper
 {
 
-template <class T, bool = std::is_enum<T>::value>
+template <class T, bool = std::is_enum_v<T>>
 struct type_or_underlying_type
 {
-    using type = typename std::underlying_type<T>::type;
+    using type = std::underlying_type_t<T>;
 };
 template <class T>
 struct type_or_underlying_type<T, false>
@@ -49,9 +49,8 @@ struct is_uint_fix_width
     // non-volatile variables being given values that are not subsequently used." False positive, value is used as
     // part of an std::enable_if condition in a template.
     // coverity[autosar_cpp14_a0_1_1_violation : FALSE]
-    static constexpr bool value =
-        (((std::is_same<T, std::uint64_t>::value) || (std::is_same<T, std::uint32_t>::value)) ||
-         ((std::is_same<T, std::uint16_t>::value) || (std::is_same<T, std::uint8_t>::value)));
+    static constexpr bool value = (((std::is_same_v<T, std::uint64_t>) || (std::is_same_v<T, std::uint32_t>)) ||
+                                   ((std::is_same_v<T, std::uint16_t>) || (std::is_same_v<T, std::uint8_t>)));
 };
 
 }  // namespace helper
@@ -85,7 +84,7 @@ class UnsignedIntegralOnlyStrategy
     {
         constexpr auto variable_size = sizeof(T);
         std::array<std::uint8_t, variable_size> bytes{};
-        static_assert(std::is_trivially_copyable<T>::value == true, "Serialized 'value' must be TriviallyCopyable");
+        static_assert(std::is_trivially_copyable_v<T> == true, "Serialized 'value' must be TriviallyCopyable");
         // Raw memory operations are essence of Serialization, and safe as long as type being serialized satisfies
         // TriviallyCopyable requirement. Destination is just byte buffer, so does not have to match any requirement.
         // NOLINTNEXTLINE(score-banned-function): std::memcpy() needed for serialization, TriviallyCopyable-ness checked
@@ -128,7 +127,7 @@ class UnsignedIntegralOnlyStrategy
             score::cpp::ignore = std::copy(begin, iterator, raw_bytes.begin());
         }
 
-        static_assert(std::is_trivially_copyable<T>::value == true, "Deserialized 'value' must be TriviallyCopyable");
+        static_assert(std::is_trivially_copyable_v<T> == true, "Deserialized 'value' must be TriviallyCopyable");
         // Raw memory operations are essence of Serialization, and safe as long as type being deserialized
         // satisfies TriviallyCopyable requirement. Source is just byte buffer.
         // NOLINTNEXTLINE(score-banned-function): std::memcpy() needed for deserialization, TriviallyCopyable-ness

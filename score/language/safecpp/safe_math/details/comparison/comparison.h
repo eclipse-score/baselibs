@@ -101,8 +101,7 @@ constexpr bool CmpLess(UnsignedLhs lhs_unsigned, SignedRhs signed_rhs) noexcept
 
 template <class FloatingLhs,
           class FloatingRhs,
-          typename std::enable_if_t<(std::is_floating_point<FloatingLhs>::value &&
-                                     std::is_floating_point<FloatingRhs>::value),
+          typename std::enable_if_t<(std::is_floating_point_v<FloatingLhs> && std::is_floating_point_v<FloatingRhs>),
                                     bool> = true>
 constexpr bool CmpLess(FloatingLhs lhs, FloatingRhs rhs) noexcept
 {
@@ -122,13 +121,13 @@ constexpr bool CmpLess(FloatingLhs lhs, FloatingRhs rhs) noexcept
 
 namespace details
 {
-template <class T, typename = std::enable_if_t<std::is_integral<T>::value>>
-using Type64 = std::conditional_t<std::is_signed<T>::value, std::int64_t, std::uint64_t>;
+template <class T, typename = std::enable_if_t<std::is_integral_v<T>>>
+using Type64 = std::conditional_t<std::is_signed_v<T>, std::int64_t, std::uint64_t>;
 
-template <class Floating, typename std::enable_if_t<std::is_floating_point<Floating>::value, bool> = true>
+template <class Floating, typename std::enable_if_t<std::is_floating_point_v<Floating>, bool> = true>
 constexpr bool IsAboveMaxUint64T(Floating value) noexcept
 {
-    static_assert(std::numeric_limits<double>::is_iec559 == true, "double doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<double>::is_iec559, "double doesn't conform to IEC559/IEEE754");
     static_assert(std::int64_t{-1} == static_cast<std::int64_t>(~(std::uint64_t{0U})),
                   "We expect 2's complement representation of std::uint64_t.");
 
@@ -137,10 +136,10 @@ constexpr bool IsAboveMaxUint64T(Floating value) noexcept
     return CmpLess(next_double_below_max_uint64_t, value);
 }
 
-template <class Floating, typename std::enable_if_t<std::is_floating_point<Floating>::value, bool> = true>
+template <class Floating, typename std::enable_if_t<std::is_floating_point_v<Floating>, bool> = true>
 constexpr bool IsAboveMaxInt64T(Floating value) noexcept
 {
-    static_assert(std::numeric_limits<double>::is_iec559 == true, "double doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<double>::is_iec559, "double doesn't conform to IEC559/IEEE754");
     static_assert(std::int64_t{-1} == static_cast<std::int64_t>(~(std::uint64_t{0U})),
                   "We expect 2's complement representation of std::int64_t.");
 
@@ -149,10 +148,10 @@ constexpr bool IsAboveMaxInt64T(Floating value) noexcept
     return (!score::cpp::signbit(value) && score::cpp::isinf(value)) || CmpLess(next_double_below_max_int64_t, value);
 }
 
-template <class Floating, typename std::enable_if_t<std::is_floating_point<Floating>::value, bool> = true>
+template <class Floating, typename std::enable_if_t<std::is_floating_point_v<Floating>, bool> = true>
 constexpr bool IsBelowMinInt64T(Floating value) noexcept
 {
-    static_assert(std::numeric_limits<double>::is_iec559 == true, "double doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<double>::is_iec559, "double doesn't conform to IEC559/IEEE754");
     static_assert(std::int64_t{-1} == static_cast<std::int64_t>(~(std::uint64_t{0U})),
                   "We expect 2's complement representation of std::int64_t.");
 
@@ -170,8 +169,7 @@ enum class RangeCheckResult : std::uint8_t
 
 template <class Integral,
           class Floating,
-          typename std::enable_if_t<std::is_integral<Integral>::value && std::is_floating_point<Floating>::value,
-                                    bool> = true>
+          typename std::enable_if_t<std::is_integral_v<Integral> && std::is_floating_point_v<Floating>, bool> = true>
 RangeCheckResult IsInRange(Floating value) noexcept
 {
     // Suppress "AUTOSAR C++14 M0-1-2" rule finding.
@@ -182,8 +180,8 @@ RangeCheckResult IsInRange(Floating value) noexcept
     // check more complex and therefore error-prone.
     // coverity[autosar_cpp14_m0_1_2_violation]
     // coverity[autosar_cpp14_m0_1_9_violation]
-    if ((std::is_unsigned<Integral>::value && details::IsAboveMaxUint64T(value)) ||
-        (std::is_signed<Integral>::value && details::IsAboveMaxInt64T(value)))
+    if ((std::is_unsigned_v<Integral> && details::IsAboveMaxUint64T(value)) ||
+        (std::is_signed_v<Integral> && details::IsAboveMaxInt64T(value)))
     {
         return RangeCheckResult::kAbove;
     }
@@ -196,8 +194,8 @@ RangeCheckResult IsInRange(Floating value) noexcept
     // check more complex and therefore error-prone.
     // coverity[autosar_cpp14_m0_1_2_violation]
     // coverity[autosar_cpp14_m0_1_9_violation]
-    if ((std::is_unsigned<Integral>::value && CmpLess(value, 0.0)) ||
-        (std::is_signed<Integral>::value && details::IsBelowMinInt64T(value)))
+    if ((std::is_unsigned_v<Integral> && CmpLess(value, 0.0)) ||
+        (std::is_signed_v<Integral> && details::IsBelowMinInt64T(value)))
     {
         return RangeCheckResult::kBelow;
     }
@@ -207,10 +205,10 @@ RangeCheckResult IsInRange(Floating value) noexcept
 
 }  // namespace details
 
-template <class FloatingLhs,
-          class IntegralRhs,
-          typename std::enable_if_t<std::is_floating_point<FloatingLhs>::value && std::is_integral<IntegralRhs>::value,
-                                    bool> = true>
+template <
+    class FloatingLhs,
+    class IntegralRhs,
+    typename std::enable_if_t<std::is_floating_point_v<FloatingLhs> && std::is_integral_v<IntegralRhs>, bool> = true>
 constexpr bool CmpLess(FloatingLhs lhs_floating, IntegralRhs rhs_integral) noexcept
 {
     if (score::cpp::isnan(lhs_floating))
@@ -251,10 +249,10 @@ constexpr bool CmpLess(FloatingLhs lhs_floating, IntegralRhs rhs_integral) noexc
     }
 }
 
-template <class IntegralLhs,
-          class FloatingRhs,
-          typename std::enable_if_t<std::is_integral<IntegralLhs>::value && std::is_floating_point<FloatingRhs>::value,
-                                    bool> = true>
+template <
+    class IntegralLhs,
+    class FloatingRhs,
+    typename std::enable_if_t<std::is_integral_v<IntegralLhs> && std::is_floating_point_v<FloatingRhs>, bool> = true>
 constexpr bool CmpLess(IntegralLhs lhs_integral, FloatingRhs rhs_floating) noexcept
 {
     if (score::cpp::isnan(rhs_floating))
@@ -381,8 +379,7 @@ constexpr bool CmpEqual(UnsignedLhs lhs_unsigned, SignedRhs rhs_signed) noexcept
 
 template <class FloatingLhs,
           class FloatingRhs,
-          typename std::enable_if_t<(std::is_floating_point<FloatingLhs>::value &&
-                                     std::is_floating_point<FloatingRhs>::value),
+          typename std::enable_if_t<(std::is_floating_point_v<FloatingLhs> && std::is_floating_point_v<FloatingRhs>),
                                     bool> = true>
 constexpr bool CmpEqual(FloatingLhs lhs, FloatingRhs rhs, std::int32_t tolerance) noexcept
 {
@@ -420,8 +417,7 @@ constexpr bool CmpEqual(FloatingLhs lhs, FloatingRhs rhs, std::int32_t tolerance
 template <
     class FloatingLhs,
     class IntegralRhs,
-    typename std::enable_if_t<(std::is_floating_point<FloatingLhs>::value && std::is_integral<IntegralRhs>::value),
-                              bool> = true>
+    typename std::enable_if_t<(std::is_floating_point_v<FloatingLhs> && std::is_integral_v<IntegralRhs>), bool> = true>
 constexpr bool CmpEqual(FloatingLhs lhs_floating, IntegralRhs rhs_integral, std::int32_t tolerance) noexcept
 {
     // Whenever we compare with NaN the result must be `false` (IEEE 754)
@@ -447,8 +443,7 @@ constexpr bool CmpEqual(FloatingLhs lhs_floating, IntegralRhs rhs_integral, std:
 template <
     class IntegralLhs,
     class FloatingRhs,
-    typename std::enable_if_t<(std::is_integral<IntegralLhs>::value && std::is_floating_point<FloatingRhs>::value),
-                              bool> = true>
+    typename std::enable_if_t<(std::is_integral_v<IntegralLhs> && std::is_floating_point_v<FloatingRhs>), bool> = true>
 constexpr bool CmpEqual(IntegralLhs lhs_integral, FloatingRhs rhs_floating, std::int32_t tolerance) noexcept
 {
     return CmpEqual(rhs_floating, lhs_integral, tolerance);
@@ -456,7 +451,7 @@ constexpr bool CmpEqual(IntegralLhs lhs_integral, FloatingRhs rhs_floating, std:
 
 template <class Lhs,
           class Rhs,
-          typename std::enable_if_t<std::is_integral<Lhs>::value && std::is_integral<Rhs>::value, bool> = true>
+          typename std::enable_if_t<std::is_integral_v<Lhs> && std::is_integral_v<Rhs>, bool> = true>
 constexpr bool CmpNotEqual(Lhs lhs, Rhs rhs) noexcept
 {
     return !CmpEqual(lhs, rhs);
@@ -464,9 +459,9 @@ constexpr bool CmpNotEqual(Lhs lhs, Rhs rhs) noexcept
 
 template <class Lhs,
           class Rhs,
-          typename std::enable_if_t<(std::is_floating_point<Lhs>::value && std::is_floating_point<Rhs>::value) ||
-                                        (std::is_floating_point<Lhs>::value && std::is_integral<Rhs>::value) ||
-                                        (std::is_integral<Lhs>::value && std::is_floating_point<Rhs>::value),
+          typename std::enable_if_t<(std::is_floating_point_v<Lhs> && std::is_floating_point_v<Rhs>) ||
+                                        (std::is_floating_point_v<Lhs> && std::is_integral_v<Rhs>) ||
+                                        (std::is_integral_v<Lhs> && std::is_floating_point_v<Rhs>),
                                     bool> = true>
 constexpr bool CmpNotEqual(Lhs lhs, Rhs rhs, std::int32_t tolerance) noexcept
 {
@@ -481,7 +476,7 @@ constexpr bool CmpGreater(Lhs lhs, Rhs rhs) noexcept
 
 template <class Lhs,
           class Rhs,
-          typename std::enable_if_t<std::is_integral<Lhs>::value && std::is_integral<Rhs>::value, bool> = true>
+          typename std::enable_if_t<std::is_integral_v<Lhs> && std::is_integral_v<Rhs>, bool> = true>
 constexpr bool CmpLessEqual(Lhs lhs, Rhs rhs) noexcept
 {
     return !CmpGreater(lhs, rhs);
@@ -489,9 +484,9 @@ constexpr bool CmpLessEqual(Lhs lhs, Rhs rhs) noexcept
 
 template <class Lhs,
           class Rhs,
-          typename std::enable_if_t<(std::is_floating_point<Lhs>::value && std::is_floating_point<Rhs>::value) ||
-                                        (std::is_floating_point<Lhs>::value && std::is_integral<Rhs>::value) ||
-                                        (std::is_integral<Lhs>::value && std::is_floating_point<Rhs>::value),
+          typename std::enable_if_t<(std::is_floating_point_v<Lhs> && std::is_floating_point_v<Rhs>) ||
+                                        (std::is_floating_point_v<Lhs> && std::is_integral_v<Rhs>) ||
+                                        (std::is_integral_v<Lhs> && std::is_floating_point_v<Rhs>),
                                     bool> = true>
 constexpr bool CmpLessEqual(Lhs lhs, Rhs rhs, std::int32_t tolerance) noexcept
 {
@@ -500,7 +495,7 @@ constexpr bool CmpLessEqual(Lhs lhs, Rhs rhs, std::int32_t tolerance) noexcept
 
 template <class Lhs,
           class Rhs,
-          typename std::enable_if_t<std::is_integral<Lhs>::value && std::is_integral<Rhs>::value, bool> = true>
+          typename std::enable_if_t<std::is_integral_v<Lhs> && std::is_integral_v<Rhs>, bool> = true>
 constexpr bool CmpGreaterEqual(Lhs lhs, Rhs rhs) noexcept
 {
     return !CmpLess(lhs, rhs);
@@ -508,9 +503,9 @@ constexpr bool CmpGreaterEqual(Lhs lhs, Rhs rhs) noexcept
 
 template <class Lhs,
           class Rhs,
-          typename std::enable_if_t<(std::is_floating_point<Lhs>::value && std::is_floating_point<Rhs>::value) ||
-                                        (std::is_floating_point<Lhs>::value && std::is_integral<Rhs>::value) ||
-                                        (std::is_integral<Lhs>::value && std::is_floating_point<Rhs>::value),
+          typename std::enable_if_t<(std::is_floating_point_v<Lhs> && std::is_floating_point_v<Rhs>) ||
+                                        (std::is_floating_point_v<Lhs> && std::is_integral_v<Rhs>) ||
+                                        (std::is_integral_v<Lhs> && std::is_floating_point_v<Rhs>),
                                     bool> = true>
 constexpr bool CmpGreaterEqual(Lhs lhs, Rhs rhs, std::int32_t tolerance) noexcept
 {

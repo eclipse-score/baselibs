@@ -112,7 +112,7 @@ Fcntl::Open internal::fcntl_helper::IntegerToOpenFlag(const std::int32_t flags) 
 // SCORE_CCM_NO_LINT It is not possible to split the functionality in a meaniful way.
 std::int32_t internal::fcntl_helper::OpenFlagToInteger(const Fcntl::Open flags) noexcept
 {
-    using utype_openflag = std::underlying_type<score::os::Fcntl::Open>::type;
+    using utype_openflag = std::underlying_type_t<score::os::Fcntl::Open>;
 
     std::uint32_t native_flags{0x0U};
     if (static_cast<utype_openflag>(flags & Fcntl::Open::kReadOnly) != 0U)
@@ -172,7 +172,7 @@ std::int32_t internal::fcntl_helper::OpenFlagToInteger(const Fcntl::Open flags) 
 
 std::int32_t internal::fcntl_helper::OperationFlagToInteger(const Fcntl::Operation op) noexcept
 {
-    using utype_operation = std::underlying_type<score::os::Fcntl::Operation>::type;
+    using utype_operation = std::underlying_type_t<score::os::Fcntl::Operation>;
 
     std::uint32_t native_flags{0x0U};
     if (static_cast<utype_operation>(op & Fcntl::Operation::kLockShared) != 0U)

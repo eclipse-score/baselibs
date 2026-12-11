@@ -30,8 +30,8 @@ namespace json
 namespace detail
 {
 template <typename T>
-using IsJsonObject = std::enable_if_t<std::is_same<T, std::reference_wrapper<const Object>>::value ||
-                                          std::is_same<T, Result<std::reference_wrapper<const Object>>>::value,
+using IsJsonObject = std::enable_if_t<std::is_same_v<T, std::reference_wrapper<const Object>> ||
+                                          std::is_same_v<T, Result<std::reference_wrapper<const Object>>>,
                                       bool>;
 
 template <typename V, typename RV = V>
@@ -72,7 +72,7 @@ inline Result<RV> GetAttribute(const Result<std::reference_wrapper<const json::O
 /// Any::As<Object>() call, which is forwarded together with its error). Taking a reference wrapper instead of a
 /// const json::Object& prevents binding a temporary, since the returned Result may reference the object.
 template <typename V,
-          std::enable_if_t<(!std::is_same<V, List>::value) && (!std::is_same<V, Object>::value), bool> = true,
+          std::enable_if_t<(!std::is_same_v<V, List>) && (!std::is_same_v<V, Object>), bool> = true,
           typename T,
           detail::IsJsonObject<T> = true>
 auto GetAttribute(T object, const std::string_view& key) noexcept
@@ -82,7 +82,7 @@ auto GetAttribute(T object, const std::string_view& key) noexcept
 
 /// @brief Convenience method to get attributes from json::Object (variant for Objects and Lists)
 template <typename V,
-          std::enable_if_t<std::is_same<V, List>::value || std::is_same<V, Object>::value, bool> = true,
+          std::enable_if_t<std::is_same_v<V, List> || std::is_same_v<V, Object>, bool> = true,
           typename T,
           detail::IsJsonObject<T> = true>
 auto GetAttribute(T object, const std::string_view& key) noexcept

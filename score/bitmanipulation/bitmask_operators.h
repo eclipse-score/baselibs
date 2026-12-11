@@ -62,8 +62,7 @@ class enable_bitmask_operators : public std::false_type
 namespace details
 {
 template <typename T>
-using IsEnabledEnum =
-    typename std::enable_if<std::is_enum<T>::value && score::enable_bitmask_operators<T>::value, T>::type;
+using IsEnabledEnum = std::enable_if_t<std::is_enum_v<T> && score::enable_bitmask_operators<T>::value, T>;
 }  // namespace details
 
 /// @brief Provides the bitwise OR operator for scoped enums so that individual bits can be set in a bitmask.
@@ -113,7 +112,7 @@ constexpr ::details::IsEnabledEnum<T> operator|(const T& lhs, const T& rhs)
 // Intentionally global to specialize standard library operators. Thanks to SFINAE (using std::enable_if),
 // the operator is only enabled when certain conditions are met, ensuring it is available on demand.
 template <typename T>
-constexpr typename std::enable_if<std::is_enum<T>::value && score::enable_bitmask_operators<T>::value, bool>::type
+constexpr std::enable_if_t<std::is_enum_v<T> && score::enable_bitmask_operators<T>::value, bool>
 // coverity[autosar_cpp14_m7_3_1_violation]
 operator&(const T& lhs, const T& rhs)
 {
@@ -132,7 +131,8 @@ operator&(const T& lhs, const T& rhs)
 // the operator is only enabled when certain conditions are met, ensuring it is available on demand.
 template <typename T>
 // coverity[autosar_cpp14_m7_3_1_violation]
-constexpr ::details::IsEnabledEnum<T> operator^(const T& lhs, const T& rhs)
+constexpr std::enable_if_t<std::is_enum_v<T> && score::enable_bitmask_operators<T>::value, T> operator^(const T& lhs,
+                                                                                                        const T& rhs)
 {
     using U = std::underlying_type_t<T>;
     return static_cast<T>(static_cast<std::uint64_t>(static_cast<U>(lhs)) ^
@@ -146,7 +146,7 @@ constexpr ::details::IsEnabledEnum<T> operator^(const T& lhs, const T& rhs)
 // the operator is only enabled when certain conditions are met, ensuring it is available on demand.
 template <typename T>
 // coverity[autosar_cpp14_m7_3_1_violation]
-constexpr ::details::IsEnabledEnum<T> operator~(const T& other)
+constexpr std::enable_if_t<std::is_enum_v<T> && score::enable_bitmask_operators<T>::value, T> operator~(const T& other)
 {
     using U = std::underlying_type_t<T>;
     // Suppress "AUTOSAR C++14 A7-2-1" rule finding. The rule states: "An expression with enum underlying type shall
@@ -164,7 +164,8 @@ constexpr ::details::IsEnabledEnum<T> operator~(const T& other)
 // the operator is only enabled when certain conditions are met, ensuring it is available on demand.
 template <typename T>
 // coverity[autosar_cpp14_m7_3_1_violation]
-constexpr ::details::IsEnabledEnum<T> operator&=(T& lhs, const T& rhs)
+constexpr std::enable_if_t<std::is_enum_v<T> && score::enable_bitmask_operators<T>::value, T> operator&=(T& lhs,
+                                                                                                         const T& rhs)
 {
     using U = std::underlying_type_t<T>;
     // Suppress "AUTOSAR C++14 A7-2-1" rule finding. The rule states: "An expression with enum underlying type shall
@@ -185,7 +186,8 @@ constexpr ::details::IsEnabledEnum<T> operator&=(T& lhs, const T& rhs)
 // the operator is only enabled when certain conditions are met, ensuring it is available on demand.
 template <typename T>
 // coverity[autosar_cpp14_m7_3_1_violation]
-constexpr ::details::IsEnabledEnum<T> operator|=(T& lhs, const T& rhs)
+constexpr std::enable_if_t<std::is_enum_v<T> && score::enable_bitmask_operators<T>::value, T> operator|=(T& lhs,
+                                                                                                         const T& rhs)
 {
     using U = std::underlying_type_t<T>;
     // Suppress "AUTOSAR C++14 A7-2-1" rule finding. The rule states: "An expression with enum underlying type shall
@@ -205,7 +207,8 @@ constexpr ::details::IsEnabledEnum<T> operator|=(T& lhs, const T& rhs)
 // the operator is only enabled when certain conditions are met, ensuring it is available on demand.
 template <typename T>
 // coverity[autosar_cpp14_m7_3_1_violation]
-constexpr ::details::IsEnabledEnum<T> operator^=(T& lhs, const T& rhs)
+constexpr std::enable_if_t<std::is_enum_v<T> && score::enable_bitmask_operators<T>::value, T> operator^=(T& lhs,
+                                                                                                         const T& rhs)
 {
     using U = std::underlying_type_t<T>;
     lhs = static_cast<T>(static_cast<std::uint64_t>(static_cast<U>(lhs)) ^

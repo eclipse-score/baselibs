@@ -105,7 +105,7 @@ void StatImpl::stat_to_statbuffer(const struct stat& native_stat, StatBuffer& st
     stat_buffer.st_gid = static_cast<std::int64_t>(native_stat.st_gid);
     stat_buffer.st_rdev = native_stat.st_rdev;
     stat_buffer.st_size = native_stat.st_size;
-    static_assert(std::is_same<time_t, std::int64_t>::value, "Types don't match");
+    static_assert(std::is_same_v<time_t, std::int64_t>, "Types don't match");
     stat_buffer.atime = native_stat.st_atime;  // NOLINT(cppcoreguidelines-pro-type-union-access) see comment above
     stat_buffer.mtime = native_stat.st_mtime;  // NOLINT(cppcoreguidelines-pro-type-union-access) see comment above
     stat_buffer.ctime = native_stat.st_ctime;  // NOLINT(cppcoreguidelines-pro-type-union-access) see comment above

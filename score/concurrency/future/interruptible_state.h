@@ -69,9 +69,8 @@ class InterruptibleState final : public score::concurrency::detail::TypedBaseInt
         return std::make_shared<InterruptibleState>();
     }
 
-    template <
-        typename V = Value,
-        std::enable_if_t<std::is_move_constructible<V>::value && !std::is_lvalue_reference<V>::value, bool> = true>
+    template <typename V = Value,
+              std::enable_if_t<std::is_move_constructible_v<V> && !std::is_lvalue_reference_v<V>, bool> = true>
     bool SetValue(Value&& value)
     {
         if ((this->TestAndMarkValueAsSet()) == true)
@@ -91,7 +90,7 @@ class InterruptibleState final : public score::concurrency::detail::TypedBaseInt
         return true;
     }
 
-    template <typename V = Value, std::enable_if_t<std::is_copy_constructible<V>::value, bool> = true>
+    template <typename V = Value, std::enable_if_t<std::is_copy_constructible_v<V>, bool> = true>
     // && !std::is_lvalue_reference<V> in move overload prevents call ambiguitiy if
     // Value is both copy and move constructible
     // coverity[autosar_cpp14_a13_3_1_violation]

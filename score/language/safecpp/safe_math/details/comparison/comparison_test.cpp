@@ -160,7 +160,7 @@ TYPED_TEST_P(CmpTest, CmpLessReturnsTrueWithMinusOneAndZero)
     this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
     this->RecordProperty("Description", "Check that negative one is less than zero for signed operands.");
 
-    if (!std::is_signed<typename TypeParam::first_type>::value)
+    if (!std::is_signed_v<typename TypeParam::first_type>)
     {
         GTEST_SKIP();
     }
@@ -177,7 +177,7 @@ TYPED_TEST_P(CmpTest, CmpLessReturnsFalseWithZeroAndMinusOne)
     this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
     this->RecordProperty("Description", "Check that zero is not less than negative one for signed operands.");
 
-    if (!std::is_signed<typename TypeParam::second_type>::value)
+    if (!std::is_signed_v<typename TypeParam::second_type>)
     {
         GTEST_SKIP();
     }
