@@ -85,7 +85,7 @@ class UnsignedIntegralOnlyStrategy
     {
         constexpr auto variable_size = sizeof(T);
         std::array<std::uint8_t, variable_size> bytes{};
-        static_assert(std::is_trivially_copyable<T>::value == true, "Serialized 'value' must be TriviallyCopyable");
+        static_assert(std::is_trivially_copyable<T>::value, "Serialized 'value' must be TriviallyCopyable");
         // Raw memory operations are essence of Serialization, and safe as long as type being serialized satisfies
         // TriviallyCopyable requirement. Destination is just byte buffer, so does not have to match any requirement.
         // NOLINTNEXTLINE(score-banned-function): std::memcpy() needed for serialization, TriviallyCopyable-ness checked
@@ -128,7 +128,7 @@ class UnsignedIntegralOnlyStrategy
             score::cpp::ignore = std::copy(begin, iterator, raw_bytes.begin());
         }
 
-        static_assert(std::is_trivially_copyable<T>::value == true, "Deserialized 'value' must be TriviallyCopyable");
+        static_assert(std::is_trivially_copyable<T>::value, "Deserialized 'value' must be TriviallyCopyable");
         // Raw memory operations are essence of Serialization, and safe as long as type being deserialized
         // satisfies TriviallyCopyable requirement. Source is just byte buffer.
         // NOLINTNEXTLINE(score-banned-function): std::memcpy() needed for deserialization, TriviallyCopyable-ness

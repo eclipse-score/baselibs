@@ -52,7 +52,7 @@ SocketCtrl::~SocketCtrl()
 {
     std::unique_lock<std::mutex> lock(mtx_);
     cv_.wait_for(lock, std::chrono::seconds(kExecMaxTime), [this]() -> bool {
-        return (this->closeCtrl_.load() == true);
+        return this->closeCtrl_.load();
     });
     close(ctrl_sockets_[CTRL_R_SOCK]);
     close(ctrl_sockets_[CTRL_W_SOCK]);

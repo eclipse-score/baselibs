@@ -169,7 +169,6 @@ WarningsAsErrors: >
   -readability-redundant-smartptr-get,
   -readability-redundant-string-cstr,
   -readability-redundant-typename,
-  -readability-simplify-boolean-expr,
   -readability-static-accessed-through-instance,
   -readability-static-definition-in-anonymous-namespace,
   -readability-suspicious-call-argument,

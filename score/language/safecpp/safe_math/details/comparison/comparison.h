@@ -128,7 +128,7 @@ using Type64 = std::conditional_t<std::is_signed<T>::value, std::int64_t, std::u
 template <class Floating, typename std::enable_if_t<std::is_floating_point<Floating>::value, bool> = true>
 constexpr bool IsAboveMaxUint64T(Floating value) noexcept
 {
-    static_assert(std::numeric_limits<double>::is_iec559 == true, "double doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<double>::is_iec559, "double doesn't conform to IEC559/IEEE754");
     static_assert(std::int64_t{-1} == static_cast<std::int64_t>(~(std::uint64_t{0U})),
                   "We expect 2's complement representation of std::uint64_t.");
 
@@ -140,7 +140,7 @@ constexpr bool IsAboveMaxUint64T(Floating value) noexcept
 template <class Floating, typename std::enable_if_t<std::is_floating_point<Floating>::value, bool> = true>
 constexpr bool IsAboveMaxInt64T(Floating value) noexcept
 {
-    static_assert(std::numeric_limits<double>::is_iec559 == true, "double doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<double>::is_iec559, "double doesn't conform to IEC559/IEEE754");
     static_assert(std::int64_t{-1} == static_cast<std::int64_t>(~(std::uint64_t{0U})),
                   "We expect 2's complement representation of std::int64_t.");
 
@@ -152,7 +152,7 @@ constexpr bool IsAboveMaxInt64T(Floating value) noexcept
 template <class Floating, typename std::enable_if_t<std::is_floating_point<Floating>::value, bool> = true>
 constexpr bool IsBelowMinInt64T(Floating value) noexcept
 {
-    static_assert(std::numeric_limits<double>::is_iec559 == true, "double doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<double>::is_iec559, "double doesn't conform to IEC559/IEEE754");
     static_assert(std::int64_t{-1} == static_cast<std::int64_t>(~(std::uint64_t{0U})),
                   "We expect 2's complement representation of std::int64_t.");
 

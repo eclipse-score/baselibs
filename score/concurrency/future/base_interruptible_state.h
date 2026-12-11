@@ -160,7 +160,7 @@ class BaseInterruptibleState
 
         if (reference_count == 0)
         {
-            if (ready_ == false)
+            if (!ready_)
             {
                 [[maybe_unused]] std::lock_guard<Lockable> lock{callback_mutex_};
                 if (on_abort_.has_value())
@@ -205,7 +205,7 @@ class BaseInterruptibleState
             wait_strategy,
         const score::cpp::stop_token& stop_token) noexcept
     {
-        if (ready_ == true)
+        if (ready_)
         {
             return {};
         }
@@ -214,7 +214,7 @@ class BaseInterruptibleState
         bool wait_succeeded{};
         {
             std::unique_lock<std::remove_reference_t<Lockable>> lock{ready_mutex_};
-            if (ready_ == true)
+            if (ready_)
             {
                 return {};
             }
@@ -223,7 +223,7 @@ class BaseInterruptibleState
             });
         }
 
-        if (stop_token.stop_requested() == true)
+        if (stop_token.stop_requested())
         {
             return score::cpp::make_unexpected(Error::kStopRequested);
         }
