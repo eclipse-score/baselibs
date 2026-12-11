@@ -18,7 +18,7 @@ Result Component Architecture
 .. document:: Result Architecture
    :id: doc__result_architecture
    :status: valid
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: YES
    :realizes: wp__component_arch[version==1]
@@ -47,8 +47,8 @@ Static Architecture
    :security: YES
    :safety:  ASIL_B
    :status: valid
-   :version: 1
-   :fulfils: comp_req__result__error_handling[version==1], comp_req__result__set_result[version==1], comp_req__result__domain_error_information[version==1], comp_req__result__type_safety[version==1], comp_req__result__std_integration[version==1], comp_req__result__deterministic_behavior[version==1], comp_req__result__exception_free_operation[version==1]
+   :version: 2
+   :fulfils: comp_req__result__error_handling[version==1], comp_req__result__set_result[version==1], comp_req__result__domain_error_information[version==1], comp_req__result__type_safety[version==1], comp_req__result__std_integration[version==1], comp_req__result__deterministic_behavior[version==1]
    :belongs_to: comp__baselibs_result[version==1]
 
    .. needarch::

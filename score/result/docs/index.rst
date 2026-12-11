@@ -63,6 +63,5 @@ The Result library should provide value/error propagation and error handling cap
 * :need:`comp_req__result__type_safety`
 * :need:`comp_req__result__std_integration`
 * :need:`comp_req__result__deterministic_behavior`
-* :need:`comp_req__result__exception_free_operation`
 
 The component should be extensible in the future to support richer error information and integration with other platform components.
