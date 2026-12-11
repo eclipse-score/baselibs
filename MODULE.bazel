@@ -196,16 +196,10 @@ bazel_dep(name = "score_process_description", version = "2.2.5")
 bazel_dep(name = "score_tooling", version = "3.2.1", dev_dependency = True)
 bazel_dep(name = "score_tools", version = "0.0.5", dev_dependency = True)
 
-# Use the centralized CodeQL implementation from eclipse-score/tools main,
-# patched with eclipse-score/tools#95 and eclipse-score/tools#98.
+# Evaluate the centralized CodeQL implementation from eclipse-score/tools#98.
 git_override(
     module_name = "score_tools",
-    commit = "968417472bdb65dc38a47b2c012dbd5de14f0a81",
-    patch_strip = 1,
-    patches = [
-        "//patches:score_tools_precompiled_report_packs.patch",
-        "//patches:score_tools_bazel_launchers.patch",
-    ],
+    commit = "14b3324c129735a95deac89782eced6582afbe17",
     remote = "https://github.com/eclipse-score/tools.git",
 )
 
