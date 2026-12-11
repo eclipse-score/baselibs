@@ -39,3 +39,6 @@ build:ruff --@aspect_rules_lint//lint:fail_on_violation=true
 build:lint --config=clang-tidy
 build:lint --config=clippy
 build:lint --config=ruff
+
+# Traced build of //score/quality/static_analysis:codeql_lint.
+build:codeql --config=score-linux-x86_64

@@ -194,6 +194,14 @@ bazel_dep(name = "score_docs_as_code", version = "10.0.0")
 bazel_dep(name = "score_process_description", version = "2.3.1")
 
 bazel_dep(name = "score_tooling", version = "3.2.1", dev_dependency = True)
+bazel_dep(name = "score_tools", version = "0.0.5", dev_dependency = True)
+
+# Evaluate the centralized CodeQL implementation from eclipse-score/tools#98.
+git_override(
+    module_name = "score_tools",
+    commit = "14b3324c129735a95deac89782eced6582afbe17",
+    remote = "https://github.com/eclipse-score/tools.git",
+)
 
 # LLVM source-based coverage pipeline (successor of @score_tooling//coverage),
 # see tools/coverage/. 0.2.0 fixes eclipse-score/baselibs#558 and
