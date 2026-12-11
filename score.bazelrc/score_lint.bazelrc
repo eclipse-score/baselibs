@@ -40,7 +40,5 @@ build:lint --config=clang-tidy
 build:lint --config=clippy
 build:lint --config=ruff
 
-# Traced build of //score/quality/static_analysis:codeql_lint. Enable compiler
-# wrappers so CodeQL can trace the S-CORE GCC toolchain.
+# Traced build of //score/quality/static_analysis:codeql_lint.
 build:codeql --config=score-linux-x86_64
-build:codeql --repo_env=codeql_build=true
