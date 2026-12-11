@@ -18,7 +18,7 @@ Requirements
 .. document:: Concurrency Requirements
    :id: doc__concurrency_requirements
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: YES
    :realizes: wp__requirements_comp[version==1]
@@ -70,13 +70,13 @@ Functional Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__concurrency_library[version==2]
    :status: valid
-   :version: 1
+   :version: 2
    :satisfied_by: comp__baselibs_concurrency[version==1]
 
-   The concurrency module shall provide implementation to access the result of an asynchronously running task or to request aborting the task when the result is no longer needed.
+   The concurrency module shall provide a one-shot producer-consumer mechanism to transfer the result or error of an asynchronous operation across threads, allowing consumers to check validity, wait with cancellation or timeout, or trigger producer-side abort handling when no consumer remains.
 
-.. comp_req:: Periodic Task Execution
-   :id: comp_req__concurrency__periodic_task
+.. comp_req:: Shared Asynchronous Result Access
+   :id: comp_req__concurrency__shared_async_result
    :reqtype: Functional
    :security: YES
    :safety: ASIL_B
@@ -85,7 +85,31 @@ Functional Requirements
    :version: 1
    :satisfied_by: comp__baselibs_concurrency[version==1]
 
-   The concurrency module shall provide implementation for executing callable objects at regular intervals with configurable first execution time and period duration.
+   The concurrency module shall allow an exclusive asynchronous result handle to be converted into a shareable handle so that multiple consumers can independently access the same result.
+
+.. comp_req:: Asynchronous Result Continuations
+   :id: comp_req__concurrency__async_continuations
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__concurrency_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_concurrency[version==1]
+
+   The concurrency module shall allow attaching scoped completion callbacks to an asynchronous result that are invoked once the result becomes available, or immediately if it is already available, without deadlocking when callbacks register further callbacks.
+
+.. comp_req:: Periodic Task Execution
+   :id: comp_req__concurrency__periodic_task
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__concurrency_library[version==2]
+   :status: valid
+   :version: 2
+   :satisfied_by: comp__baselibs_concurrency[version==1]
+
+   The concurrency module shall provide implementation for executing callable objects at regular intervals with configurable first execution time and period duration, terminating in a defined manner if computing the next execution time would overflow.
 
 .. comp_req:: Delayed Task Execution
    :id: comp_req__concurrency__delayed_task
@@ -106,10 +130,10 @@ Functional Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__concurrency_library[version==2]
    :status: valid
-   :version: 1
+   :version: 2
    :satisfied_by: comp__baselibs_concurrency[version==1]
 
-   The concurrency module shall provide interface defining a common API for task submission operations, graceful shutdown, and maximum concurrency level reporting.
+   The concurrency module shall provide an interface defining a common API for task submission operations, graceful shutdown, maximum concurrency level reporting, and caller-supplied memory allocator usage.
 
 .. comp_req:: Thread Pool Implementation
    :id: comp_req__concurrency__thread_pool
@@ -130,10 +154,10 @@ Functional Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__concurrency_library[version==2]
    :status: valid
-   :version: 1
+   :version: 2
    :satisfied_by: comp__baselibs_concurrency[version==1]
 
-   The concurrency module shall provide an abortable mechanism for threads to wait for conditions.
+   The concurrency module shall provide an abortable mechanism for threads to wait for and be notified of conditions, deferring completion of its destruction until all active wait operations have exited.
 
 .. comp_req:: Interruptible Wait Utilities
    :id: comp_req__concurrency__interruptible_wait
@@ -154,10 +178,10 @@ Functional Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__concurrency_library[version==2]
    :status: valid
-   :version: 1
+   :version: 2
    :satisfied_by: comp__baselibs_concurrency[version==1]
 
-   The concurrency module shall allow one thread to notify another thread once, with a timeout option.
+   The concurrency module shall allow one thread to notify another thread once, with cancellation and timeout options, deferring completion of its destruction until all active wait operations have exited.
 
 .. comp_req:: Synchronized Queue
    :id: comp_req__concurrency__synchronized_queue
@@ -166,10 +190,22 @@ Functional Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__concurrency_library[version==2]
    :status: valid
+   :version: 2
+   :satisfied_by: comp__baselibs_concurrency[version==1]
+
+   The concurrency module shall provide a bounded, thread-safe container facilitating FIFO transmission of data in an N:1 communication pattern, rejecting insertions when capacity is reached or the queue no longer exists and returning no element when a read times out on an empty queue.
+
+.. comp_req:: Exclusive Synchronized Access
+   :id: comp_req__concurrency__synchronized_access
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__concurrency_library[version==2]
+   :status: valid
    :version: 1
    :satisfied_by: comp__baselibs_concurrency[version==1]
 
-   The concurrency module shall provide a thread-safe container facilitating FIFO transmission of data in a N:1 communication pattern.
+   The concurrency module shall provide serialized, mutually exclusive access to a guarded object through a scoped access handle that holds the lock only while referencing an object, releases it automatically when the handle ends, and supports conditional transformation, chaining, and fallback operations.
 
 .. comp_req:: Non-Blocking Synchronized Access
    :id: comp_req__concurrency__synchronized_try_lock
@@ -206,6 +242,30 @@ Functional Requirements
    :satisfied_by: comp__baselibs_concurrency[version==1]
 
    Synchronized object access shall provide a deadline-based lock acquisition operation that returns an empty pointer when the lock cannot be acquired by the specified time point.
+
+.. comp_req:: Scoped Lock Release
+   :id: comp_req__concurrency__scoped_lock_release
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__concurrency_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_concurrency[version==1]
+
+   The concurrency module shall provide a scoped mechanism to temporarily release an acquired lock and reacquire it automatically when the scope ends.
+
+.. comp_req:: Substitutable Atomic Operations
+   :id: comp_req__concurrency__atomic_indirection
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__concurrency_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_concurrency[version==1]
+
+   The concurrency module shall provide a zero-overhead compile-time indirection over atomic operations so that atomic accesses execute directly in production while remaining substitutable for testing.
 
 .. comp_req:: Long-Running Threads Container
    :id: comp_req__concurrency__long_running_threads
@@ -277,10 +337,10 @@ Non-Functional Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__concurrency_library[version==2]
    :status: valid
-   :version: 1
+   :version: 2
    :satisfied_by: comp__baselibs_concurrency[version==1]
 
-   The concurrency module shall use error codes instead of throwing exceptions.
+   The concurrency module shall report failures using error codes with descriptive messages instead of throwing exceptions.
 
 Assumptions of Use (AoU)
 ========================
