@@ -16,6 +16,7 @@
 
 #include <functional>
 #include <string>
+#include <string_view>
 
 namespace score
 {
@@ -75,6 +76,38 @@ TEST_F(ObjectTest, GetAttributeReturnsBoolFromResult)
     Result<bool> attr_result = GetAttribute<bool>(test_data_result_, "bool");
     ASSERT_TRUE(attr_result.has_value());
     EXPECT_TRUE(attr_result.value());
+}
+
+TEST_F(ObjectTest, OwnsKeysCreatedFromShortLivedStringViewAndCString)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__string_manipulation__cmp_adaptor");
+    RecordProperty("Description",
+                   "Check that object keys created from views and C strings remain valid after their sources expire.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    Object object{};
+    const std::string_view view_key{"a key longer than the small string buffer"};
+    {
+        const std::string source{view_key};
+        object[std::string_view{source}] = Any{1};
+    }
+
+    const std::string_view c_string_key{"another key longer than the small string buffer"};
+    {
+        const std::string source{c_string_key};
+        object[source.c_str()] = Any{2};
+    }
+
+    const auto view_iterator = object.find(view_key);
+    ASSERT_NE(view_iterator, object.end());
+    EXPECT_EQ(view_iterator->first.GetAsStringView(), view_key);
+    EXPECT_NE(object.find(std::string{view_key}), object.end());
+    EXPECT_NE(object.find("a key longer than the small string buffer"), object.end());
+
+    const auto c_string_iterator = object.find(c_string_key);
+    ASSERT_NE(c_string_iterator, object.end());
+    EXPECT_EQ(c_string_iterator->first.GetAsStringView(), c_string_key);
 }
 
 TEST_F(ObjectTest, GetAttributeReturnsBoolFromObject)
