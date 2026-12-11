@@ -3,7 +3,7 @@
     {
       "branches": {
         "percent": 100,
-        "total": 10
+        "total": 8
       },
       "files": {
         "measured": 2,
@@ -11,13 +11,13 @@
       },
       "lines": {
         "percent": 90,
-        "total": 103
+        "total": 99
       },
       "primary_need_id": "comp__baselibs_bit_manipulation"
     },
     {
       "branches": {
-        "percent": 95,
+        "percent": 96,
         "total": 282
       },
       "files": {
@@ -63,7 +63,7 @@
     {
       "branches": {
         "percent": 97,
-        "total": 688
+        "total": 686
       },
       "files": {
         "measured": 23,
@@ -71,7 +71,7 @@
       },
       "lines": {
         "percent": 99,
-        "total": 2082
+        "total": 2075
       },
       "primary_need_id": "comp__baselibs_filesystem"
     },
@@ -213,7 +213,7 @@
     {
       "branches": {
         "percent": 96,
-        "total": 406
+        "total": 404
       },
       "files": {
         "measured": 59,
@@ -221,7 +221,7 @@
       },
       "lines": {
         "percent": 98,
-        "total": 2354
+        "total": 2349
       },
       "primary_need_id": "comp__log"
     }
