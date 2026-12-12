@@ -11,7 +11,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
+load("@rules_cc//cc:defs.bzl", "cc_binary")
 load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
+load("//tools/qemu_emulator_wrapper:qemu.bzl", "qemu_aarch64")
 
 exports_files(
     ["qemu.bzl"],
@@ -34,12 +36,16 @@ sh_test(
     timeout = "short",
     srcs = ["qemu_wrapper_smoke_test.sh"],
     data = [
+        ":qemu_aarch64",
         ":qemu_wrapper_smoke_binary",
-        "//:qemu_aarch64",
     ],
     env = {
-        "QEMU_WRAPPER_RUNFILE": "$(rootpath //:qemu_aarch64)",
+        "QEMU_WRAPPER_RUNFILE": "$(rootpath :qemu_aarch64)",
         "SMOKE_BINARY_RUNFILE": "$(rootpath :qemu_wrapper_smoke_binary)",
     },
     tags = ["manual"],
+)
+
+qemu_aarch64(
+    visibility = ["//tools/qemu_emulator_wrapper:__pkg__"],
 )
