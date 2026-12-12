@@ -14,13 +14,11 @@
 # in QEMU through score_qnx_unit_tests, which brings the .gcda counters back;
 # Bazel's collector turns them into LCOV and the gcov reporter produces the
 # same archive layout as the Linux job in coverage_report.yml.
-#
-# Separate workflow on pull_request_target, like build_qnx.yml: the QNX SDP
-# secrets are needed, and fork PRs only get them after a maintainer approved
-# the run through the "workflow-approval" environment. Same-repository PRs,
-# pushes to main and the merge queue run without approval.
+# Report-only, so QNX mergeable in build_qnx.yml does not include it.
 name: Code coverage (QNX, gcov on target)
 on:
+  pull_request:
+    types: [opened, reopened, synchronize]
   pull_request_target:
     types: [opened, reopened, synchronize]
   push:
@@ -31,99 +29,49 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pull-requests: read
+# A new PR revision cancels pending approval or execution of the previous one.
+# Each PR event has its own group so the skipped event cannot cancel the other.
+# Other runs never cancel a running one; a newer run on the same branch
+# replaces a pending one, so cache warm-ups build on each other.
 concurrency:
-  group: coverage-qnx-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
+  group: qnx-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}
 jobs:
-  approval:
-    name: Approval (fork PRs only)
-    if: >-
-      github.event_name == 'pull_request_target' &&
-      github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
-    environment: workflow-approval
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Blocking on approval
-        run: 'true'
-  qnx-coverage-report:
+  qnx-coverage:
     name: Coverage score-qnx-x86_64 (gcov, on target)
-    needs: approval
-    if: ${{ !cancelled() && (needs.approval.result == 'success' || needs.approval.result == 'skipped') }}
-    runs-on: ubuntu-24.04
+    # Internal PRs run on pull_request. Fork PRs need approval and PRs opened by
+    # Dependabot receive no Actions secrets on pull_request, so both run on
+    # pull_request_target. The other PR event skips this job.
+    if: >-
+      !github.event.pull_request ||
+      (github.event_name == 'pull_request_target') ==
+      (github.event.pull_request.head.repo.full_name != github.repository ||
+       github.event.pull_request.user.login == 'dependabot[bot]')
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@59bdabd07a2efc7a77e3b406c61505b3bdd30c75 # bazel/v0.3.0
     permissions:
       contents: read
-      pull-requests: read
-      # Lets setup-bazel-cache delete obsolete disk cache generations.
-      actions: write
-    steps:
-      - uses: eclipse-score/more-disk-space@3fac5780033e636b114cf69e891dc19d640855c2 # v1.1
-        with:
-          level: 2
-      # pull_request_target runs this workflow from the base branch with the
-      # repository secrets; check out the PR head explicitly (gated by the
-      # approval job for forks) so the PR's code is what gets measured.
-      - name: Checkout repository (PR head)
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          allow-unsafe-pr-checkout: true
-      # The QNX SDP is proprietary and must not end up in the Actions cache.
-      # Its tarball lives in the repository cache and its extraction in the external cache, so both stay off.
-      # The disk cache only holds build outputs and test results, so it is kept.
-      - name: Setup Bazel Cache
-        uses: eclipse-score/cicd-actions/setup-bazel-cache@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # setup-bazel-cache/v0.2.0
-        with:
-          disk-cache-key: ${{ github.job }}
-          repository-cache-restore: false
-          repository-cache-save: false
-          external-cache-restore: false
-          external-cache-save: false
-      - uses: eclipse-score/cicd-actions/unblock-user-namespace-for-linux-sandbox@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # unblock-user-namespace-for-linux-sandbox/v0.0.0
-      - name: Setup QNX SDP usage
-        uses: eclipse-score/cicd-actions/setup-qnx-sdp@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # setup-qnx-sdp/v0.0.0
-        with:
-          qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
-          qnx-user: ${{ secrets.SCORE_QNX_USER }}
-          qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
-          qnx-credential-helper: .github/tools/qnx_credential_helper.py
-          qnx-license-dir: /opt/score_qnx/license
-      - name: Configure fast APT mirror
-        uses: vegardit/fast-apt-mirror.sh@5861fa3e23a90b3adfbb5e40067d1ed1a054e980 # v1
-      - name: Install qemu
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y qemu-system
-      - name: Enable KVM group permissions
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Run Bazel Coverage on QNX (gcov, C++)
-        env:
-          # Read by the QNX SDP fetcher of score_bazel_cpp_toolchains, needs read access to eclipse-score/qnx_sdp_pkg.
-          GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
-        run: |
-          set -euo pipefail
-          bazel coverage --lockfile_mode=error --config=qnx_cov_sdp_8.0.5 --build_tests_only \
-            -- //score/... \
-            -//score/language/futurecpp/tests:memory_resource_test \
-            -//score/os/test:asil_qm_test \
-            -//score/os/test:grp_test
-      - name: Generate HTML Coverage Report (QNX)
-        env:
-          COVERAGE_THRESHOLD: "0"
-        run: |
-          bazel run --lockfile_mode=error @score_coverage//:generate_coverage_html -- \
-            --platform qnx \
-            --yaml tools/coverage/coverage_justifications.yaml \
-            --testlogs-subdir score \
-            --archive-dir coverage_artifact_qnx
-      - name: Upload Coverage Artifacts (QNX)
-        uses: actions/upload-artifact@v6
-        with:
-          name: ${{ github.event.repository.name }}_cpp_coverage_report_qnx
-          path: coverage_artifact_qnx/
-          include-hidden-files: true
-          retention-days: 10
+    with:
+      setup-qnx-sdp: true
+      # The tests run in a QNX VM.
+      setup-qemu: true
+      test-command: coverage
+      test-targets: >-
+        //score/...
+        -//score/language/futurecpp/tests:memory_resource_test
+        -//score/os/test:asil_qm_test
+        -//score/os/test:grp_test
+      bazel-configs: qnx_cov_sdp_8.0.5
+      test-args: --build_tests_only
+      # Reuses the cache name of the former coverage job.
+      cache-key: qnx-coverage-report
+      coverage-justifications: tools/coverage/coverage_justifications.yaml
+      # Report only.
+      coverage-threshold: 0
+      artifact-name: ${{ github.event.repository.name }}_cpp_coverage_report_qnx
+      retention-days: 10
+    secrets:
+      qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
+      qnx-user: ${{ secrets.SCORE_QNX_USER }}
+      qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
+      # For SDP release downloads from eclipse-score/qnx_sdp_pkg.
+      github-token: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
