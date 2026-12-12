@@ -57,7 +57,7 @@ test:score-linux-x86_64 --config=_score_common
 # Target configuration for CPU:AArch64|OS:Linux build (do not use it in case of system toolchains!)
 test:score-linux-aarch64 --config=_score_common
 test:score-linux-aarch64 --test_timeout=300
-test:score-linux-aarch64 --run_under=//:qemu_aarch64
+test:score-linux-aarch64 --run_under=//tools/qemu_emulator_wrapper:qemu_aarch64
 test:score-linux-aarch64 --test_tag_filters=-no_rust_doc_test
 
 # Target configuration for CPU:x86-64|OS:QNX build (do not use it in case of system toolchains!)
