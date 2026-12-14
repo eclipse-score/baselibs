@@ -187,7 +187,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :mitigated_by: aou_req__json__external_libraries[version==1]
    :sufficient: yes
    :status: draft
-   :version: 1
+   :version: 2
 
    Libraries outside score_baselibs, including the C++ standard library, are required to be provided at least as ASIL_B.
 
