@@ -23,11 +23,14 @@ on:
   push:
     branches:
       - main
+      - "experiment/baselibs-1179-qnx-*"
   merge_group:
     types: [checks_requested]
   workflow_dispatch:
 jobs:
   codeql:
+    # The experiment measures QNX query evaluation.
+    if: ${{ !startsWith(github.ref_name, 'experiment/baselibs-1179-qnx-') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
@@ -68,6 +71,7 @@ jobs:
       github.event_name != 'pull_request' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.pull_request.user.login != 'dependabot[bot]')
+    timeout-minutes: 75
     runs-on: ubuntu-24.04
     steps:
       - uses: eclipse-score/more-disk-space@beee38c3b4426a7c43fdfeb2495d1af812179c3e # v1.3.0
@@ -106,7 +110,8 @@ jobs:
             --output-dir /tmp/codeql-results-qnx \
             --output-prefix code-scanning-qnx
       - name: Upload SARIF to code scanning
-        if: always() && steps.run-codeql.outcome == 'success'
+        # Keep experimental results in the job artifact.
+        if: always() && steps.run-codeql.outcome == 'success' && !startsWith(github.ref_name, 'experiment/baselibs-1179-qnx-')
         uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           sarif_file: /tmp/codeql-results-qnx/code-scanning-qnx.sarif
