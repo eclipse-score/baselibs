@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@score_docs_as_code//:docs.bzl", "docs")
-load(":qemu.bzl", "qemu_aarch64")
 
 exports_files([
     ".clang-tidy",
@@ -156,5 +155,3 @@ genrule(
 # The LLVM coverage pipeline (//tools/coverage, eclipse-score/baselibs#512)
 # resolves the workspace root through MODULE.bazel at report time.
 exports_files(["MODULE.bazel"])
-
-qemu_aarch64()

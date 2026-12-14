@@ -74,8 +74,6 @@ jobs:
       working-directory: ${{ matrix.working-directory }}
       # Keep cached build results separate for each platform and workspace.
       cache-key: ${{ github.workflow }}-linux-build-and-test-${{ matrix.name }}
-      # Run the AArch64 test binaries on the x86_64 runner through QEMU.
-      apt-packages: ${{ matrix.bazel-config == 'score-linux-aarch64' && 'qemu-user' || '' }}
       disk-cleanup-level: 4
       # The Docs job below selects the native x86_64 report by its fixed name.
       artifact-name: test-report-${{ matrix.artifact-name }}
