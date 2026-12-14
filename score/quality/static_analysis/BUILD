@@ -28,6 +28,8 @@ codeql_analysis(
 codeql_analysis(
     name = "codeql_lint_qnx",
     build_configs = ["codeql-qnx"],
+    # Apply the experiment filter only to the QNX analysis.
+    codescanning_config = ":codeql-qnx-experiment.yaml",
     keep_going = True,
     targets = _TARGETS,
 )
