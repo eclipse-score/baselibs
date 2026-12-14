@@ -197,6 +197,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :failure_id: CO_01_01,CO_01_02,CO_01_03,CO_01_04
    :failure_effect: Missing, corrupted, duplicated or misordered parser events can cause the wrapper to build a data model that differs from the input.
    :mitigated_by: comp_req__json__deserialization[version==1], comp_req__json__user_format[version==1]
+   :mitigation_issue: https://github.com/eclipse-score/baselibs/issues/1172
    :sufficient: no
    :status: draft
    :version: 1
