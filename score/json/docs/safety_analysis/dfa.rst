@@ -180,7 +180,7 @@ DFA
 For all identified applicable failure initiators, the DFA is performed in the following section.
 
 .. comp_saf_dfa:: JSON component FFI
-   :violates: comp_arc_sta__baselibs__json[version==6]
+   :violates: comp_arc_sta__baselibs__json[version==7]
    :id: comp_saf_dfa__json__ffi
    :failure_id: CO_01_01,UI_01_02
    :failure_effect: A used library can return incorrect data or corrupt JSON state in the shared memory space.
@@ -192,7 +192,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    Libraries outside score_baselibs, including the C++ standard library, are required to be provided at least as ASIL_B.
 
 .. comp_saf_dfa:: JSON parser callback events
-   :violates: comp_arc_sta__baselibs__json[version==6]
+   :violates: comp_arc_sta__baselibs__json[version==7]
    :id: comp_saf_dfa__json__callback_events
    :failure_id: CO_01_01,CO_01_02,CO_01_03,CO_01_04
    :failure_effect: Missing, corrupted, duplicated or misordered parser events can cause the wrapper to build a data model that differs from the input.
@@ -207,7 +207,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    Mitigation for a faulty callback stream remains unresolved.
 
 .. comp_saf_dfa:: JSON numeric locale
-   :violates: comp_arc_sta__baselibs__json[version==6]
+   :violates: comp_arc_sta__baselibs__json[version==7]
    :id: comp_saf_dfa__json__numeric_locale
    :failure_id: SI_01_02,SI_01_03
    :failure_effect: A process numeric locale other than the C locale can change floating-point number conversion.
@@ -220,7 +220,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    The integrator shall maintain the C numeric locale while parsing JSON floating-point numbers.
 
 .. comp_saf_dfa:: JSON execution monitoring
-   :violates: comp_arc_sta__baselibs__json[version==6]
+   :violates: comp_arc_sta__baselibs__json[version==7]
    :id: comp_saf_dfa__json__execution
    :failure_id: UI_01_06,UI_01_10
    :failure_effect: A JSON operation can block the caller or consume excessive execution time.
