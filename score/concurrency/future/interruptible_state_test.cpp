@@ -26,11 +26,7 @@
 #include <type_traits>
 #include <utility>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 namespace
 {
@@ -318,6 +314,4 @@ TEST(InterruptibleStateInitialResultTest, VoidStateStartsWithAValue)
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail

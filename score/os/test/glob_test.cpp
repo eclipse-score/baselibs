@@ -18,11 +18,7 @@
 #include <glob.h>
 #include <tuple>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 class FlagToIntegerTests : public ::testing::TestWithParam<std::tuple<Glob::Flag, int>>
@@ -97,6 +93,4 @@ TEST(FlagToIntegerTests, MultipleFlagsConversion)
 #endif
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

@@ -22,9 +22,7 @@
 #include <gtest/gtest.h>
 #include <thread>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -113,5 +111,4 @@ TEST_F(SocketRAWTest, ConnectFailed)
 
 }  // namespace
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

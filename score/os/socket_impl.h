@@ -15,9 +15,7 @@
 
 #include "score/os/socket.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 class SocketImpl final : public Socket
 {
@@ -101,7 +99,6 @@ class SocketImpl final : public Socket
     std::int32_t domain_to_native(const Domain domain) const noexcept;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SOCKET_IMPL_H

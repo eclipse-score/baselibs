@@ -22,9 +22,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 namespace detail
@@ -90,7 +88,6 @@ auto GetAttribute(T object, const std::string_view& key) noexcept
     return detail::GetAttribute<V, std::reference_wrapper<const V>>(object, key);
 }
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_OBJECT_H

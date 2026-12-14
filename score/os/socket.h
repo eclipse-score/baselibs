@@ -27,9 +27,7 @@
 #include <sys/nto_version.h>
 #endif  //__QNX__
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Socket : public ObjectSeam<Socket>
@@ -161,8 +159,7 @@ class Socket : public ObjectSeam<Socket>
     Socket& operator=(Socket&&) = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

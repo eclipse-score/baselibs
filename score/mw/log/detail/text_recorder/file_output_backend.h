@@ -19,13 +19,7 @@
 
 #include "score/os/fcntl_impl.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class FileOutputBackend final : public Backend
@@ -65,9 +59,6 @@ class FileOutputBackend final : public Backend
     SlotDrainer slot_drainer_;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_TEXT_RECORDER_FILE_OUTPUT_BACKEND_H

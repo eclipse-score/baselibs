@@ -14,13 +14,7 @@
 
 #include <ratio>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 // Suppress Coverity warning because:
 // 1. 'constexpr' cannot be used with std::unordered_map.
@@ -46,8 +40,4 @@ const PeriodSuffixMap kPeriodToSuffix = {{typeid(std::atto::type), "as"},
                                          {typeid(std::exa::type), "Es"},
                                          {typeid(std::ratio<60>::type), "min"},
                                          {typeid(std::ratio<3600>::type), "h"}};
-}  // namespace detail
-
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

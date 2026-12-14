@@ -28,9 +28,7 @@
 #include <variant>
 #include <vector>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 class Any;
@@ -220,7 +218,6 @@ class Any
     std::variant<bool, Number, std::string, Null, std::unique_ptr<Object>, std::unique_ptr<List>> value_;
 };
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_ANY_H

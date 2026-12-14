@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/utils/inotify/inotify_watch_descriptor.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 InotifyWatchDescriptor::InotifyWatchDescriptor(std::int32_t watch_descriptor) noexcept
@@ -37,8 +35,7 @@ bool operator!=(const InotifyWatchDescriptor& lhs, const InotifyWatchDescriptor&
     return lhs.GetUnderlying() != rhs.GetUnderlying();
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace std
 {

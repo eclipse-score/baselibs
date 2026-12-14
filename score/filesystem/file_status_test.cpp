@@ -14,9 +14,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -163,5 +161,4 @@ TEST(FileStatus, EqualOperator)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

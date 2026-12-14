@@ -13,9 +13,7 @@
 #include "score/os/utils/inotify/inotify_instance_mock.h"
 #include <score/assert.hpp>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 InotifyEvent MakeFakeEvent(const std::int32_t wd,
@@ -45,5 +43,4 @@ InotifyEvent MakeFakeEvent(const std::int32_t wd,
     return event;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

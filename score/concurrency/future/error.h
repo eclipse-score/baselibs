@@ -15,9 +15,7 @@
 
 #include "score/result/error.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// Reflects https://en.cppreference.com/w/cpp/thread/future_errc
@@ -41,7 +39,6 @@ class FutureErrorDomain final : public score::result::ErrorDomain
 
 score::result::Error MakeError(const score::concurrency::Error code, const std::string_view user_message = "") noexcept;
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_ERROR_H

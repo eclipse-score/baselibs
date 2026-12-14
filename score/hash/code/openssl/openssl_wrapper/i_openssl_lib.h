@@ -20,11 +20,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace hash
-{
-namespace openssl
+namespace score::hash::openssl
 {
 /// @brief Type-alias for better readability
 using StructDigest = ::EVP_MD;
@@ -71,7 +67,6 @@ class IOpensslLib
     virtual void ResetDigestCtx(StructDigestCtx* ctx) const noexcept = 0;
 };
 
-}  // namespace openssl
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash::openssl
+
 #endif  // SCORE_LIB_HASH_CODE_I_OPENSSL_LIB_H

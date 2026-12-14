@@ -24,9 +24,7 @@
 #include <iterator>
 #include <type_traits>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 namespace helper
@@ -324,7 +322,6 @@ class DeSerializeIterator
     std::shared_ptr<Result<std::size_t>> result_;
 };
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_SERIALIZE_ITERATOR_H

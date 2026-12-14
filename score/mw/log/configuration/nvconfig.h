@@ -17,11 +17,7 @@
 
 #include <unordered_map>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 // coverity[autosar_cpp14_m3_2_3_violation : FALSE]
@@ -63,8 +59,6 @@ class NvConfig : public INvConfig
     TypemapT typemap_;
 };
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_NVCONFIG_H

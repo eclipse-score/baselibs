@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "shared_memory_location.h"
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 bool operator==(const SharedMemoryLocation& lhs, const SharedMemoryLocation& rhs) noexcept
@@ -24,6 +20,4 @@ bool operator==(const SharedMemoryLocation& lhs, const SharedMemoryLocation& rhs
     return ((lhs.offset_ == rhs.offset_) && (lhs.shm_object_handle_ == rhs.shm_object_handle_));
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

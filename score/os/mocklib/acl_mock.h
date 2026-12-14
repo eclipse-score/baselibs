@@ -19,9 +19,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class AclMock : public Acl
@@ -85,7 +83,6 @@ class AclMock : public Acl
                 (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_ACL_MOCK_H

@@ -27,11 +27,7 @@ Justification:
 const std::string kDefaultContext{"DFLT"};
 }  // namespace
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 Logger::Logger(const std::string_view context) noexcept
@@ -104,6 +100,4 @@ const std::string& GetDefaultContextId() noexcept
     return kDefaultContext;
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

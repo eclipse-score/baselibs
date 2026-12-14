@@ -18,9 +18,7 @@
 #include <future>
 #include <memory>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -153,5 +151,4 @@ TEST_F(SimpleTaskTest, MakerFunctionWithCustomTask)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

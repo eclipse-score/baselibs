@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "score/mw/log/logger_container.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace
@@ -73,6 +69,4 @@ Logger& LoggerContainer::GetDefaultLogger() noexcept
     return default_logger_;
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

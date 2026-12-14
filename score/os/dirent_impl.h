@@ -17,9 +17,7 @@
 
 #include "score/expected.hpp"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // Suppress "AUTOSAR C++14 M3-2-3" rule finding: "A type, object or function that is used in multiple translation units
@@ -44,7 +42,6 @@ class DirentImpl final : public Dirent
 
     score::cpp::expected_blank<score::os::Error> closedir(DIR* const dirp) const noexcept override;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

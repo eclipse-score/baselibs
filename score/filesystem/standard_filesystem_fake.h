@@ -26,9 +26,7 @@
 #include <sstream>
 #include <unordered_map>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 /// @brief StandardFilesystemFake is a fake object, simplified version of StandardFilesystem.
@@ -152,7 +150,6 @@ class StandardFilesystemFake final : public StandardFilesystemMock, public IStri
     std::unique_ptr<os::MockGuard<DirentFake>> dirent_fake_mock_{};
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_STANDARD_FILESYSTEM_FAKE_H

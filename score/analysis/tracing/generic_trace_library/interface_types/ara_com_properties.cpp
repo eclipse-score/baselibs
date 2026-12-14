@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "ara_com_properties.h"
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 AraComProperties::AraComProperties(const TracePointType trace_point_type,
                                    const ServiceInstanceElement service_instance_element,
@@ -30,6 +26,4 @@ bool operator==(const AraComProperties& lhs, const AraComProperties& rhs) noexce
     return (lhs.trace_point_id == rhs.trace_point_id) && (lhs.trace_point_data_id == rhs.trace_point_data_id);
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

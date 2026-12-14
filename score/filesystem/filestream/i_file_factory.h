@@ -23,9 +23,7 @@
 #include <istream>
 #include <memory>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 using AtomicUpdateOwnershipFlags = std::uint32_t;
@@ -97,7 +95,6 @@ class IFileFactory : public os::ObjectSeam<IFileFactory>
     IFileFactory& operator=(IFileFactory&&) & noexcept;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_I_FILE_FACTORY_H

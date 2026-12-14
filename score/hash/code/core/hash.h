@@ -23,9 +23,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 /// @brief Encapsulates a hash by owning its value and type
@@ -65,7 +63,6 @@ class Hash final
     score::cpp::static_vector<std::uint8_t, kMaxDigestSize> raw_hash_;
 };
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_HASH_HASH_H

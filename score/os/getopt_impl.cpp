@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/getopt_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 // Wrapped function's signature requires C-style array
 // NOLINTBEGIN(modernize-avoid-c-arrays) see comment above
@@ -59,5 +57,4 @@ std::int32_t GetoptImpl::getopt_long(const std::int32_t argc,
     // NOLINTNEXTLINE(score-banned-function) see comment above
     return ::getopt_long(argc, argv, optstring, option, index);
 }
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

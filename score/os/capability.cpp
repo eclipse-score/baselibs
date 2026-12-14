@@ -22,10 +22,7 @@
 #include "score/os/errno_logging.h"
 #include <utility>
 
-namespace score
-{
-
-namespace os
+namespace score::os
 {
 
 std::vector<Capability> ProcessCapabilities::DetermineCapabilitiesToDrop(
@@ -221,6 +218,4 @@ ProcessCapabilities& ProcessCapabilities::instance() noexcept
     return select_instance(instance);
 }
 
-}  // namespace os
-
-}  // namespace score
+}  // namespace score::os

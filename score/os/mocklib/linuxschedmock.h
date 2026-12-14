@@ -16,9 +16,7 @@
 #include "score/os/linux/linuxsched.h"
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class LinuxSchedMock
@@ -28,7 +26,6 @@ class LinuxSchedMock
     MOCK_METHOD(std::int32_t, sched_getcpu_os, ());
 };
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_MOCKLIB_LINUX_SCHED_MOCK_H

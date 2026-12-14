@@ -17,11 +17,7 @@
 #include "score/analysis/tracing/common/interface_types/shared_memory_chunk.h"
 #include <array>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief ShmDataChunkList class
@@ -88,8 +84,6 @@ class ShmDataChunkList
     std::uint8_t number_of_chunks_;
 };
 bool operator==(const ShmDataChunkList& lhs, const ShmDataChunkList& rhs) noexcept;
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_CHUNK_LIST_SHM_DATA_CHUNK_LIST_H

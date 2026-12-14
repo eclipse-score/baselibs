@@ -15,9 +15,7 @@
 #include <sys/inotify.h>
 #include <type_traits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace internal
@@ -86,5 +84,4 @@ score::cpp::expected<std::int32_t, Error> InotifyImpl::inotify_rm_watch(const st
     return ret;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

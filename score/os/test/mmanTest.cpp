@@ -17,11 +17,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 TEST(mmap, MapAndUnmap)
@@ -238,6 +234,4 @@ TEST(MmanTest, PMRDefaultShallReturnImplInstance)
     EXPECT_NO_THROW(std::ignore = dynamic_cast<score::os::internal::MmanImpl*>(instance.get()));
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

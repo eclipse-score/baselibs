@@ -23,13 +23,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 /// \brief IRecorderFactory implementation that queries the global backend table for available backends.
@@ -66,9 +60,6 @@ class RegistryAwareRecorderFactory final : public IRecorderFactory
         score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource()) const noexcept;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_REGISTRY_AWARE_RECORDER_FACTORY_H

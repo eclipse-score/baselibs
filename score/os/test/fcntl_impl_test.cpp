@@ -23,11 +23,7 @@
 #include <cstdlib>
 #include <iostream>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 class FcntlImplTest : public ::testing::Test
@@ -439,6 +435,4 @@ TEST_F(FcntlImplTest, FlockSucceedsWhenTryToObtainSharedLockTwice)
     }
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

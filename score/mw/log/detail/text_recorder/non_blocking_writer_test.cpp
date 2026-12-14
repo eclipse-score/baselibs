@@ -20,13 +20,7 @@
 
 using ::testing::Return;
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 constexpr std::size_t kMaxChunkSize = 2048;
@@ -186,7 +180,4 @@ TEST_F(NonBlockingWriterTestFixture,
     ASSERT_EQ(NonBlockingWriter::Result::kDone, writer_->FlushIntoFile().value());
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

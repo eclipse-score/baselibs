@@ -15,9 +15,7 @@
 
 #include "score/filesystem/filesystem_struct.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class IFilesystemFactory
@@ -35,7 +33,6 @@ class IFilesystemFactory
     virtual Filesystem CreateInstance() const noexcept = 0;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FACTORY_I_FILESYSTEM_FACTORY_H

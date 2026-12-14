@@ -18,9 +18,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MockFtw : public Ftw
@@ -34,7 +32,6 @@ class MockFtw : public Ftw
                 (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_MOCK_FTW_H

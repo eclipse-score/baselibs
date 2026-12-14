@@ -21,9 +21,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -288,5 +286,4 @@ TYPED_TEST(InterruptibleFutureTest, NoDeadlockWhenTriggeringContinuationsWhenFul
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

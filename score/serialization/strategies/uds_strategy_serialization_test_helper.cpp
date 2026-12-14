@@ -12,11 +12,3 @@
  ********************************************************************************/
 
 #include "score/serialization/strategies/uds_strategy_serialization_test_helper.h"
-
-namespace score
-{
-namespace serialization
-{
-
-}  // namespace serialization
-}  // namespace score

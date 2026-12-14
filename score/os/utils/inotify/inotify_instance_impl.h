@@ -28,9 +28,7 @@
 #include <memory>
 #include <shared_mutex>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /**
@@ -133,7 +131,6 @@ class InotifyInstanceImpl : public InotifyInstance
     void InternalClose() noexcept;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_INOTIFY_INOTIFY_INSTANCE_IMPL_H

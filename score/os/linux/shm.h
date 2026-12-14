@@ -16,14 +16,11 @@
 #include <sys/shm.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 std::int32_t shmctl(const std::int32_t shmid, const std::int32_t cmd, struct shmid_ds* buf);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_SHM_H

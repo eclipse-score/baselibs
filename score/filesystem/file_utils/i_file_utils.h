@@ -18,9 +18,7 @@
 #include "score/os/ObjectSeam.h"
 #include "score/os/stat.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 /// @brief Contains helper functions.
@@ -85,7 +83,6 @@ class IFileUtils : public os::ObjectSeam<IFileUtils>
     IFileUtils& operator=(const IFileUtils&&) noexcept = delete;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILE_UTILS_I_FILE_UTILS_H

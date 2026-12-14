@@ -15,9 +15,7 @@
 
 #include "score/os/inotify.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class InotifyImpl final : public Inotify
@@ -41,7 +39,6 @@ std::uint32_t EventMaskToInteger(const Inotify::EventMask event_mask) noexcept;
 
 }  // namespace internal
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

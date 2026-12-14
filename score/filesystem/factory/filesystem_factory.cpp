@@ -16,9 +16,7 @@
 #include "score/filesystem/file_utils/file_utils.h"
 #include "score/filesystem/filestream/file_factory.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 // Suppress "AUTOSAR C++14 A15-5-3" rule findings: "The std::terminate() function shall not be called implicitly".
 // Calling std::terminate() if any exceptions are thrown is expected as per safety requirements
@@ -31,5 +29,4 @@ Filesystem FilesystemFactory::CreateInstance() const noexcept
     return {std::move(standard), std::move(utils), std::move(streams)};
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

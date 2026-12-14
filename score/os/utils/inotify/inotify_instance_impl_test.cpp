@@ -33,9 +33,7 @@
 #include <fstream>
 #include <future>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -547,5 +545,4 @@ TEST_F(InotifyInstanceImplTest, ReadReturnsEventsWhenWatchTriggersForMultipleEve
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

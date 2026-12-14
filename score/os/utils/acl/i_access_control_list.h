@@ -21,9 +21,7 @@
 #include <sys/types.h>
 #include <vector>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// \brief AccessControlList extends the permissions functionality of an POSIX system, be enabling a more fine grained
@@ -57,7 +55,6 @@ class IAccessControlList
     IAccessControlList() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_ACL_I_ACCESS_CONTROL_LIST_H

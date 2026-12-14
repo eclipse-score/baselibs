@@ -18,9 +18,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 /// Base class for all implementations of a CRC32 digest.
@@ -41,7 +39,6 @@ class ICrc32HashCalculator : public IHashCalculator
     virtual std::uint_fast32_t GetChecksum() const noexcept = 0;
 };
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_HASH_CODE_CRC_I_CRC32_H

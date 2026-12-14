@@ -21,13 +21,7 @@
 #include "flatbuffers/verifier.h"
 #include "gtest/gtest.h"
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace test
+namespace score::flatbuffers::test
 {
 
 using namespace ::flatbuffers;
@@ -995,6 +989,4 @@ TEST(VerifyTest, VerifyVectorWithDefaultFamilyFailsWhenLengthExceedsBuffer)
     EXPECT_FALSE((table->VerifyVector64WithDefault<int32_t, uoffset64_t>(verifier, kVector64FieldSlot)));
 }
 
-}  // namespace test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::test

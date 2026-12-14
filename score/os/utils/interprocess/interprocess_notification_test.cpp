@@ -21,9 +21,7 @@
 #include <thread>
 #include <utility>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -80,5 +78,4 @@ TEST(InterprocessNotification, WaitsForNotificationAfterNotifying)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

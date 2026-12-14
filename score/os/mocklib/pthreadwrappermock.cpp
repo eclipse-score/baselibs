@@ -14,9 +14,7 @@
 
 #include <functional>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -51,5 +49,4 @@ std::int32_t pthread_getname_np(const pthread_t thread, char* const name, const 
 }
 #endif  // ALLOW_QM
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os

@@ -16,9 +16,7 @@
 
 #include <thread>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -219,5 +217,4 @@ TEST(ThreadPool, ExecuteTaskWhileThreadPoolWasAlreadyDestructed)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

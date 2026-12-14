@@ -14,9 +14,7 @@
 
 #include <cstring>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 void* StringImpl::memcpy(void* const dest, const void* const src, const std::size_t n) const noexcept
@@ -38,5 +36,4 @@ void* StringImpl::memset(void* const dest, const std::int32_t c, const std::size
     return ::memset(dest, c, n);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

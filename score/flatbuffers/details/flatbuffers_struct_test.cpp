@@ -20,13 +20,7 @@
 #include "flatbuffers/table.h"
 #include "gtest/gtest.h"
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace test
+namespace score::flatbuffers::test
 {
 
 using namespace ::flatbuffers;
@@ -295,6 +289,4 @@ TEST(StructMixedFieldTypesTest, GetAddressOfWritesAnEightByteMemberWithoutDistur
     EXPECT_EQ(mixed->GetField<std::int32_t>(offsetof(MixedFieldsStruct, id)), kMixedIdValue);
 }
 
-}  // namespace test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::test

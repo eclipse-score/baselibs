@@ -14,9 +14,7 @@
 
 #include "score/os/dirent.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -207,5 +205,4 @@ DirectoryIterator end(const DirectoryIterator& iterator) noexcept
     return DirectoryIterator{};
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

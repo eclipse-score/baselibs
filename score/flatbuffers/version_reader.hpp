@@ -16,9 +16,7 @@
 
 #include "score/flatbuffers/i_version_reader.hpp"
 
-namespace score
-{
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 /// @brief Default implementation of `IVersionReader`.
@@ -92,7 +90,6 @@ score::Result<void> VerifyVersion(const std::vector<uint8_t>& buf,
                                   const BufferVersionInfo& expected,
                                   VersionMatchMode mode = VersionMatchMode::kExact) noexcept;
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers
 
 #endif  // SCORE_LIB_FLATBUFFERS_VERSION_READER_HPP

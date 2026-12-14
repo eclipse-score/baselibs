@@ -17,11 +17,7 @@
 
 #include "gmock/gmock.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 class INvConfigMock final : public INvConfig
@@ -33,8 +29,6 @@ class INvConfigMock final : public INvConfig
                 (const, noexcept, override));
 };
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_INVCONFIG_MOCK_H

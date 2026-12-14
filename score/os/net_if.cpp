@@ -14,9 +14,7 @@
 
 #include <net/if.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -37,8 +35,7 @@ class NetIfImpl final : public NetIf
 
 }  // namespace
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 score::os::NetIf& score::os::NetIf::instance() noexcept
 {

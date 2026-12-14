@@ -19,12 +19,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace mw
-{
-
-namespace log
+namespace score::mw::log
 {
 // We forward declare Recorder to reduce the include chain
 class Recorder;
@@ -159,8 +154,6 @@ log::Recorder& GetFallbackLogRecorder() noexcept;
 /// \details In a normal case the user does not want to use this API. It is only exposed e.g. for testing purposes
 void SetLogRecorder(score::mw::log::Recorder* const recorder) noexcept;
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_LOGGING_H

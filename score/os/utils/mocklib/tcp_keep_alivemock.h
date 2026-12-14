@@ -17,9 +17,7 @@
 
 #include "score/os/utils/tcp_keep_alive.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class TcpKeepAliveMocK
@@ -47,7 +45,6 @@ class TcpKeepAliveMocK
     MOCK_METHOD(bool, TcpKeepAlive, (int sockfd));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_MOCKLIB_TCP_KEEP_ALIVEMOCK_H

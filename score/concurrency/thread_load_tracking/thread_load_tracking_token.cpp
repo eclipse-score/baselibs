@@ -14,9 +14,7 @@
 
 #include "score/concurrency/thread_load_tracking/thread_load_tracking.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 ThreadLoadTrackingToken::ThreadLoadTrackingToken(ThreadLoadTracking& tracking,
@@ -44,5 +42,4 @@ ThreadLoadTrackingToken::~ThreadLoadTrackingToken() noexcept
     End();
 }
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

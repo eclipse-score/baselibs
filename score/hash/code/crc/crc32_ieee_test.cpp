@@ -18,9 +18,7 @@
 #include <gtest/gtest.h>
 #include <random>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 namespace
 {
@@ -89,5 +87,4 @@ TEST_F(Crc32IeeeTest, TwoUpdates)
 }
 
 }  // namespace
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

@@ -18,11 +18,7 @@
 #include <typeindex>
 #include <unordered_map>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace detail
@@ -47,8 +43,6 @@ std::string_view DurationUnitSuffix() noexcept
     }
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_COMMON_H

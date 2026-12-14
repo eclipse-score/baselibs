@@ -22,9 +22,7 @@ using ::testing::ByMove;
 using ::testing::Invoke;
 using ::testing::Return;
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 FileUtilsFake::FileUtilsFake(IStandardFilesystem& standard_filesystem, IFileFactory& file_factory) noexcept
@@ -45,5 +43,4 @@ FileUtilsFake::FileUtilsFake(IStandardFilesystem& standard_filesystem, IFileFact
     ON_CALL(*this, ValidateGroup(_, _)).WillByDefault(Return(error));
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

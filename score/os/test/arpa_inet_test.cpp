@@ -21,9 +21,7 @@
 #include <netinet/in.h>
 #include <thread>
 
-namespace score::os
-{
-namespace test
+namespace score::os::test
 {
 using namespace ::testing;
 
@@ -144,6 +142,4 @@ TEST_P(ArpaInetInetPtonFixture, InetPtonShouldReturnExpectedValue)
     }
 }
 
-}  // namespace test
-
-}  // namespace score::os
+}  // namespace score::os::test

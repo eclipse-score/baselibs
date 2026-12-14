@@ -24,10 +24,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace score
-{
-
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 /// @brief Loads the entire contents of a binary file into a
@@ -62,7 +59,6 @@ score::os::Result<std::vector<uint8_t>> LoadBuffer(const score::filesystem::Path
 ///       unspecified — it may have been resized and partially populated.
 score::os::Result<score::cpp::blank> LoadBuffer(const score::filesystem::Path& path,
                                                 score::cpp::pmr::vector<uint8_t>& data) noexcept;
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers
 
 #endif  // SCORE_LIB_FLATBUFFERS_LOAD_BUFFER_HPP

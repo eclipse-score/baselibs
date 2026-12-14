@@ -18,9 +18,7 @@
 #include <gmock/gmock.h>
 #include <cstddef>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class UnistdMock : public Unistd
@@ -156,7 +154,6 @@ class UnistdMock : public Unistd
                 (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_UNISTDMOCK_H

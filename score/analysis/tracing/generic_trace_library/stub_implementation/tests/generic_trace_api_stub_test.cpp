@@ -13,11 +13,7 @@
 #include "score/analysis/tracing/generic_trace_library/interface_types/generic_trace_api.h"
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 namespace
 {
@@ -42,6 +38,4 @@ TEST(GenericTraceApiStubTest, TraceForwardsToConfiguredImplementation)
 }
 
 }  // namespace
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

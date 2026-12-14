@@ -21,9 +21,7 @@
 #include <future>
 #include <thread>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -351,5 +349,4 @@ TEST(Notification, NotificationIsDestructedBeforeAllOperationsAreFinished)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

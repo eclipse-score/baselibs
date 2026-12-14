@@ -23,9 +23,7 @@
 #include <cstdint>
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 constexpr std::uint8_t MacAddressLen{6U};
@@ -55,7 +53,6 @@ class Netutils : public ObjectSeam<Netutils>
     ~Netutils() override = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_NETUTILS_H

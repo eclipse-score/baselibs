@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/uname_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 std::int32_t UnameImpl::UnameWrapper(struct utsname* info)
@@ -38,5 +36,4 @@ std::int32_t UnameImpl::UnameWrapper(struct utsname* info)
     return returnValue;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

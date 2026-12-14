@@ -25,9 +25,7 @@
 #include <cstdint>
 #include <iterator>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<sockaddr_in, score::os::Error> GetSockAddrInFromIpAndPort(const score::os::Ipv4Address& address,
@@ -81,7 +79,6 @@ class UdpSocket
     std::int32_t GetFileDescriptor() const noexcept;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_NETWORK_UDP_SOCKET_H

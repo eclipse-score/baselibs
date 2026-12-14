@@ -19,11 +19,7 @@
 #include <bitset>
 #include <cstdint>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 using SlotIndex = std::uint16_t;
@@ -90,8 +86,6 @@ class SlotHandle final
 
 bool operator==(const SlotHandle::RecorderIdentifier& l_value, const SlotHandle::RecorderIdentifier& r_value) noexcept;
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_SLOT_HANDLE_H

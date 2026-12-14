@@ -20,9 +20,7 @@
 #include "score/concurrency/future/interruptible_shared_future.h"
 #include "score/concurrency/task_result_base.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// \brief The SharedTaskResult provides a mechanism to either access the result of an asynchronous running `Task` or
@@ -161,7 +159,6 @@ class SharedTaskResult : public TaskResultBase
     score::cpp::stop_source dummy_stop_source_;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_SHARED_TASK_RESULT_H

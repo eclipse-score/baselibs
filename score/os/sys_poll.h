@@ -23,9 +23,7 @@
 
 #include <sys/poll.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SysPoll : public ObjectSeam<SysPoll>
@@ -55,7 +53,6 @@ class SysPoll : public ObjectSeam<SysPoll>
     SysPoll() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SYS_POLL_H

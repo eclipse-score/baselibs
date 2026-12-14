@@ -14,9 +14,7 @@
 
 #include "score/filesystem/i_standard_filesystem.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 DirectoryEntry::DirectoryEntry() noexcept = default;
@@ -59,5 +57,4 @@ bool operator!=(const DirectoryEntry& l, const DirectoryEntry& r) noexcept
     return !(l == r);
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

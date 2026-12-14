@@ -20,9 +20,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 /// @brief Interface for parsing JSON from a file or a buffer into a tree of JSON data.
@@ -43,7 +41,6 @@ class IJsonParser
     virtual score::Result<Any> FromBuffer(const std::string_view buffer) const noexcept = 0;
 };
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_I_JSON_PARSER_H

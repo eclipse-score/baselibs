@@ -29,9 +29,7 @@
 
 #include "score/latch.hpp"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -923,5 +921,4 @@ TEST_F(SocketTestFixture, TestAcceptFailure)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

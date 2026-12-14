@@ -20,11 +20,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 namespace
 {
@@ -393,6 +389,4 @@ TEST_F(BaseInterruptibleStateTest, InstallCallbackAndRegisterUnregisterInDiffere
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail
