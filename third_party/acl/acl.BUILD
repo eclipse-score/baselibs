@@ -48,9 +48,17 @@ filegroup(
     output_group = "include",
 )
 
+# A unique file name keeps Rust's -l<name> from resolving to Baselibs' own libacl.a archives.
+genrule(
+    name = "unique_link_library",
+    srcs = [":link_library"],
+    outs = ["libscore_system_acl.so"],
+    cmd = "cp $(location :link_library) $@",
+)
+
 cc_import(
     name = "acl_link",
-    interface_library = ":link_library",
+    interface_library = ":unique_link_library",
     system_provided = True,
     target_compatible_with = ["@platforms//os:linux"],
 )

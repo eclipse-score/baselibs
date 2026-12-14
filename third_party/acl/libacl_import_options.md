@@ -19,9 +19,10 @@ Consequently, the build-host tools are not fully pinned; release build images sh
 ACL headers and libraries are not required in the target sysroot.
 
 The public `//third_party/acl:acl` dependency supplies the installed headers through a `cc_library` wrapper.
-Its private `cc_import` uses the generated shared library as `interface_library` with `system_provided = True`, without `shared_library`.
+Its private `cc_import` uses a copy of the generated shared library, named `libscore_system_acl.so`, as `interface_library` with `system_provided = True`, without `shared_library`.
+The unique file name prevents `-lacl` style link lines, for example from `rules_rust`, from resolving to Baselibs' own `libacl.a` archives.
 Consumers use ordinary `deps`, not `dynamic_deps`.
-The generated library carries the SONAME `libacl.so.1`.
+The copy keeps the SONAME `libacl.so.1`, so `DT_NEEDED` is unaffected by the rename.
 The import deliberately excludes that library from consumer runfiles.
 Application packaging must consume runtime outputs rather than copying all Bazel build outputs or the foreign-build installation directory.
 Directly packaging the foreign-build target would still distribute the generated library.
@@ -115,8 +116,10 @@ Product-specific license compliance still requires review.
 Run the focused consumer tests on a host that already provides compatible libacl:
 
 ```sh
-bazel test --config=score-linux-x86_64 //score/os/test:acl_test //score/os/utils/acl:unit_test
+bazel test --config=score-linux-x86_64 //score/os/test:acl_test //score/os/utils/acl:unit_test //score/os/utils/acl:rust_link_test
 ```
+
+`rust_link_test` links the ACL wrapper into a Rust binary and fails if `acl_*` symbols are unresolved because a Baselibs `libacl` archive shadows the system library.
 
 Check the final executable and any shared Baselibs wrappers with `readelf -d` for `NEEDED` entries referencing `libacl.so.1` rather than an absolute build path.
 Check imported ACL symbol versions with `readelf --dyn-syms --wide` and compare them to the distro library.
