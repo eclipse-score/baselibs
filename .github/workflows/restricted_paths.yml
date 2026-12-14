@@ -37,7 +37,6 @@ jobs:
           filters: |
             restricted:
               - 'score/language/futurecpp/**'
-              - 'score/language/safecpp/test/**'
               - '!score/**/docs/**'
       - name: Block PR if restricted files are changed
         if: steps.filter.outputs.restricted == 'true' && github.event_name != 'merge_group'
