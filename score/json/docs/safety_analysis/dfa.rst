@@ -19,7 +19,7 @@ DFA (Dependent Failure Analysis)
 .. document:: JSON DFA
    :id: doc__json_dfa
    :status: draft
-   :version: 3
+   :version: 2
    :safety: ASIL_B
    :security: NO
    :realizes: wp__sw_component_dfa[version==1]
@@ -187,7 +187,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :mitigated_by: aou_req__json__external_libraries[version==1]
    :sufficient: yes
    :status: draft
-   :version: 2
+   :version: 1
 
    Libraries outside score_baselibs, including the C++ standard library, are required to be provided at least as ASIL_B.
 

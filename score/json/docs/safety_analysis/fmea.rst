@@ -20,7 +20,7 @@ FMEA (Failure Modes and Effects Analysis)
 .. document:: JSON FMEA
    :id: doc__json_fmea
    :status: draft
-   :version: 3
+   :version: 2
    :safety: ASIL_B
    :security: NO
    :realizes: wp__sw_component_fmea[version==1]
@@ -113,7 +113,7 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :mitigated_by: aou_req__platform__flow_monitoring[version==1]
    :sufficient: yes
    :status: draft
-   :version: 2
+   :version: 1
 
    A caller cannot evaluate a return value if the request never completes. Platform flow monitoring detects missing completion.
 
@@ -161,7 +161,7 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :mitigated_by: comp_req__json__type_compatibility[version==1], comp_req__json__out_of_range_error[version==1], comp_req__vajson__unicode[version==2], comp_req__json__max_file_size[version==1], comp_req__json__serialization[version==1]
    :sufficient: yes
    :status: draft
-   :version: 2
+   :version: 1
 
    Type and range are checked on access, strings are decoded and encoded as UTF-8 and oversized files are rejected.
    The writer produces JSON data according to RFC 8259 and reports a number without JSON representation as an error.

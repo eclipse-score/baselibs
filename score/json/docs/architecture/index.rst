@@ -18,7 +18,7 @@ JSON Component Architecture
 .. document:: JSON Architecture
    :id: doc__json_architecture
    :status: draft
-   :version: 4
+   :version: 3
    :safety: ASIL_B
    :security: YES
    :realizes: wp__component_arch[version==1]
