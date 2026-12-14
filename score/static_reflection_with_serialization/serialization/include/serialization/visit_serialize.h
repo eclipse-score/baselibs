@@ -1496,16 +1496,14 @@ class serializer_t
 #define SCORE_MEMCPY_SERIALIZABLE(tag, ...)                                                                           \
     template <typename A,                                                                                             \
               typename T,                                                                                             \
-              std::enable_if_t<std::is_same<__VA_ARGS__, typename std::remove_const<T>::type>::value, std::int32_t> = \
-                  0>                                                                                                  \
+              std::enable_if_t<std::is_same_v<__VA_ARGS__, std::remove_const_t<T>>, std::int32_t> = 0>                \
     inline auto visit_as(::score::common::visitor::serialized_visitor<A>&, T&)                                        \
     {                                                                                                                 \
         return ::score::common::visitor::memcpy_serialized_descriptor<tag, T>();                                      \
     }                                                                                                                 \
     template <typename SizeType,                                                                                      \
               typename T,                                                                                             \
-              std::enable_if_t<std::is_same<__VA_ARGS__, typename std::remove_const<T>::type>::value, std::int32_t> = \
-                  0>                                                                                                  \
+              std::enable_if_t<std::is_same_v<__VA_ARGS__, std::remove_const_t<T>>, std::int32_t> = 0>                \
     inline void visit_as(::score::common::visitor::size_helper<SizeType>& v, T&)                                      \
     {                                                                                                                 \
         v.out += static_cast<SizeType>(sizeof(::score::common::visitor::memcpy_serialized<sizeof(std::decay_t<T>)>)); \

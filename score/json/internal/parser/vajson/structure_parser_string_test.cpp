@@ -23,13 +23,7 @@
 #include <string>
 #include <vector>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -73,12 +67,8 @@ class ErrorStringParser final : public StructureParserStub
 /// Parses a document that consists of a single string and returns the decoded value.
 auto ParseString(const std::string_view json) -> std::optional<std::string>
 {
-    auto data{JsonData::FromBuffer(json)};
-    if (!data.has_value())
-    {
-        return std::nullopt;
-    }
-    DynamicStringParser parser{data.value()};
+    JsonData data{json};
+    DynamicStringParser parser{data};
     if (!parser.Parse().has_value() || (parser.strings.size() != 1U))
     {
         return std::nullopt;
@@ -92,20 +82,18 @@ auto ParseString(const std::string_view json) -> std::optional<std::string>
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserStringTest, CallsOnStringForEachStringInArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"(["hello","world"])"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicStringParser parser{data.value()};
+    JsonData data{std::string_view{R"(["hello","world"])"}};
+    DynamicStringParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.strings, (Strings{"hello", "world"}));
 }
 
 /// Tests that when the overridden OnString method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseUnescapedString
+/// @trace           score::json::internal::parser::StructureParser::ParseUnescapedString
 TEST(StructureParserStringTest, PropagatesOnStringError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{R"("SomeString")"})};
-    ASSERT_TRUE(doc.has_value());
-    ErrorStringParser parser{doc.value()};
+    JsonData doc{std::string_view{R"("SomeString")"}};
+    ErrorStringParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
@@ -224,9 +212,8 @@ TEST(StructureParserStringTest, DecodesUnicodeEscapeInKey)
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that a required control-character escape in an object key is decoded.");
 
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a\u001eb":"v"})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicStringParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a\u001eb":"v"})"}};
+    DynamicStringParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     ASSERT_EQ(parser.keys.size(), 1U);
     EXPECT_EQ(parser.keys.front(),
@@ -234,7 +221,4 @@ TEST(StructureParserStringTest, DecodesUnicodeEscapeInKey)
                            "b"}));
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

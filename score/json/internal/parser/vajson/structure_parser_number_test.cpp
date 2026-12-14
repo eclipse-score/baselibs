@@ -19,13 +19,7 @@
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -53,9 +47,8 @@ class DynamicNumberParser final : public StructureParserStub
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserNumberTest, CallsOnNumberForEachInteger)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[1,2,3,4,5]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNumberParser parser{data.value()};
+    JsonData data{std::string_view{"[1,2,3,4,5]"}};
+    DynamicNumberParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.number_, 5U);
 }
@@ -64,14 +57,10 @@ TEST(StructureParserNumberTest, CallsOnNumberForEachInteger)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserNumberTest, CallsOnNumberForEachFloatingPointNumber)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[1.0,-1.5,3.14]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNumberParser parser{data.value()};
+    JsonData data{std::string_view{"[1.0,-1.5,3.14]"}};
+    DynamicNumberParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.number_, 3U);
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

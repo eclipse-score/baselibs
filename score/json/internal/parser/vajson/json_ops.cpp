@@ -16,19 +16,14 @@
 #include "score/json/internal/parser/vajson/json_ops.h"
 #include <algorithm>
 #include <cstddef>
+#include <optional>
 #include <string>
 #include <string_view>
 
 #include "score/assert.hpp"
 #include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace internal
+namespace score::json::internal::parser
 {
 
 JsonOps::JsonOps(JsonData& json_data) noexcept : data_(json_data) {}
@@ -129,27 +124,20 @@ auto JsonOps::SkipWhitespace() noexcept -> bool
 }
 
 /// @internal
-/// - Consume all characters up to the first delimiter or the end of the document.
-/// - If characters have been consumed:
-///   - Trigger the given action on them.
-/// - Return the delimiter that was found, or EOF.
+/// - Consume all characters up to the first delimiter or the end of the document and append them to the buffer.
+/// - Return the delimiter that was found, or an empty optional at the end of the document.
 /// @endinternal
-auto JsonOps::ReadUntil(const std::string_view delimiter,
-                        const score::cpp::move_only_function<void(std::string_view)>& callback) noexcept
-    -> Result<OptChar>
+auto JsonOps::ReadUntil(const std::string_view delimiter, std::string& buffer) noexcept -> std::optional<char>
 {
     std::string_view& input{this->GetInput()};
     const std::size_t length{std::min(input.find_first_of(delimiter), input.size())};
-    if (length > 0U)
-    {
-        callback(input.substr(0U, length));
-        input.remove_prefix(length);
-    }
+    static_cast<void>(buffer.append(input.substr(0U, length)));
+    input.remove_prefix(length);
 
-    Result<OptChar> result{OptChar{-1}};
+    std::optional<char> result{};
     if (!input.empty())
     {
-        result = Result<OptChar>{OptChar{std::char_traits<char>::to_int_type(input.front())}};
+        result = input.front();
     }
     return result;
 }
@@ -166,7 +154,4 @@ auto JsonOps::GetInput() & noexcept -> std::string_view&
     return this->GetJsonDocument().GetInput();
 }
 
-}  // namespace internal
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

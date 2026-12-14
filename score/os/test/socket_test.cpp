@@ -178,11 +178,22 @@ struct SocketTestFixture : public Test
 
 TEST_F(SocketTestFixture, SocketShouldSucceedOnValidInput)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that socket creates an IPv4 stream socket and returns a positive descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestSocket();
 }
 
 TEST_F(SocketTestFixture, SocketShouldFailOnInvalidInput)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that socket returns an error when invoked with an unsupported protocol value.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     auto result = instance_.socket(Socket::Domain::kIPv4, SOCK_SEQPACKET, std::numeric_limits<std::int32_t>::max());
     ASSERT_FALSE(result.has_value());
 #if defined(__linux__)
@@ -192,6 +203,12 @@ TEST_F(SocketTestFixture, SocketShouldFailOnInvalidInput)
 
 TEST_F(SocketTestFixture, BindShouldSucceed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that bind succeeds when binding a valid IPv4 stream socket to an ephemeral address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestSocket();
     InitAddr();
     TestBind();
@@ -199,6 +216,13 @@ TEST_F(SocketTestFixture, BindShouldSucceed)
 
 TEST_F(SocketTestFixture, BindWithInvalidAddrShouldFail)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that bind returns a failure result when binding a socket to an unavailable local IPv4 "
+                   "address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestSocket();
     InitAddr(std::string_view{"10.0.0.1"}, 65535U);
     bool expect_succeed = false;
@@ -207,6 +231,12 @@ TEST_F(SocketTestFixture, BindWithInvalidAddrShouldFail)
 
 TEST_F(SocketTestFixture, BindWithInvalidSocketFdShouldFail)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that bind returns a failure result when called with an invalid socket file descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     InitAddr();
     bool expect_succeed = false;
     TestBind(expect_succeed);
@@ -214,6 +244,11 @@ TEST_F(SocketTestFixture, BindWithInvalidSocketFdShouldFail)
 
 TEST_F(SocketTestFixture, ListenShouldSucceed)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that listen succeeds on a bound IPv4 stream socket.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestSocket();
     InitAddr();
     TestBind();
@@ -222,6 +257,12 @@ TEST_F(SocketTestFixture, ListenShouldSucceed)
 
 TEST_F(SocketTestFixture, ListenShouldFailOnInvalidSocketFd)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that listen returns a failure result when called with an invalid socket file descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     InitAddr();
     bool expect_succeed = false;
     TestListen(expect_succeed);
@@ -229,11 +270,25 @@ TEST_F(SocketTestFixture, ListenShouldFailOnInvalidSocketFd)
 
 TEST_F(SocketTestFixture, TestAcceptAndConnect)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that connect establishes a connection to a listening IPv4 socket and accept returns a "
+                   "valid client descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
 }
 
 TEST_F(SocketTestFixture, ConnectToInvalidAddressShouldFail)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that connect returns a failure result when connecting a stream socket to a broadcast "
+                   "address.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestClientSocket();
     InitServerAddr("255.255.255.255", kDefaultPortForTesting);
     TestConnect(false);
@@ -247,6 +302,13 @@ INSTANTIATE_TEST_SUITE_P(SocketOptions,
                          ::testing::Values(SO_REUSEADDR, SO_KEEPALIVE, SO_REUSEPORT));
 TEST_P(SocketTestSetSockOptFixture, SetAndGetOption)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that setsockopt enables a socket option and getsockopt reads back the enabled value and "
+                   "option length.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     std::int32_t optval{1};
     socklen_t optlen{sizeof(optval)};
     std::int32_t option = GetParam();
@@ -265,6 +327,11 @@ TEST_P(SocketTestSetSockOptFixture, SetAndGetOption)
 
 TEST_P(SocketTestSetSockOptFixture, TurnOffFlag)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that setsockopt clears a socket option flag and getsockopt reads back zero.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     std::int32_t optval{0};
     socklen_t optlen{sizeof(optval)};
     std::int32_t option{GetParam()};
@@ -283,6 +350,12 @@ TEST_P(SocketTestSetSockOptFixture, TurnOffFlag)
 
 TEST_F(SocketTestFixture, SetInvalidOption)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that setsockopt returns a failure result when given an invalid option identifier.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     TestSocket();
     std::int32_t optval{1};
     socklen_t optlen{sizeof(optval)};
@@ -293,6 +366,13 @@ TEST_F(SocketTestFixture, SetInvalidOption)
 
 TEST_F(SocketTestFixture, GetOptionInsufficientBuffer)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that getsockopt returns a failure result when called with an insufficient buffer length "
+                   "and uninitialized socket descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     std::int32_t retrieved_optval{0};
     socklen_t optlen{1U};
     auto result = instance_.getsockopt(server_fd_, SOL_SOCKET, SO_REUSEADDR, &retrieved_optval, &optlen);
@@ -301,6 +381,13 @@ TEST_F(SocketTestFixture, GetOptionInsufficientBuffer)
 
 TEST_F(SocketTestFixture, TestSendAndRecv)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that send transmits data over a connected stream socket and recv receives the matching "
+                   "byte count and payload.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
 
     auto result = instance_.send(client_fd_, msg_.data(), msg_.size(), Socket::MessageFlag::kNone);
@@ -315,6 +402,12 @@ TEST_F(SocketTestFixture, TestSendAndRecv)
 
 TEST_F(SocketTestFixture, TestSendToClosedConnection)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that send returns a failure result when called on a closed socket descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
     unistd_.close(client_fd_);
 
@@ -324,6 +417,12 @@ TEST_F(SocketTestFixture, TestSendToClosedConnection)
 
 TEST_F(SocketTestFixture, TestRecvFromClosedConnection)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that recv returns a failure result when called on a closed socket descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
     unistd_.close(accepted_fd_);
 
@@ -333,6 +432,13 @@ TEST_F(SocketTestFixture, TestRecvFromClosedConnection)
 
 TEST_F(SocketTestFixture, TestSendToAndRecvFrom)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sendto transmits a datagram to a bound UDP socket and recvfrom receives the "
+                   "matching payload.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestSocket(Socket::Domain::kIPv4, SOCK_DGRAM);
     InitAddr();
     TestBind();
@@ -363,6 +469,12 @@ TEST_F(SocketTestFixture, TestSendToAndRecvFrom)
 
 TEST_F(SocketTestFixture, TestSendZeroLengthData)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sendto succeeds and reports zero bytes sent when transmitting a zero-length datagram.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     TestSocket(Socket::Domain::kIPv4, SOCK_DGRAM);
     InitAddr();
     TestBind();
@@ -381,6 +493,12 @@ TEST_F(SocketTestFixture, TestSendZeroLengthData)
 
 TEST_F(SocketTestFixture, RecvFromZeroLengthBuffer)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that recvfrom succeeds and returns zero bytes when given a zero-length receive buffer.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     TestSocket(Socket::Domain::kIPv4, SOCK_DGRAM);
     InitAddr();
     TestBind();
@@ -410,6 +528,12 @@ TEST_F(SocketTestFixture, RecvFromZeroLengthBuffer)
 
 TEST_F(SocketTestFixture, RecvFromClosedSocket)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that recvfrom returns a failure result when called on a closed socket descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestSocket(Socket::Domain::kIPv4, SOCK_DGRAM);
     InitAddr();
     TestBind();
@@ -439,6 +563,12 @@ TEST_F(SocketTestFixture, RecvFromClosedSocket)
 
 TEST_F(SocketTestFixture, SendToInvalidFd)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that sendto returns a failure result when called with an invalid socket file descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     const auto INVALID_FD = -1;
     TestClientSocket(Socket::Domain::kIPv4, SOCK_DGRAM);
     InitServerAddr("255.255.255.255", kDefaultPortForTesting);
@@ -453,6 +583,13 @@ TEST_F(SocketTestFixture, SendToInvalidFd)
 
 TEST_F(SocketTestFixture, TestSendMsgAndRecvMsg)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sendmsg sends a message vector over a stream socket and recvmsg receives the "
+                   "matching byte count.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
 
     msghdr msg_to_send{};
@@ -480,6 +617,12 @@ TEST_F(SocketTestFixture, TestSendMsgAndRecvMsg)
 
 TEST_F(SocketTestFixture, TestSendMsgToClosedConnection)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that sendmsg returns a failure result when called on a closed socket descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
     unistd_.close(client_fd_);
 
@@ -496,6 +639,12 @@ TEST_F(SocketTestFixture, TestSendMsgToClosedConnection)
 
 TEST_F(SocketTestFixture, TestSendmmsgToClosedConnection)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that sendmmsg returns a failure result when called on a closed socket descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
     unistd_.close(client_fd_);
 
@@ -512,6 +661,12 @@ TEST_F(SocketTestFixture, TestSendmmsgToClosedConnection)
 
 TEST_F(SocketTestFixture, TestRecvMsgFromClosedSocket)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that recvmsg returns a failure result when called on a closed socket descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
     unistd_.close(accepted_fd_);
 
@@ -528,6 +683,12 @@ TEST_F(SocketTestFixture, TestRecvMsgFromClosedSocket)
 
 TEST_F(SocketTestFixture, TestRecvMmsgFromClosedSocket)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that recvmmsg returns a failure result when called on a closed socket descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
     unistd_.close(accepted_fd_);
 
@@ -550,11 +711,22 @@ INSTANTIATE_TEST_SUITE_P(SocketDomains,
                          ::testing::Values(Socket::Domain::kIPv4, Socket::Domain::kIPv6, Socket::Domain::kUnix));
 TEST_P(SocketTypeTestFixture, CreateSocket)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that socket creates a valid stream socket for IPv4, IPv6, and Unix domains.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestSocket(GetParam());
 }
 
 TEST_F(SocketTestFixture, CreateAfRouteSocketShouldFail)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that socket returns a failure result when creating a stream socket in the AF_ROUTE domain.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     // QNX does not support AF_ROUTE
     auto result = instance_.socket(Socket::Domain::kRoute, SOCK_STREAM, 0);
     ASSERT_FALSE(result.has_value());
@@ -600,6 +772,13 @@ INSTANTIATE_TEST_SUITE_P(SocketFlags,
 
 TEST_P(SocketTestFlagFixture, TestSendWithFlags)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that send converts supported Socket::MessageFlag values and transmits the full message "
+                   "over a stream socket.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
 
     auto flag = GetParam();
@@ -619,6 +798,13 @@ TEST_P(SocketTestFlagFixture, TestSendWithFlags)
 
 TEST_F(SocketTestFixture, TestSendmmsgAndRecvmmsg)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sendmmsg sends a batch of three UDP datagrams and recvmmsg receives all three with "
+                   "matching payloads.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     TestSocket(Socket::Domain::kIPv4, SOCK_DGRAM);
     InitAddr();
     TestBind();
@@ -679,6 +865,12 @@ TEST_F(SocketTestFixture, TestSendmmsgAndRecvmmsg)
 // Test sending zero messages
 TEST_F(SocketTestFixture, SendZeroMessages)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sendmmsg delegates a zero-message batch to the OS and propagates the platform result.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     TestClientSocket(Socket::Domain::kIPv4, SOCK_DGRAM);
     InitServerAddr();
     struct mmsghdr msgs[1];
@@ -694,6 +886,13 @@ TEST_F(SocketTestFixture, SendZeroMessages)
 // Test receiving zero messages
 TEST_F(SocketTestFixture, ReceiveZeroMessages)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that recvmmsg propagates the OS result for a zero-length message vector, reporting failure "
+                   "on Linux.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     TestSocket(Socket::Domain::kIPv4, SOCK_DGRAM);
     InitAddr();
     TestBind();
@@ -708,6 +907,12 @@ TEST_F(SocketTestFixture, ReceiveZeroMessages)
 
 TEST_F(SocketTestFixture, TestAcceptFailure)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that accept returns a failure result when called on a closed listening socket.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     CreateServerAndClientSockets();
     unistd_.close(server_fd_);
 

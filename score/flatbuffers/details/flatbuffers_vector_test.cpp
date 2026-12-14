@@ -10,7 +10,15 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
+#include "score/quality/compiler_warnings/warnings.h"
+
+// vector.h is vendored from @flatbuffers (see score/flatbuffers/BUILD) and cannot be edited here.
+// Vector64<T>::iterator::operator- triggers -Wsign-conversion and returns wrong negative differences,
+// see https://github.com/google/flatbuffers/issues/9551.
+DISABLE_WARNING_PUSH
+DISABLE_WARNING_SIGN_CONVERSION
 #include "flatbuffers/vector.h"
+DISABLE_WARNING_POP
 
 #include <cstdint>
 #include <cstring>
@@ -21,7 +29,6 @@
 #include "flatbuffers/flatbuffer_builder.h"
 #include "gtest/gtest.h"
 #include "score/flatbuffers/details/vector_lookup_fixture_generated.h"
-#include "score/quality/compiler_warnings/warnings.h"
 
 namespace score
 {
@@ -1067,6 +1074,48 @@ TEST(Vector64Test, SizeGetAndIterate)
     EXPECT_EQ(v->Get(0), 111);  // lower boundary
     EXPECT_EQ(v->Get(2), 333);  // upper boundary
     EXPECT_EQ(v->end() - v->begin(), 3);
+}
+
+// @todo Re-enable once https://github.com/google/flatbuffers/issues/9551 is fixed upstream. Without the
+// DISABLED_ prefix the first two expectations fail with 4611686018427387901 and 4611686018427387903.
+TEST(Vector64Test, DISABLED_IteratorDifferenceIsNegativeWhenSubtractingLaterFromEarlier)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__flatbuffers__access");
+    RecordProperty("Description", "Subtracting a later Vector64 iterator from an earlier one yields a negative count");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    constexpr uint64_t kCount{3U};
+    alignas(alignof(uint64_t)) uint8_t buf[sizeof(uint64_t) + kCount * sizeof(int32_t)]{};
+    const uint64_t length{kCount};
+    std::memcpy(buf, &length, sizeof(length));
+    const int32_t elems[kCount]{111, 222, 333};
+    std::memcpy(buf + sizeof(uint64_t), elems, sizeof(elems));
+
+    const auto* v = reinterpret_cast<const Vector64<int32_t>*>(buf);
+    EXPECT_EQ(v->begin() - v->end(), -3);
+    EXPECT_EQ(v->begin() - (v->begin() + 1), -1);
+    EXPECT_EQ((v->begin() + 2) - v->begin(), 2);
+}
+
+// Same check for the regular 32-bit-sized Vector. On a 64-bit host the unsigned stride is promoted
+// to a signed 64-bit type, so this passes; on a 32-bit host it takes the same wrong path as Vector64.
+TEST(VectorIteratorDifferenceTest, IsNegativeWhenSubtractingLaterFromEarlier)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__flatbuffers__access");
+    RecordProperty("Description", "Subtracting a later Vector iterator from an earlier one yields a negative count");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    constexpr uint32_t kCount{3U};
+    alignas(alignof(uint32_t)) uint8_t buf[sizeof(uint32_t) + kCount * sizeof(int32_t)]{};
+    const uint32_t length{kCount};
+    std::memcpy(buf, &length, sizeof(length));
+    const int32_t elems[kCount]{111, 222, 333};
+    std::memcpy(buf + sizeof(uint32_t), elems, sizeof(elems));
+
+    const auto* v = reinterpret_cast<const Vector<int32_t>*>(buf);
+    EXPECT_EQ(v->begin() - v->end(), -3);
 }
 
 TEST(Vector64Test, Empty)

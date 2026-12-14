@@ -153,12 +153,12 @@ struct is_scalar : std::false_type
 };
 
 template <typename T>
-struct is_scalar<T, std::enable_if_t<std::is_integral<T>::value>> : std::true_type
+struct is_scalar<T, std::enable_if_t<std::is_integral_v<T>>> : std::true_type
 {
 };
 
 template <typename T>
-struct is_scalar<T, std::enable_if_t<std::is_floating_point<T>::value>> : std::true_type
+struct is_scalar<T, std::enable_if_t<std::is_floating_point_v<T>>> : std::true_type
 {
 };
 

@@ -37,6 +37,13 @@ using safecpp::literals::operator""_zsv;
 
 TEST(ZSpan, CanAssignElements)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty(
+        "Description",
+        "Check that in-range element assignment updates the sequence without overwriting its trailing null character.");
+
     // Given a non-const `zspan` to a modifiable range
     char buffer[] = "hello world";
     zspan<char> span{buffer};
@@ -96,6 +103,12 @@ TEST(ZSpan, CanAssignElements)
 
 TEST(ZSpan, CanAccessUnderlyingSequenceOnlyViaPointerToConst)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that data access does not expose a mutable pointer to the underlying sequence.");
+
     // Given a non-const `zspan` to a modifiable range
     char buffer[] = "hello world";
     zspan<char> span{buffer};
@@ -109,6 +122,11 @@ TEST(ZSpan, CanAccessUnderlyingSequenceOnlyViaPointerToConst)
 
 TEST(ZSpan, CanConstructConstexpr)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that constexpr views preserve sequence size, data, and null termination.");
+
     // Given a `zspan`s constructed from a constexpr buffer
     // see declarations at the top of this file
 
@@ -137,6 +155,12 @@ TEST(ZSpan, CanConstructConstexpr)
 
 TEST(ZSpan, CanConstructFromBuffer)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that valid buffers create views and invalid buffers follow the selected violation policy.");
+
     // Given a null-terminated character buffer
     char buffer[] = {'h', 'e', 'l', 'l', 'o', '\0'};
 
@@ -193,6 +217,12 @@ TEST(ZSpan, CanConstructFromBuffer)
 
 TEST(ZSpan, CanConstructFromRange)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that valid ranges create views and invalid ranges follow the selected violation policy.");
+
     // Given a null-terminated character range
     char range[] = {'h', 'e', 'l', 'l', 'o', '\0'};
 
@@ -231,6 +261,12 @@ TEST(ZSpan, CanConstructFromRange)
 
 TEST(ZSpan, CanConstructFromAmpString)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that a project string creates a view over the same null-terminated characters.");
+
     // Given a preconstructed `std::string`
     score::cpp::pmr::string str{"hello"};
 
@@ -245,6 +281,12 @@ TEST(ZSpan, CanConstructFromAmpString)
 
 TEST(ZSpan, CanConstructFromStdString)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that a standard string creates a view over the same null-terminated characters.");
+
     // Given a preconstructed `std::string`
     std::string str{"hello"};
 
@@ -259,6 +301,11 @@ TEST(ZSpan, CanConstructFromStdString)
 
 TEST(ZSpan, CanConstructFromZStringView)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that a zstring_view converts to a zspan with the same characters.");
+
     // Given a preconstructed `zstring_view`
     constexpr static auto view = "hello"_zsv;
 
@@ -273,6 +320,11 @@ TEST(ZSpan, CanConstructFromZStringView)
 
 TEST(ZSpan, CanConstructFromOtherZSpan)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that converting a zspan preserves emptiness, size, and viewed characters.");
+
     // Given an empty preconstructed `zspan`
     zspan<char> empty_span{};
 
@@ -303,6 +355,11 @@ TEST(ZSpan, CanConstructFromOtherZSpan)
 
 TEST(ZSpan, CanDefaultConstruct)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that a default-constructed zspan is empty and has no data pointer.");
+
     // Given a default-constructed `zspan`
     zspan<char> span{};
 
@@ -318,6 +375,11 @@ TEST(ZSpan, CanDefaultConstruct)
 
 TEST(ZSpan, CanCopyConstruct)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that copying a zspan preserves its size and referenced sequence.");
+
     // Given a preconstructed `zspan`
     zspan<const char> span{"hello"};
 
@@ -337,6 +399,11 @@ TEST(ZSpan, CanCopyConstruct)
 
 TEST(ZSpan, CanMoveConstruct)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that moving a zspan preserves its size and referenced sequence.");
+
     // Given a preconstructed `zspan`
     zspan<const char> span{"hello"};
 
@@ -356,6 +423,11 @@ TEST(ZSpan, CanMoveConstruct)
 
 TEST(ZSpan, CanCopyAssign)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that copy assignment preserves the source zspan's size and sequence.");
+
     // Given a preconstructed `zspan`
     zspan<const char> span{"hello"};
 
@@ -376,6 +448,11 @@ TEST(ZSpan, CanCopyAssign)
 
 TEST(ZSpan, CanMoveAssign)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that move assignment preserves the source zspan's size and sequence.");
+
     // Given a preconstructed `zspan`
     zspan<const char> span{"hello"};
 
@@ -396,6 +473,11 @@ TEST(ZSpan, CanMoveAssign)
 
 TEST(ZSpan, TypeTraits)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that zspan exposes the expected element and view type properties.");
+
     using zspan = zspan<char>;
     EXPECT_TRUE((std::is_nothrow_default_constructible_v<zspan>));
     EXPECT_TRUE((std::is_trivially_copy_constructible_v<zspan>));
@@ -405,6 +487,11 @@ TEST(ZSpan, TypeTraits)
 
 TEST(ZSpan, FrontInvokedWhileViolatingPrecondition)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that accessing the front element of an empty zspan aborts.");
+
     // Given a default-constructed modifiable `zspan`
     zspan<char> span{};
 
@@ -422,6 +509,11 @@ TEST(ZSpan, FrontInvokedWhileViolatingPrecondition)
 
 TEST(ZSpan, BackInvokedWhileViolatingPrecondition)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that accessing the back element of an empty zspan aborts.");
+
     // Given a default-constructed modifiable `zspan`
     zspan<char> span{};
 
@@ -439,6 +531,12 @@ TEST(ZSpan, BackInvokedWhileViolatingPrecondition)
 
 TEST(ZSpan, AtInvokedWhileViolatingPrecondition)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description",
+                   "Check that indexed access outside a zspan's size reports the specified bounds error.");
+
     // Given a default-constructed modifiable `zspan`
     zspan<char> span{};
 
@@ -456,6 +554,11 @@ TEST(ZSpan, AtInvokedWhileViolatingPrecondition)
 
 TEST(ZSpan, SubscriptOperatorInvokedWhileViolatingPrecondition)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__nullstring");
+    RecordProperty("Description", "Check that subscript access outside a zspan's size aborts.");
+
     // Given a default-constructed modifiable `zspan`
     zspan<char> span{};
 

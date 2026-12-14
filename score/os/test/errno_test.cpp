@@ -47,11 +47,11 @@ class OsErrorViaLogStreamFixture : public ::testing::Test
 
 TEST_F(OsErrorViaLogStreamFixture, CanStreamViaRValueStream)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OsErrorViaLogStreamFixture Can Stream Via RValue Stream");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that streaming an Error into an r-value log stream logs its formatted OS error message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given a constructed error
     const Error error{Error::createFromErrno(EPERM)};
@@ -67,11 +67,11 @@ TEST_F(OsErrorViaLogStreamFixture, CanStreamViaRValueStream)
 
 TEST_F(OsErrorViaLogStreamFixture, StreamIntoMwLogStream2)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "OsErrorViaLogStreamFixture Stream Into Mw Log Stream2");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that streaming an Error into an l-value log stream logs its formatted OS error message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Given a constructed error
     const Error error{Error::createFromErrno(EPERM)};
@@ -88,11 +88,10 @@ TEST_F(OsErrorViaLogStreamFixture, StreamIntoMwLogStream2)
 
 TEST(Error, CreationFromErrno)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Creation From Errno");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that createFromErrno maps EPERM to Error::Code::kOperationNotPermitted.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     Error error{Error::createFromErrno(EPERM)};
     EXPECT_EQ(error, Error::Code::kOperationNotPermitted);
@@ -100,11 +99,10 @@ TEST(Error, CreationFromErrno)
 
 TEST(Error, EqualityCompare)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Equality Compare");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that two Error instances created from the same errno value compare equal.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createFromErrno(EPERM)};
     const auto error2{Error::createFromErrno(EPERM)};
@@ -113,11 +111,11 @@ TEST(Error, EqualityCompare)
 
 TEST(Error, InequalityCompare)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Inequality Compare");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that two Error instances created from different errno values compare unequal.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createFromErrno(EPERM)};
     const auto error3{Error::createFromErrno(EOVERFLOW)};
@@ -126,11 +124,10 @@ TEST(Error, InequalityCompare)
 
 TEST(Error, InequalityCompareToErrorCode)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Inequality Compare To Error Code");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that an Error instance compares unequal to a different Error::Code value.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createFromErrno(EPERM)};
     EXPECT_NE(error1, Error::Code::kNotEnoughSpace);
@@ -138,11 +135,11 @@ TEST(Error, InequalityCompareToErrorCode)
 
 TEST(Error, CreateUnspecifiedError)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Create Unspecified Error");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that createUnspecifiedError produces an Error matching Error::Code::kUnexpected.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createUnspecifiedError()};
     EXPECT_EQ(error1, Error::Code::kUnexpected);
@@ -150,11 +147,10 @@ TEST(Error, CreateUnspecifiedError)
 
 TEST(Error, StreamingOut)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Streaming Out");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that streaming an Error to std::ostream formats the OS error description.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::stringstream ss;
     ss << Error::createFromErrno(EPERM);
@@ -163,11 +159,10 @@ TEST(Error, StreamingOut)
 
 TEST(Error, SetErrno)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Set Errno");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that seterrno updates errno and geterrno returns the stored value.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     seterrno(EPERM);
     EXPECT_EQ(geterrno(), EPERM);
@@ -175,11 +170,10 @@ TEST(Error, SetErrno)
 
 TEST(Error, ToString)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error To String");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that Error::ToString returns the formatted error message for EPERM.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createFromErrno(EPERM)};
     EXPECT_EQ(error1.ToString(), "An OS error has occurred with error code: Operation not permitted");
@@ -187,11 +181,10 @@ TEST(Error, ToString)
 
 TEST(Error, GetOsDependentErrorCode)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Get Os Dependent Error Code");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that GetOsDependentErrorCode returns the original OS errno value.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createFromErrno(EPERM)};
     EXPECT_EQ(error1.GetOsDependentErrorCode(), EPERM);
@@ -199,11 +192,10 @@ TEST(Error, GetOsDependentErrorCode)
 
 TEST(Error, CreateFromGlobErrorNoSpace)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Create From Glob Error No Space");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that createFromGlobError maps GLOB_NOSPACE to Error::Code::kGlobNoSpace.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createFromGlobError(GLOB_NOSPACE)};
     EXPECT_EQ(error1, Error::Code::kGlobNoSpace);
@@ -211,11 +203,11 @@ TEST(Error, CreateFromGlobErrorNoSpace)
 
 TEST(Error, CreateFromGlobErrorNotImplemented)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Create From Glob Error Not Implemented");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that createFromGlobError maps an unmapped glob error to Error::Code::kUnexpected.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createFromGlobError(GLOB_NOSYS)};
     EXPECT_EQ(error1, Error::Code::kUnexpected);
@@ -223,11 +215,10 @@ TEST(Error, CreateFromGlobErrorNotImplemented)
 
 TEST(Error, CreateFromErrnoFlockSpecificOperationNotSupported)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Create From Errno Flock Specific Operation Not Supported");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that createFromErrnoFlockSpecific maps EOPNOTSUPP to kFdRefersToAnObject.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto error1{Error::createFromErrnoFlockSpecific(EOPNOTSUPP)};
     EXPECT_EQ(error1, Error::Code::kFdRefersToAnObject);
@@ -235,11 +226,10 @@ TEST(Error, CreateFromErrnoFlockSpecificOperationNotSupported)
 
 TEST(Error, ErrorCodeConversion)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Error Error Code Conversion");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that createFromErrno maps all supported POSIX errno values to Error::Code.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::map<const std::int32_t, const Error::Code> error_code_map = {
         {EPERM, Error::Code::kOperationNotPermitted},

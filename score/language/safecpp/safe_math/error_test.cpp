@@ -31,26 +31,52 @@ class ErrorDomainTest : public ::testing::Test
 
 TEST_F(ErrorDomainTest, kUnknown)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that an unknown safe-math error has its documented message.");
+
     verifyErrorMessage(ErrorCode::kUnknown, "Unknown error");
 }
 
 TEST_F(ErrorDomainTest, kExceedsNumericLimits)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that numeric-limit failures have their documented safe-math message.");
+
     verifyErrorMessage(ErrorCode::kExceedsNumericLimits, "Operation exceeds numeric limits");
 }
 
 TEST_F(ErrorDomainTest, kImplicitRounding)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that implicit-rounding failures have their documented safe-math message.");
+
     verifyErrorMessage(ErrorCode::kImplicitRounding, "Operation implicitly rounds result");
 }
 
 TEST_F(ErrorDomainTest, kDivideByZero)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that division-by-zero failures have their documented safe-math message.");
+
     verifyErrorMessage(ErrorCode::kDivideByZero, "Division by zero");
 }
 
 TEST_F(ErrorDomainTest, defaultValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that an unrecognized safe-math error code uses the documented unknown-error message.");
+
     // Errorcode has enum until value from 0, to use default case use -1.
     int ValueOutOfRange = -1;
     verifyErrorMessage(static_cast<ErrorCode>(ValueOutOfRange), "Unknown error");

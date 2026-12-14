@@ -46,12 +46,12 @@ int main()
     {
         if (element.second.As<std::string>().has_value())
         {
-            score::mw::log::LogInfo() << element.first.GetAsStringView().data()                   // key
+            score::mw::log::LogInfo() << element.first.GetAsStringView()                          // key
                                       << ": " << element.second.As<std::string>().value().get();  // value
         }
     }
 
-    // JSON objects be used just like an std::unordered_map.
+    // JSON objects can be used just like a std::map.
     const auto foo = obj.find("key");
     if (foo == obj.end())
     {

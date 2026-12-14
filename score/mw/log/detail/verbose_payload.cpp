@@ -114,7 +114,7 @@ void VerbosePayload::Put(const Byte* const data, const std::size_t length) noexc
 
     // data == nullptr is only problematic if length != 0
     const auto is_pointer_valid = data != nullptr;
-    if (is_pointer_valid == false)
+    if (!is_pointer_valid)
     {
         return;
     }

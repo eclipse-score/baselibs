@@ -40,7 +40,7 @@ class InterprocessConditionalVariable
     template <class Predicate>
     void wait(std::unique_lock<InterprocessMutex>& lock, Predicate pred)
     {
-        while (pred() == false)
+        while (!static_cast<bool>(pred()))
         {
             this->wait(lock);
         }

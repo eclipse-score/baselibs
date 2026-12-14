@@ -58,10 +58,8 @@ class LoggerFixture : public BasicLoggerFixture
 
 TEST_F(LoggerFixture, CanLogVerboseWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging verbose message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::Logger");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     // Given nothing
@@ -74,10 +72,8 @@ TEST_F(LoggerFixture, CanLogVerboseWithContext)
 
 TEST_F(LoggerFixture, CanLogDebugWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging debug message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::Logger");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     // Given nothing
@@ -90,10 +86,8 @@ TEST_F(LoggerFixture, CanLogDebugWithContext)
 
 TEST_F(LoggerFixture, CanLogInfoWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging info message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::Logger");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     // Given nothing
@@ -106,10 +100,8 @@ TEST_F(LoggerFixture, CanLogInfoWithContext)
 
 TEST_F(LoggerFixture, CanLogWarnWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging warning message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::Logger");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     // Given nothing
@@ -122,10 +114,8 @@ TEST_F(LoggerFixture, CanLogWarnWithContext)
 
 TEST_F(LoggerFixture, CanLogErrorWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging error message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::Logger");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     // Given nothing
@@ -138,10 +128,8 @@ TEST_F(LoggerFixture, CanLogErrorWithContext)
 
 TEST_F(LoggerFixture, CanLogFatalWithContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging fatal message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::Logger");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     // Given nothing
@@ -154,10 +142,8 @@ TEST_F(LoggerFixture, CanLogFatalWithContext)
 
 TEST_F(LoggerFixture, CheckThatWithLevelSetsCorrectLogLevel)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging warn message using WithLevel API.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::Logger");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     // Given nothing
@@ -170,10 +156,8 @@ TEST_F(LoggerFixture, CheckThatWithLevelSetsCorrectLogLevel)
 
 TEST_F(BasicLoggerFixture, CheckThatIsLogEnabledReturnsCorrectValue)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify that IsLogEnabled API is returning the correct log level.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::Logger");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
     // Given IsLogEnabled is called with the expected context
@@ -185,8 +169,6 @@ TEST_F(BasicLoggerFixture, CheckThatIsLogEnabledReturnsCorrectValue)
 
 TEST(CreateLoggerGetContext, CreateLoggerWithNeededContext)
 {
-    RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that GetContext shall return the right context.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -196,8 +178,6 @@ TEST(CreateLoggerGetContext, CreateLoggerWithNeededContext)
 
 TEST(CreateLoggerGetContext, WhenCreateLoggerWIthEmptyContextShallReturnDefaultLogger)
 {
-    RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that creating a logger with empty context it shall return the default logger.");
     RecordProperty("TestType", "requirements-based");                // requirements test
@@ -208,8 +188,6 @@ TEST(CreateLoggerGetContext, WhenCreateLoggerWIthEmptyContextShallReturnDefaultL
 
 TEST(CreateLoggerGetContext, CreateLoggerPassingTwoArgs)
 {
-    RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that GetContext shall return the right context when instantiating the CreateLogger with "
                    "two arguments.");

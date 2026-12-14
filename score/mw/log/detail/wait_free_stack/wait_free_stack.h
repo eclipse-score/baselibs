@@ -111,7 +111,7 @@ auto WaitFreeStack<Element, AtomicIndirectorType>::Find(const FindPredicate<Elem
         if (elements_written_[i].load() != 0)
         {
             std::atomic_thread_fence(std::memory_order_acquire);
-            if (predicate(elements_[i].value()) == true)
+            if (static_cast<bool>(predicate(elements_[i].value())))
             {
                 return elements_[i].value();
             }

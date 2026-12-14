@@ -309,9 +309,9 @@ class PeriodicTaskFactory
         typename Clock,
         typename CallableType,
         typename std::enable_if_t<
-            std::is_same<
+            std::is_same_v<
                 std::invoke_result_t<CallableType, const score::cpp::stop_token&, const typename Clock::time_point>,
-                bool>::value,
+                bool>,
             bool> = true>
     static auto WrapReturnValue(CallableType&& callable)
     {
@@ -327,9 +327,9 @@ class PeriodicTaskFactory
         typename Clock,
         typename CallableType,
         typename std::enable_if_t<
-            !std::is_same<
+            !std::is_same_v<
                 std::invoke_result_t<CallableType, const score::cpp::stop_token&, const typename Clock::time_point>,
-                bool>::value,
+                bool>,
             bool> = true>
     // overload resolution is unambiguous due to sfinae
     // coverity[autosar_cpp14_a13_3_1_violation]

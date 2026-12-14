@@ -79,12 +79,8 @@ class Ipv4Address
 
     bool operator<(const Ipv4Address& rhs) const noexcept
     {
-        if ((ipv4_address_bytes_ < rhs.ipv4_address_bytes_) ||
-            ((ipv4_address_bytes_ == rhs.ipv4_address_bytes_) && (ipv4_netmask_ < rhs.ipv4_netmask_)))
-        {
-            return true;
-        }
-        return false;
+        return (ipv4_address_bytes_ < rhs.ipv4_address_bytes_) ||
+               ((ipv4_address_bytes_ == rhs.ipv4_address_bytes_) && (ipv4_netmask_ < rhs.ipv4_netmask_));
     }
 
   private:

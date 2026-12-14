@@ -46,11 +46,6 @@ Reader
 
       Contains the logic for operations on a JSON file.
 
-    .. Unit:: OptChar
-      :safety: ASIL_D
-
-      Contains a union over end of file and a character.
-
     .. Unit:: JsonNumber
       :safety: ASIL_D
 
@@ -77,7 +72,8 @@ StructureParser
 
     package "score" {
       package "json" {
-        package "vajson" {
+        package "internal" {
+        package "parser" {
           abstract class StructureParser {
             + StructureParser(JsonData&)
             + auto Parse() -> Result<void>
@@ -93,13 +89,12 @@ StructureParser
             - {abstract} virtual auto OnEndArray() -> ParserResult
           }
 
-          class OptChar {}
-
           class JsonOps {}
 
           class JsonData {}
 
           class StructureValidator {}
+        }
         }
       }
     }
@@ -111,7 +106,6 @@ StructureParser
     StructureParser --> JsonData
 
     JsonOps --> JsonData
-    JsonOps --> OptChar
     @enduml
 
 JsonData
@@ -124,13 +118,17 @@ JsonData
 
     package "score" {
       package "json" {
+        package "internal" {
+        package "parser" {
         class JsonOps {
           + JsonOps(JsonData& json_data)
         }
 
         class JsonData {
+          + JsonData(StringView document)
           + {static} auto FromFile(StringView path, std::size_t max_size) -> Result<JsonData>
-          + {static} auto FromBuffer(StringView buffer) -> Result<JsonData>
+        }
+        }
         }
       }
     }
@@ -149,19 +147,22 @@ Util
 
       package "score" {
         package "json" {
-          package "vajson" {
+          package "internal" {
+          package "parser" {
             class NumberParser {}
 
             class JsonNumber {
               + {static} auto New(StringView view) -> Result<JsonNumber>
-              + auto As()<vac::language::byte> const -> Optional<vac::language::byte>
               + auto As()<T> const -> Optional<T>
             }
 
           package Reader {
           }
+          }
 
+          package "writer" {
           package Writer {
+          }
           }
           }
         }

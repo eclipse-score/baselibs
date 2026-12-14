@@ -76,7 +76,7 @@ const std::unordered_map<std::string_view, LogMode> kStringToLogMode{{{"kRemote"
 template <typename T>
 void ReportOnError(score::Result<T> result, const std::string& file_name) noexcept
 {
-    if (result.has_value() == true)
+    if (static_cast<bool>(result.has_value()))
     {
         return;
     }
@@ -131,7 +131,7 @@ score::Result<void> GetElementAndThen(const score::json::Object& obj,
                                       GetElementCallback<T> update) noexcept
 {
     const auto parser_result = GetElementAs<T>(obj, key);
-    if (parser_result.has_value() == false)
+    if (!static_cast<bool>(parser_result.has_value()))
     {
         return score::MakeUnexpected<void>(parser_result.error());
     }
@@ -216,7 +216,7 @@ score::Result<std::unordered_set<LogMode>> LogModesFromString(const std::string_
     for (const auto segment : segments)
     {
         const auto log_mode = LogModeFromString(segment);
-        if (log_mode.has_value() == false)
+        if (!log_mode.has_value())
         {
             return MakeUnexpected(Error::kInvalidLogModeString);
         }
@@ -262,7 +262,7 @@ class GetElementAsImpl<LogLevel>
     static score::Result<LogLevel> GetElementAs(const score::json::Object& obj, const std::string_view key) noexcept
     {
         const auto string_result = GetElementAsImpl<std::string_view>::GetElementAs(obj, key);
-        if (string_result.has_value() == false)
+        if (!string_result.has_value())
         {
             return score::MakeUnexpected<LogLevel>(string_result.error());
         }
@@ -307,7 +307,7 @@ score::Result<void> ParseContextLogLevel(const score::json::Object& root,
                                          const std::string& path_for_reporting) noexcept
 {
     const auto context_config = GetElementAsRef<score::json::List>(root, kContextConfigsKey);
-    if (context_config.has_value() == false)
+    if (!context_config.has_value())
     {
         return score::MakeUnexpected<void>(context_config.error());
     }
@@ -317,7 +317,7 @@ score::Result<void> ParseContextLogLevel(const score::json::Object& root,
     for (const auto& context_item : context_config.value().get())
     {
         const auto context_result = context_item.As<score::json::Object>();
-        if (context_result.has_value() == false)
+        if (!context_result.has_value())
         {
             ReportOnError(context_result, path_for_reporting);
             continue;
@@ -325,14 +325,14 @@ score::Result<void> ParseContextLogLevel(const score::json::Object& root,
         const auto context_obj = context_result.value();
 
         const auto context_name_result = GetElementAsRef<std::string>(context_obj, kContextNameKey);
-        if (context_name_result.has_value() == false)
+        if (!context_name_result.has_value())
         {
             ReportOnError(context_name_result, path_for_reporting);
             continue;
         }
 
         const auto context_log_level_result = GetElementAs<LogLevel>(context_obj, kLogLevelKey);
-        if (context_log_level_result.has_value() == false)
+        if (!context_log_level_result.has_value())
         {
             ReportOnError(context_name_result, path_for_reporting);
             continue;
@@ -460,13 +460,13 @@ score::Result<Configuration> ParseAndUpdateConfiguration(const std::string& path
     // See broken_link_c/item/13777082 and broken_link_c/issue/6576406
     // NOLINTNEXTLINE(score-banned-function) - Argumentation is above.
     const auto json_result = json_parser_obj.FromFile(path);
-    if (json_result.has_value() == false)
+    if (!json_result.has_value())
     {
         return score::MakeUnexpected<Configuration>(json_result.error());
     }
 
     const auto root_result = json_result.value().As<score::json::Object>();
-    if (root_result.has_value() == false)
+    if (!root_result.has_value())
     {
         return score::MakeUnexpected<Configuration>(root_result.error());
     }
@@ -502,7 +502,7 @@ score::Result<Configuration> TargetConfigReader::ReadConfig() const noexcept
     {
         auto result = ParseAndUpdateConfiguration(config_file, config);
 
-        if (result.has_value() == false)
+        if (!result.has_value())
         {
             ReportOnError(result, config_file);
             continue;

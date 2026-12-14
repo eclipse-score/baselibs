@@ -49,7 +49,7 @@ INSTANTIATE_TEST_SUITE_P(
         InequalityParam{{"DEMO", 2U,         0U}, {"DEMO", 2U,              1U}, false, "MinorMinVsMinPlusOne"},
         InequalityParam{{"DEMO", 2U, UINT16_MAX}, {"DEMO", 2U, UINT16_MAX - 1U}, false, "MinorMaxVsMaxMinusOne"}
     ),
-    [](const ::testing::TestParamInfo<InequalityParam>& info) { return info.param.name; }
+    [](const ::testing::TestParamInfo<InequalityParam>& param_info) { return param_info.param.name; }
 );
 // clang-format on
 

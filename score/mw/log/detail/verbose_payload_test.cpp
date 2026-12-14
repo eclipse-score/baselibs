@@ -42,10 +42,8 @@ using VerbosePayloadFixtureDeathTest = VerbosePayloadFixture;
 
 TEST_F(VerbosePayloadFixture, SinglePutStoresMemoryCorrect)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Put function stores data in correct order in the payload (buffer) if called once.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given an empty verbose payload with enough space
@@ -66,11 +64,9 @@ TEST_F(VerbosePayloadFixture, SinglePutStoresMemoryCorrect)
 
 TEST_F(VerbosePayloadFixture, MultiplePutStoresMemoryCorrectly)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Put function stores data in correct order in the payload (buffer) if called multiple times.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given an already filled buffer with enough space
@@ -94,10 +90,8 @@ TEST_F(VerbosePayloadFixture, MultiplePutStoresMemoryCorrectly)
 
 TEST_F(VerbosePayloadFixture, PutZeroSize)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Put function handles zero size data requests gracefully");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given an already filled buffer with enough space
@@ -109,12 +103,12 @@ TEST_F(VerbosePayloadFixture, PutZeroSize)
 
 TEST_F(VerbosePayloadFixture, PutStopsAtMaximumSize)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-1016719");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
     RecordProperty("Description",
-                   "Put function continues to fill data to maximum size and any additional data will not be filled.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+                   "Check that Put fills the payload buffer up to its maximum size and drops the data that does not "
+                   "fit instead of growing the buffer.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Given an empty verbose payload with to few space
     VerbosePayload unit = ConstructUnitWithSize(3);
@@ -132,10 +126,8 @@ TEST_F(VerbosePayloadFixture, PutStopsAtMaximumSize)
 
 TEST_F(VerbosePayloadFixtureDeathTest, AssertForInvalidPointerKicksIn)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Put function will exit with failure in case of invalid data pointer.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given an empty buffer
@@ -148,11 +140,9 @@ TEST_F(VerbosePayloadFixtureDeathTest, AssertForInvalidPointerKicksIn)
 
 TEST_F(VerbosePayloadFixture, EmptyBufferHasNoWrongBehavior)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Put function will not fill any data in case of empty buffer and will return successfully.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given an empty verbose payload with no space
@@ -168,10 +158,8 @@ TEST_F(VerbosePayloadFixture, EmptyBufferHasNoWrongBehavior)
 
 TEST_F(VerbosePayloadFixture, SizeFitsInPayload)
 {
-    RecordProperty("Requirement", "SCR-861534, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies size fits in payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given an empty verbose payload with enough space
@@ -184,10 +172,8 @@ TEST_F(VerbosePayloadFixture, SizeFitsInPayload)
 
 TEST_F(VerbosePayloadFixture, SizeFitsNotInPayload)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies size does not fit in payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given an empty verbose payload with enough space
@@ -200,13 +186,11 @@ TEST_F(VerbosePayloadFixture, SizeFitsNotInPayload)
 
 TEST_F(VerbosePayloadFixture, SetBufferShallRebindReference)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies setting new buffer for VerbosePayload will update the pointer to the new buffer and discards "
         "the old one.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given VerbosePayload is constructed with a different buffer.

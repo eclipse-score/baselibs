@@ -19,15 +19,8 @@
 #include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
-#include <utility>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -67,9 +60,8 @@ class ErrorNullParser final : public StructureParserStub
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserNullTest, CallsOnNullForNull)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"null"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNullParser parser{data.value()};
+    JsonData data{std::string_view{"null"}};
+    DynamicNullParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.null_, 1U);
 }
@@ -78,9 +70,8 @@ TEST(StructureParserNullTest, CallsOnNullForNull)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserNullTest, CallsOnNullForEachNullInArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[null,null,null]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNullParser parser{data.value()};
+    JsonData data{std::string_view{"[null,null,null]"}};
+    DynamicNullParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.null_, 3U);
 }
@@ -89,20 +80,17 @@ TEST(StructureParserNullTest, CallsOnNullForEachNullInArray)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserNullTest, DoesNotCallOnNullForBool)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"true"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicNullParser parser{data.value()};
+    JsonData data{std::string_view{"true"}};
+    DynamicNullParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.null_, 0U);
 }
 
 /// Test that parsing fails if 'null' is used as key without quotation marks.
-/// @trace           score::json::vajson::internal::StructureParser::ParseValue
+/// @trace           score::json::internal::parser::StructureParser::ParseValue
 TEST(StructureParserNullTest, RejectsNullAsKey)
 {
-    auto result{JsonData::FromBuffer(std::string_view{R"({null:123})"})};
-    ASSERT_TRUE(result.has_value());
-    JsonData data{std::move(result).value()};
+    JsonData data{std::string_view{R"({null:123})"}};
 
     DynamicNullParser parser{data};
     const auto parse_result{parser.Parse()};
@@ -111,12 +99,11 @@ TEST(StructureParserNullTest, RejectsNullAsKey)
 }
 
 /// Tests that when the overridden OnNull method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseNull
+/// @trace           score::json::internal::parser::StructureParser::ParseNull
 TEST(StructureParserNullTest, PropagatesOnNullError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{"null"})};
-    ASSERT_TRUE(doc.has_value());
-    ErrorNullParser parser{doc.value()};
+    JsonData doc{std::string_view{"null"}};
+    ErrorNullParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
@@ -124,7 +111,4 @@ TEST(StructureParserNullTest, PropagatesOnNullError)
     ASSERT_EQ(parser_result.error().UserMessage(), std::string_view{"OnNull called."});
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

@@ -164,7 +164,7 @@ TYPED_TEST(LengthPrefixedVectorTest, PrimitiveType_InitializerListAssignment)
 TYPED_TEST(LengthPrefixedVectorTest, PrimitiveType_DefaultConstructor)
 {
     TypeParam vec;
-    static_assert(std::is_same<decltype(vec.size()), std::uint16_t>::value, "Wrong type");
+    static_assert(std::is_same_v<decltype(vec.size()), std::uint16_t>, "Wrong type");
 
     EXPECT_EQ(vec.size(), 0);
     EXPECT_EQ(vec.cbegin(), vec.cend());
@@ -261,7 +261,7 @@ TEST_F(LengthPrefixedVectorNonCopyableTest, NonCopyableType_SizeConstructor)
 TEST_F(LengthPrefixedVectorNonCopyableTest, NonCopyableType_DefaultConstructor)
 {
     LengthPrefixedVector<NonCopyable, std::uint16_t> vec;
-    static_assert(std::is_same<decltype(vec.size()), std::uint16_t>::value, "Wrong type");
+    static_assert(std::is_same_v<decltype(vec.size()), std::uint16_t>, "Wrong type");
 
     EXPECT_EQ(vec.size(), 0);
     EXPECT_EQ(vec.cbegin(), vec.cend());

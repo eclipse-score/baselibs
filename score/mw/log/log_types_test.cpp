@@ -33,7 +33,6 @@ namespace
 
 TEST(LogStringTest, ConstructFromCharArray)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the detection of null-/non-null-terminated char array");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -83,7 +82,6 @@ TEST(LogStringTest, ConstructFromCharArray)
 
 TEST(LogStringTest, CanImplicitlyConvertFromStringLikeTypes)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of creating our LogString type view from string-like types");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -130,7 +128,6 @@ TEST(LogStringTest, CanImplicitlyConvertFromStringLikeTypes)
 
 TEST(MakeLogRawBufferTest, MakeBufferFromInteger)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of creating a buffer from integer");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -148,7 +145,6 @@ TEST(MakeLogRawBufferTest, MakeBufferFromInteger)
 
 TEST(MakeLogRawBufferTest, MakeBufferFromIntegerStdArray)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of creating a buffer from array of integers.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -166,7 +162,6 @@ TEST(MakeLogRawBufferTest, MakeBufferFromIntegerStdArray)
 
 TEST(MakeLogRawBufferTest, MakeBufferFromSpan)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of creating a buffer from score::cpp::span.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -185,7 +180,6 @@ TEST(MakeLogRawBufferTest, MakeBufferFromSpan)
 
 TEST(MakeLogRawBufferTest, MakeBufferFromVector)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of creating a buffer from vector of integers");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes

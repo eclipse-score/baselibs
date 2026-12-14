@@ -14,23 +14,17 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 
 /// @brief           Tests if IsDigit works as expected.
 /// @trace           CREQ-Json-ProvidedSerializers
 TEST(NumberParserTest, IsDigitAcceptsOnlyDecimalDigits)
 {
-    ASSERT_FALSE(internal::util::IsDigit('/'));
-    ASSERT_TRUE(internal::util::IsDigit('0'));
-    ASSERT_TRUE(internal::util::IsDigit('9'));
-    ASSERT_FALSE(internal::util::IsDigit(':'));
+    ASSERT_FALSE(IsDigit('/'));
+    ASSERT_TRUE(IsDigit('0'));
+    ASSERT_TRUE(IsDigit('9'));
+    ASSERT_FALSE(IsDigit(':'));
 }
 
 /// @brief           Tests if IsHexDigit works as expected.
@@ -42,19 +36,16 @@ TEST(NumberParserTest, IsHexDigitAcceptsOnlyHexadecimalDigits)
                    "hexadecimal digits, while other characters are rejected.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
-    ASSERT_TRUE(internal::util::IsHexDigit('0'));
-    ASSERT_TRUE(internal::util::IsHexDigit('9'));
-    ASSERT_TRUE(internal::util::IsHexDigit('a'));
-    ASSERT_TRUE(internal::util::IsHexDigit('f'));
-    ASSERT_TRUE(internal::util::IsHexDigit('A'));
-    ASSERT_TRUE(internal::util::IsHexDigit('F'));
-    ASSERT_FALSE(internal::util::IsHexDigit('g'));
-    ASSERT_FALSE(internal::util::IsHexDigit('G'));
-    ASSERT_FALSE(internal::util::IsHexDigit('x'));
-    ASSERT_FALSE(internal::util::IsHexDigit('\0'));
+    ASSERT_TRUE(IsHexDigit('0'));
+    ASSERT_TRUE(IsHexDigit('9'));
+    ASSERT_TRUE(IsHexDigit('a'));
+    ASSERT_TRUE(IsHexDigit('f'));
+    ASSERT_TRUE(IsHexDigit('A'));
+    ASSERT_TRUE(IsHexDigit('F'));
+    ASSERT_FALSE(IsHexDigit('g'));
+    ASSERT_FALSE(IsHexDigit('G'));
+    ASSERT_FALSE(IsHexDigit('x'));
+    ASSERT_FALSE(IsHexDigit('\0'));
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

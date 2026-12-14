@@ -18,25 +18,18 @@
 #include "gtest/gtest.h"
 #include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include <utility>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
 
 /// @brief Parser that accepts the first num_accepted events and fails on the next one.
-class FailingParser final : public internal::StructureParser
+class FailingParser final : public StructureParser
 {
   public:
     explicit FailingParser(JsonData& doc, std::size_t num_accepted) noexcept
-        : internal::StructureParser(doc), num_accepted_{num_accepted}
+        : StructureParser(doc), num_accepted_{num_accepted}
     {
     }
 
@@ -109,7 +102,7 @@ class FailingParser final : public internal::StructureParser
 }  // namespace
 
 /// Test that an error returned by any callback aborts parsing with that error.
-/// @trace           score::json::vajson::internal::StructureParser
+/// @trace           score::json::internal::parser::StructureParser
 TEST(StructureParserTest, PropagatesErrorOfAnyCallback)
 {
     constexpr std::string_view doc{R"({"key": [123, "string", null, true]})"};
@@ -118,9 +111,7 @@ TEST(StructureParserTest, PropagatesErrorOfAnyCallback)
     for (std::size_t idx{0}; idx < num_events; ++idx)
     {
         SCOPED_TRACE(idx);
-        auto result{JsonData::FromBuffer(doc)};
-        ASSERT_TRUE(result.has_value());
-        JsonData data{std::move(result).value()};
+        JsonData data{doc};
 
         FailingParser parser{data, idx};
         const auto parse_result{parser.Parse()};
@@ -130,16 +121,11 @@ TEST(StructureParserTest, PropagatesErrorOfAnyCallback)
         EXPECT_EQ(parser.GetCount(), idx + 1U);
     }
 
-    auto result{JsonData::FromBuffer(doc)};
-    ASSERT_TRUE(result.has_value());
-    JsonData data{std::move(result).value()};
+    JsonData data{doc};
 
     FailingParser parser{data, num_events};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.GetCount(), num_events);
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

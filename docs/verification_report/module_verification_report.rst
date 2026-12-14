@@ -27,6 +27,13 @@ Verification Report
    :applies_to_module_version: v1.0
    :version: 1
 
+Architecture Coverage
+---------------------
+
+- :need:`comp__log`: the architecture elements are not linked to unit tests,
+  which verify the detailed design, and this repository has no component tests
+  for them. They will be tracked in score_logging.
+
 .. toctree::
    :maxdepth: 1
 

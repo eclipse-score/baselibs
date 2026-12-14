@@ -30,15 +30,13 @@
 #include "score/json/error.h"
 
 #include "score/json/internal/parser/vajson/json_ops.h"
-namespace score
-{
-namespace json
-{
-namespace vajson
+namespace score::json::internal::parser
 {
 namespace
 {
 constexpr std::size_t kReadChunkSize{std::size_t{64U} * 1024U};
+/// @brief           Initial capacity of the string buffer
+constexpr std::size_t kStringBufferSize{1024U};
 }  // namespace
 
 /// @internal
@@ -48,7 +46,7 @@ constexpr std::size_t kReadChunkSize{std::size_t{64U} * 1024U};
 /// @endinternal
 JsonData::JsonData(const StringView document) noexcept : input_{document}
 {
-    this->current_buffer_.reserve(internal::config::kStringBufferSize);
+    this->current_buffer_.reserve(kStringBufferSize);
     this->ParseBom();
 }
 
@@ -60,7 +58,7 @@ JsonData::JsonData(const StringView document) noexcept : input_{document}
 JsonData::JsonData(std::vector<char> document) noexcept
     : owned_document_{std::move(document)}, input_{owned_document_.data(), owned_document_.size()}
 {
-    this->current_buffer_.reserve(internal::config::kStringBufferSize);
+    this->current_buffer_.reserve(kStringBufferSize);
     this->ParseBom();
 }
 
@@ -124,14 +122,6 @@ auto JsonData::FromFile(const std::string_view path, const std::size_t max_size)
 }
 
 /// @internal
-/// - Create & return the JsonData object reading from the buffer.
-/// @endinternal
-auto JsonData::FromBuffer(const std::string_view buffer) noexcept -> Result<JsonData>
-{
-    return Result<JsonData>{JsonData{buffer}};
-}
-
-/// @internal
 /// - If the document starts with the UTF-8 BOM:
 ///   - Skip the BOM.
 /// @endinternal
@@ -139,10 +129,8 @@ void JsonData::ParseBom() noexcept
 {
     constexpr std::array<const char, 3> kUtf8Bom{'\xEF', '\xBB', '\xBF'};
 
-    internal::JsonOps ops{*this};
+    JsonOps ops{*this};
     static_cast<void>(ops.ReadString(StringView{kUtf8Bom.data(), kUtf8Bom.size()}));
 }
 
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

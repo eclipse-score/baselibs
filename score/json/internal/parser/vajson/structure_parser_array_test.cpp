@@ -20,13 +20,7 @@
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -108,9 +102,8 @@ class LimitedStartArrayParser final : public StructureParserStub
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserArrayTest, CallsArrayCallbacksForFlatArray)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[1,2,3]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicArrayParser parser{data.value()};
+    JsonData data{std::string_view{"[1,2,3]"}};
+    DynamicArrayParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 1);
     EXPECT_EQ(parser.end_, 1);
@@ -121,9 +114,8 @@ TEST(StructureParserArrayTest, CallsArrayCallbacksForFlatArray)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserArrayTest, CallsArrayCallbacksForNestedArrays)
 {
-    auto data{JsonData::FromBuffer(std::string_view{"[[1,2],[3,4]]"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicArrayParser parser{data.value()};
+    JsonData data{std::string_view{"[[1,2],[3,4]]"}};
+    DynamicArrayParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 3);
     EXPECT_EQ(parser.end_, 3);
@@ -134,9 +126,8 @@ TEST(StructureParserArrayTest, CallsArrayCallbacksForNestedArrays)
 /// @trace           CREQ-Json-EventCallbacks
 TEST(StructureParserArrayTest, DoesNotCallArrayCallbacksForObject)
 {
-    auto data{JsonData::FromBuffer(std::string_view{R"({"a":1,"b":2})"})};
-    ASSERT_TRUE(data.has_value());
-    DynamicArrayParser parser{data.value()};
+    JsonData data{std::string_view{R"({"a":1,"b":2})"}};
+    DynamicArrayParser parser{data};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.start_, 0);
     EXPECT_EQ(parser.end_, 0);
@@ -144,12 +135,11 @@ TEST(StructureParserArrayTest, DoesNotCallArrayCallbacksForObject)
 }
 
 /// Tests that when the overridden OnEndArray method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseEndArray
+/// @trace           score::json::internal::parser::StructureParser::ParseEndArray
 TEST(StructureParserArrayTest, PropagatesOnEndArrayError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{R"([1,2])"})};
-    ASSERT_TRUE(doc.has_value());
-    EndArrayParser parser{doc.value()};
+    JsonData doc{std::string_view{R"([1,2])"}};
+    EndArrayParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
@@ -158,12 +148,11 @@ TEST(StructureParserArrayTest, PropagatesOnEndArrayError)
 }
 
 /// Tests that when the overridden OnStartArray method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseStartArray
+/// @trace           score::json::internal::parser::StructureParser::ParseStartArray
 TEST(StructureParserArrayTest, PropagatesOnStartArrayError)
 {
-    auto doc{JsonData::FromBuffer(std::string_view{R"([[]])"})};
-    ASSERT_TRUE(doc.has_value());
-    LimitedStartArrayParser parser{doc.value()};
+    JsonData doc{std::string_view{R"([[]])"}};
+    LimitedStartArrayParser parser{doc};
 
     const auto parser_result{parser.Parse()};
     ASSERT_FALSE(parser_result.has_value());
@@ -171,7 +160,4 @@ TEST(StructureParserArrayTest, PropagatesOnStartArrayError)
     ASSERT_EQ(parser_result.error().UserMessage(), std::string_view{"OnStartArray called a second time."});
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

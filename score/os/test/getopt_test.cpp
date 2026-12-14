@@ -23,11 +23,10 @@ namespace
 
 TEST(GetOptTest, GetoptTestSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetOptTest Getopt Test Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getopt parses a matching short option and sets optarg and optind.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     optind = 1;
     char program_name[] = "GetoptSuccess";
@@ -48,11 +47,11 @@ TEST(GetOptTest, GetoptTestSuccess)
 
 TEST(GetOptTest, GetOptLong)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetOptTest Get Opt Long");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that getopt_long parses multiple options with required arguments until argv ends.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     optind = 1;
     char program_name[] = "GetOptLong";
@@ -92,11 +91,10 @@ TEST(GetOptTest, GetOptLong)
 
 TEST(GetOptTest, GetoptTestFailureUnknownOption)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetOptTest Getopt Test Failure Unknown Option");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getopt returns '?' and sets optopt when given an unrecognized option.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     optind = 1;
     char program_name[] = "GetoptSuccess";
@@ -114,11 +112,10 @@ TEST(GetOptTest, GetoptTestFailureUnknownOption)
 
 TEST(GetOptTest, GetoptindTest)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetOptTest Getoptind Test");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getoptind returns the current value of the global optind variable.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     optind = 4;
     EXPECT_EQ(score::os::Getopt::instance().getoptind(), 4);
@@ -126,11 +123,10 @@ TEST(GetOptTest, GetoptindTest)
 
 TEST(GetOptTest, GetopterrTest)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetOptTest Getopterr Test");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getopterr returns the current value of the global opterr variable.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     opterr = 5;
     EXPECT_EQ(score::os::Getopt::instance().getopterr(), 5);
@@ -138,11 +134,10 @@ TEST(GetOptTest, GetopterrTest)
 
 TEST(GetOptTest, GetoptoptTest)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetOptTest Getoptopt Test");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getoptopt returns the current value of the global optopt variable.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     optopt = 3;
     EXPECT_EQ(score::os::Getopt::instance().getoptopt(), 3);

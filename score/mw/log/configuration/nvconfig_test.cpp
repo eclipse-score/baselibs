@@ -94,10 +94,8 @@ class NonVerboseConfig : public ::testing::Test
 
 TEST_F(NonVerboseConfig, NvConfigReturnsExpectedValues)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Logging libraries use static configuration based on .json files.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     auto result = NvConfigFactory::CreateAndInit(JsonPath());
     ASSERT_TRUE(result.has_value());  // Verify config was created successfully
@@ -125,10 +123,8 @@ TEST_F(NonVerboseConfig, NvConfigReturnsExpectedValues)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsExpectedValuesWithOtherFile)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Logging libraries use static configuration based on .json files.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(JsonPath2());
@@ -161,10 +157,8 @@ TEST_F(NonVerboseConfig, NvConfigReturnsExpectedValuesWithOtherFile)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorOpenWhenGivenEmptyFile)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the inability of parsing a general empty file.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(EmptyFile());
@@ -174,10 +168,8 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorOpenWhenGivenEmptyFile)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorOpenWhenGivenPathToNonExistentFile)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263537");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "ara::log shall discard configuration files that are not found.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(WrongJsonPath());
@@ -187,10 +179,8 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorOpenWhenGivenPathToNonExistentFile)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsOkWhenGivenEmptyJsonFile)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of parsing an empty JSON file.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(EmptyJson());
@@ -199,11 +189,9 @@ TEST_F(NonVerboseConfig, NvConfigReturnsOkWhenGivenEmptyJsonFile)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorParseIfEmptyObject)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the inability of parsing JSON file that has array instead of JSON object as a root node.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(EmptyJsonObject());
@@ -213,10 +201,8 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorParseIfEmptyObject)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorParseIfThereIsSomethingElseInstedOfObjectAsValue)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the inability of parsing a JSON file that does not have object as value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(ErrorParse1Path());
@@ -226,12 +212,10 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorParseIfThereIsSomethingElseInstedOf
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfCtxidValuePairDoesntExistsForOneObject)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies the inability of parsing JSON file that misses ctxid key-value pair for one of the objects.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(ErrorContent1Path());
@@ -241,12 +225,10 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfCtxidValuePairDoesntExists
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfAppidValuePairDoesntExistsForOneObject)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies the inability of parsing JSON file that misses appid key-value pair for one of the objects.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(ErrorContent2Path());
@@ -256,11 +238,9 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfAppidValuePairDoesntExists
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfIdValuePairDoesntExistsForOneObject)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the inability of parsing JSON file that misses id key-value pair for one of the objects.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(ErrorContent3Path());
@@ -270,10 +250,8 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorContentIfIdValuePairDoesntExistsFor
 
 TEST_F(NonVerboseConfig, NvConfigReturnsErrorIfIdDataTypeIsWrong)
 {
-    RecordProperty("Requirement", "SCR-1633147, SCR-7263548");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the inability of parsing JSON file that has wrong id value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(ErrorContentWrongIdValue());
@@ -283,11 +261,9 @@ TEST_F(NonVerboseConfig, NvConfigReturnsErrorIfIdDataTypeIsWrong)
 
 TEST_F(NonVerboseConfig, NvConfigReturnsNullptrForNonExistentTypeName)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that getDltMsgDesc returns nullptr when type name is not found in configuration.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto result = NvConfigFactory::CreateAndInit(JsonPath());
@@ -301,10 +277,8 @@ TEST_F(NonVerboseConfig, NvConfigReturnsNullptrForNonExistentTypeName)
 
 TEST_F(NonVerboseConfig, CreateEmptyReturnsValidEmptyConfig)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that CreateEmpty creates a valid NvConfig with no message descriptors.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Create an empty configuration

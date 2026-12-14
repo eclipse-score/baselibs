@@ -247,7 +247,7 @@ void Sha256Digest::UpdateHash() noexcept
         // NOLINTEND(cppcoreguidelines-pro-bounds-constant-array-index) rationale above
     }
 
-    static_assert(std::tuple_size<decltype(kSha256Constants)>::value == std::tuple_size<decltype(message)>::value);
+    static_assert(std::tuple_size_v<decltype(kSha256Constants)> == std::tuple_size_v<decltype(message)>);
 
     for (Array::size_type round = 0U; round < 64U; ++round)
     {

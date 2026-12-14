@@ -60,7 +60,7 @@ std::vector<Capability> ProcessCapabilities::DetermineCapabilitiesToDrop(
 score::cpp::expected_blank<Error> ProcessCapabilities::DropUnwantedCapabilities(
     const std::vector<Capability>& capabilities_to_drop)
 {
-    if (capabilities_to_drop.empty() == true)
+    if (capabilities_to_drop.empty())
     {
         return {};
     }
@@ -119,7 +119,7 @@ score::cpp::expected_blank<Error> ProcessCapabilities::DropUnwantedCapabilities(
 score::cpp::expected_blank<Error> ProcessCapabilities::ActivateRequiredCapabilities(
     const std::vector<Capability>& required_capabilities)
 {
-    if (required_capabilities.empty() == true)
+    if (required_capabilities.empty())
     {
         return {};
     }

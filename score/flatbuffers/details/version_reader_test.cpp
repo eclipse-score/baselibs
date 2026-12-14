@@ -400,7 +400,7 @@ INSTANTIATE_TEST_SUITE_P(
         VersionBufferParam{"\x01\x01\x01\x01", 0U,         0U,              "MinInvalidByteIdentifier"},
         VersionBufferParam{"\x1F\x1F\x1F\x1F", UINT16_MAX, UINT16_MAX,      "MaxInvalidByteIdentifier"}
     ),
-    [](const ::testing::TestParamInfo<VersionBufferParam>& info) { return info.param.name; }
+    [](const ::testing::TestParamInfo<VersionBufferParam>& param_info) { return param_info.param.name; }
 );
 // clang-format on
 
@@ -480,7 +480,7 @@ INSTANTIATE_TEST_SUITE_P(
         VersionBufferParam{"~~~~", UINT16_MAX,  UINT16_MAX,           "MaxMaxVersion"},
         VersionBufferParam{"\xFF\xFF\xFF\xFF", UINT16_MAX, UINT16_MAX,      "MaxByteIdentifier"}
     ),
-    [](const ::testing::TestParamInfo<VersionBufferParam>& info) { return info.param.name; }
+    [](const ::testing::TestParamInfo<VersionBufferParam>& param_info) { return param_info.param.name; }
 );
 // clang-format on
 

@@ -73,11 +73,10 @@ class GlobImplTest : public ::testing::Test
 
 TEST_F(GlobImplTest, MatchExistingFiles)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GlobImplTest Match Existing Files");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that Glob::Match with a wildcard pattern returns all matching files.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = glob_instance_->Match("testfile*.txt", Glob::Flag::kNoSort);
     ASSERT_TRUE(result.has_value());
@@ -89,11 +88,10 @@ TEST_F(GlobImplTest, MatchExistingFiles)
 
 TEST_F(GlobImplTest, MatchTerminatesOnErrorWithGlobErrFlag)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GlobImplTest Match Terminates On Error With Glob Err Flag");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that Glob::Match with kErr returns GLOB_ABORTED on an unreadable directory.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = glob_instance_->Match("restricted_dir/*", Glob::Flag::kErr);
     ASSERT_FALSE(result.has_value());
@@ -102,11 +100,11 @@ TEST_F(GlobImplTest, MatchTerminatesOnErrorWithGlobErrFlag)
 
 TEST_F(GlobImplTest, MatchCombiningAppendAndSortFlags)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GlobImplTest Match Combining Append And Sort Flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Glob::Match with kAppend | kNoSort appends new matches to prior results.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto first_result = glob_instance_->Match("*.txt", Glob::Flag::kNoSort);
     ASSERT_TRUE(first_result.has_value());
@@ -123,11 +121,10 @@ TEST_F(GlobImplTest, MatchCombiningAppendAndSortFlags)
 
 TEST_F(GlobImplTest, MatchNoMatchFound)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GlobImplTest Match No Match Found");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that Glob::Match returns kGlobNoMatch when no files match the pattern.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = glob_instance_->Match("nonexistentfilepattern.*", Glob::Flag::kNoSort);
     ASSERT_FALSE(result.has_value());
@@ -136,11 +133,10 @@ TEST_F(GlobImplTest, MatchNoMatchFound)
 
 TEST_F(GlobImplTest, MoveAssignmentFreesCurrentData)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GlobImplTest Move Assignment Frees Current Data");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that move-assigning GlobImpl replaces previous matches and supports kAppend.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GlobImpl glob1{};
     GlobImpl glob2{};
@@ -174,11 +170,11 @@ TEST_F(GlobImplTest, MoveAssignmentFreesCurrentData)
 
 TEST_F(GlobImplTest, MoveAssignmentToNewInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GlobImplTest Move Assignment To New Instance");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that move-assigning GlobImpl to a fresh instance preserves matches for kAppend.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GlobImpl glob1{};
     GlobImpl glob2{};
@@ -207,11 +203,11 @@ TEST_F(GlobImplTest, MoveAssignmentToNewInstance)
 
 TEST_F(GlobImplTest, MoveConstructor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GlobImplTest Move Constructor");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that move-constructing GlobImpl transfers existing matches and resets the source.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GlobImpl glob1{};
 
@@ -247,11 +243,10 @@ TEST_F(GlobImplTest, MoveConstructor)
 
 TEST_F(GlobImplTest, DefaultWithMemoryResource)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GlobImplTest Default With Memory Resource");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that a Glob created with a memory resource matches files with kDooFFs.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto glob = Glob::Default(score::cpp::pmr::get_default_resource());
 

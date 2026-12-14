@@ -80,17 +80,7 @@ Use the same command as for x86_64 Linux, but replace `--config=score-linux-x86_
 
 When cross-compiling for AArch64, test binaries cannot run natively on an x86_64 host. They are executed locally using [QEMU user-mode emulation](https://www.qemu.org/docs/master/user/main.html).
 
-**Prerequisite:** Install the `qemu-user` package on your host system:
-
-```bash
-sudo apt install qemu-user # Debian/Ubuntu
-```
-
-Verify the installation:
-
-```bash
-qemu-aarch64 --version
-```
+The QEMU user-mode emulator is supplied hermetically by Bazel; a host `qemu-user` package is not required.
 
 Running tests:
 

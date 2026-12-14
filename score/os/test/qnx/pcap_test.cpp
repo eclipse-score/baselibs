@@ -74,22 +74,22 @@ struct PcapFixture : ::testing::Test
 
 TEST_F(PcapFixture, PcapOpenLiveSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Open Live Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_open_live succeeds when opening an available network capture device.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
 }
 
 TEST_F(PcapFixture, PcapOpenLiveFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Open Live Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_open_live returns a failure result for a non-existent device name.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = pcap_->pcap_open_live("invalid_device", kSnapLenTooLarge, 1, kPacketBufferDelay, errbuf_.data());
     EXPECT_FALSE(result.has_value());
@@ -97,11 +97,10 @@ TEST_F(PcapFixture, PcapOpenLiveFailure)
 
 TEST_F(PcapFixture, PcapOpenDeadSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Open Dead Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that Pcap::pcap_open_dead succeeds and returns a handle for DLT_EN10MB.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = pcap_->pcap_open_dead(DLT_EN10MB, kSnapLenSmall);
     ASSERT_TRUE(result.has_value());
@@ -110,11 +109,12 @@ TEST_F(PcapFixture, PcapOpenDeadSuccess)
 
 TEST_F(PcapFixture, PcapLoopSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Loop Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_loop succeeds when capturing a packet on an open device with a compiled "
+                   "filter.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
 
@@ -135,11 +135,10 @@ TEST_F(PcapFixture, PcapLoopSuccess)
 
 TEST_F(PcapFixture, PcapBreakloopSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Breakloop Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that Pcap::pcap_breakloop succeeds for an open capture handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     auto result = pcap_->pcap_breakloop(good_pcap_);
@@ -148,11 +147,10 @@ TEST_F(PcapFixture, PcapBreakloopSuccess)
 
 TEST_F(PcapFixture, PcapCloseSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Close Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that Pcap::pcap_close succeeds for an open capture handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     auto result = pcap_->pcap_close(good_pcap_);
@@ -162,11 +160,11 @@ TEST_F(PcapFixture, PcapCloseSuccess)
 
 TEST_F(PcapFixture, PcapGeterrSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Geterr Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_geterr succeeds and returns an error string for an open handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     auto result = pcap_->pcap_geterr(good_pcap_);
@@ -175,11 +173,11 @@ TEST_F(PcapFixture, PcapGeterrSuccess)
 
 TEST_F(PcapFixture, PcapBreakloopFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Breakloop Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_breakloop returns a failure result when passed a null handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto result = pcap_->pcap_breakloop(nullptr);
     EXPECT_FALSE(result.has_value());
@@ -187,11 +185,10 @@ TEST_F(PcapFixture, PcapBreakloopFailure)
 
 TEST_F(PcapFixture, PcapCloseFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Close Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that Pcap::pcap_close returns a failure result when passed a null handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto result = pcap_->pcap_close(nullptr);
     EXPECT_FALSE(result.has_value());
@@ -199,11 +196,10 @@ TEST_F(PcapFixture, PcapCloseFailure)
 
 TEST_F(PcapFixture, PcapGeterrWithNullPcap)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Geterr With Null Pcap");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that Pcap::pcap_geterr returns a failure result when passed a null handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto result = pcap_->pcap_geterr(nullptr);
     EXPECT_FALSE(result.has_value());
@@ -211,11 +207,11 @@ TEST_F(PcapFixture, PcapGeterrWithNullPcap)
 
 TEST_F(PcapFixture, PcapLoopFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Loop Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_loop returns a failure result when invoked on a closed capture handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     pcap_->pcap_close(good_pcap_);
@@ -226,11 +222,11 @@ TEST_F(PcapFixture, PcapLoopFailure)
 
 TEST_F(PcapFixture, PcapCompileSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Compile Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_compile succeeds when compiling a valid TCP filter expression.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     struct bpf_program fp;
@@ -242,11 +238,10 @@ TEST_F(PcapFixture, PcapCompileSuccess)
 
 TEST_F(PcapFixture, PcapCompileFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Compile Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that Pcap::pcap_compile returns a failure result when the handle is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     struct bpf_program fp;
@@ -258,11 +253,11 @@ TEST_F(PcapFixture, PcapCompileFailure)
 
 TEST_F(PcapFixture, PcapCompileFailure2)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Compile Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_compile returns a failure result when the output program pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     bpf_u_int32 net = 0;
@@ -273,11 +268,11 @@ TEST_F(PcapFixture, PcapCompileFailure2)
 
 TEST_F(PcapFixture, PcapCompileFailure3)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Compile Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_compile returns a failure result when the filter string pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     struct bpf_program fp;
@@ -288,11 +283,11 @@ TEST_F(PcapFixture, PcapCompileFailure3)
 
 TEST_F(PcapFixture, PcapSetFilterSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Set Filter Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_setfilter succeeds when applying a compiled BPF filter to an open handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     struct bpf_program fp;
@@ -306,11 +301,10 @@ TEST_F(PcapFixture, PcapSetFilterSuccess)
 
 TEST_F(PcapFixture, PcapSetFilterFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Set Filter Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that Pcap::pcap_setfilter returns a failure result when the handle is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     struct bpf_program fp;
@@ -320,11 +314,11 @@ TEST_F(PcapFixture, PcapSetFilterFailure)
 
 TEST_F(PcapFixture, PcapSetFilterFailure2)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Set Filter Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_setfilter returns a failure result when the BPF program pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     auto result = pcap_->pcap_setfilter(good_pcap_, nullptr);
@@ -333,11 +327,11 @@ TEST_F(PcapFixture, PcapSetFilterFailure2)
 
 TEST_F(PcapFixture, PcapFreeCodeSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Free Code Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_freecode succeeds when freeing a compiled BPF filter program.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     struct bpf_program fp;
@@ -352,11 +346,11 @@ TEST_F(PcapFixture, PcapFreeCodeSuccess)
 
 TEST_F(PcapFixture, PcapFreeCodeFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Free Code Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_freecode returns a failure result when the BPF program pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     auto result = pcap_->pcap_freecode(nullptr);
@@ -365,11 +359,11 @@ TEST_F(PcapFixture, PcapFreeCodeFailure)
 
 TEST_F(PcapFixture, PcapDumpOpenSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Open Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_dump_open succeeds when opening a capture dump file at a writable path.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     std::string fname{"/tmp/vlan73.pcap"};
@@ -379,11 +373,10 @@ TEST_F(PcapFixture, PcapDumpOpenSuccess)
 
 TEST_F(PcapFixture, PcapDumpOpenFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Open Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that Pcap::pcap_dump_open returns a failure result when the handle is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     std::string fname{"/tmp/vlan73.pcap"};
@@ -393,11 +386,11 @@ TEST_F(PcapFixture, PcapDumpOpenFailure)
 
 TEST_F(PcapFixture, PcapDumpOpenFailure2)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Open Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_dump_open returns a failure result when the filename pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     auto result = pcap_->pcap_dump_open(good_pcap_, nullptr);
@@ -406,11 +399,11 @@ TEST_F(PcapFixture, PcapDumpOpenFailure2)
 
 TEST_F(PcapFixture, PcapDumpOpenFailure3)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Open Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_dump_open returns a failure result when the dump file cannot be created.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     std::string fname{"/file_cant_be_created.pcap"};
@@ -420,11 +413,11 @@ TEST_F(PcapFixture, PcapDumpOpenFailure3)
 
 TEST_F(PcapFixture, PcapDumpSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_dump succeeds when writing a packet header and payload to an open dumper.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     std::string fname{"/tmp/vlan73.pcap"};
@@ -450,11 +443,11 @@ TEST_F(PcapFixture, PcapDumpSuccess)
 
 TEST_F(PcapFixture, PcapDumpFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_dump returns a failure result when the user dumper pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     pcap_pkthdr dummyHdr = {};
@@ -475,11 +468,11 @@ TEST_F(PcapFixture, PcapDumpFailure)
 
 TEST_F(PcapFixture, PcapDumpFailure2)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_dump returns a failure result when the packet header pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     u_char user[5] = {0x11, 0x22, 0x33, 0x44, 0x55};
@@ -496,11 +489,11 @@ TEST_F(PcapFixture, PcapDumpFailure2)
 
 TEST_F(PcapFixture, PcapDumpFailure3)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_dump returns a failure result when the packet data pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     u_char user[5] = {0x11, 0x22, 0x33, 0x44, 0x55};
@@ -516,11 +509,10 @@ TEST_F(PcapFixture, PcapDumpFailure3)
 
 TEST_F(PcapFixture, PcapDumpCloseSuccess)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Close Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description", "Check that Pcap::pcap_dump_close succeeds when closing an open dumper handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     GetMeADevice();
     std::string fname{"/tmp/vlan73.pcap"};
@@ -531,11 +523,11 @@ TEST_F(PcapFixture, PcapDumpCloseSuccess)
 
 TEST_F(PcapFixture, PcapDumpCloseFailure)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Pcap Dump Close Failure");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pcap::pcap_dump_close returns a failure result when the dumper pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     GetMeADevice();
     auto result = pcap_->pcap_dump_close(nullptr);

@@ -49,12 +49,6 @@ struct NeutrinoMockTest : ::testing::Test
 
 TEST_F(NeutrinoMockTest, TimerTimeout)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Timeout");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     std::unique_ptr<score::os::SigEvent> signal_event{std::make_unique<score::os::SigEventQnxImpl>()};
     EXPECT_CALL(*neutrino_mock_ptr,
                 TimerTimeout(kClockType, _, testing::Matcher<std::unique_ptr<score::os::SigEvent>>(_), _, _))
@@ -64,12 +58,6 @@ TEST_F(NeutrinoMockTest, TimerTimeout)
 
 TEST_F(NeutrinoMockTest, ClockAdjust)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Clock Adjust");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     _clockadjust adjustment{0, 0};
 
     EXPECT_CALL(*neutrino_mock_ptr, ClockAdjust);
@@ -78,12 +66,6 @@ TEST_F(NeutrinoMockTest, ClockAdjust)
 
 TEST_F(NeutrinoMockTest, ThreadCtl)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Thread Ctl");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::int32_t cmd = _NTO_TCTL_IO;
 
     EXPECT_CALL(*neutrino_mock_ptr, ThreadCtl);
@@ -92,12 +74,6 @@ TEST_F(NeutrinoMockTest, ThreadCtl)
 
 TEST_F(NeutrinoMockTest, InterruptWait_r)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Interrupt Wait R");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::int32_t flags = 0;
 
     EXPECT_CALL(*neutrino_mock_ptr, InterruptWait_r);
@@ -106,12 +82,6 @@ TEST_F(NeutrinoMockTest, InterruptWait_r)
 
 TEST_F(NeutrinoMockTest, InterruptAttachEvent)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Interrupt Attach Event");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::int32_t intr = _NTO_INTR_CLASS_EXTERNAL;
     const unsigned flags = _NTO_INTR_FLAGS_END;
 
@@ -121,12 +91,6 @@ TEST_F(NeutrinoMockTest, InterruptAttachEvent)
 
 TEST_F(NeutrinoMockTest, InterruptDetach)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Interrupt Detach");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::int32_t id = 0;
 
     EXPECT_CALL(*neutrino_mock_ptr, InterruptDetach);
@@ -135,12 +99,6 @@ TEST_F(NeutrinoMockTest, InterruptDetach)
 
 TEST_F(NeutrinoMockTest, InterruptUnmask)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Interrupt Unmask");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const std::int32_t intr = _NTO_INTR_CLASS_EXTERNAL;
     const std::int32_t id = 0;
 
@@ -150,12 +108,6 @@ TEST_F(NeutrinoMockTest, InterruptUnmask)
 
 TEST_F(NeutrinoMockTest, ChannelCreate)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Channel Create");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const auto flags{Neutrino::ChannelFlag::kConnectionIdDisconnect};
 
     EXPECT_CALL(*neutrino_mock_ptr, ChannelCreate(flags));
@@ -164,11 +116,6 @@ TEST_F(NeutrinoMockTest, ChannelCreate)
 
 TEST_F(NeutrinoMockTest, ChannelDestroy)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Channel Destroy");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
     const auto dummy_channel_id = 0;
     EXPECT_CALL(*neutrino_mock_ptr, ChannelDestroy(dummy_channel_id));
     neutrino_ptr->ChannelDestroy(dummy_channel_id);

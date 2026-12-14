@@ -16,6 +16,7 @@
 
 #include <cfloat>
 #include <cmath>
+#include <cstdint>
 #include <limits>
 
 namespace score
@@ -332,20 +333,20 @@ constexpr float GetMaximumIntegerInFloat()
     // Returns the maximum integer that can be represented in float without precision loss.
     static_assert(std::numeric_limits<float>::radix == 2, "only float with  binary radix supported");
 
-    return 1UL << std::numeric_limits<float>::digits;
+    return std::uint64_t{1U} << std::numeric_limits<float>::digits;
 }
 
 constexpr double GetMaximumIntegerInDouble()
 {
     // Returns the maximum integer that can be represented in double without precision loss.
-    static_assert(std::numeric_limits<float>::radix == 2, "only float with  binary radix supported");
-    return 1UL << std::numeric_limits<double>::digits;
+    static_assert(std::numeric_limits<double>::radix == 2, "only double with binary radix supported");
+    return std::uint64_t{1U} << std::numeric_limits<double>::digits;
 }
 
 template <typename FloatingPoint>
 void TestFloatingPointValues(FloatingPoint maximum_integer)
 {
-    bool float_ok = std::is_same<FloatingPoint, float>::value;
+    bool float_ok = std::is_same_v<FloatingPoint, float>;
     bool maximum_int_in_i32_range =
         static_cast<uint64_t>(maximum_integer) <= static_cast<uint64_t>(std::numeric_limits<std::int32_t>::max());
 

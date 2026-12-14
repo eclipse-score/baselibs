@@ -29,12 +29,6 @@ TEST(SafeMemoryAllocatorTest, MallocFail)
     // ThreadSanitizer (TSAN) is expected to fail in this scenario because its allocator terminates
     // the program on such failures instead of returning null. Therefore, we only run the test outside of TSAN.
 #if !defined(__SANITIZE_THREAD__)
-    this->RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    this->RecordProperty("ParentRequirement", "SCR-109773");
-    this->RecordProperty("ASIL", "B");
-    this->RecordProperty("Description",
-                         "This test verifies that an attempt to allocate more than the maximum amount of memory using "
-                         "malloc reports an error.");
     auto result = ::malloc(std::numeric_limits<std::size_t>::max() / 2);
 
     ASSERT_EQ(result, nullptr);
@@ -50,12 +44,6 @@ TEST(SafeMemoryAllocatorTest, ReallocFail)
     // ThreadSanitizer (TSAN) is expected to fail in this scenario because its allocator terminates
     // the program on such failures instead of returning null. Therefore, we only run the test outside of TSAN.
 #if !defined(__SANITIZE_THREAD__)
-    this->RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    this->RecordProperty("ParentRequirement", "SCR-109773");
-    this->RecordProperty("ASIL", "B");
-    this->RecordProperty("Description",
-                         "This test verifies that an attempt to allocate more than the maximum amount of memory using "
-                         "realloc reports an error.");
     auto ptr = ::malloc(1);
     ASSERT_NE(ptr, nullptr);
 

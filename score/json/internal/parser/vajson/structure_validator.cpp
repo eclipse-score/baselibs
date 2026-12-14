@@ -14,7 +14,7 @@
 
 #include "score/json/error.h"
 
-namespace score::json::vajson::internal
+namespace score::json::internal::parser
 {
 
 auto StructureValidator::AddValue() noexcept -> score::Result<void>
@@ -35,6 +35,7 @@ auto StructureValidator::AddKey() noexcept -> score::Result<void>
         })
         .transform([this]() noexcept {
             key_pending_ = true;
+            comma_pending_ = false;
         });
 }
 
@@ -64,8 +65,12 @@ auto StructureValidator::AddComma() noexcept -> score::Result<void>
         .and_then([this]() noexcept {
             return CheckNoPendingKey();
         })
+        .and_then([this]() noexcept {
+            return CheckValueCompleted();
+        })
         .transform([this]() noexcept {
             value_completed_ = false;
+            comma_pending_ = true;
         });
 }
 
@@ -97,6 +102,7 @@ auto StructureValidator::BeginValue() noexcept -> score::Result<void>
         })
         .transform([this]() noexcept {
             key_pending_ = false;
+            comma_pending_ = false;
         });
 }
 
@@ -112,6 +118,9 @@ auto StructureValidator::Close(const Container container) noexcept -> score::Res
     return CheckClosing(container)
         .and_then([this]() noexcept {
             return CheckNoPendingKey();
+        })
+        .and_then([this]() noexcept {
+            return CheckNoPendingComma();
         })
         .transform([this]() noexcept {
             open_containers_.pop_back();
@@ -146,6 +155,26 @@ auto StructureValidator::CheckNoPendingKey() const noexcept -> score::Result<voi
     if (key_pending_)
     {
         result = score::MakeUnexpected(Error::kParsingError, "Expected a value after a key.");
+    }
+    return result;
+}
+
+auto StructureValidator::CheckNoPendingComma() const noexcept -> score::Result<void>
+{
+    score::Result<void> result{};
+    if (comma_pending_)
+    {
+        result = score::MakeUnexpected(Error::kParsingError, "Expected a value after a comma.");
+    }
+    return result;
+}
+
+auto StructureValidator::CheckValueCompleted() const noexcept -> score::Result<void>
+{
+    score::Result<void> result{};
+    if (!value_completed_)
+    {
+        result = score::MakeUnexpected(Error::kParsingError, "Unexpected comma.");
     }
     return result;
 }
@@ -187,4 +216,4 @@ auto StructureValidator::IsInObject() const noexcept -> bool
     return (!open_containers_.empty()) && (open_containers_.back() == Container::kObject);
 }
 
-}  // namespace score::json::vajson::internal
+}  // namespace score::json::internal::parser

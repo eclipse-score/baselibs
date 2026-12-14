@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@score_docs_as_code//:docs.bzl", "docs")
-load(":qemu.bzl", "qemu_aarch64")
 
 exports_files([
     ".clang-tidy",
@@ -85,7 +84,7 @@ docs(
         },
         {
             "bundle": "//score/os:docs",
-            "mount_at": "baselibs/components/os",
+            "mount_at": "baselibs/components/osal",
         },
         {
             "bundle": "//score/result:docs",
@@ -148,7 +147,7 @@ genrule(
     # any package that has a "source = " line will not be skipped.
     /^source = / { skip = 0 }
     END { if (data != "" && !skip) print data }
-    ' $(location Cargo.lock) > $@
+    ' $(execpath Cargo.lock) > $@
     """,
     visibility = ["//tools:__pkg__"],
 )
@@ -156,5 +155,3 @@ genrule(
 # The LLVM coverage pipeline (//tools/coverage, eclipse-score/baselibs#512)
 # resolves the workspace root through MODULE.bazel at report time.
 exports_files(["MODULE.bazel"])
-
-qemu_aarch64()

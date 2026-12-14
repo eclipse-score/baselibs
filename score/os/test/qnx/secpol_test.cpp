@@ -25,12 +25,6 @@ namespace
 /// the instance function from the class
 TEST(SecpolTest, InstanceCall)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Instance Call");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     // check whether instance() returns injection
     score::os::qnx::details::SecpolImpl mock{};
     score::os::qnx::Secpol::set_testing_instance(mock);
@@ -57,11 +51,12 @@ class SecpolFixture : public ::testing::Test
 
 TEST_F(SecpolFixture, secpol_openOpenNullPath)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Secpol Open Open Null Path");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that SecpolImpl::secpol_open opens the default security policy with a null path and "
+                   "secpol_close closes the handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* const path{nullptr};
 
@@ -73,11 +68,12 @@ TEST_F(SecpolFixture, secpol_openOpenNullPath)
 
 TEST_F(SecpolFixture, secpol_openOpenDoubleCallFails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Secpol Open Open Double Call Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that calling SecpolImpl::secpol_open a second time with SECPOL_USE_AS_DEFAULT returns a "
+                   "failure result.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* const path{nullptr};
 
@@ -92,11 +88,13 @@ TEST_F(SecpolFixture, secpol_openOpenDoubleCallFails)
 
 TEST_F(SecpolFixture, secpol_posix_spawnattr_settypeid)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Secpol Posix Spawnattr Settypeid");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that SecpolImpl::secpol_posix_spawnattr_settypeid succeeds for valid spawn attributes and "
+                   "returns a failure result for null arguments.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     posix_spawnattr_t attr{};
     secpol_file_t* handle_null{nullptr};
@@ -109,11 +107,13 @@ TEST_F(SecpolFixture, secpol_posix_spawnattr_settypeid)
 
 TEST_F(SecpolFixture, secpol_transition_type)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Secpol Transition Type");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that SecpolImpl::secpol_transition_type succeeds with SECPOL_TYPE_NAME and returns a failure "
+                   "result when flags are zero.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     secpol_file_t* handle{nullptr};
     const char* const name{nullptr};

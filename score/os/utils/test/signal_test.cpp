@@ -97,11 +97,10 @@ bool SignalTest::triggered_ = false;
 
 TEST_F(SignalTest, IsNotAMemberWorks)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest is Not AMember Works");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that SigIsMember reports zero when querying SIGUSR1 on an empty signal set.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t sigset{};
     const auto val = unit_->SigIsMember(sigset, SIGUSR1);
@@ -111,11 +110,11 @@ TEST_F(SignalTest, IsNotAMemberWorks)
 
 TEST_F(SignalTest, CheckIfSigSetIsEmptyWorks)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Check If Sig Set Is Empty Works");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that SigEmptySet clears a signal set after adding SIGUSR1 so SigIsMember reports it absent.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t sigset{};
     auto val = unit_->SigAddSet(sigset, SIGUSR1);
@@ -132,11 +131,12 @@ TEST_F(SignalTest, CheckIfSigSetIsEmptyWorks)
 
 TEST_F(SignalTest, GetCurrentBlockedSignals)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Get Current Blocked Signals");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that GetCurrentBlockedSignals populates the signal set with the currently blocked SIGUSR1 "
+                   "signal.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     BlockSignal(SIGUSR1);
 
@@ -151,11 +151,11 @@ TEST_F(SignalTest, GetCurrentBlockedSignals)
 
 TEST_F(SignalTest, IsSignalBlocked)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Is Signal Blocked");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that IsSignalBlocked returns 1 after SIGUSR1 has been blocked on the current thread.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     BlockSignal(SIGUSR1);
 
@@ -168,11 +168,12 @@ TEST_F(SignalTest, IsSignalBlocked)
 
 TEST_F(SignalTest, PthreadSigMask)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Pthread Sig Mask");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PthreadSigMask blocks SIGUSR1 on the calling thread so raising it does not invoke "
+                   "the installed handler.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     MakeSignalTriggerBool(SIGUSR1);
 
@@ -200,11 +201,12 @@ TEST_F(SignalTest, PthreadSigMask)
 
 TEST_F(SignalTest, PthreadSigMaskReturnsOldSet)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Pthread Sig Mask Returns Old Set");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that PthreadSigMask with SIG_UNBLOCK unblocks SIGUSR1 and returns the previous mask "
+                   "containing SIGUSR1 in oldset.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     MakeSignalTriggerBool(SIGUSR1);
 
@@ -234,11 +236,12 @@ TEST_F(SignalTest, PthreadSigMaskReturnsOldSet)
 
 TEST_F(SignalTest, SendSelfSigTerm)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Send Self Sig Term");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that SendSelfSigterm delivers SIGTERM to the current process and triggers the installed "
+                   "signal handler.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     MakeSignalTriggerBool(SIGTERM);
 
@@ -248,11 +251,12 @@ TEST_F(SignalTest, SendSelfSigTerm)
 
 TEST_F(SignalTest, SigAction)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Sig Action");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that SigAction installs a signal handler for SIGUSR1 that runs when the signal is raised "
+                   "and restores the previous handler.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     static bool triggered = false;
     struct sigaction sig_handler;
@@ -279,11 +283,12 @@ TEST_F(SignalTest, SigAction)
 
 TEST_F(SignalTest, Kill)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Kill");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Kill sends SIGTERM to the current process ID and triggers the installed signal "
+                   "handler.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     MakeSignalTriggerBool(SIGTERM);
 
@@ -293,11 +298,12 @@ TEST_F(SignalTest, Kill)
 
 TEST_F(SignalTest, SigFillSetWorks)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Sig Fill Set Works");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that SigFillSet initializes a signal set containing all signals so SigIsMember reports "
+                   "SIGUSR1 as a member.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t sigset{};
     auto val = unit_->SigFillSet(sigset);
@@ -310,11 +316,10 @@ TEST_F(SignalTest, SigFillSetWorks)
 
 TEST_F(SignalTest, AddTerminationSignalWorks)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SignalTest Add Termination Signal Works");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that AddTerminationSignal adds SIGTERM to the provided signal set.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     sigset_t sigset{};
     auto val = unit_->AddTerminationSignal(sigset);

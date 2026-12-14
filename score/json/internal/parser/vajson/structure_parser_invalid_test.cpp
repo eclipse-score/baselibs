@@ -24,13 +24,7 @@
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -38,9 +32,8 @@ namespace
 /// Helper: assert that the given JSON string is rejected with kParsingError.
 void AssertInvalid(std::string_view json)
 {
-    auto data{JsonData::FromBuffer(json)};
-    ASSERT_TRUE(data.has_value());
-    StructureParserStub parser{data.value()};
+    JsonData data{json};
+    StructureParserStub parser{data};
     const auto result{parser.Parse()};
     ASSERT_FALSE(result.has_value());
     ASSERT_EQ(result.error(), Error::kParsingError);
@@ -485,7 +478,4 @@ TEST(StructureParserInvalidTest, RejectsKeyAfterTopLevelArray)
     AssertInvalid(R"([]"key":)");
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

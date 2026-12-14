@@ -43,11 +43,10 @@ class SemaphoreTestFixture : public ::testing::Test
 // Positive test for sem_open()
 TEST_F(SemaphoreTestFixture, SuccessSemOpen)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Success Sem Open");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sem_open creates a named semaphore and reopens it without create.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto ret_open_create = unit_.sem_open(m_name_.c_str(),
                                                 Semaphore::OpenFlag::kCreate,
@@ -66,11 +65,10 @@ TEST_F(SemaphoreTestFixture, SuccessSemOpen)
 // Negative test for sem_open()
 TEST_F(SemaphoreTestFixture, FailureSemOpen)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Failure Sem Open");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that sem_open with kExclusive on a nonexistent semaphore returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* invalid_path = "/invalid_path";
     const auto ret =
@@ -80,11 +78,11 @@ TEST_F(SemaphoreTestFixture, FailureSemOpen)
 
 TEST_F(SemaphoreTestFixture, FailureSemOpenWithoutCreateFlag)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Failure Sem Open Without Create Flag");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that opening a nonexistent semaphore without the create flag returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* invalid_path = "/invalid_path";
     const auto ret = unit_.sem_open(invalid_path, Semaphore::OpenFlag::kExclusive);
@@ -94,11 +92,10 @@ TEST_F(SemaphoreTestFixture, FailureSemOpenWithoutCreateFlag)
 // Positive test for sem_getvalue()
 TEST_F(SemaphoreTestFixture, SuccessGetValue)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Success Get Value");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sem_init initializes a semaphore and sem_getvalue succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t sval;
     const std::int32_t pshared{0};
@@ -115,11 +112,10 @@ TEST_F(SemaphoreTestFixture, SuccessGetValue)
 // Negative test for sem_post()
 TEST_F(SemaphoreTestFixture, FailureSemPost)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Failure Sem Post");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that sem_post returns an error when the semaphore is at SEM_VALUE_MAX.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto valid_sem =
         unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, value_);
@@ -136,11 +132,11 @@ TEST_F(SemaphoreTestFixture, FailureSemPost)
 // Positive test for sem_timedwait()
 TEST_F(SemaphoreTestFixture, SuccessTimedWait)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Success Timed Wait");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that sem_timedwait succeeds immediately on a semaphore with a positive count.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timespec abs_time{};
     abs_time.tv_sec = 5;
@@ -155,11 +151,10 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWait)
 // Testing all modes in for Loop
 TEST_F(SemaphoreTestFixture, SuccessSemOpenAllModes)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Success Sem Open All Modes");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sem_open translates every permission mode flag and creates a semaphore.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::vector<score::os::Semaphore::ModeFlag> mode_vector = {Semaphore::ModeFlag::kReadUser,
                                                                Semaphore::ModeFlag::kWriteUser,
@@ -184,11 +179,10 @@ TEST_F(SemaphoreTestFixture, SuccessSemOpenAllModes)
 // Positive test for sem_wait()
 TEST_F(SemaphoreTestFixture, SuccessSemWait)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Success Sem Wait");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sem_wait succeeds and decrements the semaphore count by one.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
     ASSERT_NE(sem, SEM_FAILED);
@@ -209,11 +203,10 @@ TEST_F(SemaphoreTestFixture, SuccessSemWait)
 // Positive test for sem_post()
 TEST_F(SemaphoreTestFixture, SuccessSemPost)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Success Sem Post");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sem_post succeeds and increments the semaphore count by one.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
     ASSERT_NE(sem, SEM_FAILED);
@@ -234,11 +227,10 @@ TEST_F(SemaphoreTestFixture, SuccessSemPost)
 // Positive Negative for sem_timedwait()
 TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Success Timed Wait Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that sem_timedwait returns an error for a negative nanoseconds timeout.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     timespec abs_time{0, -1};
     const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
@@ -251,11 +243,10 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailure)
 // Positive test for sem_timedwait_monotonic()
 TEST_F(SemaphoreTestFixture, SuccessTimedWaitMonotonic)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Success Timed Wait Monotonic");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that sem_timedwait_monotonic succeeds on a semaphore with a positive count.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // The timeout is expressed against CLOCK_MONOTONIC. Since the semaphore is created with value 1 it can be
     // decremented immediately, so the call returns success without ever blocking until the (future) deadline.
@@ -273,11 +264,11 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWaitMonotonic)
 // Negative test for sem_timedwait_monotonic()
 TEST_F(SemaphoreTestFixture, FailureTimedWaitMonotonic)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Failure Timed Wait Monotonic");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that sem_timedwait_monotonic returns an error for a negative nanoseconds timeout.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // An invalid nanoseconds field is rejected with EINVAL before the semaphore can be decremented.
     timespec abs_time{0, -1};
@@ -291,11 +282,12 @@ TEST_F(SemaphoreTestFixture, FailureTimedWaitMonotonic)
 // Timeout test for sem_timedwait_monotonic()
 TEST_F(SemaphoreTestFixture, TimeoutTimedWaitMonotonic)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SemaphoreTestFixture Timeout Timed Wait Monotonic");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that sem_timedwait_monotonic returns an error when the monotonic deadline expires at count zero.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Semaphore starts at 0 and nobody posts to it, so sem_timedwait_monotonic() must block and
     // return ETIMEDOUT once the deadline passes. Deadline is 10 ms from now on CLOCK_MONOTONIC.
@@ -316,12 +308,6 @@ TEST_F(SemaphoreTestFixture, TimeoutTimedWaitMonotonic)
 
 TEST(Semaphore, get_instance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Semaphore get_instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     EXPECT_NO_FATAL_FAILURE(Semaphore::instance());
 }
 

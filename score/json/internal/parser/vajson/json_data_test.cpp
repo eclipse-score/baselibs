@@ -19,20 +19,13 @@
 #include <fstream>
 #include <limits>
 #include <string>
-#include <utility>
 
 #include "gtest/gtest.h"
 #include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_ops.h"
 #include "score/json/internal/parser/vajson/types.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 
 constexpr std::size_t kNoSizeLimit{std::numeric_limits<std::size_t>::max()};
@@ -40,22 +33,12 @@ constexpr std::size_t kNoSizeLimit{std::numeric_limits<std::size_t>::max()};
 /// Test that JsonData can open a file.
 TEST(JsonDataTest, FromFileAcceptsExistingFile)
 {
-    const std::string file{"/tmp/vajson_test.json"};
+    const std::string file{::testing::TempDir() + "vajson_test.json"};
     std::FILE* const fp{std::fopen(file.c_str(), "w")};
     ASSERT_NE(fp, nullptr);
     ASSERT_EQ(std::fclose(fp), 0);
 
     const Result<JsonData> result{JsonData::FromFile(file, kNoSizeLimit)};
-    ASSERT_TRUE(result.has_value());
-}
-
-/// Test that JsonData can open a StringView character buffer.
-TEST(JsonDataTest, FromBufferAcceptsStringView)
-{
-    const StringView view{"doesntmatter"};
-
-    const Result<JsonData> result{JsonData::FromBuffer(view)};
-
     ASSERT_TRUE(result.has_value());
 }
 
@@ -136,16 +119,13 @@ TEST(JsonDataTest, FromFileAppliesSizeLimitToBytesReadBeyondReportedSize)
 ///
 /// - Create a document that contains a UTF-8 BOM followed by a character.
 /// - Assert that the first character read is the one following the BOM.
-TEST(JsonDataTest, FromBufferSkipsUtf8Bom)
+TEST(JsonDataTest, SkipsUtf8Bom)
 {
     // The UTF-8 BOM.
     const std::string data{'\xEF', '\xBB', '\xBF', 'x'};
 
-    Result<JsonData> result{JsonData::FromBuffer(std::string_view{data})};
-    ASSERT_TRUE(result.has_value());
-
-    JsonData doc{std::move(result.value())};
-    internal::JsonOps ops{doc};
+    JsonData doc{std::string_view{data}};
+    JsonOps ops{doc};
     ASSERT_EQ(ops.TryTake(), 'x');
 }
 
@@ -153,16 +133,13 @@ TEST(JsonDataTest, FromBufferSkipsUtf8Bom)
 ///
 /// - Create a document that starts with a BOM other than UTF-8.
 /// - Assert that the first character read is the first byte of the document.
-TEST(JsonDataTest, FromBufferKeepsNonUtf8Bom)
+TEST(JsonDataTest, KeepsNonUtf8Bom)
 {
     // The UTF-16 BE BOM (not UTF-8, should not be recognized).
     const std::string data{'\xFE', '\xFF'};
 
-    Result<JsonData> result{JsonData::FromBuffer(std::string_view{data})};
-    ASSERT_TRUE(result.has_value());
-
-    JsonData doc{std::move(result.value())};
-    internal::JsonOps ops{doc};
+    JsonData doc{std::string_view{data}};
+    JsonOps ops{doc};
     ASSERT_EQ(ops.TryTake(), '\xFE');
 }
 
@@ -174,10 +151,7 @@ TEST(JsonDataTest, FromBufferKeepsNonUtf8Bom)
 /// - Assert that GetClearedStringBuffer empties the string buffer.
 TEST(JsonDataTest, StringBufferHoldsCurrentStringUntilCleared)
 {
-    Result<JsonData> result{JsonData::FromBuffer(std::string_view{""})};
-    ASSERT_TRUE(result.has_value());
-
-    JsonData doc{std::move(result.value())};
+    JsonData doc{std::string_view{""}};
     const CStringView curr{doc.GetCurrentString()};
     ASSERT_TRUE(curr.empty());
 
@@ -188,7 +162,4 @@ TEST(JsonDataTest, StringBufferHoldsCurrentStringUntilCleared)
     ASSERT_TRUE(doc.GetClearedStringBuffer().empty());
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

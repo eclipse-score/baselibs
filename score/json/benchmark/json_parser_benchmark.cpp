@@ -40,10 +40,10 @@
 
 #include <unistd.h>
 
+#include <array>
 #include <cstdint>
 #include <cstdio>
-#include <fstream>
-#include <ios>
+#include <cstdlib>
 #include <string>
 #include <string_view>
 
@@ -55,6 +55,19 @@ namespace
 {
 
 constexpr std::size_t kMaxRange{32768};
+constexpr std::size_t kFormatBufferSize{32U};
+
+using FormatBuffer = std::array<char, kFormatBufferSize>;
+
+/// @brief Appends the snprintf output held in @p buffer to @p out; aborts if snprintf failed or truncated.
+void AppendSnprintfResult(std::string& out, const FormatBuffer& buffer, const int written)
+{
+    if ((written < 0) || (static_cast<std::size_t>(written) >= buffer.size()))
+    {
+        std::abort();
+    }
+    out.append(buffer.data(), static_cast<std::size_t>(written));
+}
 
 std::string MakeIntegerArray(const std::size_t count)
 {
@@ -89,9 +102,9 @@ std::string MakeDoubleArray(const std::size_t count)
         }
         // Fractions, negatives and exponents stress the floating-point path.
         const double value = (static_cast<double>(i) * 0.333333) - 12345.6789;
-        char buffer[32];
-        const int written = std::snprintf(buffer, sizeof(buffer), "%.9e", value);
-        out.append(buffer, static_cast<std::size_t>(written));
+        FormatBuffer buffer{};
+        const int written{std::snprintf(buffer.data(), buffer.size(), "%.9e", value)};
+        AppendSnprintfResult(out, buffer, written);
     }
     out.push_back(']');
     return out;
@@ -228,9 +241,9 @@ std::string MakeRealisticConfig(const std::size_t count)
         out += ",\"name\":\"record_";
         out += std::to_string(i);
         out += "\",\"weight\":";
-        char buffer[32];
-        const int written = std::snprintf(buffer, sizeof(buffer), "%.4f", static_cast<double>(i) * 1.5);
-        out.append(buffer, static_cast<std::size_t>(written));
+        FormatBuffer buffer{};
+        const int written{std::snprintf(buffer.data(), buffer.size(), "%.4f", static_cast<double>(i) * 1.5)};
+        AppendSnprintfResult(out, buffer, written);
         out += ",\"active\":";
         out += (i % 3U == 0U) ? "false" : "true";
         out += ",\"tags\":[\"a\",\"b\",\"c\"],\"meta\":null}";
@@ -290,11 +303,21 @@ void BM_RealisticConfig_FromFile(benchmark::State& state)
 {
     const auto count = static_cast<std::size_t>(state.range(0));
     const std::string payload = MakeRealisticConfig(count);
-    const std::string path =
-        "/tmp/json_parser_benchmark_" + std::to_string(::getpid()) + "_" + std::to_string(count) + ".json";
+    // mkstemp creates the file exclusively under a unique, unpredictable name.
+    std::string path{"/tmp/json_parser_benchmark_XXXXXX"};
+    const int fd{::mkstemp(&path[0])};
+    if (fd < 0)
     {
-        std::ofstream stream{path, std::ios::binary | std::ios::trunc};
-        stream.write(payload.data(), static_cast<std::streamsize>(payload.size()));
+        state.SkipWithError("Creating the benchmark file failed");
+        return;
+    }
+    const bool is_written{::write(fd, payload.data(), payload.size()) == static_cast<ssize_t>(payload.size())};
+    const bool is_closed{::close(fd) == 0};
+    if (!is_written || !is_closed)
+    {
+        static_cast<void>(std::remove(path.c_str()));
+        state.SkipWithError("Writing the benchmark file failed");
+        return;
     }
 
     const JsonParser parser{};

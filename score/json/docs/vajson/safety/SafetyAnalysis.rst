@@ -92,13 +92,6 @@ Safety Analysis of vajson
             :measure: Check input for well-formedness during deserialization.
                       See CREQ-Json-Validation and related tests.
 
-        .. fm:: FM-VaJson-TrailingCommas: Trailing commas are treated as invalid JSON.
-            :effect:  Valid JSON as demanded by the CREQ is rejected as invalid and, thus, safety requirements are violated.
-            :measure: Check commas for validity during deserialization.
-                      This is verified by the following test cases:
-                      - Corpus/JsonTestSuiteTest.FromBufferMatchesExpectedOutcome/NArrayExtraComma
-                      - Corpus/JsonTestSuiteTest.FromBufferMatchesExpectedOutcome/NObjectTrailingComma
-
         .. fm:: FM-VaJson-HexIntegers: Hexadecimal integers are treated as invalid JSON.
             :effect:  Valid JSON as demanded by the CREQ is rejected as invalid and, thus, safety requirements are violated.
             :measure: Accept hexadecimal integers explicitly and convert them with base 16.

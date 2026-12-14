@@ -28,7 +28,7 @@ DltArgumentCounter::DltArgumentCounter(std::uint8_t& counter) noexcept : counter
 
 AddArgumentResult DltArgumentCounter::TryAddArgument(AddArgumentCallback callback) noexcept
 {
-    constexpr uint8_t kMaxCounter = std::numeric_limits<std::remove_reference<decltype(counter_)>::type>::max();
+    constexpr uint8_t kMaxCounter = std::numeric_limits<std::remove_reference_t<decltype(counter_)>>::max();
     if (counter_ == kMaxCounter)
     {
         return AddArgumentResult::kNotAdded;

@@ -53,7 +53,7 @@ std::make_unsigned_t<Signed> Abs(Signed value) noexcept
     }
 }
 
-template <class FT, typename std::enable_if_t<std::is_floating_point<FT>::value, bool> = true>
+template <class FT, typename std::enable_if_t<std::is_floating_point_v<FT>, bool> = true>
 auto Abs(FT value) -> FT
 {
     return static_cast<FT>(score::cpp::fabs(value));

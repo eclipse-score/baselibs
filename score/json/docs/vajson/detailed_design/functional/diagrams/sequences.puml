@@ -1,6 +1,6 @@
 @startuml
 activate Application
-Application --> JsonData : FromBuffer(StringView)
+Application --> JsonData : JsonData(StringView)
 
 activate JsonData
 JsonData --> JsonData : ParseBom()

@@ -37,11 +37,12 @@ class UnameTest : public ::testing::Test
 
 TEST_F(UnameTest, GetUnameSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnameTest Get Uname Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that GetUname delegates to UnameWrapper and returns a populated SystemInfo when it succeeds.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(unameMock, UnameWrapper(::testing::_)).WillOnce([](struct utsname* info) {
         std::cout << "Pointer received: " << info << std::endl;
@@ -53,11 +54,11 @@ TEST_F(UnameTest, GetUnameSuccess)
 
 TEST_F(UnameTest, GetUnameFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnameTest Get Uname Failure");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that GetUname returns an empty optional when the underlying UnameWrapper call fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(unameMock, UnameWrapper(::testing::_)).WillOnce([](struct utsname* info) {
         std::cout << "Pointer received: " << info << std::endl;
@@ -69,11 +70,11 @@ TEST_F(UnameTest, GetUnameFailure)
 
 TEST(UnameWrapperTest, Success)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "UnameWrapperTest Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that UnameImpl::UnameWrapper delegates to POSIX uname with a valid buffer and returns zero.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Prepare the expected behavior
     struct utsname info;

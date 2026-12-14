@@ -73,16 +73,16 @@ jobs:
       # Its tarball lives in the repository cache and its extraction in the external cache, so both stay off.
       # The disk cache only holds build outputs and test results, so it is kept.
       - name: Setup Bazel Cache
-        uses: eclipse-score/cicd-actions/setup-bazel-cache@b04e3349097576dd2f06850c62fb9423515d2963
+        uses: eclipse-score/cicd-actions/setup-bazel-cache@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # setup-bazel-cache/v0.2.0
         with:
           disk-cache-key: ${{ github.job }}
           repository-cache-restore: false
           repository-cache-save: false
           external-cache-restore: false
           external-cache-save: false
-      - uses: eclipse-score/cicd-actions/unblock-user-namespace-for-linux-sandbox@30740c18c728bc58f9b17c914c5592a5008f6b98
+      - uses: eclipse-score/cicd-actions/unblock-user-namespace-for-linux-sandbox@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # unblock-user-namespace-for-linux-sandbox/v0.0.0
       - name: Setup QNX SDP usage
-        uses: eclipse-score/cicd-actions/setup-qnx-sdp@30740c18c728bc58f9b17c914c5592a5008f6b98
+        uses: eclipse-score/cicd-actions/setup-qnx-sdp@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # setup-qnx-sdp/v0.0.0
         with:
           qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
           qnx-user: ${{ secrets.SCORE_QNX_USER }}

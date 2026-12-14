@@ -180,7 +180,7 @@ TEST_F(LoadFlatbufferTest, LoadsLarge5MBFileCorrectly)
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("Description", "large content is loaded from file");
 
-    constexpr auto kSize = static_cast<const std::size_t>(5U * 1024U * 1024U);  // 5 MB
+    constexpr auto kSize = static_cast<std::size_t>(5U * 1024U * 1024U);  // 5 MB
     constexpr int kPrimeModulus = 251;
     std::vector<uint8_t> content(kSize);
     for (std::size_t i = 0U; i < kSize; ++i)
@@ -255,7 +255,7 @@ TEST_F(LoadFlatbufferTest, PmrOverloadFailsOnResize)
     RecordProperty("Description",
                    "kNotEnoughSpace is returned if user defined buffer is insufficient to hold the data");
 
-    constexpr auto kSize = static_cast<const std::size_t>(1024 * 1024);  // 1 MB
+    constexpr auto kSize = static_cast<std::size_t>(1024 * 1024);  // 1 MB
     constexpr int kPrimeModulus = 251;
     constexpr std::size_t kBufferSize = 1024U;
 

@@ -102,22 +102,22 @@ class StreamConsumer
     Result<void> Consume(std::istream& input)
     {
         // GCOVR is unable to analyze line below. But all decision are taken in for while declaration.
-        while (input.good() == true)  // LCOV_EXCL_BR_LINE rationale above
+        while (input.good())  // LCOV_EXCL_BR_LINE rationale above
         {
-            if (HasReadEnough() == true)
+            if (HasReadEnough())
             {
                 return {};
             }
 
             ReadBlock(input);
-            if ((block_size == 0) && (input.eof() == true))
+            if ((block_size == 0) && input.eof())
             {
                 return {};
             }
 
             const auto data = ConvertToSpan();
             auto update_result = updater.Update(data);
-            if (update_result.has_value() == false)
+            if (!update_result.has_value())
             {
                 mw::log::LogError() << "IHashCalculator::Input data might be invalid " << __func__;
                 return MakeUnexpected<void>(update_result.error());
@@ -126,7 +126,7 @@ class StreamConsumer
             accumulate();
         }
 
-        if ((input.eof() == false) || (input.bad() == true))
+        if ((!input.eof()) || input.bad())
         {
             mw::log::LogError() << "IHashCalculator::" << __func__ << " unable to read to end, digest incomplete";
             return MakeUnexpected(ErrorCode::kCouldNotUpdateDigestFromStream);
@@ -145,7 +145,7 @@ Result<void> IHashCalculator::UpdateFromStream(std::istream& input)
 
 Result<void> IHashCalculator::UpdateFromStream(std::istream& input, const std::int64_t max_read)
 {
-    if (input.good() == false)
+    if (!input.good())
     {
         mw::log::LogError() << "IHashCalculator::Stream error state flag set " << __func__;
         return MakeUnexpected(ErrorCode::kStreamError);
