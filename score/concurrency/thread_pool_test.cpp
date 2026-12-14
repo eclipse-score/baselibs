@@ -36,6 +36,11 @@ TEST(ThreadPool, ConstructionAndDestructionOnStack)
 
 TEST(ThreadPool, ConstructionWithCustomName)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__thread_pool");
+    RecordProperty("Description", "Check that a ThreadPool constructed with a custom name executes a submitted task.");
+
     // Given a ThreadPool constructed with a custom name and a positive thread count
     ThreadPool unit{1U, "custom_pool"};
 
@@ -594,6 +599,13 @@ class TaskMemoryResource : public score::cpp::pmr::memory_resource
 
 TEST(ThreadPool, UsingCustomMemoryResource)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__executor_interface");
+    RecordProperty("Description",
+                   "Check that a ThreadPool allocates submitted tasks from a caller-supplied memory resource and "
+                   "executes them.");
+
     // Given a ThreadPool that uses a custom memory resource
     TaskMemoryResource memory_resource{};
     std::atomic<std::size_t> counter{0};

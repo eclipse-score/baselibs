@@ -257,12 +257,26 @@ TYPED_TEST_SUITE(InterruptibleStateSetterTest, SetterTypesUnderTest, /*unused*/)
 
 TYPED_TEST(InterruptibleStateSetterTest, SetValueStoresTheValueAndReturnsTrue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that calling SetValue() once on an unset InterruptibleState stores the value and "
+                         "returns true.");
+
     EXPECT_TRUE(this->SetValueOnState());
     this->ExpectHoldsFirstValue();
 }
 
 TYPED_TEST(InterruptibleStateSetterTest, SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that a second SetValue() call on an InterruptibleState returns false and preserves "
+                         "the first stored value.");
+
     ASSERT_TRUE(this->SetValueOnState());
 
     EXPECT_FALSE(this->SetOtherValueOnState());
@@ -271,12 +285,26 @@ TYPED_TEST(InterruptibleStateSetterTest, SetValueASecondTimeReturnsFalseAndKeeps
 
 TYPED_TEST(InterruptibleStateSetterTest, SetErrorStoresTheErrorAndReturnsTrue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that calling SetError() once on an unset InterruptibleState stores the error and "
+                         "returns true.");
+
     EXPECT_TRUE(this->state_->SetError(Error::kPromiseBroken));
     this->ExpectHoldsError(Error::kPromiseBroken);
 }
 
 TYPED_TEST(InterruptibleStateSetterTest, SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that a second SetError() call on an InterruptibleState returns false and preserves "
+                         "the first stored error.");
+
     ASSERT_TRUE(this->state_->SetError(Error::kPromiseBroken));
 
     EXPECT_FALSE(this->state_->SetError(Error::kStopRequested));
@@ -285,6 +313,13 @@ TYPED_TEST(InterruptibleStateSetterTest, SetErrorASecondTimeReturnsFalseAndKeeps
 
 TYPED_TEST(InterruptibleStateSetterTest, SetErrorAfterSetValueReturnsFalseAndKeepsTheValue)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that calling SetError() after SetValue() on an InterruptibleState returns false and "
+                         "preserves the stored value.");
+
     ASSERT_TRUE(this->SetValueOnState());
 
     EXPECT_FALSE(this->state_->SetError(Error::kPromiseBroken));
@@ -293,6 +328,13 @@ TYPED_TEST(InterruptibleStateSetterTest, SetErrorAfterSetValueReturnsFalseAndKee
 
 TYPED_TEST(InterruptibleStateSetterTest, SetValueAfterSetErrorReturnsFalseAndKeepsTheError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that calling SetValue() after SetError() on an InterruptibleState returns false and "
+                         "preserves the stored error.");
+
     ASSERT_TRUE(this->state_->SetError(Error::kPromiseBroken));
 
     EXPECT_FALSE(this->SetValueOnState());
@@ -304,6 +346,13 @@ TYPED_TEST(InterruptibleStateSetterTest, SetValueAfterSetErrorReturnsFalseAndKee
 // already holds a value, so readiness rather than the stored result is what marks it as unset.
 TEST(InterruptibleStateInitialResultTest, ValuedStateStartsWithTheUnsetError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that a newly created non-void InterruptibleState initially holds Error::kUnset before any "
+                   "setter is called.");
+
     const auto state = InterruptibleState<testing::CopyAndMovableType>::Make();
 
     auto& result = state->GetValue();
@@ -313,6 +362,12 @@ TEST(InterruptibleStateInitialResultTest, ValuedStateStartsWithTheUnsetError)
 
 TEST(InterruptibleStateInitialResultTest, VoidStateStartsWithAValue)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that a newly created InterruptibleState<void> initially holds a valid empty result.");
+
     const auto state = InterruptibleState<void>::Make();
 
     EXPECT_TRUE(state->GetValue().has_value());

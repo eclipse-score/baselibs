@@ -181,6 +181,13 @@ TEST_F(InterruptibleConditionalVariableBasicTest, NoEarlySpuriousWakeups)
 
 TEST_F(InterruptibleConditionalVariableBasicTest, destruction_will_wait_for_all_waiters)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__condition_variable");
+    RecordProperty("Description",
+                   "Check that destroying an InterruptibleConditionalVariableBasic blocks until an active wait_for() "
+                   "call exits.");
+
     std::mutex helper_mtx;
     std::unique_lock<std::mutex> helper_lock{helper_mtx};
     std::condition_variable helper_cv{};
@@ -233,31 +240,43 @@ TEST_F(InterruptibleConditionalVariableBasicTest, destruction_will_wait_for_all_
 
 TEST_F(InterruptibleConditionalVariableBasicTest, NotifyOneInvokesNotifyOneOnLockedInternalMutex)
 {
-    EXPECT_CALL(test_mtx_, lock()).Times(1);
-    EXPECT_CALL(mock_cv_, notify_one()).Times(1);
-    // the mutex is locked once in the test setup and hence checking if unlock is called twice.
-    EXPECT_CALL(test_mtx_, unlock()).Times(2);
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__condition_variable");
+    RecordProperty("Description",
+                   "Check that notify_one() locks the internal mutex, calls notify_one() on the underlying condition "
+                   "variable, and unlocks the internal mutex.");
 
     using CvType = InterruptibleConditionalVariableBasic<MockMutex&, ::testing::NiceMock<ConditionVariableMock>&>;
-    MockMutex internal_mutex;
-    CvType cv(internal_mutex, mock_cv_);
+    MockMutex internal_mutex{};
+    CvType cv{internal_mutex, mock_cv_};
 
-    std::unique_lock<MockMutex> lock{test_mtx_};
+    ::testing::InSequence sequence{};
+    EXPECT_CALL(internal_mutex, lock()).Times(1);
+    EXPECT_CALL(mock_cv_, notify_one()).Times(1);
+    EXPECT_CALL(internal_mutex, unlock()).Times(1);
+
     cv.notify_one();
 }
 
 TEST_F(InterruptibleConditionalVariableBasicTest, NotifyAllInvokesNotifyAllOnLockedInternalMutex)
 {
-    EXPECT_CALL(test_mtx_, lock()).Times(1);
-    EXPECT_CALL(mock_cv_, notify_all()).Times(1);
-    // the mutex is locked once in the test setup and hence checking if unlock is called twice.
-    EXPECT_CALL(test_mtx_, unlock()).Times(2);
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__condition_variable");
+    RecordProperty("Description",
+                   "Check that notify_all() locks the internal mutex, calls notify_all() on the underlying condition "
+                   "variable, and unlocks the internal mutex.");
 
     using CvType = InterruptibleConditionalVariableBasic<MockMutex&, ::testing::NiceMock<ConditionVariableMock>&>;
-    MockMutex internal_mutex;
-    CvType cv(internal_mutex, mock_cv_);
+    MockMutex internal_mutex{};
+    CvType cv{internal_mutex, mock_cv_};
 
-    std::unique_lock<MockMutex> lock{test_mtx_};
+    ::testing::InSequence sequence{};
+    EXPECT_CALL(internal_mutex, lock()).Times(1);
+    EXPECT_CALL(mock_cv_, notify_all()).Times(1);
+    EXPECT_CALL(internal_mutex, unlock()).Times(1);
+
     cv.notify_all();
 }
 

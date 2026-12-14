@@ -232,6 +232,13 @@ TEST_F(BaseInterruptibleStateTest, Destruction)
 
 TEST_F(BaseInterruptibleStateTest, WaitReturnsSuccessfullyWhenStateBecomesReadyDuringWait)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that Wait() returns successfully when the shared state is marked ready while a thread is "
+                   "waiting.");
+
     TestWaitReturnsWhenStateReady(
         [](BaseInterruptibleState<::testing::NiceMock<StubLockable>&,
                                   ::testing::NiceMock<StubInterruptibleConditionalVariable>&>& state) noexcept {
@@ -242,6 +249,13 @@ TEST_F(BaseInterruptibleStateTest, WaitReturnsSuccessfullyWhenStateBecomesReadyD
 
 TEST_F(BaseInterruptibleStateTest, WaitReturnsSuccessfullyWhenStateBecomesReadyAtThreadExit)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that Wait() returns successfully when the shared state becomes ready while waiting on a "
+                   "worker thread.");
+
     TestWaitReturnsWhenStateReady(
         [](BaseInterruptibleState<::testing::NiceMock<StubLockable>&,
                                   ::testing::NiceMock<StubInterruptibleConditionalVariable>&>& state) noexcept {
@@ -252,6 +266,13 @@ TEST_F(BaseInterruptibleStateTest, WaitReturnsSuccessfullyWhenStateBecomesReadyA
 
 TEST_F(BaseInterruptibleStateTest, WaitReturnsWhenStateBecomesReadyRightBeforeInteralWaitIsCalled)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that Wait() completes without blocking when the shared state becomes ready just as the "
+                   "ready lock is acquired before waiting.");
+
     bool triggered{false};
     ON_CALL(mock_ready_lockable_, OnLocked()).WillByDefault([this, &triggered]() {
         if (!triggered)
@@ -263,12 +284,21 @@ TEST_F(BaseInterruptibleStateTest, WaitReturnsWhenStateBecomesReadyRightBeforeIn
         }
     });
 
+    EXPECT_CALL(mock_interruptible_condition_variable_, InternalWait()).Times(0);
+
     score::cpp::stop_token stop_token{};
-    unit_.Wait(stop_token);
+    EXPECT_TRUE(unit_.Wait(stop_token).has_value());
 }
 
 TEST_F(BaseInterruptibleStateTest, NotReadyWillNotInvokeCallback)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that installing an abort callback on a non-ready state with no registered futures does not "
+                   "invoke the callback.");
+
     // Given a shared state, with no futures registered
 
     // When installing the callback
@@ -280,6 +310,13 @@ TEST_F(BaseInterruptibleStateTest, NotReadyWillNotInvokeCallback)
 
 TEST_F(BaseInterruptibleStateTest, ReadyWithoutFutureWillNotInvokeCallback)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that installing an abort callback on an already ready state with no registered futures does "
+                   "not invoke the callback.");
+
     // Given a shared state that was marked ready
     unit_.MakeReady();
 
@@ -292,6 +329,13 @@ TEST_F(BaseInterruptibleStateTest, ReadyWithoutFutureWillNotInvokeCallback)
 
 TEST_F(BaseInterruptibleStateTest, ReadyWithFutureWillNotInvokeCallback)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that installing an abort callback on an already ready state with a registered future does "
+                   "not invoke the callback.");
+
     // Given a shared state with a future and a promise that was marked ready
     unit_.RegisterFuture();
     unit_.MakeReady();
@@ -305,6 +349,13 @@ TEST_F(BaseInterruptibleStateTest, ReadyWithFutureWillNotInvokeCallback)
 
 TEST_F(BaseInterruptibleStateTest, ReadyWithFutureDestructionWillNotInvokeCallback)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that unregistering the last future after the shared state is already ready does not invoke "
+                   "the abort callback.");
+
     // Given a shared state with installed callback
     InstallCallback();
 
@@ -319,6 +370,13 @@ TEST_F(BaseInterruptibleStateTest, ReadyWithFutureDestructionWillNotInvokeCallba
 
 TEST_F(BaseInterruptibleStateTest, ReadyWithFutureDestructionWillInvokeCallback)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that unregistering the last future while the shared state is not ready invokes the "
+                   "installed abort callback.");
+
     // Given a shared state with installed callback
     InstallCallback();
 
@@ -332,6 +390,12 @@ TEST_F(BaseInterruptibleStateTest, ReadyWithFutureDestructionWillInvokeCallback)
 
 TEST_F(BaseInterruptibleStateTest, TerminateOnMismatchOfReferenceCounts)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that calling UnregisterFuture() when no futures remain registered aborts the process.");
+
     // Give a shared state without callback
 
     // When registering a future and unregistering it
@@ -344,6 +408,13 @@ TEST_F(BaseInterruptibleStateTest, TerminateOnMismatchOfReferenceCounts)
 
 TEST_F(BaseInterruptibleStateTest, UnregisterInDifferentThreads)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that concurrently unregistering all futures across two threads while the state is not ready "
+                   "invokes the abort callback.");
+
     InstallCallback();
 
     unit_.RegisterFuture();
@@ -362,6 +433,13 @@ TEST_F(BaseInterruptibleStateTest, UnregisterInDifferentThreads)
 
 TEST_F(BaseInterruptibleStateTest, RegisterInDifferentThreads)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that concurrent RegisterFuture() calls from multiple threads complete without crashing or "
+                   "aborting.");
+
     InstallCallback();
 
     auto async_future = std::async([this]() noexcept {
@@ -379,6 +457,13 @@ TEST_F(BaseInterruptibleStateTest, RegisterInDifferentThreads)
 
 TEST_F(BaseInterruptibleStateTest, InstallCallbackAndRegisterUnregisterInDifferentThreads)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    RecordProperty("Description",
+                   "Check that installing an abort callback concurrently with registering and unregistering a future "
+                   "on another thread completes without crashing or deadlocking.");
+
     auto async_future = std::async([this]() noexcept {
         unit_.RegisterFuture();
         unit_.UnregisterFuture();

@@ -161,6 +161,13 @@ TEST_F(ConcurrentTimedExecutorFixture, RequestingShutdownChangesState)
 
 TEST_F(ConcurrentTimedExecutorFixture, MemoryResourceIsNotChanged)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__executor_interface");
+    RecordProperty("Description",
+                   "Check that GetMemoryResource() returns the default memory resource passed to "
+                   "ConcurrentTimedExecutor.");
+
     // Given a ConcurrentTimedExecutor with two threads
     auto unit = CreateConcurrentTimedExecutorWithTwoThreads();
 

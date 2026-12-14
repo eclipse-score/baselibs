@@ -117,6 +117,13 @@ score::cpp::optional<IntWrapper*> OptMoveGet(LPtr2IntW lp)
 
 TEST(LockedPtrTest, ConstructionWithTypes)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that LockedPtr is constructible with owning lock types, movable, and neither "
+                   "copy-constructible nor copy-assignable.");
+
     EXPECT_TRUE((std::is_constructible_v<LockedPtr<int, LockableWithOwnsLock>, int*, LockableWithOwnsLock>))
         << "LockedPtr should be constructible with LockableWithOwnsLock";
     EXPECT_TRUE((std::is_constructible_v<LockedPtr<const int, LockableWithOwnsLock>, const int*, LockableWithOwnsLock>))
@@ -140,6 +147,13 @@ TEST(LockedPtrTest, ConstructionWithTypes)
 
 TEST(LockedPtrTest, ConstructionMaintainsLockOwnershipInvariant)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that LockedPtr retains an owned lock for a non-null pointer and releases or leaves unlocked "
+                   "any lock when constructed with nullptr.");
+
     {
         IntWrapper value{42};
         MockMutex mutex;
@@ -176,6 +190,13 @@ TEST(LockedPtrTest, ConstructionMaintainsLockOwnershipInvariant)
 
 TEST(LockedPtrTest, SwappingWithTypes)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that LockedPtr satisfies std::is_swappable with LockableWithOwnsLock, std::unique_lock, "
+                   "and std::shared_lock.");
+
     EXPECT_TRUE((std::is_swappable_v<LockedPtr<int, LockableWithOwnsLock>>))
         << "LockedPtr with LockableWithOwnsLock should be swappable";
     EXPECT_TRUE((std::is_swappable_v<LockedPtr<int, std::unique_lock<std::mutex>>>))
@@ -186,6 +207,13 @@ TEST(LockedPtrTest, SwappingWithTypes)
 
 TEST(LockedPtrTest, DereferenceTests)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that operator* reads and modifies the guarded object and returns T& for mutable handles "
+                   "and const T& for const handles.");
+
     int x = 10;
     LPtr2int<LockableWithOwnsLock> lp_basic{&x, LockableWithOwnsLock{}};
 
@@ -205,6 +233,13 @@ TEST(LockedPtrTest, DereferenceTests)
 
 TEST(LockedPtrTest, PtrUsageTests)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that operator-> provides member read and write access through mutable and const LockedPtr "
+                   "handles.");
+
     IntWrapper obj{42};
     MockMutex mut{};
 
@@ -219,6 +254,13 @@ TEST(LockedPtrTest, PtrUsageTests)
 
 TEST(LockedPtrTest, GetTests)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that get() returns the guarded object address as T* for mutable handles and const T* for "
+                   "const handles.");
+
     IntWrapper obj{42};
     MockMutex mut{};
 
@@ -236,6 +278,13 @@ TEST(LockedPtrTest, GetTests)
 
 TEST(LockedPtrTest, UnlockGuardBasicLockableArchetypeTests)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__scoped_lock_release");
+    RecordProperty("Description",
+                   "Check that unlock_guard() on mutable and const LockedPtr instances returns UnlockGuard for "
+                   "LockableWithOwnsLock.");
+
     int x = 42;
 
     LPtr2int<LockableWithOwnsLock> lp_basic{&x, LockableWithOwnsLock{}};
@@ -255,6 +304,14 @@ TEST(LockedPtrTest, UnlockGuardBasicLockableArchetypeTests)
 
 TEST(LockedPtrTest, UnlockGuardUniqueLockTests)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__concurrency__scoped_lock_release, comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that unlock_guard() on mutable and const unique-locked handles temporarily releases the "
+                   "mutex and reacquires it on scope exit.");
+
     int x = 42;
 
     std::mutex mut{};
@@ -299,6 +356,14 @@ TEST(LockedPtrTest, UnlockGuardUniqueLockTests)
 
 TEST(LockedPtrTest, UnlockGuardSharedLockTests)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__concurrency__scoped_lock_release, comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that unlock_guard() on mutable and const shared-locked handles temporarily releases the "
+                   "shared lock and reacquires it on scope exit.");
+
     int x = 42;
 
     std::shared_mutex sh_mut{};
@@ -343,6 +408,13 @@ TEST(LockedPtrTest, UnlockGuardSharedLockTests)
 
 TEST(LockedPtrTest, NonConstWithUniqueLock)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check pointer comparison, get(), dereference, and boolean conversion for a non-const LockedPtr "
+                   "with std::unique_lock.");
+
     IntWrapper obj{42};
     std::mutex mut;
 
@@ -370,6 +442,13 @@ TEST(LockedPtrTest, NonConstWithUniqueLock)
 
 TEST(LockedPtrTest, ConstWithUniqueLock)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check pointer comparison, get(), dereference, and boolean conversion for a const-element "
+                   "LockedPtr with std::unique_lock.");
+
     const IntWrapper obj{42};
     std::mutex mut;
 
@@ -397,6 +476,13 @@ TEST(LockedPtrTest, ConstWithUniqueLock)
 
 TEST(LockedPtrTest, NonConstWithSharedLock)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check pointer comparison, get(), dereference, and boolean conversion for a non-const LockedPtr "
+                   "with std::shared_lock.");
+
     IntWrapper obj{42};
     std::shared_mutex mut;
 
@@ -424,6 +510,13 @@ TEST(LockedPtrTest, NonConstWithSharedLock)
 
 TEST(LockedPtrTest, ConstWithSharedLock)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check pointer comparison, get(), dereference, and boolean conversion for a const-element "
+                   "LockedPtr with std::shared_lock.");
+
     const IntWrapper obj{42};
     std::shared_mutex mut;
 
@@ -451,6 +544,13 @@ TEST(LockedPtrTest, ConstWithSharedLock)
 
 TEST(LockedPtrTest, Swap)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that swap() exchanges guarded pointers and lock ownership between two mutable or "
+                   "const-element LockedPtr handles while keeping both mutexes locked.");
+
     {
         IntWrapper obj1{11};
         IntWrapper obj2{22};
@@ -465,6 +565,12 @@ TEST(LockedPtrTest, Swap)
         lp1.swap(lp2);
         EXPECT_THAT(std::pair(lp1.get(), mut1.is_locked()), ::testing::Eq(std::pair(&obj2, true)));
         EXPECT_THAT(std::pair(lp2.get(), mut2.is_locked()), ::testing::Eq(std::pair(&obj1, true)));
+        {
+            auto guard = lp1.unlock_guard();
+            EXPECT_TRUE(mut1.is_locked());
+            EXPECT_FALSE(mut2.is_locked());
+        }
+        EXPECT_TRUE(mut2.is_locked());
     }
 
     {
@@ -481,11 +587,24 @@ TEST(LockedPtrTest, Swap)
         clp1.swap(clp2);
         EXPECT_THAT(std::pair(clp1.get(), mut1.is_locked()), ::testing::Eq(std::pair(&obj2, true)));
         EXPECT_THAT(std::pair(clp2.get(), mut2.is_locked()), ::testing::Eq(std::pair(&obj1, true)));
+        {
+            auto guard = clp1.unlock_guard();
+            EXPECT_TRUE(mut1.is_locked());
+            EXPECT_FALSE(mut2.is_locked());
+        }
+        EXPECT_TRUE(mut2.is_locked());
     }
 }
 
 TEST(LockedPtrTest, Move)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that move construction and move assignment transfer lock ownership, clear the moved-from "
+                   "LockedPtr, and release any overwritten lock.");
+
     {
         IntWrapper obj1{11};
         IntWrapper obj2{22};
@@ -547,6 +666,14 @@ TEST(LockedPtrTest, Move)
 
 TEST(LockedPtrTest, UnlockGuard)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__concurrency__scoped_lock_release, comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that unlock_guard() temporarily unlocks and reacquires an owned lock on a non-null "
+                   "LockedPtr and leaves a null LockedPtr's mutex unlocked.");
+
     IntWrapper obj{42};
     MockMutex mut;
 
@@ -575,6 +702,13 @@ TEST(LockedPtrTest, UnlockGuard)
 
 TEST(LockedPtrTest, TransformLvalueRefNotNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that transform() on a non-null mutable or const lvalue LockedPtr invokes the callable and "
+                   "wraps its result in an optional.");
+
     IntWrapper obj{42};
     MockMutex mut;
     LockedPtr lockedptr(&obj, std::unique_lock{mut});
@@ -595,6 +729,11 @@ TEST(LockedPtrTest, TransformLvalueRefNotNull)
 
 TEST(LockedPtrTest, TransformLvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description", "Check that transform() on a null lvalue LockedPtr returns an empty optional.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
     auto lp = LockedPtr(nullp, std::unique_lock{mut});
@@ -605,6 +744,13 @@ TEST(LockedPtrTest, TransformLvalueRefNull)
 
 TEST(LockedPtrTest, TransformRvalueRefNotNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that transform() on a non-null rvalue LockedPtr moves the handle into the callable and "
+                   "returns the wrapped result.");
+
     IntWrapper obj{42};
     MockMutex mut;
     auto lp = LockedPtr(&obj, std::unique_lock{mut});
@@ -614,6 +760,11 @@ TEST(LockedPtrTest, TransformRvalueRefNotNull)
 
 TEST(LockedPtrTest, TransformRvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description", "Check that transform() on a null rvalue LockedPtr returns an empty optional.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
 
@@ -623,6 +774,13 @@ TEST(LockedPtrTest, TransformRvalueRefNull)
 
 TEST(LockedPtrTest, AndThenLvalueRefNotNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a non-null lvalue LockedPtr invokes the callable and returns its "
+                   "optional result.");
+
     IntWrapper obj{42};
     MockMutex mut;
     LockedPtr lockedptr(&obj, std::unique_lock{mut});
@@ -637,6 +795,12 @@ TEST(LockedPtrTest, AndThenLvalueRefNotNull)
 
 TEST(LockedPtrTest, AndThenLvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a null lvalue LockedPtr skips the callable and returns nullopt.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
     auto lp = LockedPtr(nullp, std::unique_lock{mut});
@@ -660,6 +824,13 @@ TEST(LockedPtrTest, AndThenLvalueRefNull)
 
 TEST(LockedPtrTest, AndThenLvalueRefCallableReturnsNullopt)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a non-null lvalue LockedPtr propagates nullopt when the callable returns "
+                   "empty and returns the value otherwise.");
+
     IntWrapper obj{-5};
     MockMutex mut;
     LockedPtr lockedptr(&obj, std::unique_lock{mut});
@@ -672,6 +843,13 @@ TEST(LockedPtrTest, AndThenLvalueRefCallableReturnsNullopt)
 
 TEST(LockedPtrTest, AndThenConstLvalueRefNotNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a non-null const lvalue LockedPtr invokes the callable and returns its "
+                   "optional result.");
+
     IntWrapper obj{42};
     MockMutex mut;
     const auto lockedptr = LockedPtr(&obj, std::unique_lock{mut});
@@ -685,6 +863,12 @@ TEST(LockedPtrTest, AndThenConstLvalueRefNotNull)
 
 TEST(LockedPtrTest, AndThenConstLvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a null const lvalue LockedPtr skips the callable and returns nullopt.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
     const auto lp = LockedPtr(nullp, std::unique_lock{mut});
@@ -700,6 +884,13 @@ TEST(LockedPtrTest, AndThenConstLvalueRefNull)
 
 TEST(LockedPtrTest, AndThenConstLvalueRefCallableReturnsNullopt)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a non-null const lvalue LockedPtr propagates nullopt when the callable "
+                   "returns empty and returns the value otherwise.");
+
     IntWrapper obj{-5};
     MockMutex mut;
     const auto lockedptr = LockedPtr(&obj, std::unique_lock{mut});
@@ -712,6 +903,13 @@ TEST(LockedPtrTest, AndThenConstLvalueRefCallableReturnsNullopt)
 
 TEST(LockedPtrTest, AndThenRvalueRefNotNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a non-null rvalue LockedPtr moves ownership to the callable, returns its "
+                   "optional result, and leaves the source handle null.");
+
     IntWrapper obj{42};
     MockMutex mut;
     auto lp = LockedPtr(&obj, std::unique_lock{mut});
@@ -727,6 +925,11 @@ TEST(LockedPtrTest, AndThenRvalueRefNotNull)
 
 TEST(LockedPtrTest, AndThenRvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description", "Check that and_then() on a null rvalue LockedPtr returns nullopt.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
 
@@ -737,6 +940,13 @@ TEST(LockedPtrTest, AndThenRvalueRefNull)
 
 TEST(LockedPtrTest, AndThenConstRvalueRefNotNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a non-null const rvalue LockedPtr invokes the callable and returns its "
+                   "optional result.");
+
     IntWrapper obj{42};
     MockMutex mut;
     const auto lp = LockedPtr(&obj, std::unique_lock{mut});
@@ -750,6 +960,12 @@ TEST(LockedPtrTest, AndThenConstRvalueRefNotNull)
 
 TEST(LockedPtrTest, AndThenConstRvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that and_then() on a null const rvalue LockedPtr skips the callable and returns nullopt.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
     const auto lp = LockedPtr(nullp, std::unique_lock{mut});
@@ -765,6 +981,13 @@ TEST(LockedPtrTest, AndThenConstRvalueRefNull)
 
 TEST(LockedPtrTest, OrElseRvalueRefNonNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() on a non-null rvalue LockedPtr skips the fallback callable and preserves the "
+                   "original pointer and lock.");
+
     IntWrapper obj{42};
     MockMutex mut;
 
@@ -785,6 +1008,13 @@ TEST(LockedPtrTest, OrElseRvalueRefNonNull)
 
 TEST(LockedPtrTest, OrElseLvalueRefNonNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() on a non-null lvalue LockedPtr skips the fallback callable and returns a "
+                   "reference to the original handle.");
+
     IntWrapper obj{42};
     MockMutex mut;
     auto lp = LockedPtr(&obj, std::unique_lock{mut});
@@ -807,6 +1037,13 @@ TEST(LockedPtrTest, OrElseLvalueRefNonNull)
 
 TEST(LockedPtrTest, OrElseLvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() on a null lvalue LockedPtr invokes the fallback callable and returns a "
+                   "reference to the locked fallback handle.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
     auto lp = LockedPtr(nullp, std::unique_lock{mut});
@@ -830,6 +1067,13 @@ TEST(LockedPtrTest, OrElseLvalueRefNull)
 
 TEST(LockedPtrTest, OrElseRvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() on a null rvalue LockedPtr invokes the fallback callable, releases the "
+                   "original mutex, and returns the locked fallback handle.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
 
@@ -850,6 +1094,13 @@ TEST(LockedPtrTest, OrElseRvalueRefNull)
 
 TEST(LockedPtrTest, OrElseRvalueRefNullReturnsFallbackLockedPtr)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() on a null rvalue LockedPtr returns a truthy fallback handle holding the "
+                   "fallback mutex while the original mutex is unlocked.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
 
@@ -870,6 +1121,13 @@ TEST(LockedPtrTest, OrElseRvalueRefNullReturnsFallbackLockedPtr)
 
 TEST(LockedPtrTest, OrElseRvalueRefReturnType)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() on a moved non-null LockedPtr returns a LockedPtr by value preserving the "
+                   "original object and lock without invoking the fallback.");
+
     IntWrapper obj{42};
     MockMutex mut;
     auto lp = LockedPtr(&obj, std::unique_lock{mut});
@@ -890,6 +1148,13 @@ TEST(LockedPtrTest, OrElseRvalueRefReturnType)
 
 TEST(LockedPtrTest, OrElseConstLvalueRefNonNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() on a non-null const lvalue LockedPtr skips the fallback callable and returns "
+                   "a const reference to the original handle.");
+
     IntWrapper obj{42};
     MockMutex mut;
     const auto lp = LockedPtr(&obj, std::unique_lock{mut});
@@ -912,6 +1177,13 @@ TEST(LockedPtrTest, OrElseConstLvalueRefNonNull)
 
 TEST(LockedPtrTest, OrElseConstLvalueRefNull)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() on a null const lvalue LockedPtr invokes the fallback callable and returns a "
+                   "const reference to the locked fallback handle.");
+
     IntWrapper* nullp = nullptr;
     MockMutex mut;
     const auto lp = LockedPtr(nullp, std::unique_lock{mut});
@@ -935,6 +1207,12 @@ TEST(LockedPtrTest, OrElseConstLvalueRefNull)
 
 TEST(LockedPtrTest, OrElseConstRvalueRefIsDisabled)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__synchronized_access");
+    RecordProperty("Description",
+                   "Check that or_else() is disabled for const rvalue LockedPtr instances at compile time.");
+
     static_assert(!IsConstRvalueOrElseInvocable<ConstLockedPtrFallback>::value);
 }
 

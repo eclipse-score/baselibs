@@ -360,6 +360,13 @@ TEST_F(PeriodicTaskTest, MakeWithTaskResultLeadsToAssociatedTaskAndTaskResult)
 
 TEST_F(PeriodicTaskTest, WillTerminateWhenCalculationOfTimePointForNextExecutionWouldOverflow)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__periodic_task");
+    RecordProperty("Description",
+                   "Check that a PeriodicTask terminates with SIGABRT if computing the next execution time point "
+                   "would overflow.");
+
     first_execution_ = score::concurrency::testing::SteadyClock::time_point::max() - std::chrono::milliseconds{1};
     score::concurrency::testing::SteadyClock::modify_time(first_execution_ -
                                                           score::concurrency::testing::SteadyClock::now());

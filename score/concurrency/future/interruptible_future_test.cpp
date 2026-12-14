@@ -140,21 +140,41 @@ TYPED_TEST(InterruptibleFutureTest, CanDefaultConstructInterruptibleFuture)
 
 TYPED_TEST(InterruptibleFutureTest, CanNotCopyConstructInterruptibleFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that InterruptibleFuture is not copy-constructible.");
+
     EXPECT_FALSE(std::is_copy_constructible<InterruptibleFuture<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanNotCopyAssignInterruptibleFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that InterruptibleFuture is not copy-assignable.");
+
     EXPECT_FALSE(std::is_copy_assignable<InterruptibleFuture<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanMoveConstructInterruptibleFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that InterruptibleFuture is move-constructible.");
+
     EXPECT_TRUE(std::is_move_constructible<InterruptibleFuture<TypeParam>>::value);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanMoveAssignInterruptibleFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that InterruptibleFuture is move-assignable.");
+
     EXPECT_TRUE(std::is_move_assignable<InterruptibleFuture<TypeParam>>::value);
 }
 
@@ -175,18 +195,37 @@ TYPED_TEST(InterruptibleFutureTest, Destruction)
 
 TYPED_TEST(InterruptibleFutureTest, DefaultConstructedInterruptibleFutureIsInvalid)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns false for a default-constructed InterruptibleFuture.");
+
     InterruptibleFuture<TypeParam> future{};
     EXPECT_FALSE(future.Valid());
 }
 
 TYPED_TEST(InterruptibleFutureTest, MovedFromFutureHasNoStateAfterMoveConstruction)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns false on the source InterruptibleFuture after move "
+                         "construction.");
+
     InterruptibleFuture<TypeParam> moved_to_future{std::move(this->future_)};
     EXPECT_FALSE(this->future_.Valid());
 }
 
 TYPED_TEST(InterruptibleFutureTest, MovedFromFutureHasNoStateAfterMoveAssignment)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns false on the source InterruptibleFuture after move assignment.");
+
     InterruptibleFuture<TypeParam> moved_to_future{};
     moved_to_future = std::move(this->future_);
     EXPECT_FALSE(this->future_.Valid());
@@ -194,12 +233,26 @@ TYPED_TEST(InterruptibleFutureTest, MovedFromFutureHasNoStateAfterMoveAssignment
 
 TYPED_TEST(InterruptibleFutureTest, MovedToFutureHasStateAfterMoveConstruction)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns true on the target InterruptibleFuture after move construction "
+                         "from a valid future.");
+
     InterruptibleFuture<TypeParam> moved_to_future{std::move(this->future_)};
     EXPECT_TRUE(moved_to_future.Valid());
 }
 
 TYPED_TEST(InterruptibleFutureTest, MovedToFutureHasStateAfterMoveAssignment)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() returns true on the target InterruptibleFuture after move assignment "
+                         "from a valid future.");
+
     InterruptibleFuture<TypeParam> moved_to_future{};
     moved_to_future = std::move(this->future_);
     EXPECT_TRUE(moved_to_future.Valid());
@@ -207,12 +260,26 @@ TYPED_TEST(InterruptibleFutureTest, MovedToFutureHasStateAfterMoveAssignment)
 
 TYPED_TEST(InterruptibleFutureTest, FutureIsValidWhenSharedStateExistsButPromiseIsBorken)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Valid() remains true on an InterruptibleFuture after its associated promise is "
+                         "broken.");
+
     this->promise_ = InterruptiblePromise<TypeParam>{};
     ASSERT_TRUE(this->future_.Valid());
 }
 
 TYPED_TEST(InterruptibleFutureTest, FutureIsInvalidAfterSharing)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that calling Share() on an InterruptibleFuture invalidates the original exclusive "
+                         "handle.");
+
     score::cpp::stop_token stop_token{};
 
     auto shared_future = this->future_.Share();
@@ -221,6 +288,13 @@ TYPED_TEST(InterruptibleFutureTest, FutureIsInvalidAfterSharing)
 
 TYPED_TEST(InterruptibleFutureTest, CanShareFuture)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that an InterruptibleSharedFuture obtained via Share() retrieves the expected value "
+                         "once the promise is fulfilled.");
+
     score::cpp::stop_token stop_token{};
 
     auto shared_future = this->future_.Share();
@@ -252,6 +326,13 @@ TYPED_TEST(InterruptibleFutureTest, GetReturnsErrorWhenStopRequested)
 
 TYPED_TEST(InterruptibleFutureTest, NoDeadlockWhenTriggeringContinuationsOnFulfilledPromise)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__async_continuations");
+    this->RecordProperty("Description",
+                         "Check that registering a nested continuation from inside a continuation on an already "
+                         "fulfilled future executes both callbacks without deadlocking.");
+
     // Given a Future with a fulfilled promise
     InterruptibleFutureTest<TypeParam>::SetPromise(this->promise_);
 
@@ -270,6 +351,13 @@ TYPED_TEST(InterruptibleFutureTest, NoDeadlockWhenTriggeringContinuationsOnFulfi
 
 TYPED_TEST(InterruptibleFutureTest, NoDeadlockWhenTriggeringContinuationsWhenFulfillingPromise)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__async_continuations");
+    this->RecordProperty("Description",
+                         "Check that registering a nested continuation from inside a continuation triggered when "
+                         "fulfilling the promise executes both callbacks without deadlocking.");
+
     // Given a Future with a unfulfilled promise
 
     // When a continuation attaches another continuation

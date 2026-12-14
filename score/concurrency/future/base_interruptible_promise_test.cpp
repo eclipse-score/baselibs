@@ -63,21 +63,41 @@ TYPED_TEST(BaseInterruptiblePromiseTest, CanDefaultConstruct)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanNotCopyConstruct)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that BaseInterruptiblePromise is not copy-constructible.");
+
     EXPECT_FALSE(std::is_copy_constructible<BaseInterruptiblePromise<TypeParam>>::value);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanNotCopyAssign)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that BaseInterruptiblePromise is not copy-assignable.");
+
     EXPECT_FALSE(std::is_copy_assignable<BaseInterruptiblePromise<TypeParam>>::value);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanMoveConstruct)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that BaseInterruptiblePromise is move-constructible.");
+
     EXPECT_TRUE(std::is_move_constructible<BaseInterruptiblePromise<TypeParam>>::value);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanMoveAssign)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that BaseInterruptiblePromise is move-assignable.");
+
     EXPECT_TRUE(std::is_move_assignable<BaseInterruptiblePromise<TypeParam>>::value);
 }
 
@@ -101,6 +121,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, Destruction)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveConstructingFromInvalidatesState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that GetInterruptibleFuture() on a move-constructed-from BaseInterruptiblePromise "
+                         "returns Error::kNoState.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     BaseInterruptiblePromise<TypeParam> moved_to_promise{std::move(moved_from_promise)};
 
@@ -111,6 +138,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveConstructingFromInvalidatesState)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssigningFromInvalidatesState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that GetInterruptibleFuture() on a move-assigned-from BaseInterruptiblePromise "
+                         "returns Error::kNoState.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     BaseInterruptiblePromise<TypeParam> moved_to_promise{};
     moved_to_promise = std::move(moved_from_promise);
@@ -122,6 +156,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssigningFromInvalidatesState)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveConstructingToMovesState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-constructing a BaseInterruptiblePromise transfers the shared state and its "
+                         "stored error to the new promise.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     moved_from_promise.SetError(Error::kPromiseAlreadySatisfied);
     BaseInterruptiblePromise<TypeParam> moved_to_promise{std::move(moved_from_promise)};
@@ -138,6 +179,14 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveConstructingToMovesState)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveConstructingAlsoMovesFutureRetrievalState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-constructing a BaseInterruptiblePromise preserves the "
+                         "future-already-retrieved state so retrieving a second future returns "
+                         "Error::kFutureAlreadyRetrieved.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     moved_from_promise.GetInterruptibleFuture();
     BaseInterruptiblePromise<TypeParam> moved_to_promise{std::move(moved_from_promise)};
@@ -149,6 +198,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveConstructingAlsoMovesFutureRetrieva
 
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentToMovesState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-assigning a BaseInterruptiblePromise transfers the shared state and its "
+                         "stored error to the target promise.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     moved_from_promise.SetError(Error::kPromiseAlreadySatisfied);
     BaseInterruptiblePromise<TypeParam> moved_to_promise{};
@@ -166,6 +222,14 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentToMovesState)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentAlsoMovesFutureRetrievalState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-assigning a BaseInterruptiblePromise preserves the "
+                         "future-already-retrieved state so retrieving a second future returns "
+                         "Error::kFutureAlreadyRetrieved.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     moved_from_promise.GetInterruptibleFuture();
     BaseInterruptiblePromise<TypeParam> moved_to_promise{};
@@ -179,6 +243,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentAlsoMovesFutureRetrievalS
 // Force decision coverage on move operator (see also MoveAssignmentForceInvalidState):
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentToSelf)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that self move-assigning a BaseInterruptiblePromise preserves its shared state so "
+                         "GetInterruptibleFuture() succeeds.");
+
     BaseInterruptiblePromise<TypeParam> moved_to_promise{};
     DISABLE_WARNING_PUSH
     DISABLE_WARNING_SELF_MOVE
@@ -189,6 +260,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentToSelf)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentForceInvalidState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-assigning into a previously moved-from BaseInterruptiblePromise transfers "
+                         "the source promise's state and future-retrieval status.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     BaseInterruptiblePromise<TypeParam> moved_to_promise{};
     moved_to_promise = std::move(moved_from_promise);
@@ -197,11 +275,20 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentForceInvalidState)
     BaseInterruptiblePromise<TypeParam> third_promise{};
     third_promise.GetInterruptibleFuture();
     moved_from_promise = std::move(third_promise);
-    ASSERT_FALSE(moved_from_promise.GetInterruptibleFuture().has_value());
+    const auto result = moved_from_promise.GetInterruptibleFuture();
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), Error::kFutureAlreadyRetrieved);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentWhenStateIsInvalid)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that move-assigning a BaseInterruptiblePromise whose future was already retrieved "
+                         "results in Error::kFutureAlreadyRetrieved on the target promise.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     moved_from_promise.GetInterruptibleFuture();
 
@@ -239,6 +326,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, DestructionBreaksPromise)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanSwap)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that Swap() exchanges the shared states between two BaseInterruptiblePromise "
+                         "instances so the satisfied and unsatisfied states swap.");
+
     this->promise_.SetError(Error::kFutureAlreadyRetrieved);
     BaseInterruptiblePromise<TypeParam> other_promise{};
 
@@ -302,6 +396,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, SettingErrorOnMovedFromPromiseFailesWit
 
 TYPED_TEST(BaseInterruptiblePromiseTest, RetrievedFutureSharesStateWithPromise)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that an error set on a BaseInterruptiblePromise is observed via Get() on its "
+                         "retrieved future.");
+
     this->promise_.SetError(Error::kPromiseAlreadySatisfied);
 
     score::cpp::stop_token stop_token{};
@@ -312,6 +413,12 @@ TYPED_TEST(BaseInterruptiblePromiseTest, RetrievedFutureSharesStateWithPromise)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, RetrievedFutureSharesStateWithPromiseInDifferentThreads)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that an error set on a BaseInterruptiblePromise on one thread is received by Get() "
+                         "on its future running on another thread.");
 
     auto async_future = std::async([this]() noexcept {
         score::cpp::stop_token stop_token{};
@@ -329,6 +436,14 @@ TYPED_TEST(BaseInterruptiblePromiseTest, RetrievedFutureSharesStateWithPromiseIn
 
 TYPED_TEST(BaseInterruptiblePromiseTest, RetrievedSharedFutureSharesStateWithPromiseInDifferentThreads)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies",
+                         "comp_req__concurrency__task_result, comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that an error set on a BaseInterruptiblePromise on one thread is received on another "
+                         "thread after converting the future to an InterruptibleSharedFuture.");
+
     auto async_future = std::async([this]() noexcept {
         score::cpp::stop_token stop_token{};
         InterruptibleSharedFuture<TypeParam> shared_future = this->future_.Share();
@@ -345,6 +460,14 @@ TYPED_TEST(BaseInterruptiblePromiseTest, RetrievedSharedFutureSharesStateWithPro
 
 TYPED_TEST(BaseInterruptiblePromiseTest, RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies",
+                         "comp_req__concurrency__task_result, comp_req__concurrency__shared_async_result");
+    this->RecordProperty("Description",
+                         "Check that an error set on a BaseInterruptiblePromise is independently received by two "
+                         "copies of an InterruptibleSharedFuture across separate threads.");
+
     InterruptibleSharedFuture<TypeParam> shared_future_1 = this->future_.Share();
     InterruptibleSharedFuture<TypeParam> shared_future_2{shared_future_1};
 

@@ -14,6 +14,8 @@
 
 #include "gtest/gtest.h"
 
+#include <chrono>
+#include <future>
 #include <vector>
 
 namespace score
@@ -215,11 +217,20 @@ class MyTask : public Task
 
 TEST_F(ExecutorTest, postCustomTask)
 {
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__executor_interface");
+    RecordProperty("Description",
+                   "Check that Post() enqueues a custom Task instance that can be executed to fulfill its promise.");
 
     auto task = score::cpp::pmr::make_unique<MyTask>(score::cpp::pmr::get_default_resource());
     auto future = task->promise.get_future();
 
     unit.Post(std::move(task));
+
+    ASSERT_EQ(unit.enqueuedTasks.size(), 1U);
+    (*(unit.enqueuedTasks.front()))(score::cpp::stop_token{});
+    EXPECT_EQ(future.wait_for(std::chrono::seconds{0}), std::future_status::ready);
 }
 
 void postCustomTask(Executor& executor)
@@ -229,11 +240,26 @@ void postCustomTask(Executor& executor)
 
 TEST_F(ExecutorTest, postCustomTaskUsingExecutorInterface)
 {
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__executor_interface");
+    RecordProperty("Description",
+                   "Check that Post() with a custom Task is usable through the Executor base interface.");
+
     postCustomTask(unit);
+
+    ASSERT_EQ(unit.enqueuedTasks.size(), 1U);
 }
 
 TEST_F(ExecutorTest, GetMemoryResource)
 {
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__executor_interface");
+    RecordProperty("Description",
+                   "Check that GetMemoryResource() returns the default resource or the custom memory resource passed "
+                   "at construction.");
+
     // With default memory resource
     EXPECT_EQ(unit.GetMemoryResource(), score::cpp::pmr::get_default_resource());
 

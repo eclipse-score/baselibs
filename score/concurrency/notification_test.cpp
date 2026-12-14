@@ -306,6 +306,12 @@ class InterruptibleConditionVariableMock
 
 TEST(Notification, NotificationIsDestructedBeforeAllOperationsAreFinished)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("PartiallyVerifies", "comp_req__concurrency__notification");
+    RecordProperty("Description",
+                   "Check that destroying a NotificationBasic blocks until an active waitForWithAbort() call exits.");
+
     std::mutex helper_mtx;
     std::unique_lock<std::mutex> helper_lock{helper_mtx};
     std::condition_variable helper_cv{};
