@@ -42,6 +42,7 @@ copyright_checker(
         "score",
         "third_party",
         "tools/qemu_emulator_wrapper",
+        "tools/sbom",
     ],
     config = "@score_tooling//cr_checker/resources:config",
     exclusion = "//:cr_checker_exclusion",
