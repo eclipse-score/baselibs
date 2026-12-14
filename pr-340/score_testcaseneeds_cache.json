@@ -18230,7 +18230,7 @@
   {
     "name": "InterruptibleStateSetterTest/0__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18244,7 +18244,7 @@
   {
     "name": "InterruptibleStateSetterTest/0__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18258,7 +18258,7 @@
   {
     "name": "InterruptibleStateSetterTest/0__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18272,7 +18272,7 @@
   {
     "name": "InterruptibleStateSetterTest/0__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18286,7 +18286,7 @@
   {
     "name": "InterruptibleStateSetterTest/0__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18300,7 +18300,7 @@
   {
     "name": "InterruptibleStateSetterTest/0__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18314,7 +18314,7 @@
   {
     "name": "InterruptibleStateSetterTest/1__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18328,7 +18328,7 @@
   {
     "name": "InterruptibleStateSetterTest/1__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18342,7 +18342,7 @@
   {
     "name": "InterruptibleStateSetterTest/1__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18356,7 +18356,7 @@
   {
     "name": "InterruptibleStateSetterTest/1__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18370,7 +18370,7 @@
   {
     "name": "InterruptibleStateSetterTest/1__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18384,7 +18384,7 @@
   {
     "name": "InterruptibleStateSetterTest/1__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18398,7 +18398,7 @@
   {
     "name": "InterruptibleStateSetterTest/2__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18412,7 +18412,7 @@
   {
     "name": "InterruptibleStateSetterTest/2__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18426,7 +18426,7 @@
   {
     "name": "InterruptibleStateSetterTest/2__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18440,7 +18440,7 @@
   {
     "name": "InterruptibleStateSetterTest/2__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18454,7 +18454,7 @@
   {
     "name": "InterruptibleStateSetterTest/2__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18468,7 +18468,7 @@
   {
     "name": "InterruptibleStateSetterTest/2__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18482,7 +18482,7 @@
   {
     "name": "InterruptibleStateSetterTest/3__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18496,7 +18496,7 @@
   {
     "name": "InterruptibleStateSetterTest/3__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18510,7 +18510,7 @@
   {
     "name": "InterruptibleStateSetterTest/3__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18524,7 +18524,7 @@
   {
     "name": "InterruptibleStateSetterTest/3__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18538,7 +18538,7 @@
   {
     "name": "InterruptibleStateSetterTest/3__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18552,7 +18552,7 @@
   {
     "name": "InterruptibleStateSetterTest/3__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18566,7 +18566,7 @@
   {
     "name": "InterruptibleStateSetterTest/4__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18580,7 +18580,7 @@
   {
     "name": "InterruptibleStateSetterTest/4__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18594,7 +18594,7 @@
   {
     "name": "InterruptibleStateSetterTest/4__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18608,7 +18608,7 @@
   {
     "name": "InterruptibleStateSetterTest/4__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18622,7 +18622,7 @@
   {
     "name": "InterruptibleStateSetterTest/4__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18636,7 +18636,7 @@
   {
     "name": "InterruptibleStateSetterTest/4__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18650,7 +18650,7 @@
   {
     "name": "InterruptibleStateSetterTest/5__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18664,7 +18664,7 @@
   {
     "name": "InterruptibleStateSetterTest/5__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18678,7 +18678,7 @@
   {
     "name": "InterruptibleStateSetterTest/5__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18692,7 +18692,7 @@
   {
     "name": "InterruptibleStateSetterTest/5__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18706,7 +18706,7 @@
   {
     "name": "InterruptibleStateSetterTest/5__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18720,7 +18720,7 @@
   {
     "name": "InterruptibleStateSetterTest/5__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18734,7 +18734,7 @@
   {
     "name": "InterruptibleStateSetterTest/6__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18748,7 +18748,7 @@
   {
     "name": "InterruptibleStateSetterTest/6__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18762,7 +18762,7 @@
   {
     "name": "InterruptibleStateSetterTest/6__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18776,7 +18776,7 @@
   {
     "name": "InterruptibleStateSetterTest/6__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18790,7 +18790,7 @@
   {
     "name": "InterruptibleStateSetterTest/6__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18804,7 +18804,7 @@
   {
     "name": "InterruptibleStateSetterTest/6__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18818,7 +18818,7 @@
   {
     "name": "InterruptibleStateSetterTest/7__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18832,7 +18832,7 @@
   {
     "name": "InterruptibleStateSetterTest/7__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18846,7 +18846,7 @@
   {
     "name": "InterruptibleStateSetterTest/7__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18860,7 +18860,7 @@
   {
     "name": "InterruptibleStateSetterTest/7__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18874,7 +18874,7 @@
   {
     "name": "InterruptibleStateSetterTest/7__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18888,7 +18888,7 @@
   {
     "name": "InterruptibleStateSetterTest/7__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18902,7 +18902,7 @@
   {
     "name": "InterruptibleStateSetterTest/8__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18916,7 +18916,7 @@
   {
     "name": "InterruptibleStateSetterTest/8__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18930,7 +18930,7 @@
   {
     "name": "InterruptibleStateSetterTest/8__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18944,7 +18944,7 @@
   {
     "name": "InterruptibleStateSetterTest/8__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18958,7 +18958,7 @@
   {
     "name": "InterruptibleStateSetterTest/8__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18972,7 +18972,7 @@
   {
     "name": "InterruptibleStateSetterTest/8__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18986,7 +18986,7 @@
   {
     "name": "InterruptibleStateSetterTest/9__SetValueStoresTheValueAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "258",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19000,7 +19000,7 @@
   {
     "name": "InterruptibleStateSetterTest/9__SetValueASecondTimeReturnsFalseAndKeepsTheFirstValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "264",
+    "line": "263",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19014,7 +19014,7 @@
   {
     "name": "InterruptibleStateSetterTest/9__SetErrorStoresTheErrorAndReturnsTrue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "272",
+    "line": "271",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19028,7 +19028,7 @@
   {
     "name": "InterruptibleStateSetterTest/9__SetErrorASecondTimeReturnsFalseAndKeepsTheFirstError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "278",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19042,7 +19042,7 @@
   {
     "name": "InterruptibleStateSetterTest/9__SetErrorAfterSetValueReturnsFalseAndKeepsTheValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "286",
+    "line": "285",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19056,7 +19056,7 @@
   {
     "name": "InterruptibleStateSetterTest/9__SetValueAfterSetErrorReturnsFalseAndKeepsTheError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19070,7 +19070,7 @@
   {
     "name": "InterruptibleStateInitialResultTest__ValuedStateStartsWithTheUnsetError",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "305",
+    "line": "304",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19084,7 +19084,7 @@
   {
     "name": "InterruptibleStateInitialResultTest__VoidStateStartsWithAValue",
     "file": "score/concurrency/future/interruptible_state_test.cpp",
-    "line": "314",
+    "line": "313",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
