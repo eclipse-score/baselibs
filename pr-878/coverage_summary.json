@@ -3,7 +3,7 @@
     {
       "branches": {
         "percent": 100,
-        "total": 10
+        "total": 8
       },
       "files": {
         "measured": 2,
@@ -11,7 +11,7 @@
       },
       "lines": {
         "percent": 90,
-        "total": 103
+        "total": 99
       },
       "primary_need_id": "comp__baselibs_bit_manipulation"
     },
@@ -26,7 +26,7 @@
       },
       "lines": {
         "percent": 99,
-        "total": 1950
+        "total": 1956
       },
       "primary_need_id": "comp__baselibs_concurrency"
     },
@@ -63,7 +63,7 @@
     {
       "branches": {
         "percent": 97,
-        "total": 688
+        "total": 686
       },
       "files": {
         "measured": 23,
@@ -71,22 +71,22 @@
       },
       "lines": {
         "percent": 99,
-        "total": 2082
+        "total": 2075
       },
       "primary_need_id": "comp__baselibs_filesystem"
     },
     {
       "branches": {
         "percent": 80,
-        "total": 360
+        "total": 368
       },
       "files": {
         "measured": 25,
         "total": 30
       },
       "lines": {
-        "percent": 87,
-        "total": 1431
+        "percent": 89,
+        "total": 1434
       },
       "primary_need_id": "comp__baselibs_flatbuffers"
     },
@@ -107,16 +107,16 @@
     },
     {
       "branches": {
-        "percent": 92,
+        "percent": 93,
         "total": 164
       },
       "files": {
         "measured": 15,
-        "total": 25
+        "total": 20
       },
       "lines": {
-        "percent": 97,
-        "total": 710
+        "percent": 98,
+        "total": 699
       },
       "primary_need_id": "comp__baselibs_json"
     },
@@ -148,7 +148,7 @@
         "percent": null,
         "total": null
       },
-      "primary_need_id": "comp__baselibs_os"
+      "primary_need_id": "comp__baselibs_osal"
     },
     {
       "branches": {
@@ -197,23 +197,23 @@
     },
     {
       "branches": {
-        "percent": 91,
-        "total": 32
+        "percent": 90,
+        "total": 40
       },
       "files": {
-        "measured": 3,
-        "total": 5
+        "measured": 5,
+        "total": 8
       },
       "lines": {
         "percent": 100,
-        "total": 177
+        "total": 258
       },
       "primary_need_id": "comp__baselibs_utils"
     },
     {
       "branches": {
         "percent": 96,
-        "total": 406
+        "total": 404
       },
       "files": {
         "measured": 59,
@@ -221,7 +221,7 @@
       },
       "lines": {
         "percent": 98,
-        "total": 2354
+        "total": 2349
       },
       "primary_need_id": "comp__log"
     }
