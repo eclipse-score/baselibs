@@ -29,5 +29,7 @@ codeql_analysis(
     name = "codeql_lint_qnx",
     build_configs = ["codeql-qnx"],
     keep_going = True,
-    targets = _TARGETS,
+    # Google Benchmark triggers an expensive macro lookup in the QNX MISRA scan.
+    # Exclude the benchmark executable while still analysing the JSON library.
+    targets = _TARGETS + ["-//score/json/benchmark:json_parser_benchmark"],
 )
