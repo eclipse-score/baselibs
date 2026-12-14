@@ -37,6 +37,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <string_view>
 
 namespace score::flatbuffers::detail
 {
@@ -106,9 +107,10 @@ inline score::Result<BufferVersionInfo> GetVersionImpl(const score::cpp::span<co
     // This guard is complementary to the structural integrity check above, which ensures that
     // version_info is present and valid.
     const auto* const raw_id = ::flatbuffers::GetBufferIdentifier(buf.data());
-    for (std::size_t i = 0U; i < static_cast<std::size_t>(::flatbuffers::kFileIdentifierLength); ++i)
+    const std::string_view raw_id_view{raw_id, static_cast<std::size_t>(::flatbuffers::kFileIdentifierLength)};
+    for (const char raw_id_char : raw_id_view)
     {
-        if (static_cast<unsigned char>(raw_id[i]) < static_cast<unsigned char>(' '))
+        if (static_cast<unsigned char>(raw_id_char) < static_cast<unsigned char>(' '))
         {
             return MakeUnexpected(ErrorCode::kVerificationFailed);
         }
@@ -117,8 +119,10 @@ inline score::Result<BufferVersionInfo> GetVersionImpl(const score::cpp::span<co
     // GetBufferIdentifier returns a non-null-terminated pointer into the buffer.
     // The identifier is always exactly 4 characters (kFileIdentifierLength).
     // Zero-initialize the array so id[kFileIdentifierLength] remains '\0' after memcpy.
+    // BufferVersionInfo's constructor requires an array reference of this exact size
+    // NOLINTNEXTLINE(modernize-avoid-c-arrays)
     char id[::flatbuffers::kFileIdentifierLength + 1U]{};
-    std::memcpy(id, raw_id, ::flatbuffers::kFileIdentifierLength);
+    std::memcpy(static_cast<void*>(id), raw_id, ::flatbuffers::kFileIdentifierLength);
 
     return BufferVersionInfo{id, version->major_version(), version->minor_version()};
 }

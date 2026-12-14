@@ -48,6 +48,11 @@ class IVersionReader
   public:
     virtual ~IVersionReader() = default;
 
+    IVersionReader(const IVersionReader&) = delete;
+    IVersionReader(const IVersionReader&&) noexcept = delete;
+    IVersionReader& operator=(const IVersionReader&) = delete;
+    IVersionReader& operator=(const IVersionReader&&) noexcept = delete;
+
     /// @brief Reads the 4-char file_identifier and the `BufferVersion`
     ///        values from a raw FlatBuffer.
     ///
