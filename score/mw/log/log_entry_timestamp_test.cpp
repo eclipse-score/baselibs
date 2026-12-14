@@ -61,7 +61,6 @@ class LogEntryTimestampTest : public ::testing::Test
 TEST_F(LogEntryTimestampTest, LogStreamShallAttachNonZeroSteadyTimestamp)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
-    RecordProperty("ASIL", "QM");
     RecordProperty("Description",
                    "Verifies that creating a LogStream attaches a non-zero steady timestamp to the log entry.");
     RecordProperty("TestType", "requirements-based");
