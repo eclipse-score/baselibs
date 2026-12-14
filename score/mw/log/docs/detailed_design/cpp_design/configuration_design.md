@@ -21,7 +21,7 @@ context-specific log levels may be provided.
 
 Note that for non-verbose logging there is a third configuration file:
 
-3. The non-verbose message configuration: `/opt/datarouter/etc/class-id.json`
+3. The non-verbose message configuration: `/opt/datarouter/etc/class-id.json`, unless the `MW_LOG_NV_CONFIG_FILE` environmental variable names an existing file.
 
 `class-id.json` provides the logging level that a non-verbose message shall use
 when sent using the `TRACE()` macro. This design document focuses on the

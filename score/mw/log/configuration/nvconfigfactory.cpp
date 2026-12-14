@@ -12,6 +12,9 @@
  ********************************************************************************/
 #include "nvconfigfactory.h"
 
+#include "score/os/stdlib.h"
+#include "score/os/unistd.h"
+
 #include <iostream>
 
 namespace score
@@ -97,6 +100,8 @@ constexpr score::result::Error MakeError(NvConfigErrorCode code, std::string_vie
 }  // anonymous namespace
 
 constexpr mw::log::LogLevel kDefaultLogLevel = mw::log::LogLevel::kInfo;
+constexpr const char* kConfigFileEnvironmentVariable{"MW_LOG_NV_CONFIG_FILE"};
+constexpr const char* kDefaultConfigFilePath{"/opt/datarouter/etc/class-id.json"};
 /*
 Deviation from Rule A15-5-3
 - The rule states: "The std::terminate() function shall not be called implicitly".
@@ -125,6 +130,24 @@ config::NvMsgDescriptor NvConfigFactory::GetMsgDescriptor(
     auto object_ctxid_result = object_ctxid_iterator->second.As<std::string_view>();
     const score::mw::log::detail::LoggingIdentifier ctxid(object_ctxid_result.value());
     return config::NvMsgDescriptor{id, appid, ctxid, log_level};
+}
+
+score::Result<NvConfig> NvConfigFactory::CreateAndInit()
+{
+    const char* const environment_value{score::os::Stdlib::instance().getenv(kConfigFileEnvironmentVariable)};
+    if (environment_value != nullptr)
+    {
+        std::string configured_path{environment_value};
+        if ((!configured_path.empty()) && score::os::Unistd::instance()
+                                              .access(configured_path.c_str(), score::os::Unistd::AccessMode::kExists)
+                                              .has_value())
+        {
+            return CreateAndInit(configured_path);
+        }
+        std::cerr << "NvConfig warning: " << kConfigFileEnvironmentVariable << " does not name an existing file, using "
+                  << kDefaultConfigFilePath << '\n';
+    }
+    return CreateAndInit(std::string{kDefaultConfigFilePath});
 }
 
 score::Result<NvConfig> NvConfigFactory::CreateAndInit(const std::string& file_path)
