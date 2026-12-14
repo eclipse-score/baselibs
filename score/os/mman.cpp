@@ -18,6 +18,10 @@
 #include <cerrno>
 #include <type_traits>
 
+#if defined(__ANDROID__)
+#include "third_party/shm_android/shm_android.h"
+#endif
+
 namespace score::os
 {
 

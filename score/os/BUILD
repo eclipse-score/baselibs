@@ -27,6 +27,10 @@ cc_library(
     ],
     features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
+    target_compatible_with = select({
+        "@platforms//os:android": ["@platforms//:incompatible"],
+        "//conditions:default": [],
+    }),
     visibility = [
         "@score_baselibs//score/os:__subpackages__",
     ],
@@ -323,6 +327,27 @@ alias(
 )
 
 cc_library(
+    name = "android_log",
+    srcs = [
+        "android_log.cpp",
+        "android_log_impl.cpp",
+    ],
+    hdrs = [
+        "android_log.h",
+        "android_log_impl.h",
+    ],
+    features = COMPILER_WARNING_FEATURES,
+    linkopts = ["-llog"],
+    tags = ["FFI"],
+    target_compatible_with = ["@platforms//os:android"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":object_seam",
+        "@score_baselibs//score/language/futurecpp",
+    ],
+)
+
+cc_library(
     name = "arpa_inet",
     srcs = ["arpa_inet.cpp"],
     hdrs = [
@@ -613,7 +638,10 @@ cc_library(
         ":rt",
         "@score_baselibs//score/bitmanipulation:bitmask_operators",
         "@score_baselibs//score/utils:static_destruction_guard",
-    ],
+    ] + select({
+        "@platforms//os:android": ["//third_party/shm_android"],
+        "//conditions:default": [],
+    }),
 )
 
 cc_library(
@@ -683,7 +711,10 @@ cc_library(
         "pthread.h",
     ],
     features = COMPILER_WARNING_FEATURES,
-    linkopts = ["-lpthread"],
+    linkopts = select({
+        "@platforms//os:android": [],
+        "//conditions:default": ["-lpthread"],
+    }),
     target_compatible_with = select({
         "@platforms//os:qnx": ["@platforms//:incompatible"],
         "//conditions:default": [],
@@ -716,7 +747,10 @@ cc_library(
 cc_library(
     name = "rt_default",
     features = COMPILER_WARNING_FEATURES,
-    linkopts = ["-lrt"],
+    linkopts = select({
+        "@platforms//os:android": [],
+        "//conditions:default": ["-lrt"],
+    }),
     target_compatible_with = select({
         "@platforms//os:qnx": ["@platforms//:incompatible"],
         "//conditions:default": [],
