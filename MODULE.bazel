@@ -196,11 +196,10 @@ bazel_dep(name = "score_process_description", version = "2.3.1")
 bazel_dep(name = "score_tooling", version = "3.2.1", dev_dependency = True)
 bazel_dep(name = "score_tools", version = "0.0.6", dev_dependency = True)
 
-# v0.0.6 was tagged before eclipse-score/tools#98 (Bazel launcher tracing for
-# statically linked S-CORE GCC) was merged; pin main until the next release.
+# Evaluate QNX CodeQL extraction from eclipse-score/tools#101.
 git_override(
     module_name = "score_tools",
-    commit = "8828b9fe4e7552bdf1b7f52bee8dba8b0a563bed",
+    commit = "4ef20f5199c3090db8fa6c5d85dd6f19e403194b",
     remote = "https://github.com/eclipse-score/tools.git",
 )
 

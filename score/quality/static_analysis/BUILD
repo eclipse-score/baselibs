@@ -13,12 +13,21 @@
 
 load("@score_tools//codeql:defs.bzl", "codeql_analysis")
 
+_TARGETS = [
+    "//score/...",
+    "-//score/network/...",
+]
+
 codeql_analysis(
     name = "codeql_lint",
     build_configs = ["codeql"],
     keep_going = True,
-    targets = [
-        "//score/...",
-        "-//score/network/...",
-    ],
+    targets = _TARGETS,
+)
+
+codeql_analysis(
+    name = "codeql_lint_qnx",
+    build_configs = ["codeql-qnx"],
+    keep_going = True,
+    targets = _TARGETS,
 )
