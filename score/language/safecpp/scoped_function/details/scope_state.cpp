@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "score/language/safecpp/scoped_function/details/scope_state.h"
 
-namespace score
-{
-namespace safecpp
-{
-namespace details
+namespace score::safecpp::details
 {
 
 void ScopeState::Expire() noexcept
@@ -26,6 +22,4 @@ void ScopeState::Expire() noexcept
     expired_ = true;
 }
 
-}  // namespace details
-}  // namespace safecpp
-}  // namespace score
+}  // namespace score::safecpp::details

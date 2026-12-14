@@ -12,12 +12,9 @@
  ********************************************************************************/
 #include "score/filesystem/factory/i_filesystem_factory.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 IFilesystemFactory::~IFilesystemFactory() noexcept = default;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

@@ -19,9 +19,7 @@
 
 #include <syslog.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// @brief Object-seam wrapper around the POSIX/glibc syslog(3) family, allowing
@@ -51,7 +49,6 @@ class Syslog
     Syslog& operator=(Syslog&& other) = delete;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SYSLOG_H

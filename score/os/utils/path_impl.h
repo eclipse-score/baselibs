@@ -15,9 +15,7 @@
 
 #include "score/os/utils/path.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class PathImpl final : public Path
@@ -33,7 +31,6 @@ class PathImpl final : public Path
     score::cpp::expected<std::string, score::os::Error> get_exec_path() const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

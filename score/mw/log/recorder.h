@@ -22,11 +22,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 /// \brief Base class for any actual recorder implementation
@@ -113,8 +109,6 @@ class Recorder
     virtual bool IsLogEnabled(const LogLevel&, const std::string_view context) const noexcept = 0;
 };
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_RECORDER_H

@@ -16,11 +16,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 TEST(StringImplTest, StrMemcpy)
@@ -63,6 +59,4 @@ TEST(StringImplTest, StrMemset)
     EXPECT_STREQ(str1, "111111");
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

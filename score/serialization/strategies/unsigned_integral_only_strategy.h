@@ -23,9 +23,7 @@
 #include <cstring>
 #include <type_traits>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 namespace helper
@@ -142,7 +140,6 @@ class UnsignedIntegralOnlyStrategy
     const bool reverse_byte_order_;
 };
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_STRATEGIES_UNSIGNED_INTEGRAL_ONLY_STRATEGY_H

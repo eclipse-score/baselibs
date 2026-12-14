@@ -28,9 +28,7 @@ extern "C" {
 #include <netdb.h>
 }
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 using MacAddress = std::array<std::uint8_t, 6>;
@@ -141,6 +139,6 @@ bool bFilterInterfaces(network_settings& net_set,
                        std::set<std::string>& filtered,
                        const std::vector<std::function<bool(const network_interface&)>>& filters);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif  // LIB_OS_LINUX_UTILS_NETWORK_INTERFACE_H

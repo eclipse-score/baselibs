@@ -14,9 +14,7 @@
 
 #include <cstdlib>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected_blank<Error> StdlibImpl::system_call(const std::string& cmd) const noexcept
@@ -134,5 +132,4 @@ Result<int> StdlibImpl::mkstemps(char* const path, const int len) const noexcept
     return res;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

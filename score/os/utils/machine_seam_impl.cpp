@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/utils/machine_seam_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 bool MachineImpl::is_qemu() const noexcept
@@ -40,5 +38,4 @@ bool MachineImpl::is_qemu() const noexcept
 #endif
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

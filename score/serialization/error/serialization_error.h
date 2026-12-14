@@ -17,9 +17,7 @@
 #include "score/result/error.h"
 #include "score/result/error_code.h"
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 /// @brief Represents all errors that can be returned by our serialization library
@@ -42,6 +40,6 @@ enum class SerializationError : score::result::ErrorCode
 // coverity[autosar_cpp14_m3_2_3_violation : FALSE]
 score::result::Error MakeError(const SerializationError code, const std::string_view user_message = "") noexcept;
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
+
 #endif  // SCORE_SERIALIZATION_ERROR_SERIALIZATION_ERROR_H

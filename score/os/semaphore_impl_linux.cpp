@@ -15,9 +15,7 @@
 #include <time.h>
 #include <cerrno>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // Linux variant of SemaphoreImpl::sem_timedwait_monotonic(); selected via BUILD select(). glibc >= 2.30
@@ -48,5 +46,4 @@ score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_monotonic(
 #endif
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

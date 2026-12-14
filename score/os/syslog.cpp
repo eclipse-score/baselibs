@@ -14,9 +14,7 @@
 
 #include "score/os/syslog_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /* score::cpp::pmr::make_unique takes non-const memory_resource */
@@ -25,5 +23,4 @@ score::cpp::pmr::unique_ptr<Syslog> Syslog::Default(score::cpp::pmr::memory_reso
     return score::cpp::pmr::make_unique<SyslogImpl>(memory_resource);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

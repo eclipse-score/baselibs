@@ -22,9 +22,7 @@
 #include <memory>
 #include <optional>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 enum class DirectoryOptions : std::uint16_t
@@ -127,7 +125,6 @@ DirectoryIterator end(const DirectoryIterator&) noexcept;
 bool operator==(const DirectoryIterator& l, const DirectoryIterator& r) noexcept;
 bool operator!=(const DirectoryIterator& l, const DirectoryIterator& r) noexcept;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_DIRECTORY_ITERATOR_H

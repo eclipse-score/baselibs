@@ -24,9 +24,7 @@
 #include <sys/nto_version.h>
 #endif  //__QNX__
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Spawn : public ObjectSeam<Spawn>
@@ -235,7 +233,6 @@ class Spawn : public ObjectSeam<Spawn>
     Spawn& operator=(Spawn&&) = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SPAWN_H

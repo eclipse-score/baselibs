@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class IoctlMock : public Ioctl
@@ -35,7 +33,6 @@ class IoctlMock : public Ioctl
                 (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIBE_IOCTLMOCK_H

@@ -16,9 +16,7 @@
 #include "score/os/sched.h"
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SchedMock : public Sched
@@ -61,7 +59,6 @@ class SchedMock : public Sched
 #endif  //__QNX__
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_SCHED_MOCK_H

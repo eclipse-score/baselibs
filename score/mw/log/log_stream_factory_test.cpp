@@ -18,11 +18,7 @@
 
 #include <sstream>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace
@@ -47,6 +43,4 @@ TEST(LogStreamFactoryTest, GetStreamOutsideLogging)
 }
 
 }  // namespace
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

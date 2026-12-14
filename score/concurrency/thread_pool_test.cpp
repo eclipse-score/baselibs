@@ -22,9 +22,7 @@
 #include <thread>
 #include <vector>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -615,5 +613,4 @@ TEST(ThreadPool, UsingCustomMemoryResource)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

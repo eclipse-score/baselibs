@@ -14,9 +14,7 @@
 
 #include <netinet/in.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 IfaddrsMock::IfaddrsMock() : ifaddrs_list_(nullptr)
 {
@@ -77,6 +75,4 @@ score::cpp::expected<ifaddrs*, Error> IfaddrsMock::GetIfaddrsList() const noexce
 {
     return ifaddrs_list_;
 }
-}  // namespace os
-
-}  // namespace score
+}  // namespace score::os

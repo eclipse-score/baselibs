@@ -14,9 +14,7 @@
 
 #include "score/math.hpp"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 ThreadLoadTracking::ThreadLoadTracking(GetTimePointFunction get_time_now)
@@ -83,5 +81,4 @@ WorkLoad ThreadLoadTracking::Calculate() noexcept
     return result;
 }
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

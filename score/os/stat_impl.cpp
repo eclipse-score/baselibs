@@ -15,9 +15,7 @@
 #include <fcntl.h>
 #include <type_traits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // This is a wrapper function and it simulates the behaviour of OS function
@@ -141,5 +139,4 @@ score::cpp::expected_blank<Error> StatImpl::fchmodat(const std::int32_t fd,
     return {};
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

@@ -15,15 +15,12 @@
 
 #include "score/os/utils/machine_seam.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// @brief Checks if it is running in SCTF.
 bool is_sctf() noexcept;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_MACHINE_H

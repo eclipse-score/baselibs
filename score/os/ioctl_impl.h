@@ -15,9 +15,7 @@
 
 #include "score/os/ioctl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class IoctlImpl final : public Ioctl
@@ -30,6 +28,6 @@ class IoctlImpl final : public Ioctl
                                             const std::int32_t request,
                                             void* const arg) const noexcept override;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif

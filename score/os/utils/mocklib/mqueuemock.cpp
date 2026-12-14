@@ -15,9 +15,7 @@
 #include <chrono>
 #include <functional>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MQueue::MQueuePrivate
@@ -141,5 +139,4 @@ score::cpp::expected<std::uint32_t, Error> MQueue::get_mq_st_mode() const noexce
     return get_mq_st_mode_call();
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

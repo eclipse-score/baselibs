@@ -14,13 +14,7 @@
 #ifndef SCORE_MW_LOG_DETAIL_ADD_ARGUMENT_RESULT_H
 #define SCORE_MW_LOG_DETAIL_ADD_ARGUMENT_RESULT_H
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 enum class AddArgumentResult : bool
@@ -29,9 +23,6 @@ enum class AddArgumentResult : bool
     kAdded = true,
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_ADD_ARGUMENT_RESULT_H

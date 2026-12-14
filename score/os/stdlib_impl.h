@@ -15,9 +15,7 @@
 
 #include "score/os/stdlib.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class StdlibImpl final : public Stdlib
@@ -37,7 +35,6 @@ class StdlibImpl final : public Stdlib
     Result<int> mkstemps(char* const path, const int len) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_STDLIB_IMPL_H

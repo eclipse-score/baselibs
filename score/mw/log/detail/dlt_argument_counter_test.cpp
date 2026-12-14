@@ -14,13 +14,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 TEST(DltArgumentCounterShould, IncreaseCounter)
@@ -81,7 +75,4 @@ TEST(DltArgumentCounterShould, NotIncreaseCounterBecauseMaxCounterReachedAndNoAr
     EXPECT_EQ(counter, 255);
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

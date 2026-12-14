@@ -24,9 +24,7 @@
 #include <score/vector.hpp>
 #include <vector>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 namespace
 {
@@ -549,5 +547,4 @@ TEST(UnsignedIntegralOnlyStrategyTest, DeSerializeReverseByteOrder)
 }
 
 }  // namespace
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization

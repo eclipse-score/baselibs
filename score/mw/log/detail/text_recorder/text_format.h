@@ -28,13 +28,7 @@
 #include <string_view>
 #include <type_traits>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 using Byte = char;
@@ -541,9 +535,6 @@ class TextFormat
     static constexpr size_t kReserveSpaceForSpace = 1U;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_TEXT_RECORDER_TEXT_FORMAT_H

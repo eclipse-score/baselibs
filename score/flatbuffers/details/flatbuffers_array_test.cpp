@@ -19,13 +19,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace test
+namespace score::flatbuffers::test
 {
 
 using namespace ::flatbuffers;
@@ -889,6 +883,4 @@ TEST(ArrayFaultInjectionTest, FaultCopyFromSpanOverlap)
     EXPECT_DEATH({ arr.CopyFromSpan(overlapping); }, "");
 }
 
-}  // namespace test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::test

@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class StdioMock : public Stdio
@@ -34,7 +32,6 @@ class StdioMock : public Stdio
     MOCK_METHOD((score::cpp::expected<std::int32_t, Error>), fileno, (FILE*), (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_STDIOMOCK_H

@@ -25,9 +25,7 @@
 #include <fstream>
 #include <iostream>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -153,5 +151,4 @@ TEST_F(FileFactoryTestExtra, OpenRegularFileClosesFileWhenCreateFileStreamFails)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

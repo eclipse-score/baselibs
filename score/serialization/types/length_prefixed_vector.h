@@ -20,9 +20,7 @@
 #include <limits>
 #include <vector>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 template <typename InputIterator>
@@ -251,7 +249,6 @@ inline bool operator==(const LengthPrefixedVector<T, LengthT>& lhs,
     return ((lhs.size() == rhs.size()) && std::equal(lhs.begin(), lhs.end(), rhs.begin()));
 }
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_TYPES_LENGTH_PREFIXED_VECTOR_H

@@ -17,9 +17,7 @@
 #include <future>
 #include <thread>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -400,5 +398,4 @@ TEST(SchedTest, get_instance)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

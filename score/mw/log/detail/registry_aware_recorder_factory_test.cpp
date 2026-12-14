@@ -29,13 +29,7 @@
 #include <fstream>
 #include <type_traits>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
@@ -557,7 +551,4 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationConsole
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

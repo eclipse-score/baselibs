@@ -16,11 +16,7 @@
 
 #include <mutex>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 TEST(InterprocessMutex, locks)
@@ -80,6 +76,4 @@ TEST(InterprocessMutex, FulfillsBasicLockableRequirements)
     std::lock_guard<score::os::InterprocessMutex> lock{unit};
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

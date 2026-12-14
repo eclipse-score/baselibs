@@ -18,13 +18,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 class LogStreamFactory
 {
@@ -42,9 +36,6 @@ class LogStreamFactory
     static LogStream GetStream(const LogLevel, const std::string_view context_id = "DFLT") noexcept;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_LOG_STREAM_FACTORY_H

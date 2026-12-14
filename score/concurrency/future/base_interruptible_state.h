@@ -25,11 +25,7 @@
 #include <optional>
 #include <type_traits>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 
 template <typename Lockable, typename CV>
@@ -247,8 +243,6 @@ class BaseInterruptibleState
     std::atomic<std::int32_t> reference_count_;
 };
 
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_BASE_INTERRUPTIBLE_STATE_H

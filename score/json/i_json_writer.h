@@ -20,9 +20,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 /// @brief Interface for writing a tree of JSON data to a file or a buffer.
@@ -56,7 +54,6 @@ class IJsonWriter
     virtual score::Result<std::string> ToBuffer(const score::json::Any& json_data) = 0;
 };
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_I_JSON_WRITER_H

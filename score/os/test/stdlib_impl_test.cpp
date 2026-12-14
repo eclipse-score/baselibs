@@ -18,9 +18,7 @@
 #include <limits.h>
 #include <limits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -320,5 +318,4 @@ TEST(StdlibTest, PMRDefaultShallReturnImplInstance)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

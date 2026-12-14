@@ -19,13 +19,7 @@
 #include "score/mw/log/detail/error.h"
 #include "score/mw/log/detail/initialization_reporter.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateRecorderFromLogMode(
@@ -208,7 +202,4 @@ std::unique_ptr<IRecorderFactory> CreateRecorderFactory() noexcept
     return std::make_unique<RegistryAwareRecorderFactory>();
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

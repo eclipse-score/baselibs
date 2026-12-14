@@ -22,9 +22,7 @@
 #include <thread>
 #include <utility>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 NonBlockingFileDescriptor::~NonBlockingFileDescriptor()
@@ -313,5 +311,4 @@ AbortableBlockingReader::MakeNonBlockingPipe(Fcntl& fcntl, const std::shared_ptr
                           std::move(expected_writing_file_descriptor.value()));
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

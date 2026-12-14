@@ -13,9 +13,7 @@
 
 #include "score/os/sys_wait_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<pid_t, Error> SysWaitImpl::wait(std::int32_t* const stat_loc) const noexcept
@@ -40,5 +38,4 @@ score::cpp::expected<pid_t, Error> SysWaitImpl::waitpid(const pid_t pid,
     return result;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

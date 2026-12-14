@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/filesystem/factory/filesystem_factory_mock_objects.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 using ::testing::Invoke;
@@ -43,5 +41,4 @@ FileFactoryMock& FilesystemFactoryMockObjects::GetStreams() const noexcept
     return *streams_;
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

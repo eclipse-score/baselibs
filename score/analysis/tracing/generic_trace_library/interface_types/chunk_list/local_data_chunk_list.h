@@ -17,11 +17,7 @@
 #include "score/result/result.h"
 #include <array>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief LocalDataChunk class
@@ -100,8 +96,6 @@ class LocalDataChunkList
     std::uint8_t number_of_chunks_;
 };
 bool operator==(const LocalDataChunkList& lhs, const LocalDataChunkList& rhs) noexcept;
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_CHUNK_LIST_LOCAL_DATA_CHUNK_LIST_H

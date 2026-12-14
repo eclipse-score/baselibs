@@ -15,13 +15,7 @@
 
 #include "score/result/error.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 enum class Error : score::result::ErrorCode
@@ -55,9 +49,6 @@ class ErrorDomain final : public score::result::ErrorDomain
 score::result::Error MakeError(const score::mw::log::detail::Error code,
                                const std::string_view user_message = "") noexcept;
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_ERROR_H

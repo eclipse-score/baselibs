@@ -28,11 +28,7 @@
 #include <sys/procmgr.h>
 #endif
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 namespace
@@ -1154,6 +1150,4 @@ TEST_F(UnistdFixture, GetpwnamReturnsErrorIfPassInvalidUser)
 }
 
 }  // namespace
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

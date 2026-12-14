@@ -22,11 +22,7 @@
 #include <future>
 #include <optional>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 namespace
 {
@@ -695,6 +691,4 @@ TYPED_TEST(BaseInterruptibleFutureTest, MoveAssignmentTransfersStateAndUnregiste
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail

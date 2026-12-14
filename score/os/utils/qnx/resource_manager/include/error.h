@@ -20,9 +20,7 @@
 
 #include <string.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 enum class ErrorCode : score::result::ErrorCode
@@ -34,7 +32,6 @@ enum class ErrorCode : score::result::ErrorCode
 
 score::result::Error MakeError(const ErrorCode code, const std::string_view user_message = "") noexcept;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_QNX_RESOURCE_MANAGER_INCLUDE_ERROR_H

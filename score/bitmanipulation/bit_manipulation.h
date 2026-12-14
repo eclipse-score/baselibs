@@ -17,9 +17,7 @@
 #include <cstdint>
 #include <type_traits>
 
-namespace score
-{
-namespace platform
+namespace score::platform
 {
 // Suppress "AUTOSAR C++14 M3-2-3", The rule states: "A type, object or function that is used in multiple translation
 // units shall be declared in one and only one file."
@@ -240,7 +238,6 @@ constexpr std::uint8_t GetByte(const T raw_bytes) noexcept
            0xFFU;
 }
 
-}  // namespace platform
-}  // namespace score
+}  // namespace score::platform
 
 #endif

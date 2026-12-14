@@ -14,13 +14,7 @@
 #include "score/mw/log/detail/log_record.h"
 #include "score/mw/log/slot_handle.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 FileOutputBackend::FileOutputBackend(std::unique_ptr<IMessageBuilder> message_builder,
@@ -71,7 +65,4 @@ LogRecord& FileOutputBackend::GetLogRecord(const SlotHandle& slot) noexcept
     return buffer_allocator_->GetUnderlyingBufferFor(static_cast<std::size_t>(slot.GetSlotOfSelectedRecorder()));
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

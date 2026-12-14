@@ -18,9 +18,7 @@
 #include "score/os/linux/utils/network_interface.h"
 #include <iomanip>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class LinuxNetworkInterfaceMock
@@ -39,7 +37,6 @@ class LinuxNetworkInterfaceMock
     MOCK_METHOD(bool, bIsInterfacePhyDevice, (const std::string& ifname));
 };
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os
 
 #endif  // LIB_OS_LINUX_UTILS_NETWORK_INTERFACE_MOCK_H

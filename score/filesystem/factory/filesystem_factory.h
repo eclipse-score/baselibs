@@ -15,9 +15,7 @@
 
 #include "score/filesystem/factory/i_filesystem_factory.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class FilesystemFactory : public IFilesystemFactory
@@ -26,7 +24,6 @@ class FilesystemFactory : public IFilesystemFactory
     Filesystem CreateInstance() const noexcept override;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FACTORY_FILESYSTEM_FACTORY_H

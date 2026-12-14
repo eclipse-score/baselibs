@@ -16,9 +16,7 @@
 #include <chrono>
 #include <optional>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// \brief Represents the work load of a thread at one point in time.
@@ -38,7 +36,6 @@ struct WorkLoad
     std::optional<double> work_load_percent{};
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_THREAD_LOAD_TRACKING_WORK_LOAD_H

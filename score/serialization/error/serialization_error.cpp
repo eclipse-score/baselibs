@@ -15,9 +15,7 @@
 
 #include "score/result/error_domain.h"
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 namespace
@@ -66,5 +64,4 @@ score::result::Error MakeError(const SerializationError code, const std::string_
     return {static_cast<score::result::ErrorCode>(code), serialization_error_domain, user_message};
 }
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization

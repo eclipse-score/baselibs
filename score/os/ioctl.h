@@ -20,9 +20,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Ioctl : public ObjectSeam<Ioctl>
@@ -43,7 +41,6 @@ class Ioctl : public ObjectSeam<Ioctl>
     Ioctl& operator=(Ioctl&&) = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_IOCTL_H

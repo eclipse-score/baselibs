@@ -31,9 +31,7 @@
 // Remove after reproduction (Ticket-243648)
 #include <iostream>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 namespace
@@ -779,5 +777,4 @@ Result<void> StandardFilesystem::CopySymlink(const Path& from, const Path& dest)
     return CreateSymlink(read_symlink_result.value(), dest);
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

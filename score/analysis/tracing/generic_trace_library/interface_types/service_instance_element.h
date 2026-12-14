@@ -18,11 +18,7 @@
 #include <cstdint>
 #include <variant>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief ServiceInstanceElement class
@@ -100,8 +96,6 @@ bool operator==(const ServiceInstanceElement::FieldId& lhs, const ServiceInstanc
 /// @brief Comparison operator for MethodId
 bool operator==(const ServiceInstanceElement::MethodId& lhs, const ServiceInstanceElement::MethodId& rhs);
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_SERVICE_INSTANCE_ELEMENT_H

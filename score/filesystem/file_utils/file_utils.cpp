@@ -25,9 +25,7 @@
 #include <cstdint>
 #include <sstream>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 namespace
@@ -369,5 +367,4 @@ Result<bool> FileUtils::FileContentsAreIdentical(const Path& path1, const Path& 
     return IsFileContentIdentical(**file1, **file2);
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

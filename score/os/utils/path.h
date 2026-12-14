@@ -24,9 +24,7 @@
 #include <memory>
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Path : public ObjectSeam<Path>
@@ -61,7 +59,6 @@ class Path : public ObjectSeam<Path>
     Path() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_PATH_H

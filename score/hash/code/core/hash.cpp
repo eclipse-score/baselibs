@@ -54,9 +54,7 @@ std::uint8_t Char2Num(const char& character)
 
 }  // namespace
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 Hash::Hash(const HashAlgorithm algorithm, ByteVector raw_hash) : algorithm_{algorithm}, raw_hash_{std::move(raw_hash)}
@@ -168,5 +166,4 @@ bool operator!=(const Hash& lhs, const Hash& rhs) noexcept
     return !operator==(lhs, rhs);
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

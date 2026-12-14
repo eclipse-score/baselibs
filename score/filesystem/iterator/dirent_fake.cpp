@@ -16,9 +16,7 @@
 
 #include <score/assert.hpp>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 DirentFake::DirentFake(StandardFilesystemFake& filesystem)
@@ -101,5 +99,4 @@ score::cpp::expected_blank<score::os::Error> DirentFake::FakeClosedir(DIR* dirp)
     return {};
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

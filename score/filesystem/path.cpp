@@ -19,9 +19,7 @@
 #include <sstream>
 #include <string_view>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 namespace
@@ -860,5 +858,4 @@ Path::iterator::iterator(const Path& path, const bool is_at_end) noexcept : path
 {
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

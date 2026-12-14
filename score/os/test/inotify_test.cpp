@@ -17,11 +17,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 struct InotifyTest : ::testing::Test
@@ -151,6 +147,4 @@ TEST_F(InotifyTest, RemoveWatchFailsWithInvalidArguments)
     // Error is not specified and thus OS specific
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

@@ -16,13 +16,7 @@
 #include <sys/iomsg.h>
 #endif  //  __QNXNTO__
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 std::size_t NonBlockingWriter::GetMaxChunkSize() noexcept
@@ -111,7 +105,4 @@ score::cpp::expected<ssize_t, score::os::Error> NonBlockingWriter::InternalFlush
     return number_of_flushed_bytes_;
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

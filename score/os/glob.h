@@ -25,9 +25,7 @@
 #include <memory>
 #include <vector>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Glob : public ObjectSeam<Glob>
@@ -91,18 +89,14 @@ class Glob : public ObjectSeam<Glob>
     Glob& operator=(Glob&& other) = delete;
 };
 
-namespace internal
-{
-namespace glob_helper
+namespace internal::glob_helper
 {
 
 Glob::FlagType FlagToInteger(const score::os::Glob::Flag flags) noexcept;
 
-}  // namespace glob_helper
-}  // namespace internal
+}  // namespace internal::glob_helper
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

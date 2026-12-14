@@ -19,13 +19,7 @@
 
 #include "score/optional.hpp"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 /// \brief The backend represents an interface that abstracts a buffer where the final log data shall be stored in a
@@ -65,9 +59,6 @@ class Backend
     Backend& operator=(const Backend&) = delete;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_BACKEND_H

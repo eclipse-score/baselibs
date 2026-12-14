@@ -25,9 +25,7 @@
 #include <string_view>
 #include <type_traits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Dlfcn
@@ -100,8 +98,7 @@ class Dlfcn
     Dlfcn() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

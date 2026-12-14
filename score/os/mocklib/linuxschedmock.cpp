@@ -14,9 +14,7 @@
 
 #include "linuxschedmock.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -36,5 +34,4 @@ std::int32_t sched_getcpu_os()
     return sched_getcpu_callback();
 }
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os

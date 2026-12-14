@@ -28,11 +28,7 @@ using test::assignable_container;
 using test::clearable_container;
 using test::resizeable_container;
 
-namespace score
-{
-namespace common
-{
-namespace visitor
+namespace score::common::visitor
 {
 
 /**
@@ -326,6 +322,4 @@ TYPED_TEST_P(SizeVisitorFixture, whenDataSerializedAndThenDeserializedDataShould
 REGISTER_TYPED_TEST_SUITE_P(SizeVisitorFixture, whenDataSerializedAndThenDeserializedDataShouldBeTheSame);
 INSTANTIATE_TYPED_TEST_SUITE_P(SizeVisitorTypeFixture, SizeVisitorFixture, SerializedTypes, /*unused*/);
 
-}  // namespace visitor
-}  // namespace common
-}  // namespace score
+}  // namespace score::common::visitor

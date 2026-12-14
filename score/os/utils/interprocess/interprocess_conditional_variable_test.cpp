@@ -22,9 +22,7 @@
 #include <thread>
 #include <vector>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -111,5 +109,4 @@ TEST(InterprocessConditionalVariable, WaitFail)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

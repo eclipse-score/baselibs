@@ -22,9 +22,7 @@
 #include <memory>
 #include <utility>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -365,5 +363,4 @@ TEST_F(PeriodicTaskTest, MakeWithTaskResultCapturesAllArguments)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

@@ -21,9 +21,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -410,5 +408,4 @@ TYPED_TEST(InterruptibleSharedFutureTest, GetReturnsErrorWhenSet)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

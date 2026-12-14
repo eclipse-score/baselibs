@@ -24,9 +24,7 @@
 #include <type_traits>
 #include <utility>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 namespace helper
@@ -165,7 +163,6 @@ inline void visit_as_struct(DeSerializationVisitor<Container, Strategy>& visitor
     visitor.MarkAsElementInStruct();  // neither first / nor last
 }
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_DETAILS_VISIT_H

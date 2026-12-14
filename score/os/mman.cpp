@@ -18,9 +18,7 @@
 #include <cerrno>
 #include <type_traits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace internal
@@ -259,5 +257,4 @@ score::os::Mman& score::os::Mman::instance() noexcept
     return select_instance(utils::StaticDestructionGuard<internal::MmanImpl>::GetStorage());
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

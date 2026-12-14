@@ -15,9 +15,7 @@
 
 #include "score/os/statvfs.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class StatvfsImpl final : public Statvfs
@@ -28,6 +26,6 @@ class StatvfsImpl final : public Statvfs
                                               struct statvfs* const buf) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif  // SCORE_LIB_OS_STATVFS_IMPL_H

@@ -21,9 +21,7 @@
 #include <utility>
 #include <variant>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 using ArithmeticType = std::variant<std::uint8_t,
@@ -87,7 +85,6 @@ extern template score::Result<float> score::json::Number::As() const noexcept;
 extern template score::Result<double> score::json::Number::As() const noexcept;
 extern template score::Result<bool> score::json::Number::As() const noexcept;
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_NUMBER_H

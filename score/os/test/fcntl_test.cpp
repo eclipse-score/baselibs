@@ -20,11 +20,7 @@
 #include <sys/stat.h>
 #include <cerrno>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 TEST(CommandToInteger, kFileGetStatusFlags)
@@ -349,6 +345,4 @@ TEST(fcntl, CanGetInstance)
     EXPECT_NO_FATAL_FAILURE(Fcntl::instance());
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

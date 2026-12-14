@@ -18,9 +18,7 @@
 #include <future>
 #include <thread>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -191,5 +189,4 @@ TEST(InterruptibleWait, wait_until_returns_false_on_not_stop_requsted)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

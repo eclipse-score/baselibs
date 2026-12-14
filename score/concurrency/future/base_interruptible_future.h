@@ -20,11 +20,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 
 // Helper functions to call a function ignoring the function result
@@ -294,8 +290,6 @@ class BaseInterruptibleFuture
     std::shared_ptr<InterruptibleState<Value>> state_ptr_;
 };
 
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_BASE_INTERRUPTIBLE_FUTURE_H

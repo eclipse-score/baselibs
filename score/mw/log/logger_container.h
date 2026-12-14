@@ -18,11 +18,7 @@
 #include "score/mw/log/slot_handle.h"
 #include <score/static_vector.hpp>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 class LoggerContainer final
 {
@@ -43,8 +39,6 @@ class LoggerContainer final
     Logger default_logger_;
 };
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_LOGGER_CONTAINER_H

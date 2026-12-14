@@ -39,9 +39,7 @@
 #define SCORE_MARK_SERIALIZATION_VISITOR_AS_FRIEND template <typename T> friend class struct_visitable_impl
 // clang-format on
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 /// @brief Interface class to determine a common interface on how to perform serializations
@@ -117,7 +115,6 @@ class Serializer
     }
 };
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_SERIALIZER_H

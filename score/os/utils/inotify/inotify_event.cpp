@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/utils/inotify/inotify_event.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 InotifyEvent::InotifyEvent(const struct ::inotify_event& event)
@@ -90,5 +88,4 @@ bool operator==(const InotifyEvent& lhs, const InotifyEvent& rhs) noexcept
            ((lhs.GetCookie() == rhs.GetCookie()) && (lhs.GetName() == rhs.GetName()));
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

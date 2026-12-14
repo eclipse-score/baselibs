@@ -18,9 +18,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 namespace
@@ -296,5 +294,4 @@ void Sha256Digest::UpdateHash() noexcept
     hash_[7] += h;
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

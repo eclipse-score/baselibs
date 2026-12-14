@@ -15,9 +15,7 @@
 
 #include "score/os/stat.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class StatImpl final : public Stat
@@ -49,7 +47,6 @@ class StatImpl final : public Stat
     void stat_to_statbuffer(const struct stat& native_stat, StatBuffer& stat_buffer) const noexcept;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_STAT_IMPL_H

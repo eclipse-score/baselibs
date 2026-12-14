@@ -15,12 +15,9 @@
 
 #include <mntent.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 struct mntent* getMntent(FILE* const stream);
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_GETMNTENT_H

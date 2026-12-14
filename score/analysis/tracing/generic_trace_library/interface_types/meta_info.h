@@ -18,11 +18,7 @@
 #include <cstdint>
 #include <type_traits>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief MetaInfoBase class
@@ -69,8 +65,6 @@ bool operator==(const MetaInfo<Properties>& lhs, const MetaInfo<Properties>& rhs
     return lhs.properties == rhs.properties;
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_META_INFO_H

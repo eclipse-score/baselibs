@@ -21,10 +21,7 @@
 #include <sys/time.h>
 #include <cstdint>
 
-namespace score
-{
-
-namespace os
+namespace score::os
 {
 constexpr const std::int32_t ENABLE_OPTION = 1;
 class SockOption
@@ -101,7 +98,6 @@ class ISocket
     virtual ~ISocket() noexcept = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_NETWORK_SOCK_ASYNC_I_SOCKET_H_

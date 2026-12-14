@@ -19,9 +19,7 @@
 #include <score/jthread.hpp>
 #include <score/stop_token.hpp>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// @brief In difference to ThreadPool, this class automatically creates new threads for each enqueued task.
@@ -54,7 +52,6 @@ class LongRunningThreadsContainer final : public Executor
     std::vector<score::cpp::jthread> pool_{};
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_LONG_RUNNING_THREADS_CONTAINER_H

@@ -16,9 +16,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -682,5 +680,4 @@ TEST(AnyTest, CloneByValueCopiesList)
 }
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

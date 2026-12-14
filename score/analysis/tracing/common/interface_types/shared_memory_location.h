@@ -15,11 +15,7 @@
 
 #include "types.h"
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief SharedMemoryLocation class
@@ -35,8 +31,6 @@ struct SharedMemoryLocation
 bool operator==(const SharedMemoryLocation& lhs, const SharedMemoryLocation& rhs) noexcept;
 static_assert(std::is_trivial<SharedMemoryLocation>::value, "SharedMemoryLocation is not trivial");
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif

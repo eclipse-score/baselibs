@@ -20,9 +20,7 @@
 
 #include <sched.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 class Sched : public ObjectSeam<Sched>
 {
@@ -69,7 +67,6 @@ class Sched : public ObjectSeam<Sched>
     Sched& operator=(const Sched&) = default;
     Sched& operator=(Sched&&) = default;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SCHED_H

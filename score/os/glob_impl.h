@@ -15,9 +15,7 @@
 
 #include "score/os/glob.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class GlobImpl final : public Glob
@@ -38,7 +36,6 @@ class GlobImpl final : public Glob
     glob_t buffer_;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_GLOB_IMPL_H

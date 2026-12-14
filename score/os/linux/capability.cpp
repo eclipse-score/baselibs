@@ -21,10 +21,7 @@
 
 #include <sys/capability.h>
 
-namespace score
-{
-
-namespace os
+namespace score::os
 {
 
 using LinuxProcessCapabilitySetsType = cap_t;
@@ -178,6 +175,4 @@ score::cpp::expected<std::int32_t, Error> LinuxProcessCapabilitiesImpl::prctl(co
     return result;
 }
 
-}  // NAMESPACE os
-
-}  // namespace score
+}  // namespace score::os

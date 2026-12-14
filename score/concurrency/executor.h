@@ -24,9 +24,7 @@
 #include <type_traits>
 #include <utility>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /**
@@ -167,7 +165,6 @@ class Executor
     score::cpp::pmr::memory_resource* memory_resource_;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_EXECUTOR_H

@@ -23,9 +23,7 @@
 
 #include <sys/uio.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SysUio : public ObjectSeam<SysUio>
@@ -51,6 +49,6 @@ class SysUio : public ObjectSeam<SysUio>
     SysUio& operator=(SysUio&&) = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif  // SCORE_LIB_OS_SYS_UIO_H

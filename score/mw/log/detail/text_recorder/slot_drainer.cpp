@@ -14,13 +14,7 @@
 
 #include <algorithm>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 SlotDrainer::SlotDrainer(std::unique_ptr<IMessageBuilder> message_builder,
@@ -133,7 +127,4 @@ SlotDrainer::~SlotDrainer()
     Flush();
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

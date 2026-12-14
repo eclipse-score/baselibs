@@ -22,9 +22,7 @@
 
 #include <cstring>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 namespace
@@ -310,5 +308,4 @@ using Types = testing::Types<std::vector<std::uint8_t>,
 INSTANTIATE_TYPED_TEST_SUITE_P(TestPrefix, SerializerFixture, Types, /*unused*/);
 
 }  // namespace
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization

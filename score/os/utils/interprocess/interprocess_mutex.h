@@ -15,9 +15,7 @@
 
 #include <sys/types.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // Suppress "AUTOSAR C++14 M3-2-3" rule finding: "A type, object or function that is used in multiple translation units
@@ -72,7 +70,6 @@ class InterprocessMutex
     friend InterprocessConditionalVariable;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_INTERPROCESSMUTEX_H

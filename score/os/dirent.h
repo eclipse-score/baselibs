@@ -22,9 +22,7 @@
 #include <sys/types.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// \brief OS-independent abstraction of https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/dirent.h.html
@@ -55,7 +53,6 @@ class Dirent : public ObjectSeam<Dirent>
     Dirent() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_DIRENT_H

@@ -17,9 +17,7 @@
 
 #include "score/memory.hpp"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Libgen : public ObjectSeam<Libgen>
@@ -43,7 +41,6 @@ class Libgen : public ObjectSeam<Libgen>
     Libgen() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LIBGEN_H

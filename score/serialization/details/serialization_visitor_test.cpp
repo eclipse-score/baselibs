@@ -18,9 +18,7 @@
 #include <cstddef>
 #include <limits>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 namespace
 {
@@ -139,5 +137,4 @@ TEST(CommonVisitorLogicTest, PathsExposeOnlyValidDepth)
 }
 
 }  // namespace
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization

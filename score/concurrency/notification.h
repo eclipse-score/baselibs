@@ -25,9 +25,7 @@
 #include <mutex>
 #include <thread>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /**
@@ -185,7 +183,6 @@ class NotificationBasic
 
 using Notification = NotificationBasic<std::mutex, InterruptibleConditionalVariable>;
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_NOTIFICATION_H

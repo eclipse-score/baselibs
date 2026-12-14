@@ -15,11 +15,7 @@
 
 #include <openssl/evp.h>
 
-namespace score
-{
-namespace hash
-{
-namespace openssl
+namespace score::hash::openssl
 {
 
 const StructDigest* OpensslLibImpl::DigestAlgoSha256() const noexcept
@@ -63,6 +59,4 @@ void OpensslLibImpl::ResetDigestCtx(StructDigestCtx* ctx) const noexcept
 {
     ::EVP_MD_CTX_free(ctx);
 }
-}  // namespace openssl
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash::openssl
