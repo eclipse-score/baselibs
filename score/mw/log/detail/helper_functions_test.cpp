@@ -30,8 +30,8 @@ TYPED_TEST_SUITE_P(ClampToTestFixture);
 
 TYPED_TEST_P(ClampToTestFixture, UpClampTo)
 {
-    using UpSourceType = typename std::tuple_element<0, TypeParam>::type;
-    using UpTargetType = typename std::tuple_element<1, TypeParam>::type;
+    using UpSourceType = std::tuple_element_t<0, TypeParam>;
+    using UpTargetType = std::tuple_element_t<1, TypeParam>;
 
     const UpSourceType expected_value = std::numeric_limits<UpSourceType>::max();
     UpSourceType input = std::numeric_limits<UpSourceType>::max();
@@ -42,8 +42,8 @@ TYPED_TEST_P(ClampToTestFixture, UpClampTo)
 
 TYPED_TEST_P(ClampToTestFixture, DownClampTo)
 {
-    using DownSourceType = typename std::tuple_element<1, TypeParam>::type;
-    using DownTargetType = typename std::tuple_element<0, TypeParam>::type;
+    using DownSourceType = std::tuple_element_t<1, TypeParam>;
+    using DownTargetType = std::tuple_element_t<0, TypeParam>;
 
     EXPECT_GT(std::numeric_limits<DownSourceType>::max(), std::numeric_limits<DownTargetType>::max());
 

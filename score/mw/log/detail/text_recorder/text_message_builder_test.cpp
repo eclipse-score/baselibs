@@ -194,7 +194,7 @@ TEST_F(TextMessageBuilderFixture, LogLevelToStringShouldReturnUndefinedForInvali
     auto& log_entry = log_record_.GetLogEntry();
 
     // Create an invalid log level by casting back to LogLevel
-    log_entry.log_level = static_cast<LogLevel>(static_cast<std::underlying_type<LogLevel>::type>(999));
+    log_entry.log_level = static_cast<LogLevel>(static_cast<std::underlying_type_t<LogLevel>>(999));
 
     const std::string k_level_string_undefined = "undefined";
     unit_.SetNextMessage(log_record_);

@@ -83,7 +83,7 @@ TEST(WaitFreeStack, ConcurrentPushingAndReadingShouldReturnExpectedElements)
     {
         push_threads.emplace_back(std::thread([&stack, i]() {
             const auto result = stack.TryPush(std::to_string(i));
-            if (result.has_value() == false)
+            if (!result.has_value())
             {
                 return;
             }

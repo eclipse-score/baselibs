@@ -33,7 +33,7 @@ class FakeSerializationStrategy
   public:
     FakeSerializationStrategy(bool swap_bytes) : swap_bytes_{swap_bytes} {}
 
-    template <typename Visitor, typename Container, typename T, std::enable_if_t<std::is_scalar<T>::value, bool> = true>
+    template <typename Visitor, typename Container, typename T, std::enable_if_t<std::is_scalar_v<T>, bool> = true>
     void Serialize(Visitor&, SerializeIterator<Container> iterator, const T& value) const
     {
         constexpr auto variable_size = sizeof(T);
@@ -61,7 +61,7 @@ class FakeSerializationStrategy
         }
     }
 
-    template <typename Visitor, typename Container, typename T, std::enable_if_t<std::is_scalar<T>::value, bool> = true>
+    template <typename Visitor, typename Container, typename T, std::enable_if_t<std::is_scalar_v<T>, bool> = true>
     Result<void> DeSerialize(Visitor&, DeSerializeIterator<Container>& iterator, T& value) const
     {
         constexpr auto size = sizeof(T);

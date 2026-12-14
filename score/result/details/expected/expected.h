@@ -605,7 +605,7 @@ class [[nodiscard]] expected : impl::base_expected
     {
         using U = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(value())>>>;
         static_assert(impl::is_expected<U>::value, "F must return an expected type");
-        static_assert(std::is_same<typename U::error_type, E>::value, "Error types must match");
+        static_assert(std::is_same_v<typename U::error_type, E>, "Error types must match");
 
         if (has_value())
         {
@@ -624,7 +624,7 @@ class [[nodiscard]] expected : impl::base_expected
     {
         using U = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(value())>>>;
         static_assert(impl::is_expected<U>::value, "F must return an expected type");
-        static_assert(std::is_same<typename U::error_type, E>::value, "Error types must match");
+        static_assert(std::is_same_v<typename U::error_type, E>, "Error types must match");
 
         if (has_value())
         {
@@ -643,7 +643,7 @@ class [[nodiscard]] expected : impl::base_expected
     {
         using U = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(std::move(value()))>>>;
         static_assert(impl::is_expected<U>::value, "F must return an expected type");
-        static_assert(std::is_same<typename U::error_type, E>::value, "Error types must match");
+        static_assert(std::is_same_v<typename U::error_type, E>, "Error types must match");
 
         if (has_value())
         {
@@ -662,7 +662,7 @@ class [[nodiscard]] expected : impl::base_expected
     {
         using U = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(std::move(value()))>>>;
         static_assert(impl::is_expected<U>::value, "F must return an expected type");
-        static_assert(std::is_same<typename U::error_type, E>::value, "Error types must match");
+        static_assert(std::is_same_v<typename U::error_type, E>, "Error types must match");
 
         if (has_value())
         {
@@ -684,7 +684,7 @@ class [[nodiscard]] expected : impl::base_expected
     {
         using G = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(error())>>>;
         static_assert(impl::is_expected<G>::value, "F must return an expected type");
-        static_assert(std::is_same<typename G::value_type, T>::value, "Value types must match");
+        static_assert(std::is_same_v<typename G::value_type, T>, "Value types must match");
 
         if (!has_value())
         {
@@ -703,7 +703,7 @@ class [[nodiscard]] expected : impl::base_expected
     {
         using G = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(error())>>>;
         static_assert(impl::is_expected<G>::value, "F must return an expected type");
-        static_assert(std::is_same<typename G::value_type, T>::value, "Value types must match");
+        static_assert(std::is_same_v<typename G::value_type, T>, "Value types must match");
 
         if (!has_value())
         {
@@ -722,7 +722,7 @@ class [[nodiscard]] expected : impl::base_expected
     {
         using G = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(std::move(error()))>>>;
         static_assert(impl::is_expected<G>::value, "F must return an expected type");
-        static_assert(std::is_same<typename G::value_type, T>::value, "Value types must match");
+        static_assert(std::is_same_v<typename G::value_type, T>, "Value types must match");
 
         if (!has_value())
         {
@@ -741,7 +741,7 @@ class [[nodiscard]] expected : impl::base_expected
     {
         using G = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(std::move(error()))>>>;
         static_assert(impl::is_expected<G>::value, "F must return an expected type");
-        static_assert(std::is_same<typename G::value_type, T>::value, "Value types must match");
+        static_assert(std::is_same_v<typename G::value_type, T>, "Value types must match");
 
         if (!has_value())
         {
@@ -1265,7 +1265,7 @@ class [[nodiscard]] expected<void, E> : impl::base_expected
     {
         using U = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F>>>;
         static_assert(impl::is_expected<U>::value, "F must return an expected type");
-        static_assert(std::is_same<typename U::error_type, E>::value, "Error types must match");
+        static_assert(std::is_same_v<typename U::error_type, E>, "Error types must match");
 
         if (has_value())
         {
@@ -1284,7 +1284,7 @@ class [[nodiscard]] expected<void, E> : impl::base_expected
     {
         using U = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F>>>;
         static_assert(impl::is_expected<U>::value, "F must return an expected type");
-        static_assert(std::is_same<typename U::error_type, E>::value, "Error types must match");
+        static_assert(std::is_same_v<typename U::error_type, E>, "Error types must match");
 
         if (has_value())
         {
@@ -1303,7 +1303,7 @@ class [[nodiscard]] expected<void, E> : impl::base_expected
     {
         using U = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F>>>;
         static_assert(impl::is_expected<U>::value, "F must return an expected type");
-        static_assert(std::is_same<typename U::error_type, E>::value, "Error types must match");
+        static_assert(std::is_same_v<typename U::error_type, E>, "Error types must match");
 
         if (has_value())
         {
@@ -1322,7 +1322,7 @@ class [[nodiscard]] expected<void, E> : impl::base_expected
     {
         using U = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F>>>;
         static_assert(impl::is_expected<U>::value, "F must return an expected type");
-        static_assert(std::is_same<typename U::error_type, E>::value, "Error types must match");
+        static_assert(std::is_same_v<typename U::error_type, E>, "Error types must match");
 
         if (has_value())
         {
@@ -1344,7 +1344,7 @@ class [[nodiscard]] expected<void, E> : impl::base_expected
     {
         using G = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(error())>>>;
         static_assert(impl::is_expected<G>::value, "F must return an expected type");
-        static_assert(std::is_void<typename G::value_type>::value, "Value type must be void for expected<void, E>");
+        static_assert(std::is_void_v<typename G::value_type>, "Value type must be void for expected<void, E>");
 
         if (!has_value())
         {
@@ -1363,7 +1363,7 @@ class [[nodiscard]] expected<void, E> : impl::base_expected
     {
         using G = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(error())>>>;
         static_assert(impl::is_expected<G>::value, "F must return an expected type");
-        static_assert(std::is_void<typename G::value_type>::value, "Value type must be void for expected<void, E>");
+        static_assert(std::is_void_v<typename G::value_type>, "Value type must be void for expected<void, E>");
 
         if (!has_value())
         {
@@ -1382,7 +1382,7 @@ class [[nodiscard]] expected<void, E> : impl::base_expected
     {
         using G = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(std::move(error()))>>>;
         static_assert(impl::is_expected<G>::value, "F must return an expected type");
-        static_assert(std::is_void<typename G::value_type>::value, "Value type must be void for expected<void, E>");
+        static_assert(std::is_void_v<typename G::value_type>, "Value type must be void for expected<void, E>");
 
         if (!has_value())
         {
@@ -1401,7 +1401,7 @@ class [[nodiscard]] expected<void, E> : impl::base_expected
     {
         using G = std::remove_cv_t<std::remove_reference_t<std::invoke_result_t<F, decltype(std::move(error()))>>>;
         static_assert(impl::is_expected<G>::value, "F must return an expected type");
-        static_assert(std::is_void<typename G::value_type>::value, "Value type must be void for expected<void, E>");
+        static_assert(std::is_void_v<typename G::value_type>, "Value type must be void for expected<void, E>");
 
         if (!has_value())
         {

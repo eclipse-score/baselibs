@@ -28,10 +28,10 @@ TEST(TypeTraitsTest, IsSignedIntegral)
     RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
     RecordProperty("Description", "Check that supported signed integral types are classified correctly.");
 
-    static_assert(is_signed_integral<Dummy>::value == false, "");
-    static_assert(is_signed_integral<std::uint8_t>::value == false, "");
-    static_assert(is_signed_integral<std::int8_t>::value == true, "");
-    static_assert(is_signed_integral<double>::value == false, "");
+    static_assert(!is_signed_integral<Dummy>::value, "");
+    static_assert(!is_signed_integral<std::uint8_t>::value, "");
+    static_assert(is_signed_integral<std::int8_t>::value, "");
+    static_assert(!is_signed_integral<double>::value, "");
 }
 
 TEST(TypeTraitsTest, IsUnsignedIntegral)
@@ -41,10 +41,10 @@ TEST(TypeTraitsTest, IsUnsignedIntegral)
     RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
     RecordProperty("Description", "Check that supported unsigned integral types are classified correctly.");
 
-    static_assert(is_unsigned_integral<Dummy>::value == false, "");
-    static_assert(is_unsigned_integral<std::uint8_t>::value == true, "");
-    static_assert(is_unsigned_integral<std::int8_t>::value == false, "");
-    static_assert(is_unsigned_integral<double>::value == false, "");
+    static_assert(!is_unsigned_integral<Dummy>::value, "");
+    static_assert(is_unsigned_integral<std::uint8_t>::value, "");
+    static_assert(!is_unsigned_integral<std::int8_t>::value, "");
+    static_assert(!is_unsigned_integral<double>::value, "");
 }
 
 TEST(TypeTraitsTest, BiggerType)
@@ -55,16 +55,16 @@ TEST(TypeTraitsTest, BiggerType)
     RecordProperty("Description",
                    "Check that mixed numeric types select a result type capable of representing their values.");
 
-    static_assert(std::is_same<bigger_type_t<std::uint16_t, std::uint16_t>, std::uint16_t>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<std::uint16_t, std::uint32_t>, std::uint32_t>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<std::uint32_t, std::uint16_t>, std::uint32_t>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<std::int16_t, std::int16_t>, std::int16_t>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<std::int16_t, std::int32_t>, std::int32_t>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<std::int32_t, std::int16_t>, std::int32_t>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<float, double>, double>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<double, float>, double>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<long double, float>, long double>::value == true, "");
-    static_assert(std::is_same<bigger_type_t<long double, double>, long double>::value == true, "");
+    static_assert(std::is_same_v<bigger_type_t<std::uint16_t, std::uint16_t>, std::uint16_t>, "");
+    static_assert(std::is_same_v<bigger_type_t<std::uint16_t, std::uint32_t>, std::uint32_t>, "");
+    static_assert(std::is_same_v<bigger_type_t<std::uint32_t, std::uint16_t>, std::uint32_t>, "");
+    static_assert(std::is_same_v<bigger_type_t<std::int16_t, std::int16_t>, std::int16_t>, "");
+    static_assert(std::is_same_v<bigger_type_t<std::int16_t, std::int32_t>, std::int32_t>, "");
+    static_assert(std::is_same_v<bigger_type_t<std::int32_t, std::int16_t>, std::int32_t>, "");
+    static_assert(std::is_same_v<bigger_type_t<float, double>, double>, "");
+    static_assert(std::is_same_v<bigger_type_t<double, float>, double>, "");
+    static_assert(std::is_same_v<bigger_type_t<long double, float>, long double>, "");
+    static_assert(std::is_same_v<bigger_type_t<long double, double>, long double>, "");
 }
 
 TEST(TypeTraitsTest, PreferFirstType)
@@ -74,8 +74,8 @@ TEST(TypeTraitsTest, PreferFirstType)
     RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
     RecordProperty("Description", "Check that numeric result-type selection honors a compatible preferred type.");
 
-    static_assert(std::is_same<prefer_first_type_t<std::int32_t, std::uint32_t>, std::int32_t>::value == true, "");
-    static_assert(std::is_same<prefer_first_type_t<void, std::uint32_t>, std::uint32_t>::value == true, "");
+    static_assert(std::is_same_v<prefer_first_type_t<std::int32_t, std::uint32_t>, std::int32_t>, "");
+    static_assert(std::is_same_v<prefer_first_type_t<void, std::uint32_t>, std::uint32_t>, "");
 }
 
 }  // namespace score::safe_math

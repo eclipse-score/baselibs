@@ -60,17 +60,16 @@ class NotificationBasic
      *
      * \post first call to waitWithAbort() will block
      */
-    template <
-        typename CV = ConditionVariable,
-        typename MU = Mutex,
-        std::enable_if_t<(!std::is_lvalue_reference<CV>::value) && (!std::is_lvalue_reference<MU>::value), bool> = true>
-    NotificationBasic() noexcept(std::is_nothrow_default_constructible<Mutex>::value &&
-                                 std::is_nothrow_default_constructible<ConditionVariable>::value)
+    template <typename CV = ConditionVariable,
+              typename MU = Mutex,
+              std::enable_if_t<(!std::is_lvalue_reference_v<CV>) && (!std::is_lvalue_reference_v<MU>), bool> = true>
+    NotificationBasic() noexcept(std::is_nothrow_default_constructible_v<Mutex> &&
+                                 std::is_nothrow_default_constructible_v<ConditionVariable>)
         : mutex_{}, conditional_variable_{}, notified_yet_{false}, entry_counter_{0u}
     {
     }
 
-    template <typename CV = ConditionVariable, std::enable_if_t<std::is_lvalue_reference<CV>::value, bool> = true>
+    template <typename CV = ConditionVariable, std::enable_if_t<std::is_lvalue_reference_v<CV>, bool> = true>
     explicit NotificationBasic(ConditionVariable cv)
         : mutex_{}, conditional_variable_{cv}, notified_yet_{false}, entry_counter_{0u}
     {

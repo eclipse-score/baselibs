@@ -33,14 +33,13 @@ namespace score::safe_math
 
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter types.
-template <ReturnMode return_mode = kDefaultReturnMode,
-          class TempR = void,
-          class LHS,
-          class RHS,
-          class R = prefer_first_type_t<TempR, LHS>,
-          typename std::enable_if_t<std::is_integral<LHS>::value && std::is_integral<RHS>::value &&
-                                        std::is_integral<R>::value,
-                                    bool> = true>
+template <
+    ReturnMode return_mode = kDefaultReturnMode,
+    class TempR = void,
+    class LHS,
+    class RHS,
+    class R = prefer_first_type_t<TempR, LHS>,
+    typename std::enable_if_t<std::is_integral_v<LHS> && std::is_integral_v<RHS> && std::is_integral_v<R>, bool> = true>
 auto Multiply(LHS lhs, RHS rhs) noexcept -> ModeBasedReturnType<R, return_mode>
 {
     if (CmpEqual(lhs, 0) || CmpEqual(rhs, 0))
@@ -79,8 +78,8 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class FloatingLHS,
           class FloatingRHS,
           class R = prefer_first_type_t<TempR, bigger_type_t<FloatingLHS, FloatingRHS>>,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 auto Multiply(FloatingLHS lhs_floating, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>
 {
@@ -102,8 +101,8 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class FloatingLHS,
           class IntegralRHS,
           class R = prefer_first_type_t<TempR, FloatingLHS>,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_integral<IntegralRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_integral_v<IntegralRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
@@ -129,8 +128,8 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class IntegralLHS,
           class FloatingRHS,
           class R = prefer_first_type_t<TempR, FloatingRHS>,
-          typename std::enable_if_t<std::is_integral<IntegralLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_integral_v<IntegralLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 auto Multiply(IntegralLHS lhs_integral, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>
 {

@@ -24,7 +24,7 @@ struct is_signed_integral : public std::false_type
 };
 
 template <class T>
-struct is_signed_integral<T, typename std::enable_if_t<std::is_integral<T>::value && std::is_signed<T>::value>>
+struct is_signed_integral<T, typename std::enable_if_t<std::is_integral_v<T> && std::is_signed_v<T>>>
     : public std::true_type
 {
 };
@@ -35,21 +35,21 @@ struct is_unsigned_integral : public std::false_type
 };
 
 template <class T>
-struct is_unsigned_integral<T, typename std::enable_if_t<std::is_integral<T>::value && std::is_unsigned<T>::value>>
+struct is_unsigned_integral<T, typename std::enable_if_t<std::is_integral_v<T> && std::is_unsigned_v<T>>>
     : public std::true_type
 {
 };
 
 template <class T1,
           class T2,
-          typename std::enable_if_t<((std::is_integral<T1>::value && std::is_integral<T2>::value) ||
-                                     (std::is_floating_point<T1>::value && std::is_floating_point<T2>::value)) &&
-                                        std::is_signed<T1>::value == std::is_signed<T2>::value,
+          typename std::enable_if_t<((std::is_integral_v<T1> && std::is_integral_v<T2>) ||
+                                     (std::is_floating_point_v<T1> && std::is_floating_point_v<T2>)) &&
+                                        std::is_signed_v<T1> == std::is_signed_v<T2>,
                                     bool> = true>
 using bigger_type_t = std::conditional_t<(std::numeric_limits<T1>::digits >= std::numeric_limits<T2>::digits), T1, T2>;
 
 template <class T1, class T2>
-using prefer_first_type_t = std::conditional_t<!std::is_void<T1>::value, T1, T2>;
+using prefer_first_type_t = std::conditional_t<!std::is_void_v<T1>, T1, T2>;
 
 }  // namespace score::safe_math
 

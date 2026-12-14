@@ -165,22 +165,22 @@ TYPED_TEST(InterruptibleSharedFutureTest, CanDefaultConstructInterruptibleShared
 
 TYPED_TEST(InterruptibleSharedFutureTest, CanCopyConstructInterruptibleSharedFuture)
 {
-    EXPECT_TRUE(std::is_copy_constructible<InterruptibleSharedFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_copy_constructible_v<InterruptibleSharedFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, CanCopyAssignInterruptibleSharedFuture)
 {
-    EXPECT_TRUE(std::is_copy_assignable<InterruptibleSharedFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_copy_assignable_v<InterruptibleSharedFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, CanMoveConstructInterruptibleSharedFuture)
 {
-    EXPECT_TRUE(std::is_move_constructible<InterruptibleSharedFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_constructible_v<InterruptibleSharedFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, CanMoveAssignInterruptibleSharedFuture)
 {
-    EXPECT_TRUE(std::is_move_assignable<InterruptibleSharedFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_assignable_v<InterruptibleSharedFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleSharedFutureTest, DefaultConstructedInterruptibleSharedFutureIsInvalid)

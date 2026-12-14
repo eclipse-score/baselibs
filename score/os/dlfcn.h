@@ -77,7 +77,7 @@ class Dlfcn
     template <typename FnPtr>
     score::cpp::expected<FnPtr, Error> DlsymAs(void* const handle, const char* const symbol_name) const noexcept
     {
-        static_assert(std::is_function<std::remove_pointer_t<FnPtr>>::value, "FnPtr must be a function pointer type");
+        static_assert(std::is_function_v<std::remove_pointer_t<FnPtr>>, "FnPtr must be a function pointer type");
         static_assert(sizeof(FnPtr) == sizeof(void*), "function pointer and void* must have the same size");
 
         const auto result = dlsym(handle, symbol_name);

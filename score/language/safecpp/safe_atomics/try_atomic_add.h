@@ -37,7 +37,7 @@ namespace details
 /// an error.
 template <class T,
           template <class> class AtomicIndirectorType = concurrency::AtomicIndirectorReal,
-          typename std::enable_if_t<std::is_integral<T>::value, bool> = true>
+          typename std::enable_if_t<std::is_integral_v<T>, bool> = true>
 score::Result<T> TryAtomicAddImpl(std::atomic<T>& atomic, const T addition_value, const std::size_t max_retries)
 {
     for (std::size_t i = 0; i < max_retries; ++i)

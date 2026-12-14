@@ -304,13 +304,13 @@ TEST_F(JsonParserTest, FromFileReturnsParsingErrorForInvalidJson)
     EXPECT_EQ(result.error(), score::json::Error::kParsingError);
 }
 
-template <typename T, std::enable_if_t<!std::is_arithmetic<T>::value, bool> = true>
+template <typename T, std::enable_if_t<!std::is_arithmetic_v<T>, bool> = true>
 const T& GetValueOfObject(const score::json::Any& any, const std::string_view key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>().value().get();
 }
 
-template <typename T, std::enable_if_t<std::is_arithmetic<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_arithmetic_v<T>, bool> = true>
 T GetValueOfObject(const score::json::Any& any, const std::string_view key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>().value();
@@ -1010,13 +1010,13 @@ constexpr std::string_view kNumberLimitsJsonBuffer{R"(
     }
 )"};
 
-template <typename T, std::enable_if_t<std::is_arithmetic<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_arithmetic_v<T>, bool> = true>
 score::Result<T> GetNumberOfObject(const score::json::Any& any, const std::string& key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>();
 }
 
-template <typename T, std::enable_if_t<std::is_integral<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_integral_v<T>, bool> = true>
 void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
 {
     EXPECT_TRUE(min.has_value());
@@ -1025,7 +1025,7 @@ void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
     EXPECT_EQ(max, std::numeric_limits<T>::max());
 }
 
-template <typename T, std::enable_if_t<std::is_floating_point<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_floating_point_v<T>, bool> = true>
 void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
 {
     EXPECT_TRUE(min.has_value());

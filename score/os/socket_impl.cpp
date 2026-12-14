@@ -277,7 +277,7 @@ score::cpp::expected<std::int32_t, Error> SocketImpl::sendmmsg(const std::int32_
 
 std::int32_t SocketImpl::messageflag_to_nativeflag(const MessageFlag flags) const noexcept
 {
-    using utype_messageflag = std::underlying_type<score::os::Socket::MessageFlag>::type;
+    using utype_messageflag = std::underlying_type_t<score::os::Socket::MessageFlag>;
     std::uint32_t native_flags{};
     if (static_cast<utype_messageflag>(flags & MessageFlag::kPeek) != 0)
     {
