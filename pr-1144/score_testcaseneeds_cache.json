@@ -331592,7 +331592,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsExpectedValues",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "100",
+    "line": "101",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331606,7 +331606,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsExpectedValuesWithOtherFile",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "129",
+    "line": "130",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331620,7 +331620,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsErrorOpenWhenGivenEmptyFile",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "163",
+    "line": "164",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331634,7 +331634,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsErrorOpenWhenGivenPathToNonExistentFile",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "174",
+    "line": "175",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331648,7 +331648,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsOkWhenGivenEmptyJsonFile",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "185",
+    "line": "186",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331662,7 +331662,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsErrorParseIfEmptyObject",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "195",
+    "line": "196",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331676,7 +331676,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsErrorParseIfThereIsSomethingElseInstedOfObjectAsValue",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "207",
+    "line": "208",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331690,7 +331690,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsErrorContentIfCtxidValuePairDoesntExistsForOneObject",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "218",
+    "line": "219",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331704,7 +331704,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsErrorContentIfAppidValuePairDoesntExistsForOneObject",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "231",
+    "line": "232",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331718,7 +331718,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsErrorContentIfIdValuePairDoesntExistsForOneObject",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "244",
+    "line": "245",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331732,7 +331732,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsErrorIfIdDataTypeIsWrong",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "256",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331746,7 +331746,7 @@
   {
     "name": "NonVerboseConfig__NvConfigReturnsNullptrForNonExistentTypeName",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "267",
+    "line": "268",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331760,7 +331760,7 @@
   {
     "name": "NonVerboseConfig__CreateEmptyReturnsValidEmptyConfig",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "283",
+    "line": "284",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331774,7 +331774,7 @@
   {
     "name": "NonVerboseConfigEnvironment__CreateAndInitLoadsFileFromEnvironmentVariable",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "331",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331786,9 +331786,9 @@
     "FullyVerifies": null
   },
   {
-    "name": "NonVerboseConfigEnvironment__CreateAndInitUsesDefaultPathIfEnvironmentVariableIsUnset",
+    "name": "NonVerboseConfigDefaultPath__CreateAndInitUsesDefaultPathIfEnvironmentVariableIsUnset",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "347",
+    "line": "361",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331800,9 +331800,9 @@
     "FullyVerifies": null
   },
   {
-    "name": "NonVerboseConfigEnvironment__CreateAndInitUsesDefaultPathIfEnvironmentVariableIsEmpty",
+    "name": "NonVerboseConfigDefaultPath__CreateAndInitUsesDefaultPathIfEnvironmentVariableIsEmpty",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "362",
+    "line": "377",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -331814,9 +331814,9 @@
     "FullyVerifies": null
   },
   {
-    "name": "NonVerboseConfigEnvironment__CreateAndInitUsesDefaultPathIfFileFromEnvironmentVariableIsMissing",
+    "name": "NonVerboseConfigDefaultPath__CreateAndInitUsesDefaultPathIfFileFromEnvironmentVariableIsMissing",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": "377",
+    "line": "393",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",

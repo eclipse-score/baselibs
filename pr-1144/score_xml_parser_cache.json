@@ -42494,7 +42494,7 @@
   {
     "name": "NonVerboseConfigEnvironment__CreateAndInitLoadsFileFromEnvironmentVariable",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": 331,
+    "line": 332,
     "need": "comp_req__log__nv_cfg_file_loc",
     "verify_type": "partially",
     "result": "passed",
@@ -42504,9 +42504,9 @@
     "url": ""
   },
   {
-    "name": "NonVerboseConfigEnvironment__CreateAndInitUsesDefaultPathIfEnvironmentVariableIsUnset",
+    "name": "NonVerboseConfigDefaultPath__CreateAndInitUsesDefaultPathIfEnvironmentVariableIsUnset",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": 347,
+    "line": 361,
     "need": "comp_req__log__nv_cfg_file_loc",
     "verify_type": "partially",
     "result": "passed",
@@ -42516,21 +42516,21 @@
     "url": ""
   },
   {
-    "name": "NonVerboseConfigEnvironment__CreateAndInitUsesDefaultPathIfEnvironmentVariableIsEmpty",
-    "file": "score/mw/log/configuration/nvconfig_test.cpp",
-    "line": 362,
-    "need": "comp_req__log__nv_cfg_file_loc",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": ""
-  },
-  {
-    "name": "NonVerboseConfigEnvironment__CreateAndInitUsesDefaultPathIfFileFromEnvironmentVariableIsMissing",
+    "name": "NonVerboseConfigDefaultPath__CreateAndInitUsesDefaultPathIfEnvironmentVariableIsEmpty",
     "file": "score/mw/log/configuration/nvconfig_test.cpp",
     "line": 377,
+    "need": "comp_req__log__nv_cfg_file_loc",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NonVerboseConfigDefaultPath__CreateAndInitUsesDefaultPathIfFileFromEnvironmentVariableIsMissing",
+    "file": "score/mw/log/configuration/nvconfig_test.cpp",
+    "line": 393,
     "need": "comp_req__log__nv_cfg_file_loc",
     "verify_type": "partially",
     "result": "passed",
