@@ -308,6 +308,26 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConsoleConfiguredShallReturnCo
     }
 }
 
+TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallFallBackToConsole)
+{
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("Description", "RecorderFactory falls back to console logging if no log mode is configured.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    SetConfigurationWithLogMode({});
+
+    auto recorder = CreateFromConfiguration();
+    if (IsBackendAvailable(LogMode::kConsole))
+    {
+        EXPECT_TRUE(IsRecorderOfType<TextRecorder>(recorder));
+    }
+    else
+    {
+        EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    }
+}
+
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallReturnEmptyRecorder)
 {
     RecordProperty("Description", "RecorderFactory will create EmptyRecorder in case of invalid log mode.");
@@ -317,6 +337,25 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallReturnEmpty
     SetConfigurationWithLogMode({LogMode::kInvalid});
     auto recorder = CreateFromConfiguration();
     EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+}
+
+TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallFallBackToConsole)
+{
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("Description", "RecorderFactory falls back to console logging in case of invalid log mode.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    SetConfigurationWithLogMode({LogMode::kInvalid});
+    auto recorder = CreateFromConfiguration();
+    if (IsBackendAvailable(LogMode::kConsole))
+    {
+        EXPECT_TRUE(IsRecorderOfType<TextRecorder>(recorder));
+    }
+    else
+    {
+        EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    }
 }
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallReturnEmptyRecorder)
@@ -330,6 +369,27 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallReturnEm
     SetConfigurationWithLogMode({out_of_range_log_mode});
     auto recorder = CreateFromConfiguration();
     EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+}
+
+TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallFallBackToConsole)
+{
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("Description", "RecorderFactory falls back to console logging in case of out of range log mode.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    const LogMode out_of_range_log_mode = static_cast<LogMode>(240);
+
+    SetConfigurationWithLogMode({out_of_range_log_mode});
+    auto recorder = CreateFromConfiguration();
+    if (IsBackendAvailable(LogMode::kConsole))
+    {
+        EXPECT_TRUE(IsRecorderOfType<TextRecorder>(recorder));
+    }
+    else
+    {
+        EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    }
 }
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, MultipleLogModesShallReturnCompositeRecorder)
