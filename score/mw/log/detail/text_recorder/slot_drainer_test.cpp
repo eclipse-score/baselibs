@@ -282,17 +282,17 @@ TEST_F(SlotDrainerFixture, CurrentSlotShallNotReferToFreedQueueElement)
 
     EXPECT_CALL(*raw_message_builder_mock_, SetNextMessage(_)).Times(testing::AnyNumber());
 
-    // First write returns partial (would block), second and subsequent writes succeed.
+    bool first_write = true;
     EXPECT_CALL(*unistd_mock_, write(file_descriptor_, _, _))
-        .WillOnce([](int, const void*, size_t) -> score::cpp::expected<ssize_t, score::os::Error> {
-            return ssize_t{1};  // partial write — triggers kPartiallyProcessed
-        })
-        .WillOnce([](int, const void*, size_t) -> score::cpp::expected<ssize_t, score::os::Error> {
-            return ssize_t{1};  // still partial — Flush returns, slot A pending
+        .WillRepeatedly([&first_write](int, const void*, size_t size) -> score::cpp::expected<ssize_t, score::os::Error> {
+            const auto written = first_write ? size_t{1} : size;
+            first_write = false;
+            return static_cast<ssize_t>(written);
         });
 
     unit.PushBack(slot_a);
     unit.Flush();  // Slot A partially flushed, stays as current_slot_.
+    ASSERT_EQ(allocator_->GetUsedCount(), 2U);
 
     // Step 2: PushBack slot B into the queue. If the bug is present, this overwrites
     // the queue cell that current_slot_ still references.
@@ -300,11 +300,6 @@ TEST_F(SlotDrainerFixture, CurrentSlotShallNotReferToFreedQueueElement)
 
     // Step 3: Flush again. The drainer should finish slot A and release it,
     // then process slot B and release it.
-    EXPECT_CALL(*unistd_mock_, write(file_descriptor_, _, _))
-        .WillRepeatedly([](int, const void*, size_t count) -> score::cpp::expected<ssize_t, score::os::Error> {
-            return static_cast<ssize_t>(count);  // all writes succeed now
-        });
-
     unit.Flush();
 
     // Both slots should be released. If the bug is present, slot A leaks
