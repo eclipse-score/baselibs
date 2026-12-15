@@ -308682,7 +308682,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__result__exception_free_operation",
+    "PartiallyVerifies": "comp_req__result__type_safety",
     "FullyVerifies": null
   },
   {
@@ -308794,7 +308794,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__result__exception_free_operation",
+    "PartiallyVerifies": "comp_req__result__type_safety",
     "FullyVerifies": null
   },
   {
@@ -308934,7 +308934,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__result__exception_free_operation",
+    "PartiallyVerifies": "comp_req__result__type_safety",
     "FullyVerifies": null
   },
   {
@@ -310306,7 +310306,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__result__exception_free_operation",
+    "PartiallyVerifies": "comp_req__result__type_safety",
     "FullyVerifies": null
   },
   {
@@ -310376,7 +310376,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__result__exception_free_operation",
+    "PartiallyVerifies": "comp_req__result__type_safety",
     "FullyVerifies": null
   },
   {
@@ -310474,7 +310474,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__result__exception_free_operation",
+    "PartiallyVerifies": "comp_req__result__type_safety",
     "FullyVerifies": null
   },
   {
