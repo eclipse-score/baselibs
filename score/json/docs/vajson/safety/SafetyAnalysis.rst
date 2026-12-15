@@ -182,6 +182,7 @@ is documented in :need:`doc__json_fmea` and :need:`doc__json_dfa`.
                       - StructureParserInvalidTest.RejectsUnescapedControlCharacterInKey
                       - StructureParserInvalidTest.RejectsInvalidUtf8InString
                       - StructureParserInvalidTest.RejectsInvalidUtf8InKey
+                      - JsonTestSuiteCorpusTest.RejectsStringsWithInvalidUtf8
                       - Utf8ValidationTest.*
 
         .. fm:: FM-VaJson-InvalidEscapeSequence Input contains invalid escape sequences.
