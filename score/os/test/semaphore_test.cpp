@@ -199,9 +199,9 @@ TEST_F(SemaphoreTestFixture, SuccessSemWait)
 TEST_F(SemaphoreTestFixture, SuccessSemTryWait)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
-    RecordProperty("Description", "SemaphoreTestFixture Success Sem Trywait");
+    RecordProperty("Description", "Check that sem_trywait succeeds at count one and decrements the count to zero.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
     ASSERT_NE(sem, SEM_FAILED);
@@ -222,9 +222,9 @@ TEST_F(SemaphoreTestFixture, SuccessSemTryWait)
 TEST_F(SemaphoreTestFixture, FailureSemTryWait)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
-    RecordProperty("Description", "SemaphoreTestFixture Failure Sem Trywait");
+    RecordProperty("Description", "Check that sem_trywait at count zero returns EAGAIN without changing the count.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, 0);
     ASSERT_NE(sem, SEM_FAILED);
@@ -358,7 +358,7 @@ TEST(Semaphore, get_instance)
 TEST_F(SemaphoreTestFixture, SuccessSemDestroy)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
-    RecordProperty("Description", "SemaphoreTestFixture Destroy");
+    RecordProperty("Description", "Check that sem_destroy succeeds for an initialized unnamed semaphore.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
