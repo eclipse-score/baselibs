@@ -503,7 +503,7 @@
                   
   <section id="fmea-failure-modes-and-effects-analysis">
 <h1>FMEA (Failure Modes and Effects Analysis)<a class="headerlink" href="#fmea-failure-modes-and-effects-analysis" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-ff30b756">
+<div class="need_container docutils container" id="SNCB-ee887893">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__result_fmea">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -523,7 +523,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__sw_component_fmea">wp__sw_component_fmea</a></span></span></div>
 </span></div>
@@ -568,7 +568,7 @@
 <tr class="row-even"><td><p>MF_01_01</p></td>
 <td><p>message is not received (is a subset/more precise description of MF_01_05)</p></td>
 <td><p>no</p></td>
-<td><p>If set result was not received before the get value/error are called, this will lead to an exception/terminate. In case of the get value user defined defaults are provided.</p></td>
+<td><p>A Result object always holds either a value or an error and is never in an uninitialized state; unchecked access to the inactive state is analyzed under MF_01_06 (<a class="reference internal" href="#comp_saf_fmea__result__unchecked" title="comp_saf_fmea__result__unchecked"><em class="xref need">Result Unchecked Value or E... (comp_saf_fmea__result__unchecked)</em></a>), while fallback retrieval operations return a user-provided default.</p></td>
 </tr>
 <tr class="row-odd"><td><p>MF_01_02</p></td>
 <td><p>message received too late (only relevant if delay is a realistic fault)</p></td>
@@ -647,7 +647,7 @@
 <section id="fmea">
 <h2>FMEA<a class="headerlink" href="#fmea" title="Link to this heading">#</a></h2>
 <p>For all identified applicable failure initiators, the FMEA is performed in the following section.</p>
-<div class="need_container docutils container" id="SNCB-90609bbb">
+<div class="need_container docutils container" id="SNCB-9892d1ac">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_fmea table" id="comp_saf_fmea__result__error_code">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -698,7 +698,7 @@ An Assumption of Use shall ensure the user verifies the error domain before inte
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c5406846">
+<div class="need_container docutils container" id="SNCB-75206a63">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_fmea table" id="comp_saf_fmea__result__error_message_life">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -751,7 +751,7 @@ or a separate AoU should be established for it.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-71ca3dfd">
+<div class="need_container docutils container" id="SNCB-34f75551">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_fmea table" id="comp_saf_fmea__result__unchecked">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -772,20 +772,22 @@ or a separate AoU should be established for it.</p></td>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">baselibs</span><span class="needs_spacer">, </span><span class="needs_data">result_lib</span></span></span></div>
 <div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
-<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">If the user calls value without the result containing a value, or calls error without the result containing an error, the program will terminate. This may occur when the user does not check the state of the result before accessing it.</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Invoking an unchecked value access operation when the result contains an error, or an unchecked error access operation when the result contains a value, causes deterministic program termination. Checked access operations (fallback retrieval, monadic transformations, and error-handled optional conversions) do not terminate on state mismatch.</span></span></div>
 <div class="line"><span class="needs_fault_id"><span class="needs_label">fault_id: </span><span class="needs_data">MF_01_06</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/index.html#aou_req__result__error_reaction" title="comp_saf_fmea__result__unchecked">aou_req__result__error_reaction</a>, <a class="reference internal" href="../requirements/index.html#aou_req__result__value_handling" title="comp_saf_fmea__result__unchecked">aou_req__result__value_handling</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/requirements/platform_assumptions/index.html#aou_req__platform__no_exceptions">aou_req__platform__no_exceptions</a>, <a class="reference internal" href="../requirements/index.html#aou_req__result__error_reaction" title="comp_saf_fmea__result__unchecked">aou_req__result__error_reaction</a>, <a class="reference internal" href="../requirements/index.html#aou_req__result__value_handling" title="comp_saf_fmea__result__unchecked">aou_req__result__value_handling</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="../architecture/index.html#comp_arc_sta__baselibs__result" title="comp_saf_fmea__result__unchecked">comp_arc_sta__baselibs__result</a></span></span></div>
 </span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p>If the user accesses the value or the error without first verifying the state of the result,
-the program will deterministically terminate. The provided Assumptions of Use require the user to check and handle both states before access.</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Accessing the value (including on a value-less Result) or the error through an unchecked access operation without first verifying the state of the Result causes deterministic program termination.
+<a class="external_link reference external" href="https://eclipse-score.github.io/score/main/requirements/platform_assumptions/index.html#aou_req__platform__no_exceptions">aou_req__platform__no_exceptions</a> ensures that any C++ exception leads directly to application termination rather than being caught or handled.
+<a class="reference internal" href="../requirements/index.html#aou_req__result__value_handling" title="aou_req__result__value_handling"><em class="xref need">Result State Verification B... (aou_req__result__value_handling)</em></a> requires the user to verify the state of a Result object before invoking unchecked value or error access operations.
+<a class="reference internal" href="../requirements/index.html#aou_req__result__error_reaction" title="aou_req__result__error_reaction"><em class="xref need">Error Reaction and Safe State (aou_req__result__error_reaction)</em></a> requires the user to react to detected error states by transitioning the system to a safe state.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
 <div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_saf_fmea__result__unchecked" title="comp_saf_fmea__result__unchecked">comp_saf_fmea__result__unchecked</a></span></span></div>
@@ -801,7 +803,7 @@ the program will deterministically terminate. The provided Assumptions of Use re
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-eeb5fc93">
+<div class="need_container docutils container" id="SNCB-96de5cde">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_saf_fmea table" id="comp_saf_fmea__result__stop_user">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
