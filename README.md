@@ -32,6 +32,80 @@ git_override(
 
 Replace the `commit` value with the specific git hash you want to use. This override allows you to depend on any commit from the repository, bypassing the registry resolution.
 
+### Linux ACL Dependency (libacl)
+
+Baselibs builds checksum-pinned ACL 2.4.0 from source (`//third_party/acl:acl`) and owns compilation and linking.
+Runtime ownership depends on the platform:
+
+| Platform | Link mode | Runtime `libacl.so.1` | Owner of libacl security updates |
+| --- | --- | --- | --- |
+| EB corbos Linux for Safety Applications (`@score_bazel_platforms//runtime_es:ebclfsa`) | static (`libscore_system_acl.a`) | not needed | Baselibs source pin; executables must be rebuilt |
+| All other Linux platforms | dynamic, link-only import | required, provided by the image | Image owner |
+
+Build hosts need Bash and `pkg-config` on PATH; ACL headers and libraries are not needed in the target sysroot.
+
+**Why the split:** the EB toolchain links every executable with `-static`, so a shared-library import cannot satisfy the link.
+Elsewhere the build imports a copy of the shared library, renamed `libscore_system_acl.so` (SONAME stays `libacl.so.1`), as an `interface_library` with `system_provided = True`.
+The unique name stops `-lacl` link lines (for example from `rules_rust`) from resolving to a Baselibs `libacl.a`.
+Consumer runfiles deliberately exclude libacl, so packaging must use runtime outputs, not all Bazel outputs or the foreign-build install directory.
+
+#### Dynamically linked platforms: deployment contract
+
+> [!IMPORTANT]
+> The consuming product's image owner must enforce these gates in the consuming image's CI and block release on failure.
+> Baselibs CI does not verify the consuming image's libacl, loader configuration, or filesystem behavior.
+
+- **Provisioning:** declare libacl as a runtime dependency (`libacl1` on Debian/Ubuntu, `libacl` on RPM-based distros; verify the provider of `libacl.so.1` per distro) and install it when building the image.
+  Never copy Baselibs' generated libacl into the package as a fallback, and do not rely on network or package managers at application startup.
+- **Supported baselines:** keep a product-owned matrix of distro release, architecture, libc ABI, libacl package version, and filesystem configuration.
+  Derive minimum versions from the symbols and symbol versions the final binaries require, not from the build-time ACL 2.4.0.
+  Treat a baseline as unverified until it passes the gates.
+
+Release gates, run against the final target image:
+
+1. The image contains the declared package and its transitive runtime dependencies.
+2. Final applications and shared wrappers have `NEEDED` entries for `libacl.so.1` (check with `readelf -d`) and no absolute build-time paths; compare required symbol versions (`readelf --dyn-syms --wide`) with the target library.
+3. Library resolution inside the real image (its loader or trusted-binary diagnostics) shows no unresolved dependency and no unintended copy via private directories or `LD_LIBRARY_PATH`.
+4. An ACL smoke test with eager binding (`LD_BIND_NOW=1`) exercises ACL read/write and permission behavior on disposable files, in the intended filesystem, mount configuration, and runtime identity.
+   Never run it on production data.
+5. Consumer runfiles and the final package contain no upstream `libacl.so*` and no foreign-build install directory.
+6. Repeat for the oldest supported baseline and every supported image/architecture, and after changes to Baselibs, toolchains, libacl, libc, or filesystem configuration.
+   Retain image digest, package versions, loader resolution, symbol comparison, and smoke-test results as release evidence.
+
+Risks to cover with these gates:
+
+- A missing or older libacl, or the wrong architecture or libc, can make the loader reject the application before `main()`, even if ACL is unused on that run; a matching SONAME alone does not prove compatibility.
+- Loader search paths and `LD_LIBRARY_PATH` can select an unintended copy.
+- Distro patches or upgrades change behavior; the kernel, filesystem, and mount options must also support ACLs.
+- The distro library is outside Baselibs' source pin, so the image owner tracks its vulnerabilities and rollout.
+
+#### EB: static-link gates
+
+The EB image must not provision a runtime libacl for Baselibs applications; the `libacl.so.1` gates above do not apply.
+Instead:
+
+1. `readelf -d` on the final EB executables shows no `NEEDED` entry for `libacl.so*`, and `file` reports statically linked executables.
+2. The application package and runfiles contain no `libacl.so*` and no foreign-build install directory.
+3. The ACL smoke test runs on the EB image, on disposable files, in the intended filesystem, mount configuration, and runtime identity.
+4. ACL 2.4.0 vulnerabilities are tracked against the Baselibs source pin; a fix needs a pin bump and a rebuild and re-release of every EB executable that links libacl.
+5. Binary inspection results, smoke-test results, and the Baselibs revision are retained as release evidence and repeated after changes to Baselibs or the EB toolchain.
+
+#### Licensing
+
+Dynamic linking does not remove LGPL notice, license, and replacement-right obligations for distributed applications; runtime provisioning and its obligations belong to the image owner.
+On EB, static linking embeds LGPL-licensed libacl in the distributed executables, so products must also satisfy the LGPL obligations for statically linked code, such as providing the means to relink with a modified libacl.
+Product-specific license compliance still requires review.
+
+#### Verification
+
+```sh
+bazel test --config=score-linux-x86_64 //score/os/test:acl_test //score/os/utils/acl:unit_test //score/os/utils/acl:rust_link_test
+```
+
+Run on a host that already provides a compatible libacl.
+`rust_link_test` fails if `acl_*` symbols are unresolved because a Baselibs `libacl` archive shadows the system library.
+A passing development-host test does not verify other images; run the gates above for each supported distro, architecture, and EB.
+
 ## Contributing
 
 ### Prerequisites

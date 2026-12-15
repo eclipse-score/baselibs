@@ -12,6 +12,7 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+load("@rules_rust//rust:defs.bzl", "rust_test")
 load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
@@ -66,4 +67,15 @@ cc_test(
         "@googletest//:gtest_main",
         "@score_baselibs//score/os/mocklib:acl_mock",
     ],
+)
+
+# Guards against link-name collisions between Baselibs' libacl archives and the system libacl.
+rust_test(
+    name = "rust_link_test",
+    srcs = ["rust_link_test.rs"],
+    edition = "2021",
+    features = ["link_std_cpp_lib"],
+    tags = ["unit"],
+    target_compatible_with = ["@platforms//os:linux"],
+    deps = [":acl"],
 )
