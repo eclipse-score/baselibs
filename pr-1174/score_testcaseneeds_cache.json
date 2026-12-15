@@ -3810,7 +3810,7 @@
   {
     "name": "ThreadPool__ConstructionWithCustomName",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "37",
+    "line": "38",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3824,7 +3824,7 @@
   {
     "name": "ThreadPool__ConstructionAndDestructionOnHeap",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "53",
+    "line": "54",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3838,7 +3838,7 @@
   {
     "name": "ThreadPool__ConstructionAndDestructionOnHeapWithBasePointer",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "59",
+    "line": "60",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3852,7 +3852,7 @@
   {
     "name": "ThreadPool__executesSubmittedCallables",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "65",
+    "line": "66",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3866,7 +3866,7 @@
   {
     "name": "ThreadPool__executesQueuedTasksInSubmissionOrder",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "90",
+    "line": "91",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3880,7 +3880,7 @@
   {
     "name": "ThreadPool__correctMaxConcurrencyLevel",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "129",
+    "line": "130",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3894,7 +3894,7 @@
   {
     "name": "ThreadPool__stopRequestFunctional",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "144",
+    "line": "146",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3908,7 +3908,7 @@
   {
     "name": "ThreadPool__DestructionStopsAndJoinsThreads",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "186",
+    "line": "188",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3922,7 +3922,7 @@
   {
     "name": "ThreadPool__CanAbortThread",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "224",
+    "line": "226",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3936,7 +3936,7 @@
   {
     "name": "ThreadPool__PostTaskFromWithinAnotherTask",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "254",
+    "line": "256",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3950,7 +3950,7 @@
   {
     "name": "ThreadPool__SubmitTaskFromWithinAnotherTask",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "286",
+    "line": "288",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3964,7 +3964,7 @@
   {
     "name": "ThreadPool__PostTaskFromWithinAnotherTaskAfterShutdown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "313",
+    "line": "315",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3978,7 +3978,7 @@
   {
     "name": "ThreadPool__SubmitTaskFromWithinAnotherTaskAfterShutdown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "349",
+    "line": "351",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3992,7 +3992,7 @@
   {
     "name": "ThreadPool__SubmitTaskWhileThreadPoolWasAlreadyRequestedToShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "378",
+    "line": "380",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4006,7 +4006,7 @@
   {
     "name": "ThreadPool__PostTaskWhileThreadPoolWasAlreadyRequestedToShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "401",
+    "line": "403",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4020,7 +4020,7 @@
   {
     "name": "ThreadPool__SubmitTaskAndDestroyThreadPoolDirectlyAfterwards",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "424",
+    "line": "426",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4034,7 +4034,7 @@
   {
     "name": "ThreadPool__PostTaskAndDestroyThreadPoolDirectlyAfterwards",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "450",
+    "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4048,7 +4048,7 @@
   {
     "name": "ThreadPool__SubmitTasksWhileThreadPoolGetsShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "475",
+    "line": "477",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4062,7 +4062,7 @@
   {
     "name": "ThreadPool__PostTasksWhileThreadPoolGetsShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "519",
+    "line": "521",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4076,7 +4076,7 @@
   {
     "name": "ThreadPool__UsingCustomMemoryResource",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "595",
+    "line": "597",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315982,7 +315982,7 @@
   {
     "name": "IntrusiveList__TwoElementsInsertRemoveChecks",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "453",
+    "line": "454",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315996,7 +315996,7 @@
   {
     "name": "IntrusiveList__SixElementsInsertRemoveChecks",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "526",
+    "line": "527",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316010,7 +316010,7 @@
   {
     "name": "IntrusiveList__MoveAssignmentTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "608",
+    "line": "609",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316024,7 +316024,7 @@
   {
     "name": "IntrusiveList__EraseTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "660",
+    "line": "661",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316038,7 +316038,7 @@
   {
     "name": "IntrusiveList__SwapTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "695",
+    "line": "696",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316052,7 +316052,7 @@
   {
     "name": "IntrusiveList__DisposeTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "755",
+    "line": "756",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316066,7 +316066,7 @@
   {
     "name": "IntrusiveList__MultiTagTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "822",
+    "line": "823",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",

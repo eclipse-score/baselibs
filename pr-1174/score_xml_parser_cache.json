@@ -1730,7 +1730,7 @@
   {
     "name": "ThreadPool__executesSubmittedCallables",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 65,
+    "line": 66,
     "need": "comp_req__concurrency__task_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1742,7 +1742,7 @@
   {
     "name": "ThreadPool__executesQueuedTasksInSubmissionOrder",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 90,
+    "line": 91,
     "need": "comp_req__concurrency__thread_pool",
     "verify_type": "partially",
     "result": "passed",
@@ -1754,7 +1754,7 @@
   {
     "name": "ThreadPool__correctMaxConcurrencyLevel",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 129,
+    "line": 130,
     "need": "comp_req__concurrency__thread_count_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -1766,7 +1766,7 @@
   {
     "name": "ThreadPool__stopRequestFunctional",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 144,
+    "line": 146,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1778,7 +1778,7 @@
   {
     "name": "ThreadPool__DestructionStopsAndJoinsThreads",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 186,
+    "line": 188,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1790,7 +1790,7 @@
   {
     "name": "ThreadPool__CanAbortThread",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 224,
+    "line": 226,
     "need": "comp_req__concurrency__task_cancellation",
     "verify_type": "partially",
     "result": "passed",
@@ -1802,7 +1802,7 @@
   {
     "name": "ThreadPool__PostTaskFromWithinAnotherTask",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 254,
+    "line": 256,
     "need": "comp_req__concurrency__task_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1814,7 +1814,7 @@
   {
     "name": "ThreadPool__SubmitTaskFromWithinAnotherTask",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 286,
+    "line": 288,
     "need": "comp_req__concurrency__task_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1826,7 +1826,7 @@
   {
     "name": "ThreadPool__PostTaskFromWithinAnotherTaskAfterShutdown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 313,
+    "line": 315,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1838,7 +1838,7 @@
   {
     "name": "ThreadPool__SubmitTaskFromWithinAnotherTaskAfterShutdown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 349,
+    "line": 351,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1850,7 +1850,7 @@
   {
     "name": "ThreadPool__SubmitTaskWhileThreadPoolWasAlreadyRequestedToShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 378,
+    "line": 380,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1862,7 +1862,7 @@
   {
     "name": "ThreadPool__PostTaskWhileThreadPoolWasAlreadyRequestedToShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 401,
+    "line": 403,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1874,7 +1874,7 @@
   {
     "name": "ThreadPool__SubmitTaskAndDestroyThreadPoolDirectlyAfterwards",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 424,
+    "line": 426,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1886,7 +1886,7 @@
   {
     "name": "ThreadPool__PostTaskAndDestroyThreadPoolDirectlyAfterwards",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 450,
+    "line": 452,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1898,7 +1898,7 @@
   {
     "name": "ThreadPool__SubmitTasksWhileThreadPoolGetsShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 475,
+    "line": 477,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1910,7 +1910,7 @@
   {
     "name": "ThreadPool__PostTasksWhileThreadPoolGetsShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 519,
+    "line": 521,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -35138,7 +35138,7 @@
   {
     "name": "IntrusiveList__TwoElementsInsertRemoveChecks",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 453,
+    "line": 454,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35150,7 +35150,7 @@
   {
     "name": "IntrusiveList__SixElementsInsertRemoveChecks",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 526,
+    "line": 527,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35162,7 +35162,7 @@
   {
     "name": "IntrusiveList__MoveAssignmentTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 608,
+    "line": 609,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35174,7 +35174,7 @@
   {
     "name": "IntrusiveList__EraseTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 660,
+    "line": 661,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35186,7 +35186,7 @@
   {
     "name": "IntrusiveList__SwapTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 695,
+    "line": 696,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35198,7 +35198,7 @@
   {
     "name": "IntrusiveList__DisposeTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 755,
+    "line": 756,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35210,7 +35210,7 @@
   {
     "name": "IntrusiveList__MultiTagTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 822,
+    "line": 823,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
