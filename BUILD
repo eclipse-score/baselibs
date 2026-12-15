@@ -157,4 +157,5 @@ genrule(
 # resolves the workspace root through MODULE.bazel at report time.
 exports_files(["MODULE.bazel"])
 
-qemu_aarch64()
+# Supplies libacl.so.1 to emulated test runs; product images provide their own.
+qemu_aarch64(runtime_libs = ["@acl-src//:runtime_library"])

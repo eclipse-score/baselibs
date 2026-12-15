@@ -103,6 +103,7 @@ bazel test --config=score-linux-x86_64 //score/os/test:acl_test //score/os/utils
 ```
 
 Run on a host that already provides a compatible libacl.
+Under `--config=score-linux-aarch64`, the qemu runner `//:qemu_aarch64` supplies the built `libacl.so.1` to the emulated test run, so the host needs no aarch64 libacl.
 `rust_link_test` fails if `acl_*` symbols are unresolved because a Baselibs `libacl` archive shadows the system library.
 A passing development-host test does not verify other images; run the gates above for each supported distro, architecture, and EB.
 

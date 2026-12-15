@@ -38,6 +38,16 @@ def _qemu_emulator_wrapper_impl(ctx):
         cc_toolchain = ctx.attr._cc_toolchain[cc_common.CcToolchainInfo]
         sysroot = cc_toolchain.sysroot
 
+    lib_files = [f for lib in ctx.attr.runtime_libs for f in lib[DefaultInfo].files.to_list()]
+    lib_dirs = sorted({f.dirname: None for f in lib_files}.keys())
+
+    # -E sets the variable for the emulated process only, so qemu's own host loader is unaffected.
+    ld_path_arg = ""
+    if lib_dirs:
+        ld_path_arg = '-E "LD_LIBRARY_PATH={}${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}"'.format(
+            ":".join(["$EXECROOT/" + d for d in lib_dirs]),
+        )
+
     script = ctx.actions.declare_file(ctx.label.name)
     ctx.actions.write(
         output = script,
@@ -46,15 +56,19 @@ set -euo pipefail
 # Resolve symlinks to find the real execroot, then locate the sysroot.
 REAL_SCRIPT="$(readlink -f "$0")"
 EXECROOT="${{REAL_SCRIPT%/bazel-out/*}}"
-exec qemu-{arch} -L "$EXECROOT/{sysroot}" "$@"
+exec qemu-{arch} -L "$EXECROOT/{sysroot}" {ld_path_arg} "$@"
 """.format(
             arch = ctx.attr.arch,
             sysroot = sysroot,
+            ld_path_arg = ld_path_arg,
         ),
         is_executable = True,
     )
 
-    return [DefaultInfo(executable = script)]
+    return [DefaultInfo(
+        executable = script,
+        runfiles = ctx.runfiles(files = lib_files),
+    )]
 
 qemu_emulator_wrapper = rule(
     implementation = _qemu_emulator_wrapper_impl,
@@ -62,6 +76,10 @@ qemu_emulator_wrapper = rule(
         "arch": attr.string(
             mandatory = True,
             doc = "Target CPU architecture (e.g. 'aarch64').",
+        ),
+        "runtime_libs": attr.label_list(
+            allow_files = True,
+            doc = "Target-architecture shared libraries that the emulated loader can resolve through LD_LIBRARY_PATH.",
         ),
         "sysroot": attr.label(
             mandatory = False,
@@ -75,17 +93,19 @@ qemu_emulator_wrapper = rule(
     doc = "Generates a wrapper script for running tests under qemu with the correct sysroot.",
 )
 
-def qemu_aarch64(name = "qemu_aarch64", sysroot = None, **kwargs):
+def qemu_aarch64(name = "qemu_aarch64", sysroot = None, runtime_libs = [], **kwargs):
     """Convenience macro for creating a QEMU aarch64 emulator wrapper.
 
     Args:
         name: Optional name of the wrapper target.
         sysroot: Optional sysroot label.
+        runtime_libs: Optional shared libraries the emulated loader must find.
         **kwargs: Additional arguments passed to qemu_emulator_wrapper.
     """
     qemu_emulator_wrapper(
         name = name,
         arch = "aarch64",
         sysroot = sysroot,
+        runtime_libs = runtime_libs,
         **kwargs
     )

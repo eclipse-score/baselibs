@@ -64,6 +64,16 @@ genrule(
     cmd = "cp $(location :link_library) $@",
 )
 
+# Lets the qemu-user test wrapper satisfy the SONAME; never part of consumer runfiles.
+genrule(
+    name = "runtime_library",
+    srcs = [":link_library"],
+    outs = ["libacl.so.1"],
+    cmd = "cp $(location :link_library) $@",
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = ["@score_baselibs//:__pkg__"],
+)
+
 genrule(
     name = "unique_static_library",
     srcs = [":static_link_library"],
