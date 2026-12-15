@@ -12,6 +12,8 @@
  ********************************************************************************/
 #include "nvconfigfactory.h"
 
+#include "score/mw/log/configuration/class_id_path.h"
+
 #include <iostream>
 
 namespace score::mw::log
@@ -146,6 +148,11 @@ score::Result<NvConfig> NvConfigFactory::CreateAndInit(const std::string& file_p
 NvConfig NvConfigFactory::CreateEmpty() noexcept
 {
     return NvConfig{TypeMap{}};
+}
+
+std::string NvConfigFactory::DefaultClassIdPath()
+{
+    return std::string{kClassIdPath.c_str()};
 }
 
 /*

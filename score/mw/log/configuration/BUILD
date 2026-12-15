@@ -13,6 +13,7 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_unit_test_suites_for_host_and_qnx")
+load(":config_path.bzl", "config_path_flag")
 
 COMPILER_WARNING_FEATURES = [
     "treat_warnings_as_errors",
@@ -65,6 +66,7 @@ cc_library(
     srcs = [
         "configuration_file_discoverer.cpp",
         "target_config_reader.cpp",
+        ":global_config_path",
     ],
     hdrs = [
         "configuration_file_discoverer.h",
@@ -87,6 +89,13 @@ cc_library(
         "@score_baselibs//score/os/utils:path",
         "@score_baselibs//score/string_manipulation:split_string_view",
     ],
+)
+
+config_path_flag(
+    name = "global_config_path",
+    build_setting_default = "/etc/ecu_logging_config.json",
+    constant_name = "kGlobalConfigPath",
+    visibility = ["//visibility:public"],
 )
 
 cc_library(
@@ -168,6 +177,7 @@ cc_test(
         "configuration_file_discoverer_test.cpp",
         "configuration_test.cpp",
         "target_config_reader_test.cpp",
+        ":global_config_path",
     ],
     data = [
         ":tests_config_files",
@@ -235,15 +245,32 @@ cc_library(
     ],
 )
 
+config_path_flag(
+    name = "class_id_path",
+    build_setting_default = "/opt/datarouter/etc/class-id.json",
+    constant_name = "kClassIdPath",
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "class_id_path_test_config",
+    testonly = True,
+    flag_values = {
+        ":class_id_path": "score/mw/log/configuration/test/data/test-class-id.json",
+    },
+)
+
 cc_library(
     name = "nvconfigfactory",
     srcs = [
         "nvconfigfactory.cpp",
+        ":class_id_path",
     ],
     hdrs = [
         "nvconfigfactory.h",
     ],
     features = COMPILER_WARNING_FEATURES,
+    implementation_deps = ["@score_baselibs//score/language/safecpp/string_view:zstring_view"],
     tags = ["FFI"],
     visibility = [
         "//visibility:public",
@@ -263,7 +290,11 @@ cc_test(
     name = "nvconfig_test",
     srcs = [
         "nvconfig_test.cpp",
-    ],
+    ] + select({
+        # Exercise the configured default when the setting points to a test fixture.
+        ":class_id_path_test_config": ["nvconfig_default_path_test.cpp"],
+        "//conditions:default": [],
+    }),
     data = [
         "test/data/empty-class-id.json",
         "test/data/empty-json-class-id.json",
