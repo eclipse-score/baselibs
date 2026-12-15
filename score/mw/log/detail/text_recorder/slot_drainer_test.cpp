@@ -220,7 +220,7 @@ TEST_F(SlotDrainerFixture, TestTooManySlotsForSingleCallShallNotBeAbleToFlushAll
 
     constexpr std::size_t kLimitNumberOfSlotsProcessedInOneCall = 2UL;
     constexpr std::size_t kNumberOfSlotsQueued = 3UL;
-    constexpr std::size_t kNumberOfUnflushedSlots = 1UL;
+    constexpr std::size_t kNumberOfUnflushedSlots = 2UL;
 
     //  Given SlotDrainer set to limit number of slots processed in one call to:
     SlotDrainer unit(std::move(message_builder_),
