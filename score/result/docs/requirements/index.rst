@@ -18,7 +18,7 @@ Requirements
 .. document:: Result Library Requirements
    :id: doc__result_lib_requirements
    :status: valid
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: YES
    :realizes: wp__requirements_comp[version==1]
@@ -114,20 +114,10 @@ Non-Functional Requirements
 
    The Result library shall provide deterministic behavior with no dynamic memory allocation.
 
-.. comp_req:: Exception-Free Operation
-   :id: comp_req__result__exception_free_operation
-   :reqtype: Non-Functional
-   :security: YES
-   :safety: ASIL_B
-   :derived_from: feat_req__baselibs__result_library[version==2]
-   :status: valid_inspected
-   :version: 1
-   :satisfied_by: comp__baselibs_result[version==1]
-
-   The Result library shall operate without throwing C++ exceptions.
-
 Assumptions of Use (AoU)
 ========================
+
+In addition to the component-specific Assumptions of Use below, the Result library relies on :need:`aou_req__platform__no_exceptions` at the platform level so that any C++ exception leads directly to application termination.
 
 .. aou_req:: Error Domain Implementation
    :id: aou_req__result__error_domain_implementation
@@ -139,15 +129,15 @@ Assumptions of Use (AoU)
 
    The user shall implement error domain classes and error code enumerations according to the library's interface specification.
 
-.. aou_req:: Result Value Handling
+.. aou_req:: Result State Verification Before Access
    :id: aou_req__result__value_handling
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :status: valid_inspected
-   :version: 1
+   :status: valid
+   :version: 2
 
-   The user shall check and handle both successful and error states of Result objects before accessing contained values to prevent undefined behavior.
+   The user shall verify the state of a Result object before invoking unchecked value or error access operations to prevent unintended program termination.
 
 .. aou_req:: Error Reaction and Safe State
    :id: aou_req__result__error_reaction

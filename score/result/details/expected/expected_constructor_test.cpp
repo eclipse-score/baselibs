@@ -179,7 +179,7 @@ TEST(ExpectedTest, IsNotMoveConstructibleWhenInnerTypesAreNotMoveConstructible)
 
 TEST(ExpectedTest, IsOnlyNothrowMoveConstructibleIfInnerTypesAre)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__result__exception_free_operation");
+    RecordProperty("PartiallyVerifies", "comp_req__result__type_safety");
     RecordProperty("Description",
                    "Check that expected<T, E>'s move constructor is noexcept only when both T and E are "
                    "themselves nothrow move constructible.");
@@ -542,7 +542,7 @@ TEST(ExpectedVoidTest, IsNotMoveConstructibleWhenErrorIsNotMoveConstructible)
 
 TEST(ExpectedVoidTest, IsOnlyNothrowMoveConstructibleIfErrorIs)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__result__exception_free_operation");
+    RecordProperty("PartiallyVerifies", "comp_req__result__type_safety");
     RecordProperty("Description",
                    "Check that expected<void, E>'s move constructor is noexcept only when E is itself nothrow "
                    "move constructible.");
