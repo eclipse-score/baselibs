@@ -15,6 +15,8 @@
 
 #include "score/json/json_parser.h"
 
+#include "score/json/error.h"
+
 #include <gtest/gtest.h>
 
 #include <algorithm>
@@ -58,6 +60,21 @@ constexpr std::array<KnownDeviation, 2U> kKnownDeviations{{
     {"n_number_hex_1_digit.json", kNumberReason},
     {"n_number_hex_2_digits.json", kNumberReason},
 }};
+
+/// Implementation-defined files with a string that is not well-formed UTF-8.
+/// comp_req__vajson__utf8_validation requires their rejection.
+constexpr std::array<std::string_view, 10U> kInvalidUtf8StringFiles{
+    "i_string_UTF-8_invalid_sequence.json",
+    "i_string_UTF8_surrogate_U+D800.json",
+    "i_string_invalid_utf-8.json",
+    "i_string_iso_latin_1.json",
+    "i_string_lone_utf8_continuation_byte.json",
+    "i_string_not_in_unicode_range.json",
+    "i_string_overlong_sequence_2_bytes.json",
+    "i_string_overlong_sequence_6_bytes.json",
+    "i_string_overlong_sequence_6_bytes_null.json",
+    "i_string_truncated-utf-8.json",
+};
 
 template <typename Container>
 bool Contains(const Container& container, const std::string_view name)
@@ -131,6 +148,34 @@ TEST(JsonTestSuiteCorpusTest, CorpusIsAvailable)
     {
         EXPECT_TRUE(std::ifstream{path}.good()) << path;
     }
+}
+
+TEST(JsonTestSuiteCorpusTest, RejectsStringsWithInvalidUtf8)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__vajson__utf8_validation");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("Description",
+                   "Check that the implementation-defined JSONTestSuite files with a string that is not well-formed "
+                   "UTF-8 are rejected with a parsing error.");
+
+    std::size_t checked_files{0U};
+    for (const auto& path : CorpusPaths())
+    {
+        const std::string name{FileName(path)};
+        if (Contains(kInvalidUtf8StringFiles, name))
+        {
+            const auto result{JsonParser{}.FromBuffer(ReadFile(path))};
+            EXPECT_FALSE(result.has_value()) << name;
+            if (!result.has_value())
+            {
+                EXPECT_EQ(result.error(), Error::kParsingError) << name;
+            }
+            ++checked_files;
+        }
+    }
+    // Detects a listed file that is missing from the corpus, e.g. after a corpus update.
+    EXPECT_EQ(checked_files, kInvalidUtf8StringFiles.size());
 }
 
 TEST_P(JsonTestSuiteTest, FromBufferMatchesExpectedOutcome)
