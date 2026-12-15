@@ -345718,7 +345718,7 @@
   {
     "name": "SemaphoreTestFixture__SuccessTimedWaitChrono",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": "312",
+    "line": "314",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345732,7 +345732,7 @@
   {
     "name": "SemaphoreTestFixture__TimeoutTimedWaitChrono",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": "330",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345746,7 +345746,7 @@
   {
     "name": "SemaphoreTestFixture__SuccessTimedWaitFailureChrono",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": "352",
+    "line": "354",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345760,7 +345760,7 @@
   {
     "name": "SemaphoreTestFixture__SuccessTimedWaitMonotonicChrono",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": "372",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345774,7 +345774,7 @@
   {
     "name": "SemaphoreTestFixture__TimeoutTimedWaitMonotonicChrono",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": "392",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345788,7 +345788,7 @@
   {
     "name": "SemaphoreTestFixture__FailureTimedWaitMonotonicChrono",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": "414",
+    "line": "416",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345802,7 +345802,7 @@
   {
     "name": "Semaphore__get_instance",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": "433",
+    "line": "435",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
