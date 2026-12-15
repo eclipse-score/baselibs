@@ -251,8 +251,7 @@ TEST_F(SlotDrainerFixture, TestTooManySlotsForSingleCallShallNotBeAbleToFlushAll
 
 TEST_F(SlotDrainerFixture, CurrentSlotShallNotReferToFreedQueueElement)
 {
-    RecordProperty("PartiallyVerifies",
-                   "comp_req__log__local_allocation_strategy2, comp_req__log__console_backend");
+    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2, comp_req__log__console_backend");
     RecordProperty("Description",
                    "After a partial flush, PushBack into the freed queue cell must not corrupt "
                    "the slot that is still pending. The correct slot shall be released.");
@@ -284,11 +283,12 @@ TEST_F(SlotDrainerFixture, CurrentSlotShallNotReferToFreedQueueElement)
 
     bool first_write = true;
     EXPECT_CALL(*unistd_mock_, write(file_descriptor_, _, _))
-        .WillRepeatedly([&first_write](int, const void*, size_t size) -> score::cpp::expected<ssize_t, score::os::Error> {
-            const auto written = first_write ? size_t{1} : size;
-            first_write = false;
-            return static_cast<ssize_t>(written);
-        });
+        .WillRepeatedly(
+            [&first_write](int, const void*, size_t size) -> score::cpp::expected<ssize_t, score::os::Error> {
+                const auto written = first_write ? size_t{1} : size;
+                first_write = false;
+                return static_cast<ssize_t>(written);
+            });
 
     unit.PushBack(slot_a);
     unit.Flush();  // Slot A partially flushed, stays as current_slot_.
@@ -304,8 +304,7 @@ TEST_F(SlotDrainerFixture, CurrentSlotShallNotReferToFreedQueueElement)
 
     // Both slots should be released. If the bug is present, slot A leaks
     // (never released) and slot B is released twice or prematurely.
-    EXPECT_EQ(allocator_->GetUsedCount(), 0U)
-        << "Both slot A and slot B should be released after two Flush calls.";
+    EXPECT_EQ(allocator_->GetUsedCount(), 0U) << "Both slot A and slot B should be released after two Flush calls.";
 }
 
 TEST_F(SlotDrainerFixture, SlotLimitShallNotProcessOneMoreThanConfigured)
@@ -320,11 +319,10 @@ TEST_F(SlotDrainerFixture, SlotLimitShallNotProcessOneMoreThanConfigured)
     constexpr std::size_t kLimit = 2UL;
     constexpr std::size_t kSlotsQueued = 4UL;
 
-    SlotDrainer unit(
-        std::move(message_builder_), allocator_, file_descriptor_, std::move(unistd_ptr_), kLimit);
+    SlotDrainer unit(std::move(message_builder_), allocator_, file_descriptor_, std::move(unistd_ptr_), kLimit);
 
     EXPECT_CALL(*raw_message_builder_mock_, GetNextSpan)
-        .WillOnce(Return(OptionalSpan{}))  // initial: no leftover spans
+        .WillOnce(Return(OptionalSpan{}))         // initial: no leftover spans
         .WillRepeatedly(Return(OptionalSpan{}));  // all slots have empty spans (instant flush)
 
     EXPECT_CALL(*raw_message_builder_mock_, SetNextMessage(_)).Times(testing::AnyNumber());
