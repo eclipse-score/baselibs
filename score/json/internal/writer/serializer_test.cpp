@@ -14,6 +14,7 @@
 
 #include <gtest/gtest.h>
 
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <limits>
@@ -25,6 +26,16 @@ namespace score::json::internal::writer
 {
 namespace
 {
+
+/// One byte sequence of each class of invalid UTF-8.
+constexpr std::array<std::string_view, 6U> kInvalidUtf8{
+    "\xFF",              // byte that never occurs in UTF-8
+    "\x80",              // continuation byte without a lead byte
+    "\xC0\xAF",          // overlong encoding of '/'
+    "\xE2\x82",          // truncated sequence
+    "\xED\xA0\x80",      // encoded surrogate U+D800
+    "\xF4\x90\x80\x80",  // code point above U+10FFFF
+};
 
 TEST(SerializerTest, SerializesNestedAnyToCompactJson)
 {
@@ -169,10 +180,10 @@ TEST(SerializerTest, PassesMultiByteUtf8CharactersThrough)
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     Object object{};
-    object["value"] = Any{std::string{"\u00e4\u20ac"}};
+    object["value"] = Any{std::string{"\u00e4\u20ac\U0001F600"}};
     const auto result{SerializeToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
-    EXPECT_EQ(*result, std::string{"{\"value\":\"\u00e4\u20ac\"}"});
+    EXPECT_EQ(*result, std::string{"{\"value\":\"\u00e4\u20ac\U0001F600\"}"});
 }
 TEST(SerializerTest, SerializesFiniteDouble)
 {
@@ -292,6 +303,48 @@ TEST(SerializerTest, RejectsNotANumberOnStream)
     EXPECT_EQ(result.error(), Error::kInvalidValue);
     // The non-representable number itself must not have been written.
     EXPECT_EQ(out_stream.str().find("nan"), std::string::npos);
+}
+// RFC 8259, section 8.1 requires UTF-8, hence a string that is not valid UTF-8 cannot be serialized.
+TEST(SerializerTest, RejectsInvalidUtf8InString)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__serialization_utf8");
+    RecordProperty("Description",
+                   "Check that serializing a string value with each class of invalid UTF-8 to a stream fails with an "
+                   "invalid value error and writes neither the string nor anything after it.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    for (const std::string_view invalid : kInvalidUtf8)
+    {
+        SCOPED_TRACE(testing::PrintToString(invalid));
+        List list{};
+        list.emplace_back(Any{std::string{"a"} + std::string{invalid}});
+        list.emplace_back(Any{std::string{"b"}});
+        std::ostringstream out_stream{};
+        const auto result{SerializeToStream(out_stream, list, Formatting::kCompact)};
+        ASSERT_FALSE(result.has_value());
+        EXPECT_EQ(result.error(), Error::kInvalidValue);
+        EXPECT_EQ(out_stream.str(), std::string{"["});
+    }
+}
+TEST(SerializerTest, RejectsInvalidUtf8InObjectKey)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__serialization_utf8");
+    RecordProperty("Description",
+                   "Check that serializing an object key with each class of invalid UTF-8 fails with an invalid value "
+                   "error.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    for (const std::string_view invalid : kInvalidUtf8)
+    {
+        SCOPED_TRACE(testing::PrintToString(invalid));
+        Object object{};
+        object[std::string{"k"} + std::string{invalid}] = Any{std::string{"v"}};
+        const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+        ASSERT_FALSE(result.has_value());
+        EXPECT_EQ(result.error(), Error::kInvalidValue);
+    }
 }
 TEST(SerializerTest, SerializesBothBooleanValues)
 {
