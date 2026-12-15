@@ -26,7 +26,7 @@ FMEA (Failure Modes and Effects Analysis)
    :realizes: wp__sw_component_fmea[version==1]
 
 The analysis covers the single JSON design: the parser and the writer of the JSON-Wrapper on top of vaJson, see
-:need:`comp_arc_dyn__baselibs__json_dynamic_view` and :need:`comp_arc_dyn__baselibs__json_write_view`.
+:need:`comp_arc_dyn__baselibs__json_dynamic_view`, :need:`comp_arc_dyn__baselibs__json_read_file_view` and :need:`comp_arc_dyn__baselibs__json_write_view`.
 The upstream vaJson analysis is retained as evidence in :doc:`../vajson/safety/SafetyAnalysis`.
 
 Failure Mode List

@@ -25,8 +25,9 @@ DFA (Dependent Failure Analysis)
    :realizes: wp__sw_component_dfa[version==1]
 
 The analysis covers communication between the JSON-Wrapper and vaJson, which are compiled into the same library and share one memory space.
-The used libraries are the C++ standard library, futurecpp, safecpp, result and filesystem.
+The used libraries are all libraries that the JSON-Wrapper and vaJson depend on directly or transitively, including the C++ standard library.
 The libraries from score_baselibs are covered by their own safety analyses.
+The libraries outside score_baselibs are covered by :need:`aou_req__json__external_libraries`.
 
 
 Dependent Failure Initiators

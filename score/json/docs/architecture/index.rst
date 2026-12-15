@@ -42,8 +42,9 @@ Terminology
    * - Writer
      - Converts the data model into JSON data in a file or a buffer, either compact or pretty-printed (serialization in the requirements).
    * - Serializer
-     - Name of the internal implementation of the writer in the code.
-       It is not a separate concept and not part of the public API.
+     - Name used in the code for two different things.
+       For the writer, it names the internal implementation, which is not part of the public API.
+       For the declarative conversion, it names the public customization facility, which converts between user-defined types and the data model and does not write JSON text.
    * - Data model
      - The tree of JSON values (object, list, string, number, boolean, null) that the parser returns and the writer consumes.
    * - Declarative conversion
@@ -120,9 +121,9 @@ Dynamic Architecture
    :id: comp_arc_dyn__baselibs__json_dynamic_view
    :security: YES
    :safety: ASIL_B
-   :status: invalid
-   :version: 7
-   :fulfils: comp_req__json__deserialization[version==1], comp_req__json__serialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__json__parsing_error_reason[version==1], comp_req__json__io_error[version==1], comp_req__json__regular_file[version==1], comp_req__json__max_file_size[version==1], comp_req__json__deserialization_error_field[version==1], comp_req__json__null_to_empty_optional[version==1], comp_req__json__lang_idioms[version==1], comp_req__json__lang_infra[version==1], comp_req__json__type_compatibility[version==1], comp_req__json__out_of_range_error[version==1], comp_req__json__full_testability[version==1], comp_req__json__asil[version==1]
+   :status: valid
+   :version: 8
+   :fulfils: comp_req__json__deserialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__json__parsing_error_reason[version==1], comp_req__json__maximum_nesting_depth[version==1]
    :belongs_to: comp__baselibs_json[version==2]
 
    .. uml::
@@ -134,22 +135,54 @@ Dynamic Architecture
       participant "JSON-Wrapper\n(JsonParser)" as Wrapper
       participant "vaJson\n(JsonData, StructureParser)" as VaJson
 
-      User -> Wrapper : FromFile(path) / FromBuffer(buffer)
-      Wrapper -> VaJson : load document
+      User -> Wrapper : FromBuffer(buffer)
+      Wrapper -> VaJson : Parse()
+      loop until the end of the document or an error
+        VaJson -> VaJson : read next token
+        alt malformed JSON
+          VaJson --> Wrapper : parsing error
+        else well-formed
+          VaJson -> Wrapper : event (value, key, start/end of object or list)
+          alt duplicate member name, maximum nesting depth exceeded or number outside the supported range
+            Wrapper --> VaJson : parsing error
+          else valid
+            Wrapper -> Wrapper : add element to the data model
+          end
+        end
+      end
+      alt parsing error
+        Wrapper --> User : parsing error with reason
+      else end of document
+        Wrapper --> User : data model
+      end
+      @enduml
+
+.. comp_arc_dyn:: JSON read file dynamic view
+   :id: comp_arc_dyn__baselibs__json_read_file_view
+   :security: YES
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+   :fulfils: comp_req__json__io_error[version==1], comp_req__json__regular_file[version==1], comp_req__json__max_file_size[version==1]
+   :belongs_to: comp__baselibs_json[version==2]
+
+   .. uml::
+
+      @startuml
+      hide footbox
+
+      actor User
+      participant "JSON-Wrapper\n(JsonParser)" as Wrapper
+      participant "vaJson\n(JsonData)" as VaJson
+
+      User -> Wrapper : FromFile(path)
+      Wrapper -> VaJson : load file
       alt file cannot be read, is not a regular file or is larger than 64 MiB
         VaJson --> Wrapper : error
         Wrapper --> User : I/O error
-      else document loaded
-        Wrapper -> VaJson : Parse()
-        loop for each JSON element
-          VaJson -> Wrapper : event (value, key, start/end of object or list)
-          Wrapper -> Wrapper : add element to the data model
-        end
-        alt malformed JSON or duplicate member name
-          Wrapper --> User : parsing error with reason
-        else valid
-          Wrapper --> User : data model
-        end
+      else file loaded
+        ref over Wrapper, VaJson : parse the content as in the JSON parse dynamic view
+        Wrapper --> User : data model or parsing error
       end
       @enduml
 

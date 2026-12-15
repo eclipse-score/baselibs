@@ -304,6 +304,8 @@ Safety Impact
 
    The JSON library shall be ASIL-B compliant.
 
+.. _json_aou_requirements:
+
 AoU Requirements
 =================
 .. aou_req:: JSON stack budget
