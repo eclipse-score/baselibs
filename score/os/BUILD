@@ -17,27 +17,26 @@ load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 cc_library(
     name = "acl",
-    srcs = [
-        "acl.cpp",
-        "acl_impl.cpp",
-    ],
+    srcs = ["acl.cpp"] + select({
+        "@platforms//os:android": ["acl_android_impl.cpp"],
+        "//conditions:default": ["acl_impl.cpp"],
+    }),
     hdrs = [
         "acl.h",
         "acl_impl.h",
     ],
     features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
-    target_compatible_with = select({
-        "@platforms//os:android": ["@platforms//:incompatible"],
-        "//conditions:default": [],
-    }),
     visibility = [
         "@score_baselibs//score/os:__subpackages__",
     ],
     deps = [
         ":errno",
         ":object_seam",
-    ] + select(
+    ] + select({
+        "@platforms//os:android": ["@score_baselibs//score/mw/log:frontend"],
+        "//conditions:default": [],
+    }) + select(
         {
             "@platforms//os:linux": [
                 "//third_party/acl",
