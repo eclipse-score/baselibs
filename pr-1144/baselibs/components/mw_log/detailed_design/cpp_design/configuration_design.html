@@ -525,7 +525,7 @@ level without recompiling the code just by modifying a configuration file on
 target.</p>
 <p>For Verbose Logging, an adaptive application on target loads two configuration files:</p>
 <ol class="arabic simple">
-<li><p>The ECU-wide configuration file under <code class="docutils literal notranslate"><span class="pre">/etc/ecu_logging_config.json</span></code>.</p></li>
+<li><p>The ECU-wide configuration file under <code class="docutils literal notranslate"><span class="pre">/etc/ecu_logging_config.json</span></code>, unless the <code class="docutils literal notranslate"><span class="pre">MW_LOG_ECU_CONFIG_FILE</span></code> environmental variable names an existing file.</p></li>
 <li><p>The environmental config file from the path saved under <code class="docutils literal notranslate"><span class="pre">MW_LOG_CONFIG_FILE</span></code> environmental variable
 or
 The application-specific configuration file under <code class="docutils literal notranslate"><span class="pre">&lt;binary</span> <span class="pre">path&gt;/../etc/logging.json</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;cwd&gt;/etc/logging.json</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;cwd&gt;/logging.json</span></code>, the first existing file in this order wins.</p></li>
@@ -536,7 +536,7 @@ Often also the default log level is overridden from the ECU-wide configuration, 
 context-specific log levels may be provided.</p>
 <p>Note that for non-verbose logging there is a third configuration file:</p>
 <ol class="arabic simple" start="3">
-<li><p>The non-verbose message configuration: <code class="docutils literal notranslate"><span class="pre">/opt/datarouter/etc/class-id.json</span></code></p></li>
+<li><p>The non-verbose message configuration: <code class="docutils literal notranslate"><span class="pre">/opt/datarouter/etc/class-id.json</span></code>, unless the <code class="docutils literal notranslate"><span class="pre">MW_LOG_NV_CONFIG_FILE</span></code> environmental variable names an existing file.</p></li>
 </ol>
 <p><code class="docutils literal notranslate"><span class="pre">class-id.json</span></code> provides the logging level that a non-verbose message shall use
 when sent using the <code class="docutils literal notranslate"><span class="pre">TRACE()</span></code> macro. This design document focuses on the
@@ -561,7 +561,7 @@ for the <code class="docutils literal notranslate"><span class="pre">Recorder</s
 introduced in this design:</p>
 <figure class="align-default" id="id2">
 <p class="plantuml">
-<object data="../../../../../_images/plantuml-993423a42caa477d244da22ad4810369f45df574.svg" type="image/svg+xml" style="width:2507px;height:2050px;background:#FFFFFF;"></object></p>
+<object data="../../../../../_images/plantuml-a8d539d8d75f9233fe8b97d804b0c383966f19fa.svg" type="image/svg+xml" style="width:2507px;height:2050px;background:#FFFFFF;"></object></p>
 <figcaption>
 <p><span class="caption-number">Fig. 14 </span><span class="caption-text">Class diagram</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
@@ -605,7 +605,7 @@ file discoverer.</p>
 the user makes the first invokes <code class="docutils literal notranslate"><span class="pre">mw::log</span></code>:</p>
 <figure class="align-default" id="id3">
 <p class="plantuml">
-<object data="../../../../../_images/plantuml-e8223e661d6a2309765245c3f2fd1ea7e811d5f8.svg" type="image/svg+xml" style="width:2419px;height:1847px;background:#FFFFFF;"></object></p>
+<object data="../../../../../_images/plantuml-e3285add33cbb5134bf16ff907460da67244fdbf.svg" type="image/svg+xml" style="width:2419px;height:1921px;background:#FFFFFF;"></object></p>
 <figcaption>
 <p><span class="caption-number">Fig. 15 </span><span class="caption-text">Class diagram</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
 </figcaption>
