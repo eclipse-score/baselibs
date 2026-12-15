@@ -11,7 +11,7 @@ Only attr's error-context header is used; no libattr library is built or linked.
 The configure wrapper resolves the linker through the selected compiler because the toolchain's advertised standalone linker path may not exist.
 Upstream make determines the source files and installs the public headers; Baselibs does not maintain a C source list or handwritten configure results.
 Only the libacl library and public headers are built and installed, not the ACL command-line tools.
-Shared-library support is enabled, static-library support and translated messages are disabled.
+Shared and static libraries are built; translated messages are disabled.
 
 The build host must provide Bash and `pkg-config` on PATH.
 The registered preinstalled `pkg-config` toolchain avoids its incompatible bootstrap build under the repository's strict C11 toolchain.
@@ -26,6 +26,12 @@ The copy keeps the SONAME `libacl.so.1`, so `DT_NEEDED` is unaffected by the ren
 The import deliberately excludes that library from consumer runfiles.
 Application packaging must consume runtime outputs rather than copying all Bazel build outputs or the foreign-build installation directory.
 Directly packaging the foreign-build target would still distribute the generated library.
+
+Some toolchains, such as the EB corbos Linux for Safety Applications toolchain, link every executable with `-static`.
+The linker then ignores shared libraries and an interface library cannot satisfy the link.
+On the `@score_bazel_platforms//runtime_es:ebclfsa` runtime, the public target therefore depends on a private `cc_import` of the static archive, also renamed to `libscore_system_acl.a`.
+This embeds libacl in the executables, so no runtime `libacl.so.1` is needed on that image.
+All other platforms keep the shared link-only import described above.
 
 ## SONAME
 
