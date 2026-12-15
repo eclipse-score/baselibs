@@ -344302,9 +344302,65 @@
     "FullyVerifies": null
   },
   {
+    "name": "InotifyTest__InotifyInstanceHasCloseOnExecSet",
+    "file": "score/os/test/inotify_test.cpp",
+    "line": "51",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "InotifyTest__InotifyInit1WithNoFlagsCreatesInheritableBlockingInstance",
+    "file": "score/os/test/inotify_test.cpp",
+    "line": "69",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "InotifyTest__InotifyInit1WithCloseOnExecAndNonBlockingSetsBothFlags",
+    "file": "score/os/test/inotify_test.cpp",
+    "line": "92",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "InotifyTest__InotifyInit1WithUnknownFlagReturnsInvalidArgument",
+    "file": "score/os/test/inotify_test.cpp",
+    "line": "114",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__asil_b_error_reporting",
+    "FullyVerifies": null
+  },
+  {
     "name": "InotifyTest__AddWatchSuccessfull",
     "file": "score/os/test/inotify_test.cpp",
-    "line": "45",
+    "line": "132",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -344318,7 +344374,7 @@
   {
     "name": "InotifyTest__AddWatchFailsIfDirectoryDoesNotExist",
     "file": "score/os/test/inotify_test.cpp",
-    "line": "58",
+    "line": "145",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -344332,7 +344388,7 @@
   {
     "name": "InotifyTest__AddWatchFailsWithoutInit",
     "file": "score/os/test/inotify_test.cpp",
-    "line": "71",
+    "line": "158",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -344346,7 +344402,7 @@
   {
     "name": "InotifyTest__AddWatchFailsWithEBADF",
     "file": "score/os/test/inotify_test.cpp",
-    "line": "85",
+    "line": "172",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -344360,7 +344416,7 @@
   {
     "name": "InotifyTest__RemoveWatchSuccessfull",
     "file": "score/os/test/inotify_test.cpp",
-    "line": "99",
+    "line": "186",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -344374,7 +344430,7 @@
   {
     "name": "InotifyTest__RemoveWatchFailsWithoutInit",
     "file": "score/os/test/inotify_test.cpp",
-    "line": "113",
+    "line": "200",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -344388,7 +344444,7 @@
   {
     "name": "InotifyTest__RemoveWatchFailsWithEBADF",
     "file": "score/os/test/inotify_test.cpp",
-    "line": "125",
+    "line": "212",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -344402,7 +344458,7 @@
   {
     "name": "InotifyTest__RemoveWatchFailsWithInvalidArguments",
     "file": "score/os/test/inotify_test.cpp",
-    "line": "137",
+    "line": "224",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345842,9 +345898,65 @@
     "FullyVerifies": null
   },
   {
-    "name": "UnistdFixture__DupReturnsErrorIfPassInvalidFd",
+    "name": "UnistdFixture__PipeCreatesDescriptorsWithCloseOnExec",
     "file": "score/os/test/unistdTest.cpp",
     "line": "200",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "UnistdFixture__Pipe2WithNoFlagsCreatesInheritableBlockingDescriptors",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": "224",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "UnistdFixture__Pipe2WithCloseOnExecAndNonBlockingSetsBothFlagsOnBothEnds",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": "255",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__asil_b_operation_delegation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "UnistdFixture__Pipe2WithUnknownFlagReturnsInvalidArgument",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": "285",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__asil_b_error_reporting",
+    "FullyVerifies": null
+  },
+  {
+    "name": "UnistdFixture__DupReturnsErrorIfPassInvalidFd",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": "306",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345858,7 +345970,7 @@
   {
     "name": "UnistdFixture__DupReturnsNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "211",
+    "line": "317",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345872,7 +345984,7 @@
   {
     "name": "UnistdFixture__Dup2ReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "225",
+    "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345886,7 +345998,7 @@
   {
     "name": "UnistdFixture__ReadReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "236",
+    "line": "342",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345900,7 +346012,7 @@
   {
     "name": "UnistdFixture__PReadReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "250",
+    "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345914,7 +346026,7 @@
   {
     "name": "UnistdFixture__PReadReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "264",
+    "line": "370",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345928,7 +346040,7 @@
   {
     "name": "UnistdFixture__WriteReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "283",
+    "line": "389",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345942,7 +346054,7 @@
   {
     "name": "UnistdFixture__PWriteReturnsNonErrorIfPassPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "297",
+    "line": "403",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345956,7 +346068,7 @@
   {
     "name": "UnistdFixture__PWriteReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "316",
+    "line": "422",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345970,7 +346082,7 @@
   {
     "name": "UnistdFixture__LSeekReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "330",
+    "line": "436",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345984,7 +346096,7 @@
   {
     "name": "UnistdFixture__LSeekReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "341",
+    "line": "447",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345998,7 +346110,7 @@
   {
     "name": "UnistdFixture__FTruncateReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "358",
+    "line": "464",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346012,7 +346124,7 @@
   {
     "name": "UnistdFixture__FTruncateNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "369",
+    "line": "475",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346026,7 +346138,7 @@
   {
     "name": "UnistdFixture__GetUiIdMatchSystemGetuid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "385",
+    "line": "491",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346040,7 +346152,7 @@
   {
     "name": "UnistdFixture__GetGidMatchSystemGetGid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "395",
+    "line": "501",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346054,7 +346166,7 @@
   {
     "name": "UnistdFixture__GetPidMatchSystemGetPid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "405",
+    "line": "511",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346068,7 +346180,7 @@
   {
     "name": "UnistdFixture__GetPpidMatchSystemGetPpid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "415",
+    "line": "521",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346082,7 +346194,7 @@
   {
     "name": "UnistdFixture__SetuidNotChangesUidIfPassInvalidId",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "425",
+    "line": "531",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346096,7 +346208,7 @@
   {
     "name": "UnistdFixture__SetGidNotChangesGidIfPassInvalidId",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "443",
+    "line": "549",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346110,7 +346222,7 @@
   {
     "name": "UnistdFixture__ReadLinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "463",
+    "line": "569",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346124,7 +346236,7 @@
   {
     "name": "UnistdFixture__ReadLinkReturnsNoErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "477",
+    "line": "583",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346138,7 +346250,7 @@
   {
     "name": "UnistdFixture__FSyncReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "507",
+    "line": "613",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346152,7 +346264,7 @@
   {
     "name": "UnistdFixture__FSyncReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "518",
+    "line": "624",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346166,7 +346278,7 @@
   {
     "name": "UnistdFixture__FDataSyncReturnsNonErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "534",
+    "line": "640",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346180,7 +346292,7 @@
   {
     "name": "UnistdFixture__FDataSyncReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "545",
+    "line": "651",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346194,7 +346306,7 @@
   {
     "name": "UnistdFixture__NanosleepReturnsNonErrorIfPassValidSleepParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "561",
+    "line": "667",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346208,7 +346320,7 @@
   {
     "name": "UnistdFixture__NanosleepReturnsErrorIfPassInvalidSleepParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "574",
+    "line": "680",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346222,7 +346334,7 @@
   {
     "name": "UnistdFixture__SysconfReturnsErrorIfPassInvalidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "586",
+    "line": "692",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346236,7 +346348,7 @@
   {
     "name": "UnistdFixture__SysconfReturnsNonErrorIfPassValidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "597",
+    "line": "703",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346250,7 +346362,7 @@
   {
     "name": "UnistdFixture__LinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "608",
+    "line": "714",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346264,7 +346376,7 @@
   {
     "name": "UnistdFixture__LinkReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "619",
+    "line": "725",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346278,7 +346390,7 @@
   {
     "name": "UnistdFixture__SymlinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "636",
+    "line": "742",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346292,7 +346404,7 @@
   {
     "name": "UnistdFixture__SymlinkReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "647",
+    "line": "753",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346306,7 +346418,7 @@
   {
     "name": "UnistdFixture__ChdirReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "664",
+    "line": "770",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346320,7 +346432,7 @@
   {
     "name": "UnistdFixture__ChdirReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "675",
+    "line": "781",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346334,7 +346446,7 @@
   {
     "name": "UnistdFixture__ChownReturnsErrorIfPassInvalidParams",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "686",
+    "line": "792",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346348,7 +346460,7 @@
   {
     "name": "UnistdFixture__ChownReturnsNonErrorIfPassValidParams",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "697",
+    "line": "803",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346362,7 +346474,7 @@
   {
     "name": "UnistdFixture__GetcwdReturnsErrorIfPassNullBuffer",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "715",
+    "line": "821",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346376,7 +346488,7 @@
   {
     "name": "UnistdFixture__GetcwdReturnsNonErrorIfPassAllocatedBuffer",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "727",
+    "line": "833",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346390,7 +346502,7 @@
   {
     "name": "UnistdFixture__AccessMatchesReadWriteAccessForExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "739",
+    "line": "845",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346404,7 +346516,7 @@
   {
     "name": "UnistdFixture__AccessReturnsErrorIfPassNonExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "769",
+    "line": "875",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346418,7 +346530,7 @@
   {
     "name": "UnistdFixture__AccessReturnsNonErrorForExistingFileWithReadWriteAccess",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "793",
+    "line": "899",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346432,7 +346544,7 @@
   {
     "name": "UnistdFixture__UnistdAccessReturnsErrorIfPassNonExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "823",
+    "line": "929",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346446,7 +346558,7 @@
   {
     "name": "UnistdFixture__UnistdGettidReturnsPositiveTid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "847",
+    "line": "953",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346460,7 +346572,7 @@
   {
     "name": "UnistdFixture__UnistdAlarmSetsAndReportsPendingAlarm",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "857",
+    "line": "963",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346474,7 +346586,7 @@
   {
     "name": "UnistdFixture__UnistdAlarmTriggersInExpectedTime",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "872",
+    "line": "978",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346488,7 +346600,7 @@
   {
     "name": "UnistdFixture__CloseReturnsErrIfPassInvalidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "913",
+    "line": "1019",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346502,7 +346614,7 @@
   {
     "name": "UnistdFixture__Dup2ReturnsNoErrorIfPassValidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "925",
+    "line": "1031",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346516,7 +346628,7 @@
   {
     "name": "UnistdFixture__ReadReturnsNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "944",
+    "line": "1050",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346530,7 +346642,7 @@
   {
     "name": "UnistdFixture__WriteReturnNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "983",
+    "line": "1089",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346544,7 +346656,7 @@
   {
     "name": "UnistdFixture__SetuidReturnsErrorIfPassInvalidUid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "1016",
+    "line": "1122",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346558,7 +346670,7 @@
   {
     "name": "UnistdFixture__SetuidReturnsNoErrorIfPassValidID",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "1033",
+    "line": "1139",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346572,7 +346684,7 @@
   {
     "name": "UnistdFixture__WriteReturnNoErrorAndSyncIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "1052",
+    "line": "1158",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346586,7 +346698,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsNoErrorIfPassValidUser",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "1094",
+    "line": "1200",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346600,7 +346712,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsErrorIfBufferIsToSmall",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "1115",
+    "line": "1221",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346614,7 +346726,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsErrorIfPassInvalidUser",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "1134",
+    "line": "1240",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346628,7 +346740,7 @@
   {
     "name": "Unistd__DefaultShallReturnImplInstance",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "906",
+    "line": "1012",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -346642,7 +346754,7 @@
   {
     "name": "Unistd__PMRDefaultShallReturnImplInstance",
     "file": "score/os/test/unistdTest.cpp",
-    "line": "1086",
+    "line": "1192",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347720,7 +347832,7 @@
   {
     "name": "MessageFlag__IsDefaultConstructedWithSameValueAsNone",
     "file": "score/os/test/socket_test.cpp",
-    "line": "42",
+    "line": "47",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347734,7 +347846,7 @@
   {
     "name": "Domain__IsDefaultConstructedWithSameValueAsInvalid",
     "file": "score/os/test/socket_test.cpp",
-    "line": "47",
+    "line": "52",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347748,7 +347860,7 @@
   {
     "name": "SocketTestFixture__SocketShouldSucceedOnValidInput",
     "file": "score/os/test/socket_test.cpp",
-    "line": "177",
+    "line": "198",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347762,7 +347874,7 @@
   {
     "name": "SocketTestFixture__SocketShouldFailOnInvalidInput",
     "file": "score/os/test/socket_test.cpp",
-    "line": "187",
+    "line": "208",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347776,7 +347888,7 @@
   {
     "name": "SocketTestFixture__BindShouldSucceed",
     "file": "score/os/test/socket_test.cpp",
-    "line": "202",
+    "line": "223",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347790,7 +347902,7 @@
   {
     "name": "SocketTestFixture__BindWithInvalidAddrShouldFail",
     "file": "score/os/test/socket_test.cpp",
-    "line": "215",
+    "line": "236",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347804,7 +347916,7 @@
   {
     "name": "SocketTestFixture__BindWithInvalidSocketFdShouldFail",
     "file": "score/os/test/socket_test.cpp",
-    "line": "230",
+    "line": "251",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347818,7 +347930,7 @@
   {
     "name": "SocketTestFixture__ListenShouldSucceed",
     "file": "score/os/test/socket_test.cpp",
-    "line": "243",
+    "line": "264",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347832,7 +347944,7 @@
   {
     "name": "SocketTestFixture__ListenShouldFailOnInvalidSocketFd",
     "file": "score/os/test/socket_test.cpp",
-    "line": "256",
+    "line": "277",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347846,7 +347958,7 @@
   {
     "name": "SocketTestFixture__TestAcceptAndConnect",
     "file": "score/os/test/socket_test.cpp",
-    "line": "269",
+    "line": "290",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347858,9 +347970,51 @@
     "FullyVerifies": null
   },
   {
+    "name": "SocketTestFixture__AcceptedSocketHasCloseOnExecSet",
+    "file": "score/os/test/socket_test.cpp",
+    "line": "302",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__qm_operation_delegation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "SocketTestFixture__AcceptedSocketHasSameBlockingModeAsPlainAccept",
+    "file": "score/os/test/socket_test.cpp",
+    "line": "320",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__qm_operation_delegation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "SocketTestFixture__AcceptOnSocketThatIsNotListeningReturnsInvalidArgument",
+    "file": "score/os/test/socket_test.cpp",
+    "line": "372",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "interface-test",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__osal__qm_error_reporting",
+    "FullyVerifies": null
+  },
+  {
     "name": "SocketTestFixture__ConnectToInvalidAddressShouldFail",
     "file": "score/os/test/socket_test.cpp",
-    "line": "281",
+    "line": "393",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347874,7 +348028,7 @@
   {
     "name": "SocketTestFixture__SetInvalidOption",
     "file": "score/os/test/socket_test.cpp",
-    "line": "349",
+    "line": "461",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347888,7 +348042,7 @@
   {
     "name": "SocketTestFixture__GetOptionInsufficientBuffer",
     "file": "score/os/test/socket_test.cpp",
-    "line": "365",
+    "line": "477",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347902,7 +348056,7 @@
   {
     "name": "SocketTestFixture__TestSendAndRecv",
     "file": "score/os/test/socket_test.cpp",
-    "line": "380",
+    "line": "492",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347916,7 +348070,7 @@
   {
     "name": "SocketTestFixture__TestSendToClosedConnection",
     "file": "score/os/test/socket_test.cpp",
-    "line": "401",
+    "line": "513",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347930,7 +348084,7 @@
   {
     "name": "SocketTestFixture__TestRecvFromClosedConnection",
     "file": "score/os/test/socket_test.cpp",
-    "line": "416",
+    "line": "528",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347944,7 +348098,7 @@
   {
     "name": "SocketTestFixture__TestSendToAndRecvFrom",
     "file": "score/os/test/socket_test.cpp",
-    "line": "431",
+    "line": "543",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347958,7 +348112,7 @@
   {
     "name": "SocketTestFixture__TestSendZeroLengthData",
     "file": "score/os/test/socket_test.cpp",
-    "line": "468",
+    "line": "580",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347972,7 +348126,7 @@
   {
     "name": "SocketTestFixture__RecvFromZeroLengthBuffer",
     "file": "score/os/test/socket_test.cpp",
-    "line": "492",
+    "line": "604",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -347986,7 +348140,7 @@
   {
     "name": "SocketTestFixture__RecvFromClosedSocket",
     "file": "score/os/test/socket_test.cpp",
-    "line": "527",
+    "line": "639",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348000,7 +348154,7 @@
   {
     "name": "SocketTestFixture__SendToInvalidFd",
     "file": "score/os/test/socket_test.cpp",
-    "line": "562",
+    "line": "674",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348014,7 +348168,7 @@
   {
     "name": "SocketTestFixture__TestSendMsgAndRecvMsg",
     "file": "score/os/test/socket_test.cpp",
-    "line": "582",
+    "line": "694",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348028,7 +348182,7 @@
   {
     "name": "SocketTestFixture__TestSendMsgToClosedConnection",
     "file": "score/os/test/socket_test.cpp",
-    "line": "616",
+    "line": "728",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348042,7 +348196,7 @@
   {
     "name": "SocketTestFixture__TestSendmmsgToClosedConnection",
     "file": "score/os/test/socket_test.cpp",
-    "line": "638",
+    "line": "750",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348056,7 +348210,7 @@
   {
     "name": "SocketTestFixture__TestRecvMsgFromClosedSocket",
     "file": "score/os/test/socket_test.cpp",
-    "line": "660",
+    "line": "772",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348070,7 +348224,7 @@
   {
     "name": "SocketTestFixture__TestRecvMmsgFromClosedSocket",
     "file": "score/os/test/socket_test.cpp",
-    "line": "682",
+    "line": "794",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348084,7 +348238,7 @@
   {
     "name": "SocketTestFixture__CreateAfRouteSocketShouldFail",
     "file": "score/os/test/socket_test.cpp",
-    "line": "720",
+    "line": "832",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348098,7 +348252,7 @@
   {
     "name": "SocketTestFixture__CreateSocketWithInvalidDomain",
     "file": "score/os/test/socket_test.cpp",
-    "line": "734",
+    "line": "846",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348112,7 +348266,7 @@
   {
     "name": "SocketTestFixture__CreateSocketWithDefaultDomain",
     "file": "score/os/test/socket_test.cpp",
-    "line": "746",
+    "line": "858",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348126,7 +348280,7 @@
   {
     "name": "SocketTestFixture__TestSendmmsgAndRecvmmsg",
     "file": "score/os/test/socket_test.cpp",
-    "line": "797",
+    "line": "909",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348140,7 +348294,7 @@
   {
     "name": "SocketTestFixture__SendZeroMessages",
     "file": "score/os/test/socket_test.cpp",
-    "line": "864",
+    "line": "976",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348154,7 +348308,7 @@
   {
     "name": "SocketTestFixture__ReceiveZeroMessages",
     "file": "score/os/test/socket_test.cpp",
-    "line": "885",
+    "line": "997",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348168,7 +348322,7 @@
   {
     "name": "SocketTestFixture__TestAcceptFailure",
     "file": "score/os/test/socket_test.cpp",
-    "line": "906",
+    "line": "1018",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348182,7 +348336,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__SetAndGetOption/0",
     "file": "score/os/test/socket_test.cpp",
-    "line": "301",
+    "line": "413",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348196,7 +348350,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__SetAndGetOption/1",
     "file": "score/os/test/socket_test.cpp",
-    "line": "301",
+    "line": "413",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348210,7 +348364,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__SetAndGetOption/2",
     "file": "score/os/test/socket_test.cpp",
-    "line": "301",
+    "line": "413",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348224,7 +348378,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__TurnOffFlag/0",
     "file": "score/os/test/socket_test.cpp",
-    "line": "326",
+    "line": "438",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348238,7 +348392,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__TurnOffFlag/1",
     "file": "score/os/test/socket_test.cpp",
-    "line": "326",
+    "line": "438",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348252,7 +348406,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__TurnOffFlag/2",
     "file": "score/os/test/socket_test.cpp",
-    "line": "326",
+    "line": "438",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348266,7 +348420,7 @@
   {
     "name": "SocketDomains/SocketTypeTestFixture__CreateSocket/0",
     "file": "score/os/test/socket_test.cpp",
-    "line": "710",
+    "line": "822",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348280,7 +348434,7 @@
   {
     "name": "SocketDomains/SocketTypeTestFixture__CreateSocket/1",
     "file": "score/os/test/socket_test.cpp",
-    "line": "710",
+    "line": "822",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348294,7 +348448,7 @@
   {
     "name": "SocketDomains/SocketTypeTestFixture__CreateSocket/2",
     "file": "score/os/test/socket_test.cpp",
-    "line": "710",
+    "line": "822",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348308,7 +348462,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/0",
     "file": "score/os/test/socket_test.cpp",
-    "line": "771",
+    "line": "883",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348322,7 +348476,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/1",
     "file": "score/os/test/socket_test.cpp",
-    "line": "771",
+    "line": "883",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348336,7 +348490,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/2",
     "file": "score/os/test/socket_test.cpp",
-    "line": "771",
+    "line": "883",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348350,7 +348504,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/3",
     "file": "score/os/test/socket_test.cpp",
-    "line": "771",
+    "line": "883",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348364,7 +348518,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/4",
     "file": "score/os/test/socket_test.cpp",
-    "line": "771",
+    "line": "883",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348378,7 +348532,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/5",
     "file": "score/os/test/socket_test.cpp",
-    "line": "771",
+    "line": "883",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -348392,7 +348546,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/6",
     "file": "score/os/test/socket_test.cpp",
-    "line": "771",
+    "line": "883",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349148,7 +349302,7 @@
   {
     "name": "Daemon__RunDaemonInChildProcess_NoError",
     "file": "score/os/test/linux/unistd_test.cpp",
-    "line": "20",
+    "line": "21",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349162,7 +349316,7 @@
   {
     "name": "Pipe2__PassInvalidFlagGetFailure",
     "file": "score/os/test/linux/unistd_test.cpp",
-    "line": "58",
+    "line": "59",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",

@@ -49140,9 +49140,57 @@
     "url": ""
   },
   {
+    "name": "InotifyTest__InotifyInstanceHasCloseOnExecSet",
+    "file": "score/os/test/inotify_test.cpp",
+    "line": 51,
+    "need": "comp_req__osal__asil_b_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "InotifyTest__InotifyInit1WithNoFlagsCreatesInheritableBlockingInstance",
+    "file": "score/os/test/inotify_test.cpp",
+    "line": 69,
+    "need": "comp_req__osal__asil_b_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "InotifyTest__InotifyInit1WithCloseOnExecAndNonBlockingSetsBothFlags",
+    "file": "score/os/test/inotify_test.cpp",
+    "line": 92,
+    "need": "comp_req__osal__asil_b_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "InotifyTest__InotifyInit1WithUnknownFlagReturnsInvalidArgument",
+    "file": "score/os/test/inotify_test.cpp",
+    "line": 114,
+    "need": "comp_req__osal__asil_b_error_reporting",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "InotifyTest__AddWatchSuccessfull",
     "file": "score/os/test/inotify_test.cpp",
-    "line": 45,
+    "line": 132,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -49154,7 +49202,7 @@
   {
     "name": "InotifyTest__AddWatchFailsIfDirectoryDoesNotExist",
     "file": "score/os/test/inotify_test.cpp",
-    "line": 58,
+    "line": 145,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -49166,7 +49214,7 @@
   {
     "name": "InotifyTest__AddWatchFailsWithoutInit",
     "file": "score/os/test/inotify_test.cpp",
-    "line": 71,
+    "line": 158,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -49178,7 +49226,7 @@
   {
     "name": "InotifyTest__AddWatchFailsWithEBADF",
     "file": "score/os/test/inotify_test.cpp",
-    "line": 85,
+    "line": 172,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -49190,7 +49238,7 @@
   {
     "name": "InotifyTest__RemoveWatchSuccessfull",
     "file": "score/os/test/inotify_test.cpp",
-    "line": 99,
+    "line": 186,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -49202,7 +49250,7 @@
   {
     "name": "InotifyTest__RemoveWatchFailsWithoutInit",
     "file": "score/os/test/inotify_test.cpp",
-    "line": 113,
+    "line": 200,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -49214,7 +49262,7 @@
   {
     "name": "InotifyTest__RemoveWatchFailsWithEBADF",
     "file": "score/os/test/inotify_test.cpp",
-    "line": 125,
+    "line": 212,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -49226,7 +49274,7 @@
   {
     "name": "InotifyTest__RemoveWatchFailsWithInvalidArguments",
     "file": "score/os/test/inotify_test.cpp",
-    "line": 137,
+    "line": 224,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50316,9 +50364,57 @@
     "url": ""
   },
   {
-    "name": "UnistdFixture__DupReturnsErrorIfPassInvalidFd",
+    "name": "UnistdFixture__PipeCreatesDescriptorsWithCloseOnExec",
     "file": "score/os/test/unistdTest.cpp",
     "line": 200,
+    "need": "comp_req__osal__asil_b_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "UnistdFixture__Pipe2WithNoFlagsCreatesInheritableBlockingDescriptors",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": 224,
+    "need": "comp_req__osal__asil_b_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "UnistdFixture__Pipe2WithCloseOnExecAndNonBlockingSetsBothFlagsOnBothEnds",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": 255,
+    "need": "comp_req__osal__asil_b_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "UnistdFixture__Pipe2WithUnknownFlagReturnsInvalidArgument",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": 285,
+    "need": "comp_req__osal__asil_b_error_reporting",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "UnistdFixture__DupReturnsErrorIfPassInvalidFd",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": 306,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50330,7 +50426,7 @@
   {
     "name": "UnistdFixture__DupReturnsNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 211,
+    "line": 317,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50342,7 +50438,7 @@
   {
     "name": "UnistdFixture__Dup2ReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 225,
+    "line": 331,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50354,7 +50450,7 @@
   {
     "name": "UnistdFixture__ReadReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 236,
+    "line": 342,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50366,7 +50462,7 @@
   {
     "name": "UnistdFixture__PReadReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 250,
+    "line": 356,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50378,7 +50474,7 @@
   {
     "name": "UnistdFixture__PReadReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 264,
+    "line": 370,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50390,7 +50486,7 @@
   {
     "name": "UnistdFixture__WriteReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 283,
+    "line": 389,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50402,7 +50498,7 @@
   {
     "name": "UnistdFixture__PWriteReturnsNonErrorIfPassPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 297,
+    "line": 403,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50414,7 +50510,7 @@
   {
     "name": "UnistdFixture__PWriteReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 316,
+    "line": 422,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50426,7 +50522,7 @@
   {
     "name": "UnistdFixture__LSeekReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 330,
+    "line": 436,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50438,7 +50534,7 @@
   {
     "name": "UnistdFixture__LSeekReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 341,
+    "line": 447,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50450,7 +50546,7 @@
   {
     "name": "UnistdFixture__FTruncateReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 358,
+    "line": 464,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50462,7 +50558,7 @@
   {
     "name": "UnistdFixture__FTruncateNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 369,
+    "line": 475,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50474,7 +50570,7 @@
   {
     "name": "UnistdFixture__GetUiIdMatchSystemGetuid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 385,
+    "line": 491,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50486,7 +50582,7 @@
   {
     "name": "UnistdFixture__GetGidMatchSystemGetGid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 395,
+    "line": 501,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50498,7 +50594,7 @@
   {
     "name": "UnistdFixture__GetPidMatchSystemGetPid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 405,
+    "line": 511,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50510,7 +50606,7 @@
   {
     "name": "UnistdFixture__GetPpidMatchSystemGetPpid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 415,
+    "line": 521,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50522,7 +50618,7 @@
   {
     "name": "UnistdFixture__SetuidNotChangesUidIfPassInvalidId",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 425,
+    "line": 531,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50534,7 +50630,7 @@
   {
     "name": "UnistdFixture__SetGidNotChangesGidIfPassInvalidId",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 443,
+    "line": 549,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50546,7 +50642,7 @@
   {
     "name": "UnistdFixture__ReadLinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 463,
+    "line": 569,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50558,7 +50654,7 @@
   {
     "name": "UnistdFixture__ReadLinkReturnsNoErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 477,
+    "line": 583,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50570,7 +50666,7 @@
   {
     "name": "UnistdFixture__FSyncReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 507,
+    "line": 613,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50582,7 +50678,7 @@
   {
     "name": "UnistdFixture__FSyncReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 518,
+    "line": 624,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50594,7 +50690,7 @@
   {
     "name": "UnistdFixture__FDataSyncReturnsNonErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 534,
+    "line": 640,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50606,7 +50702,7 @@
   {
     "name": "UnistdFixture__FDataSyncReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 545,
+    "line": 651,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50618,7 +50714,7 @@
   {
     "name": "UnistdFixture__NanosleepReturnsNonErrorIfPassValidSleepParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 561,
+    "line": 667,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50630,7 +50726,7 @@
   {
     "name": "UnistdFixture__NanosleepReturnsErrorIfPassInvalidSleepParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 574,
+    "line": 680,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50642,7 +50738,7 @@
   {
     "name": "UnistdFixture__SysconfReturnsErrorIfPassInvalidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 586,
+    "line": 692,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50654,7 +50750,7 @@
   {
     "name": "UnistdFixture__SysconfReturnsNonErrorIfPassValidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 597,
+    "line": 703,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50666,7 +50762,7 @@
   {
     "name": "UnistdFixture__LinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 608,
+    "line": 714,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50678,7 +50774,7 @@
   {
     "name": "UnistdFixture__LinkReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 619,
+    "line": 725,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50690,7 +50786,7 @@
   {
     "name": "UnistdFixture__SymlinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 636,
+    "line": 742,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50702,7 +50798,7 @@
   {
     "name": "UnistdFixture__SymlinkReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 647,
+    "line": 753,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50714,7 +50810,7 @@
   {
     "name": "UnistdFixture__ChdirReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 664,
+    "line": 770,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50726,7 +50822,7 @@
   {
     "name": "UnistdFixture__ChdirReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 675,
+    "line": 781,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50738,7 +50834,7 @@
   {
     "name": "UnistdFixture__ChownReturnsErrorIfPassInvalidParams",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 686,
+    "line": 792,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50750,7 +50846,7 @@
   {
     "name": "UnistdFixture__ChownReturnsNonErrorIfPassValidParams",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 697,
+    "line": 803,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50762,7 +50858,7 @@
   {
     "name": "UnistdFixture__GetcwdReturnsErrorIfPassNullBuffer",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 715,
+    "line": 821,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50774,7 +50870,7 @@
   {
     "name": "UnistdFixture__GetcwdReturnsNonErrorIfPassAllocatedBuffer",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 727,
+    "line": 833,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50786,7 +50882,7 @@
   {
     "name": "UnistdFixture__AccessMatchesReadWriteAccessForExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 739,
+    "line": 845,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50798,7 +50894,7 @@
   {
     "name": "UnistdFixture__AccessMatchesReadWriteAccessForExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 739,
+    "line": 845,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50810,7 +50906,7 @@
   {
     "name": "UnistdFixture__AccessReturnsErrorIfPassNonExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 769,
+    "line": 875,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50822,7 +50918,7 @@
   {
     "name": "UnistdFixture__AccessReturnsNonErrorForExistingFileWithReadWriteAccess",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 793,
+    "line": 899,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50834,7 +50930,7 @@
   {
     "name": "UnistdFixture__AccessReturnsNonErrorForExistingFileWithReadWriteAccess",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 793,
+    "line": 899,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50846,7 +50942,7 @@
   {
     "name": "UnistdFixture__UnistdAccessReturnsErrorIfPassNonExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 823,
+    "line": 929,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50858,7 +50954,7 @@
   {
     "name": "UnistdFixture__UnistdGettidReturnsPositiveTid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 847,
+    "line": 953,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50870,7 +50966,7 @@
   {
     "name": "UnistdFixture__UnistdAlarmSetsAndReportsPendingAlarm",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 857,
+    "line": 963,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50882,7 +50978,7 @@
   {
     "name": "UnistdFixture__UnistdAlarmTriggersInExpectedTime",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 872,
+    "line": 978,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50894,7 +50990,7 @@
   {
     "name": "UnistdFixture__CloseReturnsErrIfPassInvalidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 913,
+    "line": 1019,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50906,7 +51002,7 @@
   {
     "name": "UnistdFixture__Dup2ReturnsNoErrorIfPassValidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 925,
+    "line": 1031,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50918,7 +51014,7 @@
   {
     "name": "UnistdFixture__ReadReturnsNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 944,
+    "line": 1050,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50930,7 +51026,7 @@
   {
     "name": "UnistdFixture__WriteReturnNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 983,
+    "line": 1089,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50942,7 +51038,7 @@
   {
     "name": "UnistdFixture__SetuidReturnsErrorIfPassInvalidUid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1016,
+    "line": 1122,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50954,7 +51050,7 @@
   {
     "name": "UnistdFixture__SetuidReturnsNoErrorIfPassValidID",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1033,
+    "line": 1139,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50966,7 +51062,7 @@
   {
     "name": "UnistdFixture__WriteReturnNoErrorAndSyncIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1052,
+    "line": 1158,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50978,7 +51074,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsNoErrorIfPassValidUser",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1094,
+    "line": 1200,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50990,7 +51086,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsErrorIfBufferIsToSmall",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1115,
+    "line": 1221,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51002,7 +51098,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsErrorIfPassInvalidUser",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1134,
+    "line": 1240,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51818,7 +51914,7 @@
   {
     "name": "SocketTestFixture__SocketShouldSucceedOnValidInput",
     "file": "score/os/test/socket_test.cpp",
-    "line": 177,
+    "line": 198,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51830,7 +51926,7 @@
   {
     "name": "SocketTestFixture__SocketShouldFailOnInvalidInput",
     "file": "score/os/test/socket_test.cpp",
-    "line": 187,
+    "line": 208,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51842,7 +51938,7 @@
   {
     "name": "SocketTestFixture__BindShouldSucceed",
     "file": "score/os/test/socket_test.cpp",
-    "line": 202,
+    "line": 223,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51854,7 +51950,7 @@
   {
     "name": "SocketTestFixture__BindWithInvalidAddrShouldFail",
     "file": "score/os/test/socket_test.cpp",
-    "line": 215,
+    "line": 236,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51866,7 +51962,7 @@
   {
     "name": "SocketTestFixture__BindWithInvalidSocketFdShouldFail",
     "file": "score/os/test/socket_test.cpp",
-    "line": 230,
+    "line": 251,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51878,7 +51974,7 @@
   {
     "name": "SocketTestFixture__ListenShouldSucceed",
     "file": "score/os/test/socket_test.cpp",
-    "line": 243,
+    "line": 264,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51890,7 +51986,7 @@
   {
     "name": "SocketTestFixture__ListenShouldFailOnInvalidSocketFd",
     "file": "score/os/test/socket_test.cpp",
-    "line": 256,
+    "line": 277,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51902,8 +51998,44 @@
   {
     "name": "SocketTestFixture__TestAcceptAndConnect",
     "file": "score/os/test/socket_test.cpp",
-    "line": 269,
+    "line": 290,
     "need": "comp_req__osal__qm_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "SocketTestFixture__AcceptedSocketHasCloseOnExecSet",
+    "file": "score/os/test/socket_test.cpp",
+    "line": 302,
+    "need": "comp_req__osal__qm_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "SocketTestFixture__AcceptedSocketHasSameBlockingModeAsPlainAccept",
+    "file": "score/os/test/socket_test.cpp",
+    "line": 320,
+    "need": "comp_req__osal__qm_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "SocketTestFixture__AcceptOnSocketThatIsNotListeningReturnsInvalidArgument",
+    "file": "score/os/test/socket_test.cpp",
+    "line": 372,
+    "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
     "result_text": "",
@@ -51914,7 +52046,7 @@
   {
     "name": "SocketTestFixture__ConnectToInvalidAddressShouldFail",
     "file": "score/os/test/socket_test.cpp",
-    "line": 281,
+    "line": 393,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51926,7 +52058,7 @@
   {
     "name": "SocketTestFixture__SetInvalidOption",
     "file": "score/os/test/socket_test.cpp",
-    "line": 349,
+    "line": 461,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51938,7 +52070,7 @@
   {
     "name": "SocketTestFixture__GetOptionInsufficientBuffer",
     "file": "score/os/test/socket_test.cpp",
-    "line": 365,
+    "line": 477,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51950,7 +52082,7 @@
   {
     "name": "SocketTestFixture__TestSendAndRecv",
     "file": "score/os/test/socket_test.cpp",
-    "line": 380,
+    "line": 492,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51962,7 +52094,7 @@
   {
     "name": "SocketTestFixture__TestSendToClosedConnection",
     "file": "score/os/test/socket_test.cpp",
-    "line": 401,
+    "line": 513,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51974,7 +52106,7 @@
   {
     "name": "SocketTestFixture__TestRecvFromClosedConnection",
     "file": "score/os/test/socket_test.cpp",
-    "line": 416,
+    "line": 528,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51986,7 +52118,7 @@
   {
     "name": "SocketTestFixture__TestSendToAndRecvFrom",
     "file": "score/os/test/socket_test.cpp",
-    "line": 431,
+    "line": 543,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51998,7 +52130,7 @@
   {
     "name": "SocketTestFixture__TestSendZeroLengthData",
     "file": "score/os/test/socket_test.cpp",
-    "line": 468,
+    "line": 580,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52010,7 +52142,7 @@
   {
     "name": "SocketTestFixture__RecvFromZeroLengthBuffer",
     "file": "score/os/test/socket_test.cpp",
-    "line": 492,
+    "line": 604,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52022,7 +52154,7 @@
   {
     "name": "SocketTestFixture__RecvFromClosedSocket",
     "file": "score/os/test/socket_test.cpp",
-    "line": 527,
+    "line": 639,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52034,7 +52166,7 @@
   {
     "name": "SocketTestFixture__SendToInvalidFd",
     "file": "score/os/test/socket_test.cpp",
-    "line": 562,
+    "line": 674,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52046,7 +52178,7 @@
   {
     "name": "SocketTestFixture__TestSendMsgAndRecvMsg",
     "file": "score/os/test/socket_test.cpp",
-    "line": 582,
+    "line": 694,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52058,7 +52190,7 @@
   {
     "name": "SocketTestFixture__TestSendMsgToClosedConnection",
     "file": "score/os/test/socket_test.cpp",
-    "line": 616,
+    "line": 728,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52070,7 +52202,7 @@
   {
     "name": "SocketTestFixture__TestSendmmsgToClosedConnection",
     "file": "score/os/test/socket_test.cpp",
-    "line": 638,
+    "line": 750,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52082,7 +52214,7 @@
   {
     "name": "SocketTestFixture__TestRecvMsgFromClosedSocket",
     "file": "score/os/test/socket_test.cpp",
-    "line": 660,
+    "line": 772,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52094,7 +52226,7 @@
   {
     "name": "SocketTestFixture__TestRecvMmsgFromClosedSocket",
     "file": "score/os/test/socket_test.cpp",
-    "line": 682,
+    "line": 794,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52106,7 +52238,7 @@
   {
     "name": "SocketTestFixture__CreateAfRouteSocketShouldFail",
     "file": "score/os/test/socket_test.cpp",
-    "line": 720,
+    "line": 832,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52118,7 +52250,7 @@
   {
     "name": "SocketTestFixture__TestSendmmsgAndRecvmmsg",
     "file": "score/os/test/socket_test.cpp",
-    "line": 797,
+    "line": 909,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52130,7 +52262,7 @@
   {
     "name": "SocketTestFixture__SendZeroMessages",
     "file": "score/os/test/socket_test.cpp",
-    "line": 864,
+    "line": 976,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52142,7 +52274,7 @@
   {
     "name": "SocketTestFixture__ReceiveZeroMessages",
     "file": "score/os/test/socket_test.cpp",
-    "line": 885,
+    "line": 997,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52154,7 +52286,7 @@
   {
     "name": "SocketTestFixture__TestAcceptFailure",
     "file": "score/os/test/socket_test.cpp",
-    "line": 906,
+    "line": 1018,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52166,7 +52298,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__SetAndGetOption/0",
     "file": "score/os/test/socket_test.cpp",
-    "line": 301,
+    "line": 413,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52178,7 +52310,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__SetAndGetOption/1",
     "file": "score/os/test/socket_test.cpp",
-    "line": 301,
+    "line": 413,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52190,7 +52322,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__SetAndGetOption/2",
     "file": "score/os/test/socket_test.cpp",
-    "line": 301,
+    "line": 413,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52202,7 +52334,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__TurnOffFlag/0",
     "file": "score/os/test/socket_test.cpp",
-    "line": 326,
+    "line": 438,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52214,7 +52346,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__TurnOffFlag/1",
     "file": "score/os/test/socket_test.cpp",
-    "line": 326,
+    "line": 438,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52226,7 +52358,7 @@
   {
     "name": "SocketOptions/SocketTestSetSockOptFixture__TurnOffFlag/2",
     "file": "score/os/test/socket_test.cpp",
-    "line": 326,
+    "line": 438,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52238,7 +52370,7 @@
   {
     "name": "SocketDomains/SocketTypeTestFixture__CreateSocket/0",
     "file": "score/os/test/socket_test.cpp",
-    "line": 710,
+    "line": 822,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52250,7 +52382,7 @@
   {
     "name": "SocketDomains/SocketTypeTestFixture__CreateSocket/1",
     "file": "score/os/test/socket_test.cpp",
-    "line": 710,
+    "line": 822,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52262,7 +52394,7 @@
   {
     "name": "SocketDomains/SocketTypeTestFixture__CreateSocket/2",
     "file": "score/os/test/socket_test.cpp",
-    "line": 710,
+    "line": 822,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52274,7 +52406,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/0",
     "file": "score/os/test/socket_test.cpp",
-    "line": 771,
+    "line": 883,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52286,7 +52418,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/1",
     "file": "score/os/test/socket_test.cpp",
-    "line": 771,
+    "line": 883,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52298,7 +52430,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/2",
     "file": "score/os/test/socket_test.cpp",
-    "line": 771,
+    "line": 883,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52310,7 +52442,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/3",
     "file": "score/os/test/socket_test.cpp",
-    "line": 771,
+    "line": 883,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52322,7 +52454,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/4",
     "file": "score/os/test/socket_test.cpp",
-    "line": 771,
+    "line": 883,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52334,7 +52466,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/5",
     "file": "score/os/test/socket_test.cpp",
-    "line": 771,
+    "line": 883,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52346,7 +52478,7 @@
   {
     "name": "SocketFlags/SocketTestFlagFixture__TestSendWithFlags/6",
     "file": "score/os/test/socket_test.cpp",
-    "line": 771,
+    "line": 883,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52562,7 +52694,7 @@
   {
     "name": "Daemon__RunDaemonInChildProcess_NoError",
     "file": "score/os/test/linux/unistd_test.cpp",
-    "line": 20,
+    "line": 21,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52574,7 +52706,7 @@
   {
     "name": "Pipe2__PassInvalidFlagGetFailure",
     "file": "score/os/test/linux/unistd_test.cpp",
-    "line": 58,
+    "line": 59,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
