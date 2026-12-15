@@ -14,6 +14,7 @@
 #include "score/json/internal/writer/serializer.h"
 
 #include "score/json/error.h"
+#include "score/json/internal/utf8/utf8_validation.h"
 #include "score/json/internal/writer/vajson/escaped_json_string.h"
 #include "score/json/internal/writer/vajson/formatting_writer.h"
 
@@ -42,9 +43,17 @@ void WriteText(std::ostream& out_stream, const std::string_view text) noexcept
 
 void WriteString(std::ostream& out_stream, const std::string_view value) noexcept
 {
-    static_cast<void>(out_stream.put('"'));
-    out_stream << EscapedJsonString{value};
-    static_cast<void>(out_stream.put('"'));
+    // RFC 8259, section 8.1 requires UTF-8, so a string that is not valid UTF-8 has no JSON representation.
+    if (IsValidUtf8(value))
+    {
+        static_cast<void>(out_stream.put('"'));
+        out_stream << EscapedJsonString{value};
+        static_cast<void>(out_stream.put('"'));
+    }
+    else
+    {
+        out_stream.setstate(std::ios_base::failbit);
+    }
 }
 
 template <typename T>
@@ -171,14 +180,15 @@ score::Result<void> SerializeToStreamInternal(std::ostream& out_stream, const T&
 
     // A default constructed Result<void> already carries the success state.
     score::Result<void> result{};
-    // A failed write sets badbit, while a non-representable number only sets failbit, see WriteNumber().
+    // A failed write sets badbit, while a value without JSON representation only sets failbit, see WriteNumber() and
+    // WriteString().
     if (out_stream.bad())
     {
         result = score::MakeUnexpected(Error::kIoError, "JSON writer failed to write to stream");
     }
     else if (out_stream.fail())
     {
-        result = score::MakeUnexpected(Error::kInvalidValue, "Number has no JSON representation");
+        result = score::MakeUnexpected(Error::kInvalidValue, "Value has no JSON representation");
     }
 
     return result;
