@@ -135,7 +135,6 @@ TEST_F(SlotDrainerFixture, IncompleteWriteFileShouldMakeFlushSpansReturnWouldBlo
 
 TEST_F(SlotDrainerFixture, SlotBeingFlushedShallBeReleasedEvenIfQueueIsRefilledMeanwhile)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
     RecordProperty("Description",
                    "The slot which is partially written shall be released after it is flushed, independent of later "
@@ -251,7 +250,7 @@ TEST_F(SlotDrainerFixture, TestTooManySlotsForSingleCallShallNotBeAbleToFlushAll
 
 TEST_F(SlotDrainerFixture, CurrentSlotShallNotReferToFreedQueueElement)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2, comp_req__log__console_backend");
+    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
     RecordProperty("Description",
                    "After a partial flush, PushBack into the freed queue cell must not corrupt "
                    "the slot that is still pending. The correct slot shall be released.");
@@ -309,11 +308,10 @@ TEST_F(SlotDrainerFixture, CurrentSlotShallNotReferToFreedQueueElement)
 
 TEST_F(SlotDrainerFixture, SlotLimitShallNotProcessOneMoreThanConfigured)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
     RecordProperty("Description",
                    "With limit_slots_in_one_cycle = N, at most N slots shall be processed "
                    "per Flush call, not N+1.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "design-based");
     RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr std::size_t kLimit = 2UL;
