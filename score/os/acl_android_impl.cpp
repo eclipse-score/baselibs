@@ -16,6 +16,7 @@
 #include "score/mw/log/logging.h"
 
 #include <cerrno>
+#include <string_view>
 
 // Degraded Android implementation of the ACL abstraction.
 //
@@ -29,7 +30,7 @@
 namespace
 {
 
-void LogAclNotSupported(const char* const api_name) noexcept
+void LogAclNotSupported(const std::string_view api_name) noexcept
 {
     score::mw::log::LogWarn("acl") << "ACL " << api_name << " is not supported on Android: no-op.";
 }
