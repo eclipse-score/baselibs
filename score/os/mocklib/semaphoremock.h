@@ -48,11 +48,11 @@ class SemaphoreMock : public Semaphore
                 (sem_t*, const struct timespec*),
                 (const, noexcept, override));
     MOCK_METHOD((score::cpp::expected_blank<Error>),
-                sem_timedwait,
+                sem_timedwait_chrono,
                 (sem_t*, (const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds>)),
                 (const, noexcept, override));
     MOCK_METHOD((score::cpp::expected_blank<Error>),
-                sem_timedwait_monotonic,
+                sem_timedwait_monotonic_chrono,
                 (sem_t*, (const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds>)),
                 (const, noexcept, override));
     MOCK_METHOD((score::cpp::expected_blank<Error>),
