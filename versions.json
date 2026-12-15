@@ -24,20 +24,12 @@
     "url": "https://eclipse-score.github.io/baselibs/pr-1150/"
   },
   {
-    "version": "pr-1156",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1156/"
-  },
-  {
     "version": "pr-1157",
     "url": "https://eclipse-score.github.io/baselibs/pr-1157/"
   },
   {
     "version": "pr-1163",
     "url": "https://eclipse-score.github.io/baselibs/pr-1163/"
-  },
-  {
-    "version": "pr-1164",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1164/"
   },
   {
     "version": "pr-1166",
@@ -50,6 +42,30 @@
   {
     "version": "pr-1171",
     "url": "https://eclipse-score.github.io/baselibs/pr-1171/"
+  },
+  {
+    "version": "pr-1174",
+    "url": "https://eclipse-score.github.io/baselibs/pr-1174/"
+  },
+  {
+    "version": "pr-1175",
+    "url": "https://eclipse-score.github.io/baselibs/pr-1175/"
+  },
+  {
+    "version": "pr-1178",
+    "url": "https://eclipse-score.github.io/baselibs/pr-1178/"
+  },
+  {
+    "version": "pr-1179",
+    "url": "https://eclipse-score.github.io/baselibs/pr-1179/"
+  },
+  {
+    "version": "pr-1181",
+    "url": "https://eclipse-score.github.io/baselibs/pr-1181/"
+  },
+  {
+    "version": "pr-1182",
+    "url": "https://eclipse-score.github.io/baselibs/pr-1182/"
   },
   {
     "version": "pr-191",
@@ -278,37 +294,5 @@
   {
     "version": "v0.3.0",
     "url": "https://eclipse-score.github.io/baselibs/v0.3.0/"
-  },
-  {
-    "version": "pr-1173",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1173/"
-  },
-  {
-    "version": "pr-1174",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1174/"
-  },
-  {
-    "version": "pr-1175",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1175/"
-  },
-  {
-    "version": "pr-1176",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1176/"
-  },
-  {
-    "version": "pr-1178",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1178/"
-  },
-  {
-    "version": "pr-1179",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1179/"
-  },
-  {
-    "version": "pr-1181",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1181/"
-  },
-  {
-    "version": "pr-1182",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1182/"
   }
 ]
