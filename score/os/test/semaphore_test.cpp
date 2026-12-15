@@ -304,7 +304,9 @@ TEST_F(SemaphoreTestFixture, TimeoutTimedWaitMonotonic)
     const auto ret = unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, 0U);
     ASSERT_TRUE(ret.has_value());
     ASSERT_TRUE(ret.value() != nullptr);
-    ASSERT_FALSE(unit_.sem_timedwait_monotonic(ret.value(), &abs_time).has_value());
+    const auto result = unit_.sem_timedwait_monotonic(ret.value(), &abs_time);
+    ASSERT_FALSE(result.has_value());
+    ASSERT_EQ(result.error().GetOsDependentErrorCode(), ETIMEDOUT);
     unit_.sem_close(ret.value());
 }
 
