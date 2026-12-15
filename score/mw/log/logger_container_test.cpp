@@ -22,11 +22,7 @@
 #include "gtest/gtest.h"
 #include <thread>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace
@@ -124,6 +120,4 @@ TEST(LoggerContainerTests, WhenTwoThreadsRequestSameLoggerShallBeOnlyOneExisting
     EXPECT_EQ(unit.GetLogger(kDefaultContext).GetContext(), kDefaultContext);
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

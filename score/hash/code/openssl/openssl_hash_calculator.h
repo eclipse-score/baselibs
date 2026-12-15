@@ -24,9 +24,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 /// @brief OpenSSL-based implementation for hash calculation
@@ -68,7 +66,6 @@ class OpensslHashCalculator final : public IHashCalculator
     std::reference_wrapper<const openssl::IOpensslLib> openssl_;
 };
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_HASH_CODE_OPENSSL_HASHCALCULATOR_IMPL_H

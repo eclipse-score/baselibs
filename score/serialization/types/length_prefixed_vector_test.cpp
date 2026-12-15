@@ -17,11 +17,8 @@
 #include <score/vector.hpp>
 
 #include <deque>
-namespace score
-{
-namespace serialization
-{
-namespace types
+
+namespace score::serialization::types
 {
 namespace
 {
@@ -299,6 +296,4 @@ TEST_F(LengthPrefixedVectorNonCopyableTest, NonCopyableType_ResizeDefaultValue)
 }
 
 }  // namespace
-}  // namespace types
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization::types

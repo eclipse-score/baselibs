@@ -22,13 +22,7 @@
 
 #include "score/quality/compiler_warnings/deprecation.h"
 
-namespace score
-{
-
-namespace common
-{
-
-namespace visitor
+namespace score::common::visitor
 {
 
 namespace detail
@@ -181,11 +175,7 @@ inline auto get_struct_visitable() -> decltype(get_struct_visitable_(static_cast
 template <typename T>
 using struct_visitable = decltype(get_struct_visitable<T>());
 
-}  // namespace visitor
-
-}  // namespace common
-
-}  // namespace score
+}  // namespace score::common::visitor
 
 // NOLINTBEGIN(cppcoreguidelines-macro-usage) Macros are used to access field names
 // Macros are used to access field names

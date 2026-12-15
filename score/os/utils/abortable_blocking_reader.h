@@ -26,9 +26,7 @@
 #include <memory>
 #include <shared_mutex>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// \brief Makes a file descriptor non-blocking and closes it on destruction
@@ -116,7 +114,6 @@ class AbortableBlockingReader
     MakeNonBlockingPipe(Fcntl& fcntl, const std::shared_ptr<Unistd>& unistd) noexcept;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_ABORTABLE_BLOCKING_READER_H

@@ -19,9 +19,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class String : public ObjectSeam<String>
@@ -45,7 +43,6 @@ class String : public ObjectSeam<String>
     String& operator=(String&&) = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_STRING_H

@@ -15,9 +15,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected_blank<Error> SemaphoreImpl::sem_init(sem_t* const sem,
@@ -231,5 +229,4 @@ std::int32_t SemaphoreImpl::modeflag_to_nativeflag(const Semaphore::ModeFlag fla
     return native_flags;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

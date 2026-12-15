@@ -24,9 +24,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace detail
 {
@@ -371,7 +369,6 @@ class PeriodicTaskFactory
     }
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_PERIODIC_TASK_H

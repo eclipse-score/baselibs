@@ -14,9 +14,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -96,5 +94,4 @@ TEST(GetGrNam, ReturnsErrorWhenGroupNameSizeBiggerThanSupported)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

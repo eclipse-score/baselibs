@@ -16,9 +16,7 @@
 
 #include <fstream>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -70,5 +68,4 @@ TEST(StatvfsTest, StatvfsFailure)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

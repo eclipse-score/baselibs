@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/linux/getmntent.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 struct mntent* getMntent(FILE* const stream)
@@ -22,5 +20,4 @@ struct mntent* getMntent(FILE* const stream)
     return ::getmntent(stream);
 }
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os

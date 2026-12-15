@@ -15,9 +15,7 @@
 #include <sys/mount.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -112,5 +110,4 @@ score::cpp::expected_blank<Error> MountImpl::umount(const char* const target) co
     }
     return {};  // LCOV_EXCL_LINE
 }
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

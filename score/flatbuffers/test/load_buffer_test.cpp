@@ -28,13 +28,7 @@
 
 #include "score/flatbuffers/load_buffer.hpp"
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace test
+namespace score::flatbuffers::test
 {
 
 using score::flatbuffers::LoadBuffer;
@@ -277,6 +271,4 @@ TEST_F(LoadFlatbufferTest, PmrOverloadFailsOnResize)
     ASSERT_EQ(data.size(), 0U);
 }
 
-}  // namespace test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::test

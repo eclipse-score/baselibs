@@ -22,9 +22,7 @@
 #include <cstdint>
 #include <istream>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 /// @brief This is an interface that calculates cryptographic hash over blocks of data.
@@ -81,7 +79,6 @@ class IHashCalculator
     IHashCalculator& operator=(IHashCalculator&&) noexcept = default;
 };
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_HASH_CODE_CORE_HASHCALCULATOR_H

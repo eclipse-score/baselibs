@@ -12,18 +12,9 @@
  ********************************************************************************/
 #include "score/mw/log/detail/backend.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 Backend::~Backend() = default;
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

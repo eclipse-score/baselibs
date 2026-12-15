@@ -24,13 +24,7 @@
 #include "score/os/unistd.h"
 #include "score/os/utils/path.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class ConfigurationFileDiscoverer final : public IConfigurationFileDiscoverer
@@ -57,9 +51,6 @@ class ConfigurationFileDiscoverer final : public IConfigurationFileDiscoverer
     score::cpp::pmr::unique_ptr<os::Unistd> unistd_;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_CONFIGURATION_FILE_DISCOVERER_H

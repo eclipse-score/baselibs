@@ -20,9 +20,7 @@
 #include <string>
 #include <string_view>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 /// @brief Change a string of hex digits into bytes (vector of uint8_t).
@@ -33,7 +31,6 @@ score::cpp::pmr::vector<std::uint8_t> HexStringToBytes(
     const std::string_view hex,
     score::cpp::pmr::memory_resource* mem_res = score::cpp::pmr::get_default_resource());
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_STRATEGIES_HEX_STRING_TO_BYTES_H

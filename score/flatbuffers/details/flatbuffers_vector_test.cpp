@@ -30,13 +30,7 @@ DISABLE_WARNING_POP
 #include "gtest/gtest.h"
 #include "score/flatbuffers/details/vector_lookup_fixture_generated.h"
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace test
+namespace score::flatbuffers::test
 {
 
 // These tests compare against native values, so they assume a little-endian host, matching FlatBuffers' wire format.
@@ -1374,6 +1368,4 @@ TEST(VectorFaultDeathTest, GetMutableObjectOutOfBounds)
         "");
 }
 
-}  // namespace test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::test

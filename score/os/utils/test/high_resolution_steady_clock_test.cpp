@@ -14,9 +14,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -84,5 +82,4 @@ TEST(HighResolutionSteadyClock, now)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

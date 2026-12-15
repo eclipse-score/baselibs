@@ -39,9 +39,7 @@
 /// No support for fancy pointers yet; by using a kind of "tag traits", it would be able to introduce fancy pointers
 /// later without changing the interface.
 
-namespace score
-{
-namespace containers
+namespace score::containers
 {
 
 struct default_intrusive_tag;
@@ -697,7 +695,6 @@ void swap(intrusive_list<T, Tag>& x, intrusive_list<T, Tag>& y)
     x.swap(y);
 }
 
-}  // namespace containers
-}  // namespace score
+}  // namespace score::containers
 
 #endif  // SCORE_LIB_CONTAINERS_INTRUSIVE_LIST_H

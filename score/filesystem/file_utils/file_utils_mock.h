@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class FileUtilsMock : public IFileUtils
@@ -41,7 +39,6 @@ class FileUtilsMock : public IFileUtils
     MOCK_METHOD(Result<bool>, ValidateGroup, (const Path&, const std::string&), (const, noexcept, override));
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILE_UTILS_FILE_UTILS_MOCK_H

@@ -16,9 +16,7 @@
 
 #include "score/network/ipv4_address.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -305,5 +303,4 @@ TEST_F(IpAddressTest, TestGetNetmaskBytes)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

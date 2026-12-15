@@ -25,13 +25,7 @@
 #include <memory>
 #include <mutex>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class SlotDrainer
@@ -79,9 +73,6 @@ class SlotDrainer
     const std::size_t limit_slots_in_one_cycle_;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_TEXT_RECORDER_SLOT_DRAINER_H

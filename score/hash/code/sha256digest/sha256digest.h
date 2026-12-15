@@ -25,9 +25,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 namespace detail
@@ -122,7 +120,6 @@ class Sha256Digest final : public IHashCalculator
     std::uint64_t message_len_;
 };
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_HASH_SHA256DIGEST_SHA256DIGEST_H

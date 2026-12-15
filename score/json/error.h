@@ -16,9 +16,7 @@
 
 #include "score/result/error.h"
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 enum class Error : score::result::ErrorCode
@@ -40,6 +38,6 @@ class ErrorDomain final : public score::result::ErrorDomain
 
 score::result::Error MakeError(const score::json::Error code, const std::string_view user_message = "") noexcept;
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
+
 #endif  // SCORE_JSON_ERROR_H

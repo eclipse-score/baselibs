@@ -18,9 +18,7 @@
 #include "score/filesystem/filestream/i_file_factory.h"
 #include "score/filesystem/i_standard_filesystem.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class FileUtilsFake : public FileUtilsMock
@@ -32,7 +30,6 @@ class FileUtilsFake : public FileUtilsMock
     FileUtils file_utils_;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILE_UTILS_FILE_UTILS_FAKE_H

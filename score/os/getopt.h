@@ -19,9 +19,7 @@
 #include <unistd.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Getopt : public ObjectSeam<Getopt>
@@ -54,7 +52,6 @@ class Getopt : public ObjectSeam<Getopt>
     Getopt() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_GETOPT_H

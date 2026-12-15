@@ -13,9 +13,7 @@
 #include "score/os/utils/mocklib/threadmock.h"
 #include <thread>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -53,5 +51,4 @@ bool set_thread_affinity(const std::size_t cpu)
     return set_thread_affinity_cb(cpu);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

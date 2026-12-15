@@ -19,9 +19,7 @@
 
 #include <mutex>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class GrpImpl final : public Grp
@@ -38,7 +36,6 @@ class GrpImpl final : public Grp
     mutable std::mutex gr_buffer_mutex_{};
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_GRP_IMPL_H

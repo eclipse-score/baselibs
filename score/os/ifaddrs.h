@@ -20,9 +20,7 @@
 #include "score/expected.hpp"
 #include <ifaddrs.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// @brief Wrapper class for the ifaddrs.h module
@@ -43,7 +41,6 @@ class Ifaddrs : public ObjectSeam<Ifaddrs>
     Ifaddrs& operator=(Ifaddrs&& other) = delete;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_IFADDRS_H

@@ -14,9 +14,7 @@
 
 #include <score/span.hpp>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 GlobImpl::GlobImpl() : Glob{}, buffer_{} {}
@@ -98,5 +96,4 @@ score::cpp::expected<Glob::MatchResult, Error> GlobImpl::Match(const std::string
     return match_result;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

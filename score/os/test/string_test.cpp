@@ -14,9 +14,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -73,5 +71,4 @@ TEST(StringTest, StringStrError)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

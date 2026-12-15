@@ -19,9 +19,7 @@
 
 #include <sys/stat.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Ftw
@@ -44,7 +42,6 @@ class Ftw
     Ftw() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_INTERFACE_FTW_H

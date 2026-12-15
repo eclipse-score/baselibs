@@ -13,9 +13,7 @@
 #include "score/os/utils/machine.h"
 #include "score/os/stdlib.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 bool is_sctf() noexcept
@@ -24,5 +22,4 @@ bool is_sctf() noexcept
     return value != nullptr;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

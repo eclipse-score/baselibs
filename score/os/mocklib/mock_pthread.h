@@ -20,9 +20,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MockPthread : public Pthread
@@ -103,7 +101,6 @@ class MockPthread : public Pthread
     MOCK_METHOD(pthread_t, self, (), (override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_MOCK_PTHREAD_H

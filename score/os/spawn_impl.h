@@ -17,9 +17,7 @@
 #include "score/os/spawn.h"
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SpawnImpl final : public Spawn
@@ -211,7 +209,6 @@ class SpawnImpl final : public Spawn
 #endif  //__QNX__
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SPAWN_IMPL_H

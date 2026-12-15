@@ -20,9 +20,7 @@
 #include <score/expected.hpp>
 #include <score/static_vector.hpp>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class InotifyInstance
@@ -90,7 +88,6 @@ class InotifyInstance
     InotifyInstance() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_INOTIFY_INOTIFY_INSTANCE_H

@@ -18,9 +18,7 @@
 #include <string>
 #include <thread>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// @brief set thread affinity to a single cpu for the calling thread
@@ -35,7 +33,6 @@ void set_thread_name(score::cpp::jthread& thread, const std::string& name) noexc
 
 std::string get_thread_name(std::thread& thread);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_THREAD_H

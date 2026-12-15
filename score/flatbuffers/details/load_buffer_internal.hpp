@@ -27,13 +27,7 @@
 #include <iterator>
 #include <new>
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace detail
+namespace score::flatbuffers::detail
 {
 
 struct OS
@@ -138,8 +132,6 @@ score::os::Result<score::cpp::blank> LoadBufferImpl(const OST& os,
     return close_fd(nullptr);
 }
 
-}  // namespace detail
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::detail
 
 #endif  // SCORE_LIB_FLATBUFFERS_LOAD_BUFFER_INTERNAL_HPP

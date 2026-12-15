@@ -18,16 +18,13 @@
 #include "score/os/utils/interprocess/interprocess_conditional_variable.h"
 #include "score/os/utils/interprocess/interprocess_mutex.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 using InterruptibleInterprocessConditionalVariable =
     score::concurrency::InterruptibleConditionalVariableBasic<score::os::InterprocessMutex,
                                                               score::os::InterprocessConditionalVariable>;
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_INTERRUPTIBLE_INTERPROCESS_CONDITION_VARIABLE_H

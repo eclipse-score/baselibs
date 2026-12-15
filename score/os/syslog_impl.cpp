@@ -14,9 +14,7 @@
 
 #include <cstdarg>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 void SyslogImpl::openlog(const char* const ident, const std::int32_t option, const std::int32_t facility) const noexcept
@@ -46,5 +44,4 @@ void SyslogImpl::closelog() const noexcept
     ::closelog();
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

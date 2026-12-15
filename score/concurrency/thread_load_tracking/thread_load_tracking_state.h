@@ -16,9 +16,7 @@
 #include <chrono>
 #include <cstdint>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// \brief The state that is assigned when creating a token.
@@ -31,6 +29,6 @@ enum class ThreadLoadTrackingState : std::uint8_t
     kWaiting
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
+
 #endif

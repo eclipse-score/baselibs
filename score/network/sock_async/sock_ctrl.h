@@ -23,9 +23,8 @@
 
 #include <condition_variable>
 #include <mutex>
-namespace score
-{
-namespace os
+
+namespace score::os
 {
 struct CtrlMsg
 {
@@ -80,7 +79,6 @@ class SocketCtrl final
     std::condition_variable cv_;
     std::mutex mtx_;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_NETWORK_NET_SOCK_CTRL_H

@@ -21,11 +21,7 @@
 #include <cstring>
 #include <type_traits>
 
-namespace score
-{
-namespace serialization
-{
-namespace test
+namespace score::serialization::test
 {
 
 class FakeSerializationStrategy
@@ -137,8 +133,6 @@ class OtherFakeSerializationStrategy
     }
 };
 
-}  // namespace test
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization::test
 
 #endif  // SCORE_SERIALIZATION_TEST_DOUBLES_FAKE_SERIALIZATION_STRATEGY_H

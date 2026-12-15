@@ -28,11 +28,7 @@ constexpr int SLEEP_DURATION = 5;
 
 using namespace std::chrono;
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 pid_t spawnProcess()
@@ -136,6 +132,4 @@ TEST(SysWaitImplTest, WaitpidFail)
     EXPECT_EQ(::kill(cpid, SIGKILL), 0);
     EXPECT_EQ(::waitpid(cpid, nullptr, 0), cpid);
 }
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

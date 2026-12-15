@@ -12,15 +12,9 @@
  ********************************************************************************/
 #include "score/mw/log/recorder.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 Recorder::~Recorder() = default;
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

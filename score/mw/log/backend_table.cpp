@@ -12,16 +12,10 @@
  ********************************************************************************/
 #include "score/mw/log/backend_table.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 // Constant-initialized: std::array of null function pointers.
 std::array<RecorderCreatorFn, kMaxBackendSlots> gBackendCreators{};
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

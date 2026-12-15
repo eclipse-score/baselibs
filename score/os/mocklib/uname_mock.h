@@ -18,9 +18,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class UnameMock : public Uname
@@ -35,7 +33,6 @@ class UnameWrapperMock : public UnameImpl
     MOCK_METHOD(std::int32_t, UnameWrapper, (struct utsname*), (override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_UNAME_MOCK_H

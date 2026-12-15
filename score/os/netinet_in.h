@@ -15,15 +15,12 @@
 
 #include <netinet/in.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 using InAddrT = in_addr_t;
 using InAddr = in_addr;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_NETINET_IN_H

@@ -17,9 +17,7 @@
 #include <cstdint>
 #include <numeric>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 namespace
@@ -65,5 +63,4 @@ Hash Crc32IeeeHashCalculator::Finalize() noexcept
     return Hash{HashAlgorithm::kCrc32, data};
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

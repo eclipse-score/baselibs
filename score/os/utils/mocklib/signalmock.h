@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SignalMock : public Signal
@@ -79,7 +77,6 @@ class SignalMock : public Signal
     MOCK_METHOD((score::cpp::expected<std::int32_t, Error>), SendSelfSigterm, (), (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

@@ -17,9 +17,7 @@
 #include "score/os/ifaddrs.h"
 #include <ifaddrs.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// @brief Implementation class for the ifaddrs.h module wrapper
@@ -31,7 +29,6 @@ class IfaddrsImpl final : public Ifaddrs
     void freeifaddrs(ifaddrs* ifa) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_IFADDRS_IMPL_H

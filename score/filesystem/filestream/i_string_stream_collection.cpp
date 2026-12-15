@@ -12,12 +12,9 @@
  ********************************************************************************/
 #include "score/filesystem/filestream/i_string_stream_collection.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 IStringStreamCollection::~IStringStreamCollection() = default;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

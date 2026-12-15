@@ -24,11 +24,7 @@
 
 #include <score/string.hpp>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 namespace
 {
@@ -921,6 +917,4 @@ TEST_F(LogStreamFixture, UsesFallbackRecorderWithinOtherRecorder)
 }
 
 }  // namespace
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

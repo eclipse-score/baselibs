@@ -16,9 +16,7 @@
 #include <sys/timerfd.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // timerfd
@@ -29,7 +27,6 @@ std::int32_t timerfd_settime(const std::int32_t fd,
                              const struct itimerspec* new_value,
                              struct itimerspec* old_value);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_TIMERFD_H

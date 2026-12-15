@@ -14,9 +14,7 @@
 
 #include <score/assert.hpp>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 // This constructor should be = default but gcc 9 and lower version has a bug that if you default it
@@ -191,5 +189,4 @@ RecursiveDirectoryIterator end(const RecursiveDirectoryIterator& iterator) noexc
     return RecursiveDirectoryIterator{};
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

@@ -20,9 +20,7 @@
 #include "score/network/sock_async/socket.h"
 #include <score/callback.hpp>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 using AsyncCallback = score::cpp::callback<void(std::shared_ptr<std::vector<score::cpp::span<std::uint8_t>>>, ssize_t)>;
 
@@ -96,7 +94,6 @@ class SocketAsync : public SocketBase
     bool write_in_progress;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_NETWORK_SOCKET_ASYNC_H

@@ -16,9 +16,7 @@
 #include <sys/socket.h>
 #include <cstring>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 #if defined(__BYTE_ORDER__)
@@ -84,5 +82,4 @@ Ipv4Address NetEndpoint::getIpv4Address() const noexcept
 {
     return ip_addr_;
 }
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

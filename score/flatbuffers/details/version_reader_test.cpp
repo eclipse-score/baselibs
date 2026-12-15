@@ -28,13 +28,7 @@
 #include <string_view>
 #include <vector>
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace unit_test
+namespace score::flatbuffers::unit_test
 {
 
 // ─── Buffer builder helpers ────────────────────────────────────────────────────
@@ -869,6 +863,4 @@ TEST_P(VersionBufferParamTest, VerifyVersionMinorMinimumFailsOnMajorMismatch)
     EXPECT_EQ(result_free_span.error(), MakeError(score::flatbuffers::ErrorCode::kVersionMismatch));
 }
 
-}  // namespace unit_test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::unit_test

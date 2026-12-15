@@ -22,9 +22,7 @@
 #include <mutex>
 #include <thread>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 class FakeMutex
@@ -486,5 +484,4 @@ TEST_F(InterruptibleConditionalVariableBasicTest, WaitUntilImmediatelyReturnIfSt
     EXPECT_EQ(result, std::cv_status::no_timeout);
 }
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

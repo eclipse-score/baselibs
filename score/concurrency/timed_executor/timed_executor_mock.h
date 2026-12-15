@@ -20,11 +20,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace concurrency
-{
-namespace testing
+namespace score::concurrency::testing
 {
 
 template <typename Clock>
@@ -50,7 +46,6 @@ class TimedExecutorMock : public TimedExecutor<Clock>
     bool shutdown_state_{false};
 };  // namespace testing
 
-}  // namespace testing
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::testing
+
 #endif  // SCORE_LIB_CONCURRENCY_EXECUTOR_MOCK_H

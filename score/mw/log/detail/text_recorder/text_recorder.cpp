@@ -16,13 +16,7 @@
 #include "score/mw/log/detail/log_record.h"
 #include "score/mw/log/detail/text_recorder/text_format.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 namespace
@@ -202,7 +196,4 @@ void TextRecorder::Log(const SlotHandle& slot, const LogSlog2Message data) noexc
     SlogGenericLog(slot, *backend_, data);
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

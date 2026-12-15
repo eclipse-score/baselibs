@@ -18,9 +18,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 namespace
 {
@@ -148,5 +146,4 @@ TEST(TypedHashTest, CanDeserializeFromJsonAny)
 }
 
 }  // namespace
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

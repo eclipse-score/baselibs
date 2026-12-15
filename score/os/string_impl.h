@@ -15,9 +15,7 @@
 
 #include "score/os/string.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class StringImpl : public String
@@ -31,7 +29,6 @@ class StringImpl : public String
     void* memset(void* const dest, const std::int32_t c, const std::size_t n) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_STRING_IMPL_H

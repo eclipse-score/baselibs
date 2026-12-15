@@ -15,9 +15,7 @@
 
 #include "score/os/syslog.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SyslogImpl : public Syslog
@@ -33,7 +31,6 @@ class SyslogImpl : public Syslog
     void closelog() const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SYSLOG_IMPL_H

@@ -18,15 +18,12 @@
 #include <memory>
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 bool IsLinux();
 bool IsQnx();
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_DETECT_OS_H

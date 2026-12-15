@@ -18,9 +18,7 @@
 #include "score/network/sock_async_tcp/socket_tcp.h"
 #include "score/network/sock_async_udp/socket_udp.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 enum class SockType : std::uint8_t
@@ -48,7 +46,6 @@ class SocketFactory final
   private:
     std::shared_ptr<SocketCtrl> sock_ctrl_;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_NETWORK_NET_SOCK_FACTORY_H

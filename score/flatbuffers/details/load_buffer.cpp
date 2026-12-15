@@ -14,10 +14,7 @@
 #include "score/flatbuffers/load_buffer.hpp"
 #include "score/flatbuffers/details/load_buffer_internal.hpp"
 
-namespace score
-{
-
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 score::os::Result<std::vector<uint8_t>> LoadBuffer(const score::filesystem::Path& path) noexcept
@@ -37,5 +34,4 @@ score::os::Result<score::cpp::blank> LoadBuffer(const score::filesystem::Path& p
     return detail::LoadBufferImpl(detail::OS{}, path, data);
 }
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers

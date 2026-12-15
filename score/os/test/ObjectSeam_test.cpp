@@ -14,11 +14,7 @@
 #include "gtest/gtest.h"
 #include "score/os/version.h"
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 // Mock Object for Testing
 class MockObject
@@ -92,6 +88,4 @@ TEST(ObjectSeamTest, MoveAssignment)
 }
 #endif  // SPP_OS_QNX8
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

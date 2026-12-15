@@ -13,9 +13,7 @@
 #include "score/os/dirent_impl.h"
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -170,5 +168,4 @@ TEST(Dirent, get_instance)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

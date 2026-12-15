@@ -16,13 +16,7 @@
 
 #include <score/callback.hpp>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 namespace
@@ -209,7 +203,4 @@ void Configuration::SetDynamicDatarouterIdentifiers(const bool enable_dynamic_id
     dynamic_datarouter_identifiers_ = enable_dynamic_identifiers;
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
