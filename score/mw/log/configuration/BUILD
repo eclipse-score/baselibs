@@ -286,6 +286,7 @@ cc_test(
         ":nvconfig",
         ":nvconfigfactory",
         "@googletest//:gtest_main",
+        "@score_baselibs//score/os/mocklib:fcntl_mock",
         "@score_baselibs//score/os/mocklib:stdlib_mock",
         "@score_baselibs//score/os/mocklib:unistd_mock",
     ],

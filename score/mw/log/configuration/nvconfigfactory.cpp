@@ -137,7 +137,7 @@ score::Result<NvConfig> NvConfigFactory::CreateAndInit()
     const char* const environment_value{score::os::Stdlib::instance().getenv(kConfigFileEnvironmentVariable)};
     if (environment_value != nullptr)
     {
-        std::string configured_path{environment_value};
+        const std::string configured_path{environment_value};
         if ((!configured_path.empty()) && score::os::Unistd::instance()
                                               .access(configured_path.c_str(), score::os::Unistd::AccessMode::kExists)
                                               .has_value())
