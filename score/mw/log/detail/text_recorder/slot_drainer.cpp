@@ -105,7 +105,7 @@ score::cpp::expected<SlotDrainer::FlushResult, score::mw::log::detail::Error> Sl
             current_slot_.reset();
         }
 
-        if (number_of_processed_slots > limit_slots_in_one_cycle_)
+        if (number_of_processed_slots >= limit_slots_in_one_cycle_)
         {
             return FlushResult::kNumberOfProcessedSlotsExceeded;
         }
