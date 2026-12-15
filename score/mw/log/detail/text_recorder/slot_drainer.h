@@ -73,8 +73,8 @@ class SlotDrainer
     static constexpr std::size_t kMaxCircularBufferSize = 1024UL;
     //  TODO: assert size of circular_buffer:
     score::cpp::circular_buffer<SlotHandle, kMaxCircularBufferSize> circular_buffer_;
-    //  To manually release resource and to set and reset access:
-    score::cpp::optional<std::reference_wrapper<const SlotHandle>> current_slot_;
+    //  Copy of the slot handle, since the queue element is removed when the slot is loaded:
+    score::cpp::optional<SlotHandle> current_slot_;
     NonBlockingWriter non_blocking_writer_;
     const std::size_t limit_slots_in_one_cycle_;
 };

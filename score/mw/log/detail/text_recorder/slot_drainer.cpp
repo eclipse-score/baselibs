@@ -75,13 +75,13 @@ bool SlotDrainer::MoreSlotsAvailableAndLoaded() noexcept
     {
         return false;
     }
-    const auto& reference_to_slot = circular_buffer_.front();
+    const SlotHandle slot = circular_buffer_.front();
     circular_buffer_.pop_front();
-    current_slot_ = reference_to_slot;
+    current_slot_ = slot;
 
     //  Casting to more capable integer type:
     auto& underlying_data =
-        allocator_->GetUnderlyingBufferFor(static_cast<std::size_t>(reference_to_slot.GetSlotOfSelectedRecorder()));
+        allocator_->GetUnderlyingBufferFor(static_cast<std::size_t>(slot.GetSlotOfSelectedRecorder()));
     message_builder_->SetNextMessage(underlying_data);
     return true;
 }
@@ -101,7 +101,7 @@ score::cpp::expected<SlotDrainer::FlushResult, score::mw::log::detail::Error> Sl
         if (current_slot_.has_value())  // manually release slot
         {
             //  Casting to more capable integer type:
-            allocator_->ReleaseSlot(static_cast<std::size_t>(current_slot_.value().get().GetSlotOfSelectedRecorder()));
+            allocator_->ReleaseSlot(static_cast<std::size_t>(current_slot_.value().GetSlotOfSelectedRecorder()));
             current_slot_.reset();
         }
 
