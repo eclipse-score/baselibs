@@ -43,9 +43,10 @@ class ConfigurationFileDiscoverer final : public IConfigurationFileDiscoverer
     std::vector<std::string> FindConfigurationFiles() const noexcept override;
 
   private:
-    // std::string_view as return is intended here on purpose since it points to a constexpr global variable.
-    // It's better here for optimization purpose.
-    score::cpp::optional<safecpp::zstring_view> GetGlobalConfigFile() const noexcept;
+    /// @brief Returns the file named by MW_LOG_ECU_CONFIG_FILE if it exists, otherwise
+    /// /etc/ecu_logging_config.json if it exists.
+    /// @details A set variable that is empty or names a missing file is reported as an initialization error.
+    score::cpp::optional<std::string> GetGlobalConfigFile() const noexcept;
     bool FileExists(const safecpp::zstring_view& path) const noexcept;
     score::cpp::optional<std::string> FindLocalConfigFile() const noexcept;
     score::cpp::optional<std::string> FindEnvironmentConfigFile() const noexcept;

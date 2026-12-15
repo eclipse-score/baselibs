@@ -12,6 +12,8 @@
  ********************************************************************************/
 #include "score/mw/log/configuration/configuration_file_discoverer.h"
 
+#include "score/mw/log/detail/error.h"
+#include "score/mw/log/detail/initialization_reporter.h"
 #include "score/span.hpp"
 
 #include <algorithm>
@@ -34,6 +36,7 @@ constexpr const safecpp::zstring_view kGlobalConfigPath{"/etc/ecu_logging_config
 constexpr const safecpp::zstring_view kLocalEtcConfigPath{"etc/logging.json"};
 constexpr const safecpp::zstring_view kCwdConfigPath{"logging.json"};
 constexpr const auto kEnvironmentVariableConfig = "MW_LOG_CONFIG_FILE"_zsv;
+constexpr const auto kEnvironmentVariableGlobalConfig = "MW_LOG_ECU_CONFIG_FILE"_zsv;
 
 }  // namespace
 
@@ -71,11 +74,25 @@ std::vector<std::string> ConfigurationFileDiscoverer::FindConfigurationFiles() c
     return existing_config_files;
 }
 
-score::cpp::optional<safecpp::zstring_view> ConfigurationFileDiscoverer::GetGlobalConfigFile() const noexcept
+score::cpp::optional<std::string> ConfigurationFileDiscoverer::GetGlobalConfigFile() const noexcept
 {
+    const char* const environment_value{stdlib_->getenv(kEnvironmentVariableGlobalConfig.data())};
+    if (environment_value != nullptr)
+    {
+        std::string configured_path{environment_value};
+        if ((!configured_path.empty()) && FileExists(configured_path))
+        {
+            return configured_path;
+        }
+        ReportInitializationError(MakeError(Error::kConfigurationFilesNotFound,
+                                            "MW_LOG_ECU_CONFIG_FILE does not name an existing file, using the default "
+                                            "global configuration file"),
+                                  configured_path);
+    }
+
     if (FileExists(kGlobalConfigPath))
     {
-        return kGlobalConfigPath;
+        return std::string{kGlobalConfigPath.data(), kGlobalConfigPath.size()};
     }
     return {};
 }

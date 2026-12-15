@@ -54,6 +54,9 @@ note right of CFD
   config files.
 end note
 
+alt MW_LOG_ECU_CONFIG_FILE is defined
+  CFD -> OS: access(MW_LOG_ECU_CONFIG_FILE)
+end
 CFD -> OS: access(/etc/ecu_logging_config.json)
 alt MW_LOG_CONFIG_FILE is defined
   CFD -> OS: access(MW_LOG_CONFIG_FILE)

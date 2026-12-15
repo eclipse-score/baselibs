@@ -83,12 +83,11 @@ Configuration
    :security: NO
    :safety: QM
    :satisfied_by: comp__log[version==1]
-   :version: 1
+   :version: 2
 
     ``mw::log`` shall load configurations from a global configuration file.
 
-    The global configuration shall be loaded from
-    ``/etc/ecu_logging_config.json``
+    The global configuration shall be loaded from the file named by the environmental variable ``MW_LOG_ECU_CONFIG_FILE`` if that file exists, otherwise from ``/etc/ecu_logging_config.json``.
 
 
 .. comp_req:: Non-Verbose Configuration File Location
