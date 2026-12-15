@@ -15,9 +15,7 @@
 
 #include "score/os/mount.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 class MountImpl final : public Mount
 {
@@ -34,6 +32,6 @@ class MountImpl final : public Mount
 
     score::cpp::expected_blank<Error> umount(const char* const target) const noexcept override;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif  // SCORE_LIB_OS_MOUNT_IMPL_H

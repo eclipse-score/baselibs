@@ -20,13 +20,7 @@
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -93,7 +87,7 @@ TEST(StructureParserNullTest, DoesNotCallOnNullForBool)
 }
 
 /// Test that parsing fails if 'null' is used as key without quotation marks.
-/// @trace           score::json::vajson::internal::StructureParser::ParseValue
+/// @trace           score::json::internal::parser::StructureParser::ParseValue
 TEST(StructureParserNullTest, RejectsNullAsKey)
 {
     JsonData data{std::string_view{R"({null:123})"}};
@@ -105,7 +99,7 @@ TEST(StructureParserNullTest, RejectsNullAsKey)
 }
 
 /// Tests that when the overridden OnNull method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseNull
+/// @trace           score::json::internal::parser::StructureParser::ParseNull
 TEST(StructureParserNullTest, PropagatesOnNullError)
 {
     JsonData doc{std::string_view{"null"}};
@@ -117,7 +111,4 @@ TEST(StructureParserNullTest, PropagatesOnNullError)
     ASSERT_EQ(parser_result.error().UserMessage(), std::string_view{"OnNull called."});
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

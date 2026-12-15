@@ -18,9 +18,7 @@
 #include "score/os/linux/setmntent.h"
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 struct MntentMock
@@ -32,7 +30,6 @@ struct MntentMock
     MOCK_METHOD(int, endMntent, (FILE * stream));
 };
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os
 
 #endif  // LIB_OS_MOCKLIB_MNTENT_MOCK_H

@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class NetdbMock : public Netdb
@@ -32,7 +30,6 @@ class NetdbMock : public Netdb
         (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_NETDBMOCK_H

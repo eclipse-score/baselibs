@@ -21,13 +21,7 @@
 #include <string>
 #include <vector>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -82,7 +76,4 @@ TEST(StructureParserKeyTest, CallsOnKeyForNestedKeys)
     EXPECT_EQ(parser.keys, (Keys{Key("outer"), Key("inner")}));
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

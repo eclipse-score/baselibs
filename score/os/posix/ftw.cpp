@@ -14,9 +14,7 @@
 
 #include <ftw.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<std::int32_t, score::os::Error> FtwPosix::ftw(const char* const path,
@@ -37,5 +35,4 @@ score::cpp::expected<std::int32_t, score::os::Error> FtwPosix::ftw(const char* c
     }
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

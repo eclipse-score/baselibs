@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MqueueMock : public Mqueue
@@ -54,7 +52,6 @@ class MqueueMock : public Mqueue
     MOCK_METHOD((score::cpp::expected_blank<Error>), mq_getattr, (const mqd_t, mq_attr&), (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_MQUEUEMOCK_H

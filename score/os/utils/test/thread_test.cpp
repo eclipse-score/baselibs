@@ -21,9 +21,7 @@
 #include <string>
 #include <thread>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -134,5 +132,4 @@ TEST(ThreadAffinityTest, SetAffinitySucceeds)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

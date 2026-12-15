@@ -18,9 +18,7 @@
 #include <sys/types.h>
 #include <mutex>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class InterprocessConditionalVariable
@@ -40,7 +38,7 @@ class InterprocessConditionalVariable
     template <class Predicate>
     void wait(std::unique_lock<InterprocessMutex>& lock, Predicate pred)
     {
-        while (pred() == false)
+        while (!static_cast<bool>(pred()))
         {
             this->wait(lock);
         }
@@ -49,7 +47,6 @@ class InterprocessConditionalVariable
   private:
     pthread_cond_t conditionalVariable{};
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_INTERPROCESSCONDITIONALVARIABLE_H

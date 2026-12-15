@@ -18,13 +18,7 @@
 #include "score/optional.hpp"
 #include "score/span.hpp"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class IMessageBuilder
@@ -45,9 +39,6 @@ class IMessageBuilder
     virtual ~IMessageBuilder() noexcept;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_TEXT_RECORDER_IMESSAGE_BUILDER_H

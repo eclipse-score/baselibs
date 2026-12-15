@@ -22,11 +22,7 @@
 #include <future>
 #include <optional>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 namespace
 {
@@ -202,22 +198,22 @@ TYPED_TEST(BaseInterruptibleFutureTest, CanDefaultConstructInterruptibleFuture)
 
 TYPED_TEST(BaseInterruptibleFutureTest, CanCopyConstructInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_copy_constructible<BaseInterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_copy_constructible_v<BaseInterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, CanCopyAssignInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_copy_assignable<BaseInterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_copy_assignable_v<BaseInterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, CanMoveConstructInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_move_constructible<BaseInterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_constructible_v<BaseInterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, CanMoveAssignInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_move_assignable<BaseInterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_assignable_v<BaseInterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, Destruction)
@@ -695,6 +691,4 @@ TYPED_TEST(BaseInterruptibleFutureTest, MoveAssignmentTransfersStateAndUnregiste
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail

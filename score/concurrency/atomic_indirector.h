@@ -85,6 +85,12 @@ class AtomicIndirectorReal
     }
 
     template <typename... Args>
+    static T exchange(std::atomic<T>& value, Args&&... args) noexcept
+    {
+        return value.exchange(std::forward<Args>(args)...);
+    }
+
+    template <typename... Args>
     static bool compare_exchange_strong(std::atomic<T>& value, Args&&... args) noexcept
     {
         return value.compare_exchange_strong(std::forward<Args>(args)...);
@@ -134,6 +140,12 @@ class AtomicIndirectorMock
     static T fetch_sub(std::atomic<T>& /*value*/, Args&&... args) noexcept
     {
         return mock_object_->fetch_sub(std::forward<Args>(args)...);
+    }
+
+    template <typename... Args>
+    static T exchange(std::atomic<T>& /*value*/, Args&&... args) noexcept
+    {
+        return mock_object_->exchange(std::forward<Args>(args)...);
     }
 
     template <typename... Args>

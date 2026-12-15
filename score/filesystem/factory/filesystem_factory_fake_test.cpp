@@ -14,9 +14,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -80,5 +78,4 @@ TEST(FilesystemFactoryFakeTest, StandardAndStreamsAreConnected)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

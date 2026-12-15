@@ -16,13 +16,7 @@
 #include "score/mw/log/detail/log_recorder_factory.hpp"
 #include "score/mw/log/detail/text_recorder/text_recorder.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 class ConsoleRecorderFactory : public LogRecorderFactory<ConsoleRecorderFactory>
 {
@@ -35,9 +29,6 @@ class ConsoleRecorderFactory : public LogRecorderFactory<ConsoleRecorderFactory>
                                                          score::cpp::pmr::memory_resource* memory_resource) noexcept;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_TEXT_RECORDER_CONSOLE_RECORDER_FACTORY_H

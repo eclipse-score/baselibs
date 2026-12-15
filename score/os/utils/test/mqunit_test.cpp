@@ -19,11 +19,7 @@
 #include <exception>
 #include <thread>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 using ::testing::_;
@@ -340,6 +336,4 @@ TEST(Mqueue, failOnGetQueueAttributes)
     MQueue queue{"some_name", AccessMode::kUse};
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

@@ -16,9 +16,7 @@
 #include <time.h>
 #include <chrono>
 
-namespace score
-{
-namespace common
+namespace score::common
 {
 
 template <typename Duration>
@@ -33,7 +31,6 @@ timespec duration_to_timespec(Duration dur)
 timespec timeout_in_timespec(const std::chrono::milliseconds timeout,
                              const std::chrono::time_point<std::chrono::system_clock> current_time);
 
-}  // namespace common
-}  // namespace score
+}  // namespace score::common
 
 #endif  // SCORE_LIB_DATETIME_CONVERTER_TIME_CONVERSION_H

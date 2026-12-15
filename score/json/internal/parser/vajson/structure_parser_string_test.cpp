@@ -23,13 +23,7 @@
 #include <string>
 #include <vector>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -95,7 +89,7 @@ TEST(StructureParserStringTest, CallsOnStringForEachStringInArray)
 }
 
 /// Tests that when the overridden OnString method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseUnescapedString
+/// @trace           score::json::internal::parser::StructureParser::ParseUnescapedString
 TEST(StructureParserStringTest, PropagatesOnStringError)
 {
     JsonData doc{std::string_view{R"("SomeString")"}};
@@ -227,7 +221,4 @@ TEST(StructureParserStringTest, DecodesUnicodeEscapeInKey)
                            "b"}));
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

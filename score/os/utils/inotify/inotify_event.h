@@ -26,9 +26,7 @@
 #include <cstdint>
 #include <string_view>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class InotifyEvent
@@ -67,8 +65,7 @@ class InotifyEvent
 
 bool operator==(const InotifyEvent& lhs, const InotifyEvent& rhs) noexcept;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

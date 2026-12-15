@@ -17,9 +17,7 @@
 
 #include <sstream>
 
-namespace score
-{
-namespace result
+namespace score::result
 {
 namespace
 {
@@ -280,5 +278,4 @@ TEST(Error, WithUserMessageCanClearUserMessage)
 }
 
 }  // namespace
-}  // namespace result
-}  // namespace score
+}  // namespace score::result

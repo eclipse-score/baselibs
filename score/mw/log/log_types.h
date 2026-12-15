@@ -24,11 +24,7 @@
 #include <type_traits>
 #include <vector>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 /// \brief Helper type to log an uint8 in hexadecimal representation.
@@ -259,7 +255,7 @@ Deviation from Rule A7-1-8:
 Justification:
 - template function, all non-type specifier are placed before type specifier, hence false positive
 */
-template <typename T, typename = std::enable_if_t<std::is_scalar<T>::value>>
+template <typename T, typename = std::enable_if_t<std::is_scalar_v<T>>>
 // coverity[autosar_cpp14_a7_1_8_violation : FALSE] see above
 inline LogRawBuffer MakeLogRawBuffer(const T& value) noexcept
 {
@@ -287,7 +283,7 @@ inline LogRawBuffer MakeLogRawBuffer(const score::cpp::span<T> values)
 {
     // It is used by static_assert to check scalar types.
     // coverity[autosar_cpp14_a0_1_1_violation : FALSE]
-    constexpr const bool kIsEligible = std::is_scalar<T>::value;
+    constexpr const bool kIsEligible = std::is_scalar_v<T>;
     static_assert(kIsEligible, "Only scalar types are allowed for dumping for now.");
 
     using SpanSizeType = typename score::cpp::span<T>::size_type;
@@ -334,8 +330,6 @@ inline LogRawBuffer MakeLogRawBuffer(const std::array<T, n>& values) noexcept
         score::cpp::span<const T>(values.data(), static_cast<typename score::cpp::span<const T>::size_type>(n)));
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_TYPES_H

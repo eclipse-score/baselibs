@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class FcntlMock : public Fcntl
@@ -51,7 +49,6 @@ class FcntlMock : public Fcntl
                 (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_FCNTL_MOCK_H

@@ -24,9 +24,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -1081,5 +1079,4 @@ TEST_F(FileUtilsTest_FileContentsAreIdentical, File2_Error)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

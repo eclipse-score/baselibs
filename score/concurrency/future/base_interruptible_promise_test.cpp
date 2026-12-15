@@ -22,11 +22,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 namespace
 {
@@ -63,22 +59,22 @@ TYPED_TEST(BaseInterruptiblePromiseTest, CanDefaultConstruct)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanNotCopyConstruct)
 {
-    EXPECT_FALSE(std::is_copy_constructible<BaseInterruptiblePromise<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_constructible_v<BaseInterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanNotCopyAssign)
 {
-    EXPECT_FALSE(std::is_copy_assignable<BaseInterruptiblePromise<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_assignable_v<BaseInterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanMoveConstruct)
 {
-    EXPECT_TRUE(std::is_move_constructible<BaseInterruptiblePromise<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_constructible_v<BaseInterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanMoveAssign)
 {
-    EXPECT_TRUE(std::is_move_assignable<BaseInterruptiblePromise<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_assignable_v<BaseInterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, Destruction)
@@ -406,6 +402,4 @@ TYPED_TEST(BaseInterruptiblePromiseTest, AbortionCallbackNotStoredOnInvalidPromi
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail

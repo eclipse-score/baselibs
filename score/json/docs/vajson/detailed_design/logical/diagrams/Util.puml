@@ -4,7 +4,8 @@ hide empty members
 package "score" {
 
   package "json" {
-  package "vajson" {
+  package "internal" {
+  package "parser" {
     class NumberParser {}
 
     class JsonNumber {}
@@ -12,17 +13,18 @@ package "score" {
     package Reader {
     }
 
-    package Writer {
-    }
-
     class JsonData {}
 
-    package "internal" {
-      class JsonOps {
-        + JsonOps(JsonData& json_data)
-      }
-      class Ref<JsonData> {}
+    class JsonOps {
+      + JsonOps(JsonData& json_data)
     }
+    class Ref<JsonData> {}
+  }
+
+  package "writer" {
+    package Writer {
+    }
+  }
   }
   }
 }

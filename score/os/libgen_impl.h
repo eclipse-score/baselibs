@@ -16,9 +16,7 @@
 #include "score/os/libgen.h"
 #include <libgen.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class LibgenImpl final : public Libgen
@@ -32,7 +30,6 @@ class LibgenImpl final : public Libgen
     char* dirname(char* const path) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

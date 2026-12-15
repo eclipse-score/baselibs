@@ -21,9 +21,7 @@
 #include <functional>
 #include <utility>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /**
@@ -497,7 +495,6 @@ class LockedPtr
     mutable Lock lock_;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_LOCKED_PTR_H

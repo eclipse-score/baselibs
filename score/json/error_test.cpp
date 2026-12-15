@@ -15,9 +15,7 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -151,5 +149,4 @@ TEST(ErrorTest, MessageIsNotEmptyForUndefinedError)
 }
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

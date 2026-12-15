@@ -17,9 +17,7 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -101,5 +99,4 @@ TEST(TestThreadLoadTracking, HalfWaitHalfWorkShallReturnFiftyPercentWorkLoad)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

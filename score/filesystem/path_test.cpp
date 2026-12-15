@@ -15,9 +15,7 @@
 #include <gtest/gtest.h>
 #include <memory>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -1402,5 +1400,4 @@ TEST(PathIterator, MoveOperator_Assignment)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

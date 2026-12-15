@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/network/sock_async/sock_ctrl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -52,7 +50,7 @@ SocketCtrl::~SocketCtrl()
 {
     std::unique_lock<std::mutex> lock(mtx_);
     cv_.wait_for(lock, std::chrono::seconds(kExecMaxTime), [this]() -> bool {
-        return (this->closeCtrl_.load() == true);
+        return this->closeCtrl_.load();
     });
     close(ctrl_sockets_[CTRL_R_SOCK]);
     close(ctrl_sockets_[CTRL_W_SOCK]);
@@ -226,5 +224,4 @@ void SocketCtrl::RemoveSocket(std::int32_t socket_fd)
     }
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

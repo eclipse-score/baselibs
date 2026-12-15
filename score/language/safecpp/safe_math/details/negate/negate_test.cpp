@@ -63,7 +63,7 @@ TYPED_TEST(NegateTest, CanNegateNegativeValue)
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
 
-    if (std::is_unsigned<T>::value)
+    if (std::is_unsigned_v<T>)
     {
         GTEST_SKIP() << "Test not supported for unsigned types";
     }

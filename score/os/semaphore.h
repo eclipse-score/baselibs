@@ -22,9 +22,7 @@
 #include <semaphore.h>
 #include <unistd.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Semaphore : public ObjectSeam<Semaphore>
@@ -83,8 +81,7 @@ class Semaphore : public ObjectSeam<Semaphore>
     Semaphore() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

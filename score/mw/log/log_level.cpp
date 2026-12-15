@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "score/mw/log/log_level.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 mw::log::LogLevel GetLogLevelFromU8(std::uint8_t candidate_log_level)
@@ -43,6 +39,4 @@ std::optional<mw::log::LogLevel> TryGetLogLevelFromU8(std::uint8_t candidate_log
     }
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

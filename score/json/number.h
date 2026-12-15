@@ -21,9 +21,7 @@
 #include <utility>
 #include <variant>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 using ArithmeticType = std::variant<std::uint8_t,
@@ -54,7 +52,7 @@ class Number
   public:
     explicit Number(const ArithmeticType& value);
 
-    template <typename T, typename = std::enable_if_t<std::is_arithmetic<T>::value, bool>>
+    template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>, bool>>
     score::Result<T> As() const noexcept;
 
     /// @brief Invokes the visitor with the value in the arithmetic type it is stored as
@@ -87,7 +85,6 @@ extern template score::Result<float> score::json::Number::As() const noexcept;
 extern template score::Result<double> score::json::Number::As() const noexcept;
 extern template score::Result<bool> score::json::Number::As() const noexcept;
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_NUMBER_H

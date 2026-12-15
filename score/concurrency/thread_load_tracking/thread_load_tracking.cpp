@@ -16,9 +16,7 @@
 
 #include "score/math.hpp"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 DISABLE_WARNING_PUSH
@@ -90,5 +88,4 @@ WorkLoad ThreadLoadTracking::Calculate() noexcept
 
 DISABLE_WARNING_POP
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

@@ -22,9 +22,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class ArpaInet : public ObjectSeam<ArpaInet>
@@ -48,7 +46,6 @@ class ArpaInet : public ObjectSeam<ArpaInet>
     ArpaInet& operator=(ArpaInet&&) = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_ARPA_INET_H

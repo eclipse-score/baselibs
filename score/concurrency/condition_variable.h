@@ -24,9 +24,7 @@
 #include <cstdint>
 #include <thread>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// \brief Extension of std::condition_variable_any with support to get woken up via score::cpp::stop_token
@@ -73,12 +71,11 @@ class InterruptibleConditionalVariableBasic
 
   public:
     /// \brief default constructable
-    template <
-        typename CV = ConditionVariable,
-        typename MU = Mutex,
-        std::enable_if_t<(!std::is_lvalue_reference<CV>::value) && (!std::is_lvalue_reference<MU>::value), bool> = true>
-    InterruptibleConditionalVariableBasic() noexcept(std::is_nothrow_default_constructible<Mutex>::value &&
-                                                     std::is_nothrow_default_constructible<ConditionVariable>::value)
+    template <typename CV = ConditionVariable,
+              typename MU = Mutex,
+              std::enable_if_t<(!std::is_lvalue_reference_v<CV>) && (!std::is_lvalue_reference_v<MU>), bool> = true>
+    InterruptibleConditionalVariableBasic() noexcept(std::is_nothrow_default_constructible_v<Mutex> &&
+                                                     std::is_nothrow_default_constructible_v<ConditionVariable>)
         : internal_mutex_{}, internal_condition_variable_{}, entry_counter_{0u}
     {
     }
@@ -347,6 +344,6 @@ class InterruptibleConditionalVariableBasic
 
 using InterruptibleConditionalVariable = InterruptibleConditionalVariableBasic<std::mutex, std::condition_variable>;
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
+
 #endif  // SCORE_LIB_CONCURRENCY_CONDITION_VARIABLE_H

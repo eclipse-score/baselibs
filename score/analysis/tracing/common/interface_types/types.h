@@ -23,11 +23,7 @@
 #include <memory>
 #include <string_view>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 namespace alignment
@@ -216,8 +212,6 @@ static constexpr std::int32_t kSharedMemoryRingBufferObjectOpenFlags{O_RDWR};
 static constexpr std::uint32_t kSharedMemoryRingBufferObjectOpenModes{static_cast<std::uint32_t>(S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH)};
 // clang-format on
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif /* SCORE_ANALYSIS_TRACING_COMMON_TYPES */

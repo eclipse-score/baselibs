@@ -25,12 +25,7 @@
 
 #include "i_trace_library.h"
 
-namespace score
-{
-namespace analysis
-{
-
-namespace tracing
+namespace score::analysis::tracing
 {
 
 class TraceLibraryMock;
@@ -185,8 +180,6 @@ class GenericTraceAPI
     friend class TraceLibraryItfMock;
 };
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_GENERIC_TRACE_API_H

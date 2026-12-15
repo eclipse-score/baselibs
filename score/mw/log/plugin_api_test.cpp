@@ -35,7 +35,6 @@ TEST(MwLogPluginApiTest, AbiVersionMacrosAreDefined)
     RecordProperty("Description", "MW_LOG_ABI_VERSION_MAJOR and MW_LOG_ABI_VERSION_MINOR shall be defined ");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     // The macros must be usable in a constexpr context.
     constexpr uint16_t kMajor = MW_LOG_ABI_VERSION_MAJOR;
@@ -49,7 +48,6 @@ TEST(MwLogPluginApiTest, AbiVersionStructLayout)
     RecordProperty("Description", "MwLogAbiVersion shall contain major and minor fields of uint16_t");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     MwLogAbiVersion version{};
     version.major = 1U;
@@ -65,7 +63,6 @@ TEST(MwLogPluginApiTest, CompatibilityCheckExactMatch)
     RecordProperty("Description", "A plugin with the same major and minor shall be compatible");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     const MwLogAbiVersion plugin_version{MW_LOG_ABI_VERSION_MAJOR, MW_LOG_ABI_VERSION_MINOR};
     EXPECT_NE(MwLogIsVersionCompatible(plugin_version), 0);
@@ -76,7 +73,6 @@ TEST(MwLogPluginApiTest, CompatibilityCheckLowerMinorIsCompatible)
     RecordProperty("Description", "A plugin with same major but lower minor shall be compatible.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     const MwLogAbiVersion plugin_version{MW_LOG_ABI_VERSION_MAJOR, 0U};
     EXPECT_NE(MwLogIsVersionCompatible(plugin_version), 0);
@@ -87,7 +83,6 @@ TEST(MwLogPluginApiTest, CompatibilityCheckHigherMinorIsIncompatible)
     RecordProperty("Description", "A plugin with same major but higher minor shall be incompatible.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     const MwLogAbiVersion plugin_version{MW_LOG_ABI_VERSION_MAJOR,
                                          static_cast<uint16_t>(MW_LOG_ABI_VERSION_MINOR + 1U)};
@@ -99,7 +94,6 @@ TEST(MwLogPluginApiTest, CompatibilityCheckDifferentMajorIsIncompatible)
     RecordProperty("Description", "A plugin with a different major version shall be incompatible.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     const MwLogAbiVersion plugin_version_higher{static_cast<uint16_t>(MW_LOG_ABI_VERSION_MAJOR + 1U),
                                                 MW_LOG_ABI_VERSION_MINOR};
@@ -118,7 +112,6 @@ TEST(MwLogPluginApiTest, CompatibilityCheckZeroMajorIsIncompatible)
     RecordProperty("Description", "A plugin with major=0 shall be incompatible.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     const MwLogAbiVersion plugin_version{0U, MW_LOG_ABI_VERSION_MINOR};
     EXPECT_EQ(MwLogIsVersionCompatible(plugin_version), 0);
@@ -131,7 +124,6 @@ TEST(MwLogPluginApiTest, MwLogVersionIsCallableAsFunctionPointer)
                    "compatible with dlsym() cast.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-1");
 
     using VersionFn = MwLogAbiVersion (*)();
     VersionFn fn = &MwLogVersion;
@@ -145,7 +137,6 @@ TEST(MwLogPluginApiTest, MwLogRegisterBackendsIsCallableAsFunctionPointer)
                    "type compatible with dlsym() casting (REQ-DD-1).");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-1");
     using RegisterFn = void (*)();
     RegisterFn fn = &MwLogRegisterBackends;
     EXPECT_NE(fn, nullptr);
@@ -156,7 +147,6 @@ TEST(MwLogPluginApiTest, MwLogVersionReturnsAbiVersion)
     RecordProperty("Description", "MwLogVersion() shall return {MW_LOG_ABI_VERSION_MAJOR, MW_LOG_ABI_VERSION_MINOR}.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     const MwLogAbiVersion version = MwLogVersion();
     EXPECT_EQ(version.major, MW_LOG_ABI_VERSION_MAJOR);
@@ -170,7 +160,6 @@ TEST(MwLogPluginApiTest, MwLogVersionViaFunctionPointerMatchesDirectCall)
                    "shall return the same value as a direct call (REQ-DD-2).");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     using VersionFn = MwLogAbiVersion (*)();
     VersionFn fn = &MwLogVersion;
@@ -190,7 +179,6 @@ TEST(MwLogPluginApiTest, MwLogVersionResultIsCompatibleWithHost)
                    "MwLogIsVersionCompatible() (REQ-DD-2).");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-2");
 
     const MwLogAbiVersion version = MwLogVersion();
     EXPECT_NE(MwLogIsVersionCompatible(version), 0);
@@ -201,7 +189,6 @@ TEST(MwLogPluginApiTest, MwLogRegisterBackendsIsCallableWithoutCrash)
     RecordProperty("Description", "MwLogRegisterBackends() shall be callable without an exception.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-    RecordProperty("ParentRequirement", "REQ-DD-1");
 
     // Must not crash or throw.
     MwLogRegisterBackends();

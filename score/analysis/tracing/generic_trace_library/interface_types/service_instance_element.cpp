@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "score/analysis/tracing/generic_trace_library/interface_types/service_instance_element.h"
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 ServiceInstanceElement::ServiceInstanceElement(ServiceIdType input_service_id,
@@ -54,6 +50,4 @@ bool operator==(const ServiceInstanceElement& lhs, const ServiceInstanceElement&
             (lhs.element_id == rhs.element_id));
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

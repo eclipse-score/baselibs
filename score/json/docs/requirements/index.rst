@@ -190,6 +190,18 @@ General Requirements
    When converting JSON data into a user type fails, the JSON-Library shall report the name of the innermost field
    that failed together with the error.
 
+.. comp_req:: Null into an empty optional value
+   :id: comp_req__json__null_to_empty_optional
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When converting a JSON null value into an optional value, the JSON-Library shall return an empty optional value.
+
 .. comp_req:: Maximum file size
    :id: comp_req__json__max_file_size
    :reqtype: Functional

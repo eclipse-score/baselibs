@@ -23,9 +23,8 @@
 #include <gtest/gtest.h>
 #include <iostream>
 #include <thread>
-namespace score
-{
-namespace os
+
+namespace score::os
 {
 
 namespace
@@ -132,5 +131,4 @@ TEST_F(SocketUDPTest, ConnectFailed)
 
 }  // namespace
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

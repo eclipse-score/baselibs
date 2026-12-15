@@ -20,13 +20,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
@@ -34,7 +28,7 @@ namespace
 template <typename ConcreteRecorder>
 bool IsRecorderOfType(const Recorder& recorder) noexcept
 {
-    static_assert(std::is_base_of<Recorder, ConcreteRecorder>::value,
+    static_assert(std::is_base_of_v<Recorder, ConcreteRecorder>,
                   "Concrete recorder shall be derived from Recorder base class");
 
     return dynamic_cast<const ConcreteRecorder*>(&recorder) != nullptr;
@@ -48,7 +42,6 @@ class RuntimeFixture : public ::testing::Test
 
 TEST_F(RuntimeFixture, CanSetALoggingBackend)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability to set backend logging without exception.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -63,7 +56,6 @@ TEST_F(RuntimeFixture, CanSetALoggingBackend)
 
 TEST_F(RuntimeFixture, CanRetrieveSetRecorder)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability to get the recorder properly.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -78,7 +70,6 @@ TEST_F(RuntimeFixture, CanRetrieveSetRecorder)
 
 TEST_F(RuntimeFixture, CanRetrieveFallbackRecorder)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability to get a fallback recorder.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -94,7 +85,6 @@ TEST_F(RuntimeFixture, CanRetrieveFallbackRecorder)
 
 TEST_F(RuntimeFixture, DefaultRecorderShallBeReturned)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify the ability of returning the default recorder in case of null recorder is set.");
     RecordProperty("TestType", "interface-test");
@@ -119,7 +109,6 @@ TEST_F(RuntimeFixture, DefaultRecorderShallBeReturned)
 
 TEST_F(RuntimeFixture, WithLoggerContainerHasFreeCapacityExpectedThatNewLoggerContainsCorrectContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify if logger container has capacity will create this logger if it's not available.");
     RecordProperty("TestType", "interface-test");
@@ -131,7 +120,6 @@ TEST_F(RuntimeFixture, WithLoggerContainerHasFreeCapacityExpectedThatNewLoggerCo
 
 TEST(RuntimeTest, RuntimeInitializationWithPointer)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "This suite only exists to test the second branch of the runtime initialization. Since this is "
                    "static state we need a separate binary for this.");
@@ -151,7 +139,4 @@ TEST(RuntimeTest, RuntimeInitializationWithPointer)
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

@@ -23,12 +23,7 @@
 #include <type_traits>
 #include <vector>
 
-namespace score
-{
-namespace serialization
-{
-
-namespace details
+namespace score::serialization::details
 {
 
 /// @brief Base case, we do not support any type besides the ones specialized (listed) below
@@ -130,9 +125,6 @@ struct has_bounded_capacity<score::cpp::static_vector<T, Size>>
     static const bool value = true;
 };
 
-}  // namespace details
-
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization::details
 
 #endif  // SCORE_SERIALIZATION_DETAILS_TYPE_TRAITS_H

@@ -18,11 +18,7 @@
 #include "score/analysis/tracing/generic_trace_library/interface_types/chunk_list/local_data_chunk_list.h"
 #include "score/analysis/tracing/generic_trace_library/interface_types/chunk_list/shm_data_chunk_list.h"
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 // No need to define the rule of five for that class
 // coverity[autosar_cpp14_a12_8_6_violation]
@@ -49,7 +45,6 @@ class ITraceLibrary
                               LocalDataChunkList& data) noexcept = 0;
 };
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
+
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_I_TRACE_LIBRARY_H

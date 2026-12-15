@@ -19,13 +19,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace test
+namespace score::flatbuffers::test
 {
 
 using namespace ::flatbuffers;
@@ -204,7 +198,7 @@ TEST(ArraySizeTest, SizeType)
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "design-analysis");
 
-    static_assert(std::is_same<Array<int32_t, 3>::size_type, uint16_t>::value, "size_type must be uint16_t");
+    static_assert(std::is_same_v<Array<int32_t, 3>::size_type, uint16_t>, "size_type must be uint16_t");
 }
 
 // ---------------------------------------------------------------------------
@@ -889,6 +883,4 @@ TEST(ArrayFaultInjectionTest, FaultCopyFromSpanOverlap)
     EXPECT_DEATH({ arr.CopyFromSpan(overlapping); }, "");
 }
 
-}  // namespace test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::test

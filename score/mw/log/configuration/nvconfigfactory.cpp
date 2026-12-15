@@ -14,11 +14,7 @@
 
 #include <iostream>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace
@@ -238,7 +234,7 @@ INvConfig::ReadResult NvConfigFactory::HandleParseResult(const score::json::Obje
         }
 
         auto id = object_id_iterator->second.As<std::uint32_t>();
-        if (id.has_value() == false)
+        if (!id.has_value())
         {
             return INvConfig::ReadResult::kErrorContent;
         }
@@ -250,7 +246,6 @@ INvConfig::ReadResult NvConfigFactory::HandleParseResult(const score::json::Obje
     return INvConfig::ReadResult::kOK;
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
-   //
+}  // namespace score::mw::log
+
+//

@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/linux/endmntent.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 int32_t endMntent(FILE* const stream)
@@ -22,5 +20,4 @@ int32_t endMntent(FILE* const stream)
     return ::endmntent(stream);
 }
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os

@@ -35,6 +35,7 @@ class IAtomic
 
     virtual auto fetch_add(T, std::memory_order = std::memory_order_seq_cst) noexcept -> T = 0;
     virtual auto fetch_sub(T, std::memory_order = std::memory_order_seq_cst) noexcept -> T = 0;
+    virtual auto exchange(T, std::memory_order = std::memory_order_seq_cst) noexcept -> T = 0;
     virtual bool compare_exchange_strong(T&, T, std::memory_order = std::memory_order_seq_cst) noexcept = 0;
     virtual bool compare_exchange_strong(T&, T, std::memory_order, std::memory_order) noexcept = 0;
     virtual bool compare_exchange_weak(T&, T, std::memory_order = std::memory_order_seq_cst) noexcept = 0;

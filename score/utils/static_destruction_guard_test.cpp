@@ -18,9 +18,7 @@
 #include <memory>
 #include <type_traits>
 
-namespace score
-{
-namespace utils
+namespace score::utils
 {
 namespace
 {
@@ -210,5 +208,4 @@ TEST_F(StaticDestructionGuardTest, IsNeitherCopyableNorMovable)
 }
 
 }  // namespace
-}  // namespace utils
-}  // namespace score
+}  // namespace score::utils

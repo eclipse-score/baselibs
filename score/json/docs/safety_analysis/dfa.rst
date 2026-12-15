@@ -178,7 +178,7 @@ DFA
 For all identified applicable failure initiators, the DFA is performed in the following section.
 
 .. comp_saf_dfa:: JSON excessive nesting depth
-   :violates: comp_arc_sta__baselibs__json[version==6]
+   :violates: comp_arc_sta__baselibs__json[version==7]
    :id: comp_saf_dfa__json__nesting_depth
    :failure_id: UI_01_03
    :failure_effect: Recursive destruction, cloning, comparison or serialization of a deeply nested JSON tree, including destruction of a partially parsed tree, overflows the thread stack.

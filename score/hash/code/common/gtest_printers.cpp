@@ -50,9 +50,7 @@ void PrintTo(const score::cpp::span<const std::uint8_t>& span, std::ostream* os)
 
 }  // namespace score::cpp
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 std::ostream& operator<<(std::ostream& out, const Hash& hash)
@@ -65,5 +63,4 @@ void PrintTo(const Hash& hash, std::ostream* os)
     PrintTo(hash.GetBytes(), os);
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

@@ -33,9 +33,7 @@
 #include <type_traits>
 #include <vector>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -88,8 +86,9 @@ class JsonParserTest : public testing::Test
     {
         const auto file_path{::testing::TempDir() + std::string{filename}};
         std::ofstream ofstream{file_path};
-        ofstream << json_string.data();
+        ofstream << json_string;
         ofstream.close();
+        EXPECT_FALSE(ofstream.fail()) << "Failed to create test file " << file_path;
         return file_path;
     }
 };
@@ -277,13 +276,7 @@ TEST_F(JsonParserTest, FromFileParsesObject)
     RecordProperty("DerivationTechnique", "equivalence-classes");  // boundary values
     RecordProperty("Priority", "3");
 
-    const std::string file_path{std::tmpnam(nullptr)};
-    std::ofstream file{file_path};
-    if (file.is_open())
-    {
-        file << kJsonInput;
-        file.close();
-    }
+    const auto file_path{CreateJsonFile("from_file_parses_object.json", kJsonInput)};
 
     json::JsonParser json_parser{};
     auto result{json_parser.FromFile(file_path)};
@@ -300,14 +293,8 @@ TEST_F(JsonParserTest, FromFileReturnsParsingErrorForInvalidJson)
     RecordProperty("DerivationTechnique", "error-guessing");
     RecordProperty("Priority", "3");
 
-    const std::string file_path{std::tmpnam(nullptr)};
-    std::ofstream file{file_path};
-    if (file.is_open())
-    {
-        file << kJsonInput;
-        file << "!";  // append garbage
-        file.close();
-    }
+    // Appends garbage after the valid JSON document.
+    const auto file_path{CreateJsonFile("from_file_invalid.json", std::string{kJsonInput} + "!")};
 
     json::JsonParser json_parser{};
     auto result{json_parser.FromFile(file_path)};
@@ -315,13 +302,13 @@ TEST_F(JsonParserTest, FromFileReturnsParsingErrorForInvalidJson)
     EXPECT_EQ(result.error(), score::json::Error::kParsingError);
 }
 
-template <typename T, std::enable_if_t<!std::is_arithmetic<T>::value, bool> = true>
+template <typename T, std::enable_if_t<!std::is_arithmetic_v<T>, bool> = true>
 const T& GetValueOfObject(const score::json::Any& any, const std::string_view key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>().value().get();
 }
 
-template <typename T, std::enable_if_t<std::is_arithmetic<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_arithmetic_v<T>, bool> = true>
 T GetValueOfObject(const score::json::Any& any, const std::string_view key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>().value();
@@ -1021,13 +1008,13 @@ constexpr std::string_view kNumberLimitsJsonBuffer{R"(
     }
 )"};
 
-template <typename T, std::enable_if_t<std::is_arithmetic<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_arithmetic_v<T>, bool> = true>
 score::Result<T> GetNumberOfObject(const score::json::Any& any, const std::string& key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>();
 }
 
-template <typename T, std::enable_if_t<std::is_integral<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_integral_v<T>, bool> = true>
 void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
 {
     EXPECT_TRUE(min.has_value());
@@ -1036,7 +1023,7 @@ void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
     EXPECT_EQ(max, std::numeric_limits<T>::max());
 }
 
-template <typename T, std::enable_if_t<std::is_floating_point<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_floating_point_v<T>, bool> = true>
 void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
 {
     EXPECT_TRUE(min.has_value());
@@ -1300,5 +1287,4 @@ TEST_F(JsonParserTest, FromBufferParsesDoubleLimits)
 }
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

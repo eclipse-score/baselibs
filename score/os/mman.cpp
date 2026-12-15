@@ -18,9 +18,7 @@
 #include <cerrno>
 #include <type_traits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace internal
@@ -120,7 +118,7 @@ score::cpp::expected<std::int32_t, Error> MmanImpl::posix_typed_mem_get_info(
 std::int32_t MmanImpl::ProtectionToInteger(const Protection protection) const noexcept
 {
     std::int32_t prot{};
-    using utype_protection = std::underlying_type<score::os::Mman::Protection>::type;
+    using utype_protection = std::underlying_type_t<score::os::Mman::Protection>;
     if (static_cast<utype_protection>(protection & Protection::kRead) != 0)
     {
         // NOLINTBEGIN(hicpp-signed-bitwise): macro does not affect the sign of the result.
@@ -162,7 +160,7 @@ std::int32_t MmanImpl::ProtectionToInteger(const Protection protection) const no
 std::int32_t MmanImpl::MapFlagsToInteger(const Map flags) const noexcept
 {
     std::int32_t map{};
-    using utype_map = std::underlying_type<score::os::Mman::Map>::type;
+    using utype_map = std::underlying_type_t<score::os::Mman::Map>;
     if (static_cast<utype_map>(flags & Map::kShared) != 0)
     {
         // NOLINTBEGIN(hicpp-signed-bitwise): macro does not affect the sign of the result.
@@ -259,5 +257,4 @@ score::os::Mman& score::os::Mman::instance() noexcept
     return select_instance(utils::StaticDestructionGuard<internal::MmanImpl>::GetStorage());
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

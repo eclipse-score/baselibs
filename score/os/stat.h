@@ -27,9 +27,7 @@
 // coverity[autosar_cpp14_m7_3_1_violation] see comment below
 struct stat;
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// @brief Buffer struct used with stat()
@@ -118,8 +116,7 @@ class Stat : public ObjectSeam<Stat>
 Stat::Mode IntegerToMode(const mode_t mode) noexcept;
 mode_t ModeToInteger(const Stat::Mode mode) noexcept;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

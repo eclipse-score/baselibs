@@ -15,9 +15,7 @@
 #include "score/concurrency/thread_load_tracking/thread_load_tracking.h"
 #include "score/quality/compiler_warnings/warnings.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 DISABLE_WARNING_PUSH
@@ -50,5 +48,4 @@ ThreadLoadTrackingToken::~ThreadLoadTrackingToken() noexcept
 
 DISABLE_WARNING_POP
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

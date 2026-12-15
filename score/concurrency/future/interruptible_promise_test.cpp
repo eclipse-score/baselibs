@@ -21,9 +21,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -148,22 +146,22 @@ TYPED_TEST(InterruptiblePromiseTest, CanDefaultConstruct)
 
 TYPED_TEST(InterruptiblePromiseTest, CanNotCopyConstruct)
 {
-    EXPECT_FALSE(std::is_copy_constructible<InterruptiblePromise<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_constructible_v<InterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(InterruptiblePromiseTest, CanNotCopyAssign)
 {
-    EXPECT_FALSE(std::is_copy_assignable<InterruptiblePromise<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_assignable_v<InterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(InterruptiblePromiseTest, CanMoveConstruct)
 {
-    EXPECT_TRUE(std::is_move_constructible<InterruptiblePromise<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_constructible_v<InterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(InterruptiblePromiseTest, CanMoveAssign)
 {
-    EXPECT_TRUE(std::is_move_assignable<InterruptiblePromise<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_assignable_v<InterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(InterruptiblePromiseTest, Destruction)
@@ -518,5 +516,4 @@ TYPED_TEST(InterruptiblePromiseTest, RetrievingFutureTwiceReturnsFutureAlreadyRe
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

@@ -19,11 +19,7 @@
 #include <cstdint>
 #include <optional>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 /// \brief Represents the severity of a log message
@@ -56,8 +52,6 @@ constexpr LogLevel GetMaxLogLevelValue()
 mw::log::LogLevel GetLogLevelFromU8(std::uint8_t candidate_log_level);
 std::optional<mw::log::LogLevel> TryGetLogLevelFromU8(std::uint8_t candidate_log_level);
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_LOG_LEVEL_H

@@ -18,9 +18,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -243,5 +241,4 @@ TYPED_TEST(TaskResultContinuationTest, TaskResultScopedContinuationIsNotExecuted
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

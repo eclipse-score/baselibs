@@ -17,11 +17,7 @@
 #include <exception>
 #include <mutex>
 
-namespace score
-{
-namespace concurrency
-{
-namespace testing
+namespace score::concurrency::testing
 {
 namespace detail
 {
@@ -93,8 +89,6 @@ constexpr bool Clock<steady>::is_steady{steady};
 using SteadyClock = detail::Clock<true>;
 using NonSteadyClock = detail::Clock<false>;
 
-}  // namespace testing
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::testing
 
 #endif  // SCORE_LIB_CONCURRENCY_CLOCK_H

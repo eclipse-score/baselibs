@@ -22,10 +22,7 @@
 #include "score/os/errno_logging.h"
 #include <utility>
 
-namespace score
-{
-
-namespace os
+namespace score::os
 {
 
 std::vector<Capability> ProcessCapabilities::DetermineCapabilitiesToDrop(
@@ -60,7 +57,7 @@ std::vector<Capability> ProcessCapabilities::DetermineCapabilitiesToDrop(
 score::cpp::expected_blank<Error> ProcessCapabilities::DropUnwantedCapabilities(
     const std::vector<Capability>& capabilities_to_drop)
 {
-    if (capabilities_to_drop.empty() == true)
+    if (capabilities_to_drop.empty())
     {
         return {};
     }
@@ -119,7 +116,7 @@ score::cpp::expected_blank<Error> ProcessCapabilities::DropUnwantedCapabilities(
 score::cpp::expected_blank<Error> ProcessCapabilities::ActivateRequiredCapabilities(
     const std::vector<Capability>& required_capabilities)
 {
-    if (required_capabilities.empty() == true)
+    if (required_capabilities.empty())
     {
         return {};
     }
@@ -221,6 +218,4 @@ ProcessCapabilities& ProcessCapabilities::instance() noexcept
     return select_instance(instance);
 }
 
-}  // namespace os
-
-}  // namespace score
+}  // namespace score::os

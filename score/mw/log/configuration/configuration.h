@@ -23,13 +23,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 using ContextLogLevelMap = std::unordered_map<LoggingIdentifier, LogLevel, LoggingIdentifier::HashFunction>;
@@ -140,9 +134,6 @@ class Configuration final
     bool dynamic_datarouter_identifiers_{false};
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_CONFIGURATION_H

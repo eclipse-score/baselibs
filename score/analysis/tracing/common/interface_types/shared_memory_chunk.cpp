@@ -11,11 +11,8 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 #include "shared_memory_chunk.h"
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+
+namespace score::analysis::tracing
 {
 // Define the equality operator
 // Suppress "AUTOSAR C++14 A15-5-3" rule finding. This rule states:
@@ -36,6 +33,4 @@ bool operator==(const SharedMemoryChunk& lhs, const SharedMemoryChunk& rhs) noex
     return (lhs_ref.size_ == rhs_ref.size_) && (lhs_ref.start_ == rhs_ref.start_);
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

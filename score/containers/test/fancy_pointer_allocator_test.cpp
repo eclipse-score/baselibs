@@ -25,7 +25,7 @@ namespace score::containers::test
 namespace
 {
 
-static_assert(!std::is_same<FancyPointerAllocator<std::uint32_t>::pointer, std::uint32_t*>::value,
+static_assert(!std::is_same_v<FancyPointerAllocator<std::uint32_t>::pointer, std::uint32_t*>,
               "FancyPointerAllocator's pointer type must be a fancy pointer, not a raw pointer.");
 
 TEST(FancyPointerAllocatorTest, AllocateForwardsToMemoryResourceAndTracksBytes)

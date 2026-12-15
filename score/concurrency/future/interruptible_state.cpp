@@ -16,7 +16,7 @@
 
 bool score::concurrency::InterruptibleState<void>::SetValue()
 {
-    if ((this->TestAndMarkValueAsSet()) == true)
+    if (TestAndMarkValueAsSet())
     {
         return false;
     }
@@ -28,7 +28,7 @@ bool score::concurrency::InterruptibleState<void>::SetValue()
 
 bool score::concurrency::InterruptibleState<void>::SetError(score::result::Error error)
 {
-    if ((this->TestAndMarkValueAsSet()) == true)
+    if (TestAndMarkValueAsSet())
     {
         return false;
     }

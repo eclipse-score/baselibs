@@ -21,9 +21,7 @@
 
 #include <score/expected.hpp>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// \brief This class is an operating system independent version of error codes.
@@ -156,7 +154,6 @@ std::ostream& operator<<(std::ostream& ostream, const Error& error);
 std::int32_t geterrno();
 void seterrno(const std::int32_t new_errno);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_ERRNO_H

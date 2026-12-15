@@ -18,11 +18,7 @@
 #include <sys/stat.h>
 #include <stdlib.h>
 
-namespace score
-{
-namespace filesystem
-{
-namespace test
+namespace score::filesystem::test
 {
 
 Path InitTempDirectoryFor(const std::string& test_name)
@@ -48,6 +44,4 @@ Path InitTempDirectoryFor(const std::string& test_name)
     return ::realpath(result_on_target, nullptr);
 }
 
-}  // namespace test
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem::test

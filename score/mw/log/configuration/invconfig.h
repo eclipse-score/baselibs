@@ -15,11 +15,7 @@
 
 #include "nvmsgdescriptor.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 // coverity[autosar_cpp14_m3_2_3_violation : FALSE]
@@ -46,8 +42,6 @@ class INvConfig
     INvConfig& operator=(const INvConfig&) noexcept = default;
 };
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_INVCONFIG_H

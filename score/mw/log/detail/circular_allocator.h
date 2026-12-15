@@ -23,14 +23,7 @@
 #include <utility>
 #include <vector>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-
-namespace detail
+namespace score::mw::log::detail
 {
 
 /// \brief A Ring-Buffer that allows multiple producers to stream data in a lock-free manner
@@ -121,9 +114,6 @@ class CircularAllocator final
     std::vector<Slot<T>> buffer_;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_CIRCULAR_ALLOCATOR_H

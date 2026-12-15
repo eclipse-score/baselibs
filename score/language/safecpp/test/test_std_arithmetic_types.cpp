@@ -24,19 +24,19 @@
 TEST(StdFloatTypes, IECConformance)
 {
     // Test compliance with IEC559/IEEE754.
-    static_assert(std::numeric_limits<float>::is_iec559 == true, "float doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<float>::is_iec559, "float doesn't conform to IEC559/IEEE754");
 
     // Test the bit length of the mantissa (significand) including the hidden bit.
     static_assert(std::numeric_limits<float>::digits == 24, "float doesn't conform to IEC559/IEEE754");
 
     // Test compliance with IEC559/IEEE754.
-    static_assert(std::numeric_limits<double>::is_iec559 == true, "double doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<double>::is_iec559, "double doesn't conform to IEC559/IEEE754");
 
     // Test the bit length of the mantissa (significand) including the hidden bit.
     static_assert(std::numeric_limits<double>::digits == 53, "double doesn't conform to IEC559/IEEE754");
 
     // Test compliance with IEC559/IEEE754.
-    static_assert(std::numeric_limits<long double>::is_iec559 == true, "long double doesn't conform to IEC559/IEEE754");
+    static_assert(std::numeric_limits<long double>::is_iec559, "long double doesn't conform to IEC559/IEEE754");
 
     // Test the bit length of the mantissa (significand) including the hidden bit.
     // IEC559/IEEE754 specifies the binary64-extended format and binary 128 format. Both of them have at least 63
@@ -53,7 +53,7 @@ TEST(StdIntegralTypes, signess_and_bytes_number)
     static_assert(std::numeric_limits<char>::is_signed == false,
                   "plain 'char' type is expected to be unsigned on AArch64");
 #elif defined(__x86_64__)
-    static_assert(std::numeric_limits<char>::is_signed == true, "plain 'char' type is expected to be signed on x86_64");
+    static_assert(std::numeric_limits<char>::is_signed, "plain 'char' type is expected to be signed on x86_64");
 #else
 #error "Unsupported platform: neither aarch64 nor x86_64"
 #endif

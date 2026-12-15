@@ -15,9 +15,7 @@
 
 #include "score/os/time.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class TimeImpl final : public Time
@@ -50,7 +48,6 @@ class TimeImpl final : public Time
                                                                   clockid_t& clock_id) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_TIME_IMPL_H

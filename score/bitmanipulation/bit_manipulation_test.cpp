@@ -17,9 +17,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace platform
+namespace score::platform
 {
 namespace
 {
@@ -545,5 +543,4 @@ TEST(GetByte, FromInt64)
 }
 
 }  // namespace
-}  // namespace platform
-}  // namespace score
+}  // namespace score::platform

@@ -206,8 +206,8 @@ TEST(RegistryStringViewTest, Data)
     RegistryStringView string_view = registry.Insert(std::string("test_string")).first;
 
     /// Data() returns the const pointer to the string data.
-    EXPECT_TRUE((std::is_same<std::remove_cv_t<std::remove_reference_t<decltype(string_view.StringView())>>,
-                              std::string_view>::value));
+    EXPECT_TRUE((std::is_same_v<std::remove_cv_t<std::remove_reference_t<decltype(string_view.StringView())>>,
+                                std::string_view>));
     EXPECT_EQ(string_view.Data(), string_view.StringView().data());
 }
 

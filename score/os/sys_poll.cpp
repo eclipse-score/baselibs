@@ -13,9 +13,7 @@
 #include "score/os/sys_poll.h"
 #include "score/os/sys_poll_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::os::SysPoll& score::os::SysPoll::instance() noexcept
@@ -31,5 +29,4 @@ score::cpp::pmr::unique_ptr<score::os::SysPoll> score::os::SysPoll::Default(
     return score::cpp::pmr::make_unique<score::os::SysPollImpl>(memory_resource);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

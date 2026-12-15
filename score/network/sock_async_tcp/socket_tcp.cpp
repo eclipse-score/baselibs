@@ -14,9 +14,7 @@
 #include "score/mw/log/logging.h"
 #include "score/os/unistd.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -108,5 +106,4 @@ std::int32_t SocketTcp::WriteAsync(std::shared_ptr<std::vector<score::cpp::span<
     return ret;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

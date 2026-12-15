@@ -15,9 +15,8 @@
 #define SCORE_SERIALIZATION_META_INFORMATION_H
 
 #include <cstddef>
-namespace score
-{
-namespace serialization
+
+namespace score::serialization
 {
 
 /// @brief Sometimes during serialization (depending on the format) it is necessary to have meta information about the
@@ -38,7 +37,6 @@ struct MetaInformation
     std::size_t field_index_{0U};
 };
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_META_INFORMATION_H

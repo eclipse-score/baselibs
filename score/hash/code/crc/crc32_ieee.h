@@ -18,9 +18,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 /// @brief CRC32 hash calculator using the IEEE 802.3 polynomial (0x04C11DB7).
@@ -36,7 +34,6 @@ class Crc32IeeeHashCalculator final : public ICrc32HashCalculator
     std::uint_fast32_t checksum_;
 };
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_HASH_CODE_CRC_CRC32_IEEE_H

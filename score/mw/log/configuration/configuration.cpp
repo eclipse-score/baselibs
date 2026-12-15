@@ -16,13 +16,7 @@
 
 #include <score/callback.hpp>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 namespace
@@ -177,7 +171,7 @@ bool Configuration::IsLogLevelEnabled(const LogLevel& log_level,
     {
         max_log_level = context_log_level_result->second;
     }
-    else if (check_for_console == false)
+    else if (!check_for_console)
     {
         max_log_level = default_log_level_;
     }
@@ -209,7 +203,4 @@ void Configuration::SetDynamicDatarouterIdentifiers(const bool enable_dynamic_id
     dynamic_datarouter_identifiers_ = enable_dynamic_identifiers;
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

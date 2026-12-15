@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class StandardFilesystemMock : public IStandardFilesystem
@@ -55,7 +53,6 @@ class StandardFilesystemMock : public IStandardFilesystem
     MOCK_METHOD(Result<bool>, IsEmpty, (const Path&), (const, noexcept, override));
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_STANDARD_FILESYSTEM_MOCK_H

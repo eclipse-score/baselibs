@@ -21,9 +21,7 @@
 
 #include "score/memory.hpp"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Stdlib : public ObjectSeam<Stdlib>
@@ -85,7 +83,6 @@ class Stdlib : public ObjectSeam<Stdlib>
     Stdlib() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_STDLIB_H

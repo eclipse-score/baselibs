@@ -65,7 +65,7 @@ jobs:
             working-directory: "examples/integration"
             bazel-build-target: "//..."
             bazel-test-target: "//..."
-    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@a5f30a480baf997ce176bfc79282b9127c0a5a08 # main (2026-12-07)
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@59bdabd07a2efc7a77e3b406c61505b3bdd30c75 # bazel/v0.3.0
     with:
       build-targets: ${{ matrix.bazel-build-target }}
       test-targets: ${{ matrix.bazel-test-target }}
@@ -74,8 +74,6 @@ jobs:
       working-directory: ${{ matrix.working-directory }}
       # Keep cached build results separate for each platform and workspace.
       cache-key: ${{ github.workflow }}-linux-build-and-test-${{ matrix.name }}
-      # Run the AArch64 test binaries on the x86_64 runner through QEMU.
-      apt-packages: ${{ matrix.bazel-config == 'score-linux-aarch64' && 'qemu-user' || '' }}
       disk-cleanup-level: 4
       # The Docs job below selects the native x86_64 report by its fixed name.
       artifact-name: test-report-${{ matrix.artifact-name }}

@@ -22,13 +22,7 @@
 
 #include "score/quality/compiler_warnings/deprecation.h"
 
-namespace score
-{
-
-namespace common
-{
-
-namespace visitor
+namespace score::common::visitor
 {
 
 namespace detail
@@ -142,7 +136,7 @@ constexpr std::array<const char*, sizeof...(Ts)> tuple_to_array(const std::tuple
 
 //=== need to be exposed because of fasinfo hack
 template <typename S, typename T>
-using if_same_struct = std::enable_if_t<std::is_same<S, detail::no_cref_t<T>>::value, std::int32_t>;
+using if_same_struct = std::enable_if_t<std::is_same_v<S, detail::no_cref_t<T>>, std::int32_t>;
 
 template <typename T>
 /*
@@ -181,11 +175,7 @@ inline auto get_struct_visitable() -> decltype(get_struct_visitable_(static_cast
 template <typename T>
 using struct_visitable = decltype(get_struct_visitable<T>());
 
-}  // namespace visitor
-
-}  // namespace common
-
-}  // namespace score
+}  // namespace score::common::visitor
 
 // NOLINTBEGIN(cppcoreguidelines-macro-usage) Macros are used to access field names
 // Macros are used to access field names

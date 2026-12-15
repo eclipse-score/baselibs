@@ -18,11 +18,7 @@
 #include <mutex>
 #include <thread>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 void f(Spinlock& lock, std::uint32_t& val1, std::uint32_t& val2, std::uint32_t loopCount)
@@ -117,6 +113,4 @@ TEST(SpinlockTest, LockGuardSupport)
     }
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

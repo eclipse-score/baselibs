@@ -14,9 +14,7 @@
 
 #include "score/filesystem/filestream/file_factory.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 IFileFactory& IFileFactory::instance() noexcept
@@ -37,5 +35,4 @@ IFileFactory& IFileFactory::operator=(const IFileFactory&) & noexcept = default;
 IFileFactory::IFileFactory(IFileFactory&&) noexcept = default;                    // LCOV_EXCL_LINE
 IFileFactory& IFileFactory::operator=(IFileFactory&&) & noexcept = default;       // LCOV_EXCL_LINE
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

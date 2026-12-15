@@ -76,7 +76,7 @@ TYPED_TEST(StringComparisonAdaptorFixture, CanBeConvertedImplicitly)
     this->RecordProperty("Description", "Check that each supported string representation converts to the adaptor.");
     this->RecordProperty("TestType", "interface-test");
     this->RecordProperty("DerivationTechnique", "equivalence-classes");
-    EXPECT_THAT((std::is_convertible<TypeParam, StringComparisonAdaptor>::value), IsTrue());
+    EXPECT_THAT((std::is_convertible_v<TypeParam, StringComparisonAdaptor>), IsTrue());
 }
 
 TYPED_TEST(StringComparisonAdaptorFixture, CanBeCopyConstructed)

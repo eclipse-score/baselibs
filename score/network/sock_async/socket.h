@@ -16,9 +16,7 @@
 #include "score/network/i_socket.h"
 #include <score/variant.hpp>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SocketBase : public ISocket
@@ -70,7 +68,6 @@ class SocketBase : public ISocket
     AsyncCallback write_cb_;
     AsyncConnectCallback connect_cb_;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_NETWORK_NET_SOCKET_H

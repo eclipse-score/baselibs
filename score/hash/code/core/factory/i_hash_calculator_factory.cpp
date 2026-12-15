@@ -15,9 +15,7 @@
 
 #include "score/mw/log/logging.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
@@ -89,5 +87,4 @@ Result<Hash> IHashCalculatorFactory::CalculateHash(const HashAlgorithm algorithm
     return hash_calculator.value()->Finalize();
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

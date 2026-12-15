@@ -18,11 +18,7 @@
 #include <limits.h>
 #include <time.h>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 class SemaphoreTestFixture : public ::testing::Test
@@ -311,6 +307,4 @@ TEST(Semaphore, get_instance)
     EXPECT_NO_FATAL_FAILURE(Semaphore::instance());
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

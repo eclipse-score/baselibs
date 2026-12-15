@@ -17,11 +17,7 @@
 #include "trace_point_type.h"
 #include <score/optional.hpp>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief AraComProperties class
@@ -45,8 +41,6 @@ class AraComProperties
 };
 bool operator==(const AraComProperties& lhs, const AraComProperties& rhs) noexcept;
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_ARA_COM_PROPERTIES_H

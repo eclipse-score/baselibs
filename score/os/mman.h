@@ -26,9 +26,7 @@
 
 #include <sys/mman.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Mman : public ObjectSeam<Mman>
@@ -175,8 +173,7 @@ static utils::StaticDestructionGuard<MmanImpl> nifty_counter;
 
 }  // namespace internal
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

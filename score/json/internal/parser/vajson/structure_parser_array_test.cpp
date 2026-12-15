@@ -20,13 +20,7 @@
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -141,7 +135,7 @@ TEST(StructureParserArrayTest, DoesNotCallArrayCallbacksForObject)
 }
 
 /// Tests that when the overridden OnEndArray method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseEndArray
+/// @trace           score::json::internal::parser::StructureParser::ParseEndArray
 TEST(StructureParserArrayTest, PropagatesOnEndArrayError)
 {
     JsonData doc{std::string_view{R"([1,2])"}};
@@ -154,7 +148,7 @@ TEST(StructureParserArrayTest, PropagatesOnEndArrayError)
 }
 
 /// Tests that when the overridden OnStartArray method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseStartArray
+/// @trace           score::json::internal::parser::StructureParser::ParseStartArray
 TEST(StructureParserArrayTest, PropagatesOnStartArrayError)
 {
     JsonData doc{std::string_view{R"([[]])"}};
@@ -166,7 +160,4 @@ TEST(StructureParserArrayTest, PropagatesOnStartArrayError)
     ASSERT_EQ(parser_result.error().UserMessage(), std::string_view{"OnStartArray called a second time."});
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

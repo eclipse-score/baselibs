@@ -21,9 +21,7 @@
 
 #include <sys/socket.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Netdb : public ObjectSeam<Netdb>
@@ -58,8 +56,7 @@ class Netdb : public ObjectSeam<Netdb>
     Netdb& operator=(Netdb&&) = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

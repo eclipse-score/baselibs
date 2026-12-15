@@ -16,9 +16,7 @@
 
 #include "score/hash/code/core/hash.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 /// @brief TypedHash is a Hash-like object with a specific algorithm.
@@ -142,7 +140,6 @@ bool operator!=(const TypedHash<Alg>& lhs, const TypedHash<Alg>& rhs) noexcept
     return !(lhs == rhs);
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_TYPED_HASH_H

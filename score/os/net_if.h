@@ -21,9 +21,7 @@
 #include <cstdint>
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class NetIf : public ObjectSeam<NetIf>
@@ -45,7 +43,6 @@ class NetIf : public ObjectSeam<NetIf>
     NetIf& operator=(NetIf&&) = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_IF_H

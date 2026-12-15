@@ -15,13 +15,7 @@
 
 #include <utility>
 
-namespace score
-{
-
-namespace common
-{
-
-namespace visitor
+namespace score::common::visitor
 {
 
 struct visitable_type
@@ -55,10 +49,6 @@ inline auto visit(V&& v, T&& t)
     return visit_internal(std::forward<V>(v), std::forward<T>(t), nullptr);
 }
 
-}  // namespace visitor
-
-}  // namespace common
-
-}  // namespace score
+}  // namespace score::common::visitor
 
 #endif  // SCORE_COMMON_VISITOR_INCLUDE_VISITOR_VISIT_H

@@ -19,9 +19,7 @@
 
 #include <mutex>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 /// @brief Production implementation of IFileUtils.
@@ -55,7 +53,6 @@ class FileUtils final : public IFileUtils
     IFileFactory& file_factory_;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILE_UTILS_FILE_UTILS_H

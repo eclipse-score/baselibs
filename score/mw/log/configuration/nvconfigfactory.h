@@ -21,11 +21,7 @@
 #include <memory>
 #include <optional>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 // Error codes for NvConfig creation
@@ -62,8 +58,6 @@ class NvConfigFactory
     NvConfigFactory() = delete;  // Static class
 };
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_NVCONFIGFACTORY_H

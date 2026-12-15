@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SysPollMock : public SysPoll
@@ -31,6 +29,6 @@ class SysPollMock : public SysPoll
                 (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif  // SCORE_LIB_OS_MOCKLIB_SYS_POLL_MOCK_H

@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/statvfs_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 score::cpp::expected_blank<Error> StatvfsImpl::statvfs(const char* const path, struct statvfs* const buf) const noexcept
 {
@@ -24,5 +22,4 @@ score::cpp::expected_blank<Error> StatvfsImpl::statvfs(const char* const path, s
     }
     return {};
 }
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

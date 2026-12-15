@@ -24,12 +24,11 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <variant>
 #include <vector>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 class Any;
@@ -55,12 +54,12 @@ class Any
     /// @brief Construct Any with a specific type
     /// @tparam T Supported types are: bool, std::string, Null
     /// @param value The value that Any shall hold
-    template <typename T,
-              typename std::enable_if_t<!std::is_same<T, Result<Any>>::value, bool> = true,
-              typename std::enable_if_t<(std::is_same<T, bool>::value) ||
-                                            (!std::is_arithmetic<T>::value && !std::is_same<T, Object>::value &&
-                                             !std::is_same<T, List>::value),
-                                        bool> = true>
+    template <
+        typename T,
+        typename std::enable_if_t<!std::is_same_v<T, Result<Any>>, bool> = true,
+        typename std::enable_if_t<(std::is_same_v<T, bool>) || (!std::is_arithmetic_v<T> &&
+                                                                !std::is_same_v<T, Object> && !std::is_same_v<T, List>),
+                                  bool> = true>
     explicit Any(T value) : value_{std::move(value)}
     {
     }
@@ -71,9 +70,9 @@ class Any
     template <typename T,
               // Without this we get a bogus error that score::cpp::expected cannot to construct Any from
               // score::cpp::expected<Any,...>.
-              typename = std::enable_if_t<!std::is_same<T, score::Result<Any>>::value, bool>,
-              typename = std::enable_if_t<!std::is_same<T, bool>::value, bool>,
-              typename = std::enable_if_t<std::is_arithmetic<T>::value, bool>>
+              typename = std::enable_if_t<!std::is_same_v<T, score::Result<Any>>, bool>,
+              typename = std::enable_if_t<!std::is_same_v<T, bool>, bool>,
+              typename = std::enable_if_t<std::is_arithmetic_v<T>, bool>>
     // False positive, explicit has the correct place which is before Any.
     // coverity[autosar_cpp14_a7_1_8_violation : FALSE]
     explicit Any(T value) : value_{score::json::Number{value}}
@@ -90,9 +89,9 @@ class Any
     /// @brief Operator to directly assign an object
     /// @param value The object that Any shall hold
     template <typename T,
-              typename std::enable_if_t<(std::is_same<T, bool>::value) ||
-                                            (!std::is_arithmetic<T>::value && !std::is_same<T, Object>::value &&
-                                             !std::is_same<T, List>::value && !std::is_same<T, Any>::value),
+              typename std::enable_if_t<(std::is_same_v<T, bool>) ||
+                                            (!std::is_arithmetic_v<T> && !std::is_same_v<T, Object> &&
+                                             !std::is_same_v<T, List> && !std::is_same_v<T, Any>),
                                         int> = 0>
     // NOLINTNEXTLINE(misc-unconventional-assign-operator) used for directly assigning an object.
     Any& operator=(T&& value)
@@ -115,8 +114,8 @@ class Any
     /// @brief Convenience Operator to directly assign an number
     /// @param value The object that Any shall hold
     template <typename T,
-              typename = std::enable_if_t<!std::is_same<T, bool>::value, bool>,
-              typename = std::enable_if_t<std::is_arithmetic<T>::value, bool>>
+              typename = std::enable_if_t<!std::is_same_v<T, bool>, bool>,
+              typename = std::enable_if_t<std::is_arithmetic_v<T>, bool>>
     // Justification: This overload does not confuse developers because it is constrained.
     // coverity[autosar_cpp14_a13_3_1_violation : FALSE]
     Any& operator=(T value)
@@ -137,17 +136,13 @@ class Any
     Any CloneByValue() const noexcept;
     friend bool operator==(const Any& lhs, const Any& rhs) noexcept;
 
-    /// @brief Interpret array as type T
-    /// @tparam T The type that this shall be interpreted
-    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
-    template <typename T,
-              typename = std::enable_if_t<!std::is_same<T, Object>::value, bool>,
-              typename = std::enable_if_t<!std::is_same<T, List>::value, bool>,
-              typename = std::enable_if_t<!std::is_same<T, std::string_view>::value, bool>,
-              typename = std::enable_if_t<!std::is_arithmetic<T>::value>>
+    /// @brief Returns a reference to the held value if it has type T
+    /// @tparam T One of Number, std::string, Null, Object or List
+    /// @return A result containing a reference to the value if Any holds a T, a kWrongType Error otherwise
+    template <typename T, typename = std::enable_if_t<!std::is_arithmetic_v<T> && !std::is_same_v<T, std::string_view>>>
     score::Result<std::reference_wrapper<T>> As() noexcept
     {
-        auto* value = std::get_if<T>(&value_);
+        T* const value{GetIf<T>(value_)};
         if (value != nullptr)
         {
             return *value;
@@ -155,57 +150,22 @@ class Any
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
-    /// @brief Interpret array as type T
-    /// @tparam T The type that this shall be interpreted
-    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
-    template <typename T,
-              typename = std::enable_if_t<!std::is_same<T, Object>::value, bool>,
-              typename = std::enable_if_t<!std::is_same<T, List>::value, bool>,
-              typename = std::enable_if_t<!std::is_arithmetic<T>::value>,
-              typename = std::enable_if_t<!std::is_same<T, std::string_view>::value, bool>>
+    /// @brief Returns a const reference to the held value if it has type T
+    /// @tparam T One of Number, std::string, Null, Object or List
+    /// @return A result containing a reference to the value if Any holds a T, a kWrongType Error otherwise
+    template <typename T, typename = std::enable_if_t<!std::is_arithmetic_v<T> && !std::is_same_v<T, std::string_view>>>
     score::Result<std::reference_wrapper<const T>> As() const noexcept
     {
-        const auto* const value = std::get_if<T>(&value_);
+        const T* const value{GetIf<T>(value_)};
         if (value != nullptr)
         {
             return *value;
-        }
-
-        return score::MakeUnexpected(score::json::Error::kWrongType);
-    }
-
-    /// @brief Interpret array as type T
-    /// @tparam T The type that this shall be interpreted
-    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
-    template <typename T,
-              typename = std::enable_if_t<std::is_same<T, List>::value || std::is_same<T, Object>::value, bool>>
-    score::Result<std::reference_wrapper<T>> As() noexcept
-    {
-        auto* value = std::get_if<std::unique_ptr<T>>(&value_);
-        if (value != nullptr)
-        {
-            return **value;
-        }
-        return score::MakeUnexpected(score::json::Error::kWrongType);
-    }
-
-    /// @brief Interpret array as type T
-    /// @tparam T The type that this shall be interpreted
-    /// @return A result containing the value if the underlying variant holds it, an kWrongType Error otherwise
-    template <typename T,
-              typename = std::enable_if_t<std::is_same<T, List>::value || std::is_same<T, Object>::value, bool>>
-    score::Result<std::reference_wrapper<const T>> As() const noexcept
-    {
-        const auto* const value = std::get_if<std::unique_ptr<T>>(&value_);
-        if (value != nullptr)
-        {
-            return **value;
         }
         return score::MakeUnexpected(score::json::Error::kWrongType);
     }
 
     /// @brief Convenience method to directly convert a JSON number or boolean into arithmetic type.
-    template <typename T, typename = std::enable_if_t<std::is_arithmetic<T>::value, bool>>
+    template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>, bool>>
     score::Result<T> As() const noexcept
     {
         const auto* const value = std::get_if<Number>(&value_);
@@ -226,7 +186,7 @@ class Any
     }
 
     /// @brief Convenience method to get a string_view to a JSON string element.
-    template <typename T, typename = std::enable_if_t<std::is_same<T, std::string_view>::value, bool>>
+    template <typename T, typename = std::enable_if_t<std::is_same_v<T, std::string_view>, bool>>
     score::Result<std::string_view> As() const noexcept
     {
         const auto* const value_string = std::get_if<std::string>(&value_);
@@ -239,10 +199,25 @@ class Any
     }
 
   private:
+    /// @brief Returns a pointer to the value of type T held by variant, or nullptr if it holds another type
+    /// @details Object and List are stored behind a pointer, which this function dereferences.
+    template <typename T, typename Variant>
+    static auto GetIf(Variant& variant) noexcept -> std::conditional_t<std::is_const_v<Variant>, const T*, T*>
+    {
+        if constexpr (std::is_same_v<T, Object> || std::is_same_v<T, List>)
+        {
+            const auto* const pointer{std::get_if<std::unique_ptr<T>>(&variant)};
+            return (pointer != nullptr) ? pointer->get() : nullptr;
+        }
+        else
+        {
+            return std::get_if<T>(&variant);
+        }
+    }
+
     std::variant<bool, Number, std::string, Null, std::unique_ptr<Object>, std::unique_ptr<List>> value_;
 };
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_ANY_H

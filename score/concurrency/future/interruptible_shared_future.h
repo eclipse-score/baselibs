@@ -19,9 +19,7 @@
 
 #include "score/expected.hpp"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 // Suppress "AUTOSAR C++14 M3-2-3" rule finding. This rule states: "A type, object or function that is used in multiple
 // translation units shall be declared in one and only one file.".
@@ -72,13 +70,13 @@ class InterruptibleSharedFuture : protected score::concurrency::detail::BaseInte
     score::Result<std::reference_wrapper<const Value>> Get(const score::cpp::stop_token& stop_token) noexcept
     {
         score::cpp::expected_blank<Error> return_code = this->Wait(stop_token);
-        if (!return_code.has_value() == true)
+        if (!return_code.has_value())
         {
             return MakeUnexpected(return_code.error());
         }
 
         auto state_ptr = this->AccessState();
-        if (state_ptr->GetValue().has_value() == true)
+        if (state_ptr->GetValue().has_value())
         {
             return state_ptr->GetValue().value();
         }
@@ -221,7 +219,6 @@ class InterruptibleSharedFuture<void> : protected score::concurrency::detail::Ba
     using BaseInterruptibleFuture::StealState;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_INTERRUPTIBLE_SHARED_FUTURE_H

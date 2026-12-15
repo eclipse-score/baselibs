@@ -20,11 +20,7 @@
 #include <type_traits>
 #include <utility>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief Template class that wraps any type with canary values for memory corruption detection
@@ -105,8 +101,6 @@ class CanaryWrapper
     CanaryType canary_end_;
 };
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_COMMON_CANARY_WRAPPER_H

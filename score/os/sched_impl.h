@@ -17,9 +17,7 @@
 
 #include "score/expected.hpp"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // Suppress "AUTOSAR C++14 M3-2-3" rule finding: "A type, object or function that is used in multiple translation units
@@ -61,7 +59,6 @@ class SchedImpl final : public Sched
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #endif  //__QNX__
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SCHED_IMPL_H

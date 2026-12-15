@@ -21,9 +21,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MockDirent : public Dirent
@@ -50,7 +48,6 @@ class MockDirent : public Dirent
     MOCK_METHOD((score::cpp::expected_blank<score::os::Error>), closedir, (DIR * dirp), (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_MOCK_DIRENT_H

@@ -30,11 +30,7 @@
 #include "score/json/error.h"
 
 #include "score/json/internal/parser/vajson/json_ops.h"
-namespace score
-{
-namespace json
-{
-namespace vajson
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -133,10 +129,8 @@ void JsonData::ParseBom() noexcept
 {
     constexpr std::array<const char, 3> kUtf8Bom{'\xEF', '\xBB', '\xBF'};
 
-    internal::JsonOps ops{*this};
+    JsonOps ops{*this};
     static_cast<void>(ops.ReadString(StringView{kUtf8Bom.data(), kUtf8Bom.size()}));
 }
 
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

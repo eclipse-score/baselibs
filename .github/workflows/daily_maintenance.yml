@@ -24,7 +24,7 @@ permissions:
   id-token: write
 jobs:
   daily-cleanup:
-    uses: eclipse-score/cicd-workflows/.github/workflows/daily.yml@2d1dc93f0edb9f99dbcce4c0065d31d73996f04a
+    uses: eclipse-score/cicd-workflows/.github/workflows/daily.yml@200f97be787848974e55d1f4ef5615efbaa97ff8 # daily/v0.0.0
     with:
       skip-stale-prs: true
       skip-docs-link-check: true

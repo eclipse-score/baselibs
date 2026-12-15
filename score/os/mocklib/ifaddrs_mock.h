@@ -19,9 +19,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class IfaddrsMock : public Ifaddrs
@@ -47,8 +45,6 @@ class IfaddrsMock : public Ifaddrs
     ifaddrs* ifaddrs_list_;
 };
 
-}  // namespace os
-
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_IFADDRS_MOCK_H

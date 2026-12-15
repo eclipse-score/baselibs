@@ -15,12 +15,9 @@
 
 #include <mntent.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 FILE* setMntent(const char* const file, const char* const mode);
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_SETMNTENT_H

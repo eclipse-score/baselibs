@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/concurrency/long_running_threads_container.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 LongRunningThreadsContainer::~LongRunningThreadsContainer() noexcept
@@ -63,5 +61,4 @@ void LongRunningThreadsContainer::Enqueue(score::cpp::pmr::unique_ptr<Task> task
     }
 }
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

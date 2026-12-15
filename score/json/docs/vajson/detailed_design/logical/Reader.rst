@@ -72,7 +72,8 @@ StructureParser
 
     package "score" {
       package "json" {
-        package "vajson" {
+        package "internal" {
+        package "parser" {
           abstract class StructureParser {
             + StructureParser(JsonData&)
             + auto Parse() -> Result<void>
@@ -93,6 +94,7 @@ StructureParser
           class JsonData {}
 
           class StructureValidator {}
+        }
         }
       }
     }
@@ -116,6 +118,8 @@ JsonData
 
     package "score" {
       package "json" {
+        package "internal" {
+        package "parser" {
         class JsonOps {
           + JsonOps(JsonData& json_data)
         }
@@ -123,6 +127,8 @@ JsonData
         class JsonData {
           + JsonData(StringView document)
           + {static} auto FromFile(StringView path, std::size_t max_size) -> Result<JsonData>
+        }
+        }
         }
       }
     }
@@ -141,19 +147,22 @@ Util
 
       package "score" {
         package "json" {
-          package "vajson" {
+          package "internal" {
+          package "parser" {
             class NumberParser {}
 
             class JsonNumber {
               + {static} auto New(StringView view) -> Result<JsonNumber>
-              + auto As()<vac::language::byte> const -> Optional<vac::language::byte>
               + auto As()<T> const -> Optional<T>
             }
 
           package Reader {
           }
+          }
 
+          package "writer" {
           package Writer {
+          }
           }
           }
         }

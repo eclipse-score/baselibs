@@ -18,9 +18,7 @@
 #include <cstdint>
 #include <string_view>
 
-namespace score
-{
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 /// @brief Data extracted from a conforming FlatBuffer using the universal
@@ -81,7 +79,6 @@ enum class VersionMatchMode
     kMinorMinimum,
 };
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers
 
 #endif  // SCORE_LIB_FLATBUFFERS_BUFFER_VERSION_INFO_HPP

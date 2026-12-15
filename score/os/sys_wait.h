@@ -20,9 +20,7 @@
 
 #include <sys/wait.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SysWait : public ObjectSeam<SysWait>
@@ -47,7 +45,6 @@ class SysWait : public ObjectSeam<SysWait>
     SysWait() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SYS_WAIT_H

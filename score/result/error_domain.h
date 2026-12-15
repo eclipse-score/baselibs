@@ -17,9 +17,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace result
+namespace score::result
 {
 
 /// \brief Interface for user-defined error domains. The domains are used to translate user-defined error codes into
@@ -47,7 +45,6 @@ class ErrorDomain
     ~ErrorDomain() = default;
 };
 
-}  // namespace result
-}  // namespace score
+}  // namespace score::result
 
 #endif  // SCORE_LIB_RESULT_ERROR_DOMAIN_H

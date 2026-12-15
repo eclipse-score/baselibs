@@ -16,9 +16,7 @@
 #include "score/os/uname.h"
 #include <sys/utsname.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class UnameImpl : public Uname
@@ -30,6 +28,6 @@ class UnameImpl : public Uname
     virtual std::int32_t UnameWrapper(struct utsname* info);
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif  // SCORE_LIB_OS_UNAME_IMPL_H

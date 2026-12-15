@@ -19,11 +19,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 class IRecorderFactory
@@ -59,8 +55,6 @@ namespace detail
 {
 std::unique_ptr<IRecorderFactory> CreateRecorderFactory() noexcept;
 }
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_DETAIL_IRECORDER_FACTORY_H

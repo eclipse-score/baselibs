@@ -19,7 +19,7 @@
 #include "gtest/gtest.h"
 #include "score/json/error.h"
 
-namespace score::json::vajson::unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -28,7 +28,7 @@ namespace
 /// Tokens: 'v' value, 'k' key, '[' ']' '{' '}' container start and end, ',' comma.
 auto Validate(const std::string_view tokens) -> score::Result<void>
 {
-    internal::StructureValidator validator{};
+    StructureValidator validator{};
     score::Result<void> result{};
     for (const char token : tokens)
     {
@@ -160,4 +160,4 @@ INSTANTIATE_TEST_SUITE_P(
         return std::string{param_info.param.name};
     });
 
-}  // namespace score::json::vajson::unit_test
+}  // namespace score::json::internal::parser

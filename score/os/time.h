@@ -21,9 +21,7 @@
 #include <cstdint>
 #include <ctime>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Time : public ObjectSeam<Time>
@@ -76,7 +74,6 @@ class Time : public ObjectSeam<Time>
     Time() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_TIME_H

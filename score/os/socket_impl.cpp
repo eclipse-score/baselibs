@@ -11,11 +11,10 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 #include "score/os/socket_impl.h"
+#include <fcntl.h>
 #include <type_traits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<std::int32_t, Error> SocketImpl::socket(const Domain domain,
@@ -48,9 +47,32 @@ score::cpp::expected<std::int32_t, Error> SocketImpl::accept(const std::int32_t 
                                                              struct sockaddr* const addr,
                                                              socklen_t* const addrlen) const noexcept
 {
+    // SOCK_CLOEXEC is applied atomically by accept4(), so no concurrent fork() can leak the accepted socket.
+    std::uint32_t accept_flags{static_cast<std::uint32_t>(SOCK_CLOEXEC)};
+// Suppress "AUTOSAR C++14 A16-0-1" rule findings. This rule stated: "The pre-processor shall only be used for
+// unconditional and conditional file inclusion and include guards, and using the following directives: (1) #ifndef,
+// #ifdef, (3) #if, (4) #if defined, (5) #elif, (6) #else, (7) #define, (8) #endif, (9) #include.".
+// Rationale: Pre-processor commands are used to allow different implementations for linux and QNX to exist
+// in the same file. It also prevents compiler errors in linux code when compiling for QNX and vice versa.
+// coverity[autosar_cpp14_a16_0_1_violation]
+#ifdef __QNX__
+    // QNX io-sock follows FreeBSD: accept() takes O_NONBLOCK from the listening socket, accept4() only from its flags.
+    // SOCK_NONBLOCK is passed for a non-blocking listening socket to keep the blocking mode of accept().
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg): fcntl is a POSIX variadic function
+    const std::int32_t listener_flags{::fcntl(sockfd, F_GETFL)};
+    if (listener_flags == -1)
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno());
+    }
+    if ((static_cast<std::uint32_t>(listener_flags) & static_cast<std::uint32_t>(O_NONBLOCK)) != 0U)
+    {
+        accept_flags |= static_cast<std::uint32_t>(SOCK_NONBLOCK);
+    }
+// coverity[autosar_cpp14_a16_0_1_violation]
+#endif
     // Suppressed here because usage of this OSAL method is on banned list
     // NOLINTNEXTLINE(score-banned-function) see comment above
-    const std::int32_t ret = ::accept(sockfd, addr, addrlen);
+    const std::int32_t ret = ::accept4(sockfd, addr, addrlen, static_cast<std::int32_t>(accept_flags));
     if (ret == -1)
     {
         return score::cpp::make_unexpected(score::os::Error::createFromErrno());
@@ -277,7 +299,7 @@ score::cpp::expected<std::int32_t, Error> SocketImpl::sendmmsg(const std::int32_
 
 std::int32_t SocketImpl::messageflag_to_nativeflag(const MessageFlag flags) const noexcept
 {
-    using utype_messageflag = std::underlying_type<score::os::Socket::MessageFlag>::type;
+    using utype_messageflag = std::underlying_type_t<score::os::Socket::MessageFlag>;
     std::uint32_t native_flags{};
     if (static_cast<utype_messageflag>(flags & MessageFlag::kPeek) != 0)
     {
@@ -365,5 +387,4 @@ std::int32_t SocketImpl::domain_to_native(const Domain domain) const noexcept
     }
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

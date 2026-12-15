@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "sched_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<std::int32_t, score::os::Error> SchedImpl::sched_getparam(
@@ -136,5 +134,4 @@ SchedImpl::sched_get_priority_adjust(std::int32_t prio, std::int32_t alg, std::i
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #endif  //__QNX__
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

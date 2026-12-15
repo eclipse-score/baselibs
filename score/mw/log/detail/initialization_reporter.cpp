@@ -18,13 +18,7 @@
 
 #include <iostream>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 namespace
@@ -39,13 +33,7 @@ std::ostream& BeginInitReportStream() noexcept
 
 bool IsErrorVerbose(const score::result::Error& error) noexcept
 {
-    if (error == Error::kConfigurationOptionalJsonKeyNotFound)
-    {
-        // Do not bother the user about missing optional entries.
-        return true;
-    }
-
-    return false;
+    return error == Error::kConfigurationOptionalJsonKeyNotFound;
 }
 
 }  // namespace
@@ -54,7 +42,7 @@ void ReportInitializationError(const score::result::Error& error,
                                const std::string_view context_info,
                                const score::cpp::optional<std::string_view> app_id) noexcept
 {
-    if ((kVerboseReporting == false) && IsErrorVerbose(error))
+    if ((!kVerboseReporting) && IsErrorVerbose(error))
     {
         return;
     }
@@ -75,7 +63,4 @@ void ReportInitializationError(const score::result::Error& error,
     error_stream << '\n';
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

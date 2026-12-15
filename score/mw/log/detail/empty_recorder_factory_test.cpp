@@ -16,20 +16,14 @@
 
 #include <type_traits>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
 template <typename ConcreteRecorder>
 bool IsRecorderOfType(const std::unique_ptr<Recorder>& recorder) noexcept
 {
-    static_assert(std::is_base_of<Recorder, ConcreteRecorder>::value,
+    static_assert(std::is_base_of_v<Recorder, ConcreteRecorder>,
                   "Concrete recorder shall be derived from Recorder base class");
 
     return dynamic_cast<const ConcreteRecorder*>(recorder.get()) != nullptr;
@@ -51,7 +45,4 @@ TEST(EmptyRecorderFactory, TestCreateEmptyRecorderWithParameter)
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

@@ -190,8 +190,8 @@ bazel_dep(name = "cxx.rs", version = "1.0.186")
 
 ## Custom Module Loading
 
-bazel_dep(name = "score_docs_as_code", version = "9.2.0")
-bazel_dep(name = "score_process_description", version = "2.2.5")
+bazel_dep(name = "score_docs_as_code", version = "10.0.0")
+bazel_dep(name = "score_process_description", version = "2.3.1")
 
 bazel_dep(name = "score_tooling", version = "3.2.1", dev_dependency = True)
 
@@ -201,7 +201,7 @@ bazel_dep(name = "score_tooling", version = "3.2.1", dev_dependency = True)
 # tested through futurecpp_internal, files without coverage data listed).
 bazel_dep(name = "score_coverage", version = "0.4.2", dev_dependency = True)
 
-bazel_dep(name = "score_platform", version = "0.7.8")
+bazel_dep(name = "score_platform", version = "0.8.0")
 
 ## Configure the python toolchain
 
@@ -221,6 +221,22 @@ bazel_dep(name = "buildifier_prebuilt", version = "10.2.0", dev_dependency = Tru
 bazel_dep(name = "aspect_rules_lint", version = "2.5.0", dev_dependency = True)
 bazel_dep(name = "score_qnx_unit_tests", version = "0.3.0", dev_dependency = True)
 bazel_dep(name = "toolchains_llvm", version = "1.8.0", dev_dependency = True)
+
+# Hermetic QEMU user-mode emulation for cross-compiled Linux tests.
+bazel_dep(name = "rules_qemu", version = "0.4.0", dev_dependency = True)
+
+qemu = use_extension("@rules_qemu//qemu/extension:qemu.bzl", "qemu", dev_dependency = True)
+use_repo(
+    qemu,
+    "qemu_prebuilts",
+    "qemu_system_toolchains",
+    "qemu_user_toolchains",
+)
+
+register_toolchains(
+    "@qemu_user_toolchains//:all",
+    dev_dependency = True,
+)
 
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm", dev_dependency = True)
 llvm.toolchain(

@@ -18,11 +18,7 @@
 #include <string>
 #include <vector>
 
-namespace score
-{
-namespace common
-{
-namespace visitor
+namespace score::common::visitor
 {
 
 TEST(vistor_type_traits, is_vector_serializable)
@@ -66,6 +62,4 @@ TEST(vistor_type_traits, is_not_vector_serializable)
                   "Error: unserializable_container should NOT be vector-serializable");
 }
 
-}  // namespace visitor
-}  // namespace common
-}  // namespace score
+}  // namespace score::common::visitor

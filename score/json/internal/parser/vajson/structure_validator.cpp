@@ -14,7 +14,7 @@
 
 #include "score/json/error.h"
 
-namespace score::json::vajson::internal
+namespace score::json::internal::parser
 {
 
 auto StructureValidator::AddValue() noexcept -> score::Result<void>
@@ -216,4 +216,4 @@ auto StructureValidator::IsInObject() const noexcept -> bool
     return (!open_containers_.empty()) && (open_containers_.back() == Container::kObject);
 }
 
-}  // namespace score::json::vajson::internal
+}  // namespace score::json::internal::parser

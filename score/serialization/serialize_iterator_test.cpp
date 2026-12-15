@@ -22,9 +22,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 namespace
 {
@@ -420,5 +418,4 @@ TEST(SerializeIteratorTest, CountsOnlyBytesWrittenIntoNonEmptyGrowableContainer)
 }
 
 }  // namespace
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization

@@ -16,9 +16,7 @@
 #include "score/os/sys_poll_impl.h"
 #include "score/os/unistd.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // Suppress "AUTOSAR C++14 A15-5-3" rule findings: "The std::terminate() function shall not be called implicitly".
@@ -203,5 +201,4 @@ InotifyInstanceImpl::InitializeInotify(Inotify& inotify, Fcntl& fcntl, const std
     return std::move(nonblocking_inotify_file_descriptor.value());
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

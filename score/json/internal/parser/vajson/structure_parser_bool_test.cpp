@@ -20,13 +20,7 @@
 #include "score/json/internal/parser/vajson/json_data.h"
 #include "score/json/internal/parser/vajson/structure_parser_stub.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
@@ -106,7 +100,7 @@ TEST(StructureParserBoolTest, CallsOnBoolForEachBoolInArray)
 }
 
 /// Test that parsing fails if 'true' is not expected.
-/// @trace           ::score::json::vajson::internal::StructureParser::ParseValue
+/// @trace           ::score::json::internal::parser::StructureParser::ParseValue
 TEST(StructureParserBoolTest, RejectsTrueAsKey)
 {
     JsonData data{std::string_view{R"({true:123})"}};
@@ -118,7 +112,7 @@ TEST(StructureParserBoolTest, RejectsTrueAsKey)
 }
 
 /// Test that parsing fails if 'false' is not expected.
-/// @trace           ::score::json::vajson::internal::StructureParser::ParseValue
+/// @trace           ::score::json::internal::parser::StructureParser::ParseValue
 TEST(StructureParserBoolTest, RejectsFalseAsKey)
 {
     JsonData data{std::string_view{R"({false:123})"}};
@@ -152,7 +146,7 @@ TEST(StructureParserBoolTest, RejectsMalformedLiteralWithReason)
 }
 
 /// Tests that when the overridden OnBool method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseFalse
+/// @trace           score::json::internal::parser::StructureParser::ParseFalse
 TEST(StructureParserBoolTest, PropagatesOnBoolErrorForFalse)
 {
     JsonData doc{std::string_view{"false"}};
@@ -165,7 +159,7 @@ TEST(StructureParserBoolTest, PropagatesOnBoolErrorForFalse)
 }
 
 /// Tests that when the overridden OnBool method returns an error, that error is propagated.
-/// @trace           score::json::vajson::internal::StructureParser::ParseTrue
+/// @trace           score::json::internal::parser::StructureParser::ParseTrue
 TEST(StructureParserBoolTest, PropagatesOnBoolErrorForTrue)
 {
     JsonData doc{std::string_view{"true"}};
@@ -177,7 +171,4 @@ TEST(StructureParserBoolTest, PropagatesOnBoolErrorForTrue)
     ASSERT_EQ(parser_result.error().UserMessage(), std::string_view{"OnBool called."});
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

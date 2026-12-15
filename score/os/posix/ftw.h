@@ -15,9 +15,7 @@
 
 #include "score/os/interface/ftw.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class FtwPosix : public Ftw
@@ -30,7 +28,6 @@ class FtwPosix : public Ftw
                                                              const std::int32_t ndirs) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_POSIX_FTW_H
