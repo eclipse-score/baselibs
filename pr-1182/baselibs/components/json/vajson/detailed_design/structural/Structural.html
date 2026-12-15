@@ -70,7 +70,7 @@
     <link rel="index" title="Index" href="../../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../../search.html" />
     <link rel="next" title="Concepts" href="../concepts/Concepts.html" />
-    <link rel="prev" title="Reader" href="../logical/Reader.html" />
+    <link rel="prev" title="Writer" href="../logical/Writer.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -525,10 +525,12 @@
                   
   <section id="structural">
 <span id="structural-index"></span><h1>Structural<a class="headerlink" href="#structural" title="Link to this heading">#</a></h1>
-<p>vaJson is a library that provides utilities to create streaming JSON serializer &amp; deserializer.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">Reader</span></code> subcomponent provides utilities to deserialize/read JSON files.
-The <code class="docutils literal notranslate"><span class="pre">Writer</span></code> subcomponent provides utilities to serialize/write JSON files.
-The <code class="docutils literal notranslate"><span class="pre">Util</span></code> subcomponent provides generic utilities.</p>
+<p>vaJson is a library that provides a streaming JSON parser and the formatting of JSON output.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Reader</span></code> subcomponent provides the parser that reads JSON data from a file or a buffer and reports each JSON
+element as an event.
+The <code class="docutils literal notranslate"><span class="pre">Writer</span></code> subcomponent provides the formatting of JSON output in a compact or a pretty-printed layout and the
+escaping of strings.
+The <code class="docutils literal notranslate"><span class="pre">Util</span></code> subcomponent provides generic utilities that the <code class="docutils literal notranslate"><span class="pre">Reader</span></code> uses.</p>
 </section>
 
 
@@ -542,12 +544,12 @@ The <code class="docutils literal notranslate"><span class="pre">Util</span></co
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../logical/Reader.html"
+       href="../logical/Writer.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Reader</p>
+        <p class="prev-next-title">Writer</p>
       </div>
     </a>
     <a class="right-next"

@@ -513,7 +513,7 @@
                   
   <section id="vajson">
 <h1>VaJson<a class="headerlink" href="#vajson" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-5bae6b02">
+<div class="need_container docutils container" id="SNCB-04eaf17a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__vajson">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -534,7 +534,7 @@
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">component_request</span></span></span></div>
 <div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>4</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/change_management_workproducts.html#wp__cmpt_request">wp__cmpt_request</a></span></span></div>
 </span></div>
@@ -560,9 +560,9 @@
 </div>
 <section id="abstract">
 <h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
-<p>This component request proposes adding VaJson as a JSON parser backend for Eclipse S-CORE.</p>
-<p>This component request describes a JSON parser to be used within applications of the Eclipse S-CORE project.</p>
-<p>This requests adds VaJson, a SAX-based JSON parser for Eclipse S-CORE applications that enables parsing of JSON data for configuration and data exchange.</p>
+<p>This component request describes VaJson, the JSON parsing engine and output formatting of the Eclipse S-CORE JSON component.</p>
+<p>VaJson is a SAX-based JSON parser for Eclipse S-CORE applications that enables parsing of JSON data for configuration and data exchange.
+The JSON component, see <a class="reference internal" href="../index.html#doc__json" title="doc__json"><em class="xref need">JSON-Library (doc__json)</em></a>, uses VaJson as its only parser implementation and for its output formatting.</p>
 </section>
 <section id="motivation">
 <h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h2>
@@ -595,8 +595,8 @@ This reduces the effort to satisfy S-CORE internal process requirements.</p>
 </section>
 <section id="backward-compatibility">
 <h2>Backward Compatibility<a class="headerlink" href="#backward-compatibility" title="Link to this heading">#</a></h2>
-<p>VaJson is integrated through the existing S-CORE JSON wrapper and is the only parser and writer backend; backend
-selection has been removed.</p>
+<p>VaJson is used through the S-CORE JSON wrapper and is the only parser and writer implementation.
+It is not selectable by users.</p>
 </section>
 <section id="security-impact">
 <h2>Security Impact<a class="headerlink" href="#security-impact" title="Link to this heading">#</a></h2>
@@ -616,13 +616,14 @@ Mitigation: Handled by design in VaJson. Input size and structure are validated 
 </section>
 <section id="safety-impact">
 <h2>Safety Impact<a class="headerlink" href="#safety-impact" title="Link to this heading">#</a></h2>
-<p>A full safety analysis for VaJson exists in an external format and addresses all identified concerns with appropriate measures.
+<p>The safety analysis that Vector created for VaJson is retained as upstream evidence, see <a class="reference internal" href="safety/SafetyAnalysis.html"><span class="doc">Safety Analysis of vajson</span></a>.
+It addresses all identified concerns with appropriate measures.
 Example:</p>
 <p>FM-VaJson-NumberConversion</p>
 <p>Details: Number conversion from textual JSON representation to a numerical value could change the value.
 Effect: Incorrect numerical values may violate safety requirements.
 Measure: Use only well-known standard library functions for number conversion, verified through unit testing.</p>
-<p>All concerns listed in the external safety analysis have been implemented and verified in the source code and tests.</p>
+<p>All concerns listed in the retained safety analysis have been implemented and verified in the source code and tests.</p>
 <p><strong>Expected ASIL Level:</strong></p>
 <p>ASIL B.</p>
 <p><strong>Classification:</strong></p>
@@ -642,8 +643,8 @@ Measure: Use only well-known standard library functions for number conversion, v
 <h2>How to Teach This<a class="headerlink" href="#how-to-teach-this" title="Link to this heading">#</a></h2>
 <ul>
 <li><p>Update baselibs/README.md</p>
-<p>Clearly document the available JSON parser configuration options.
-This component introduces an additional backend, so users must understand the selectable configurations.</p>
+<p>Document the use of the JSON parser and writer.
+There is no configuration of the parser implementation.</p>
 </li>
 </ul>
 </section>
@@ -654,9 +655,10 @@ This component introduces an additional backend, so users must understand the se
 <section id="open-issues">
 <h2>Open Issues<a class="headerlink" href="#open-issues" title="Link to this heading">#</a></h2>
 <ul>
-<li><p>S-CORE process compliance and Vector’s role</p>
-<p>The task of adapting the new component to be S-CORE-process-compliant is currently unassigned.
-Vector will not create the required S-CORE process documentation (for example, safety and security analysis).</p>
+<li><p>S-CORE process compliance</p>
+<p>Baselibs owns the VaJson implementation.
+The adaptation of the retained upstream safety material to the S-CORE process is tracked in the work products of
+the JSON component, see <a class="reference internal" href="../safety_analysis/fmea.html#doc__json_fmea" title="doc__json_fmea"><em class="xref need">JSON FMEA (doc__json_fmea)</em></a> and <a class="reference internal" href="../safety_analysis/dfa.html#doc__json_dfa" title="doc__json_dfa"><em class="xref need">JSON DFA (doc__json_dfa)</em></a>.</p>
 </li>
 </ul>
 </section>
@@ -682,23 +684,33 @@ Vector will not create the required S-CORE process documentation (for example, s
 <li class="toctree-l5"><a class="reference internal" href="detailed_design/functional/Reader.html#error-reporting">Error reporting</a></li>
 </ul>
 </li>
+<li class="toctree-l4"><a class="reference internal" href="detailed_design/functional/Writer.html">Writer</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="detailed_design/functional/Writer.html#layout">Layout</a></li>
+<li class="toctree-l5"><a class="reference internal" href="detailed_design/functional/Writer.html#encoding">Encoding</a></li>
+<li class="toctree-l5"><a class="reference internal" href="detailed_design/functional/Writer.html#numbers">Numbers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="detailed_design/functional/Writer.html#error-reporting">Error reporting</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="detailed_design/logical/Logical.html">Logical</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="detailed_design/logical/Reader.html">Reader</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="detailed_design/logical/Reader.html#parser">Parser</a></li>
+<li class="toctree-l5"><a class="reference internal" href="detailed_design/logical/Reader.html#util">Util</a></li>
 <li class="toctree-l5"><a class="reference internal" href="detailed_design/logical/Reader.html#diagrams">Diagrams</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="detailed_design/logical/Reader.html#structureparser">StructureParser</a></li>
 <li class="toctree-l6"><a class="reference internal" href="detailed_design/logical/Reader.html#jsondata">JsonData</a></li>
-<li class="toctree-l6"><a class="reference internal" href="detailed_design/logical/Reader.html#util">Util</a></li>
+<li class="toctree-l6"><a class="reference internal" href="detailed_design/logical/Reader.html#id1">Util</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l4"><a class="reference internal" href="detailed_design/logical/Writer.html">Writer</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="detailed_design/structural/Structural.html">Structural</a></li>
 <li class="toctree-l3"><a class="reference internal" href="detailed_design/concepts/Concepts.html">Concepts</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="detailed_design/concepts/Reader.html">Templates and Polymorphism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="detailed_design/concepts/Reader.html">Polymorphism</a></li>
 </ul>
 </li>
 </ul>
