@@ -18,13 +18,7 @@
 #include <memory>
 #include <vector>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 /// \brief CompositeRecorder forwards the log statement to one or more concrete Recorder(s).
@@ -73,9 +67,6 @@ class CompositeRecorder final : public Recorder
     std::vector<std::unique_ptr<Recorder>> recorders_;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_COMPOSITE_RECORDER_H

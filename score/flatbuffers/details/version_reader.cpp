@@ -19,9 +19,7 @@
 static_assert(score::flatbuffers::BufferVersionInfo::kIdentifierLength == ::flatbuffers::kFileIdentifierLength,
               "BufferVersionInfo identifier length must match FlatBuffers file identifier length");
 
-namespace score
-{
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 // ─── Implementation ───────────────────────────────────────────────────────────
@@ -136,5 +134,4 @@ score::Result<void> VerifyVersion(const std::vector<uint8_t>& buf,
     return VerifyVersionImpl(buf, expected, mode);
 }
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers

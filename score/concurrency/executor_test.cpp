@@ -16,9 +16,7 @@
 
 #include <vector>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -244,5 +242,4 @@ TEST_F(ExecutorTest, GetMemoryResource)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

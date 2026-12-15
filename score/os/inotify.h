@@ -19,9 +19,7 @@
 
 #include "score/expected.hpp"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Inotify : public ObjectSeam<Inotify>
@@ -56,8 +54,7 @@ class Inotify : public ObjectSeam<Inotify>
     Inotify() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

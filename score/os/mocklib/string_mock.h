@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class StringMock : public String
@@ -30,7 +28,6 @@ class StringMock : public String
     MOCK_METHOD(void*, memset, (void*, std::int32_t, const std::size_t), (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_STRING_MOCK_H

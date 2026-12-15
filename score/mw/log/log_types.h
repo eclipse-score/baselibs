@@ -24,11 +24,7 @@
 #include <type_traits>
 #include <vector>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 /// \brief Helper type to log an uint8 in hexadecimal representation.
@@ -334,8 +330,6 @@ inline LogRawBuffer MakeLogRawBuffer(const std::array<T, n>& values) noexcept
         score::cpp::span<const T>(values.data(), static_cast<typename score::cpp::span<const T>::size_type>(n)));
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_TYPES_H

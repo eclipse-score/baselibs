@@ -14,9 +14,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -35,5 +33,4 @@ TEST(FileUtilsMock, CheckReturnValues)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

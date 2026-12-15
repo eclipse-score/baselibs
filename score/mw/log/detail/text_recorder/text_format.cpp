@@ -15,13 +15,7 @@
 #include <array>
 #include <iomanip>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 std::size_t GetSpanSizeCasted(const score::cpp::span<Byte> buffer) noexcept
@@ -124,7 +118,4 @@ std::size_t TextFormat::PutFormattedTimeData(const std::time_t& time_point, scor
     return total;
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

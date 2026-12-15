@@ -26,9 +26,7 @@
 #include <tuple>
 #include <utility>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -300,5 +298,4 @@ auto operator""_json(const char* const data, const size_t size) -> Any
     return std::move(result).value();
 }
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

@@ -18,11 +18,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace hash
-{
-namespace openssl
+namespace score::hash::openssl
 {
 
 class OpensslLibImpl final : public IOpensslLib
@@ -48,7 +44,6 @@ class OpensslLibImpl final : public IOpensslLib
     void ResetDigestCtx(StructDigestCtx* ctx) const noexcept override;
 };
 
-}  // namespace openssl
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash::openssl
+
 #endif  // SCORE_LIB_HASH_CODE_OPENSSL_LIB_IMPL_H

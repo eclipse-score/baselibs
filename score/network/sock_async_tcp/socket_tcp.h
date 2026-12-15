@@ -16,9 +16,7 @@
 #include "score/network/sock_async/sock_async.h"
 #include "score/network/sock_async/sock_ctrl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 class SocketTcp final : public SocketAsync, public std::enable_shared_from_this<SocketTcp>
 {
@@ -38,8 +36,7 @@ class SocketTcp final : public SocketAsync, public std::enable_shared_from_this<
     std::shared_ptr<SocketCtrl> sock_ctrl_;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_NETWORK_SOCKETTCP_H
 

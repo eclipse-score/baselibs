@@ -14,11 +14,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 class SysUioImplTest : public ::testing::Test
@@ -94,6 +90,4 @@ TEST_F(SysUioImplTest, PMRDefaultShallReturnImplInstance)
     EXPECT_NO_THROW(std::ignore = dynamic_cast<score::os::SysUioImpl*>(instance.get()));
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

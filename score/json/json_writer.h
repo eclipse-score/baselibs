@@ -20,9 +20,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 /// @brief How JsonWriter::ToFile() updates the target file.
@@ -107,7 +105,6 @@ class JsonWriter final : public IJsonWriter
     const Formatting formatting_;
 };
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_JSON_WRITER_H

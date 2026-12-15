@@ -17,11 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace score
-{
-namespace hash
-{
-namespace internal
+namespace score::hash::internal
 {
 
 /// @brief Compile-time CRC32 lookup table parameterised by a reflected polynomial.
@@ -69,8 +65,6 @@ class LookupTable final
     std::uint_fast32_t table_[kTableSize];
 };
 
-}  // namespace internal
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash::internal
 
 #endif  // SCORE_HASH_CODE_CRC_LOOKUP_TABLE_H

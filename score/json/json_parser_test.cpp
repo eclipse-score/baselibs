@@ -33,9 +33,7 @@
 #include <type_traits>
 #include <vector>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -1289,5 +1287,4 @@ TEST_F(JsonParserTest, FromBufferParsesDoubleLimits)
 }
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

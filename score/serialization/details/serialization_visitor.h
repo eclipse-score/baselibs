@@ -27,9 +27,7 @@
 #include <cstddef>
 #include <limits>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 namespace helper
@@ -248,7 +246,6 @@ class DeSerializationVisitor : public CommonVisitorLogic
     Result<void> result_;
 };
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_DETAILS_SERIALIZATION_VISITOR_H

@@ -38,11 +38,7 @@
 #include <cstdint>
 #include <cstring>
 
-namespace score
-{
-namespace flatbuffers
-{
-namespace detail
+namespace score::flatbuffers::detail
 {
 
 /// @brief Core span-based implementation of GetVersion.
@@ -127,8 +123,6 @@ inline score::Result<BufferVersionInfo> GetVersionImpl(const score::cpp::span<co
     return BufferVersionInfo{id, version->major_version(), version->minor_version()};
 }
 
-}  // namespace detail
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::detail
 
 #endif  // SCORE_LIB_FLATBUFFERS_VERSION_READER_IMPL_HPP

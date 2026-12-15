@@ -19,13 +19,7 @@
 
 #include <score/memory.hpp>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 /// \brief The runtime is a singleton that is responsible for providing the usage of the current Recorder. Due to the
 /// distributed nature of the logging library, we need a central place to know which logging infrastructure to use. This
@@ -92,9 +86,6 @@ class Runtime final
     std::unique_ptr<Recorder> default_recorder_ = nullptr;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_RUNTIME_H

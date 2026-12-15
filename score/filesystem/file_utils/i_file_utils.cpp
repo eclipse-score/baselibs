@@ -16,9 +16,7 @@
 #include "score/filesystem/filestream/i_file_factory.h"
 #include "score/filesystem/i_standard_filesystem.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 IFileUtils& IFileUtils::instance() noexcept
@@ -32,5 +30,4 @@ IFileUtils& IFileUtils::instance() noexcept
 
 IFileUtils::~IFileUtils() noexcept = default;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

@@ -29,9 +29,7 @@
 #include <string_view>
 #include <vector>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -213,5 +211,4 @@ std::string TestName(const ::testing::TestParamInfo<std::string>& info)
 INSTANTIATE_TEST_SUITE_P(Corpus, JsonTestSuiteTest, ::testing::ValuesIn(CorpusPaths()), TestName);
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

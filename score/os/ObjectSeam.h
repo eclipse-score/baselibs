@@ -15,9 +15,7 @@
 
 #include <utility>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// \brief Encapsulates helper methods for the object-seem approach to reduce code duplication
@@ -139,7 +137,6 @@ class MockGuard
     M mock_;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_OBJECTSEAM_H

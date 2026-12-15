@@ -16,9 +16,7 @@
 #include <netinet/tcp.h>
 #include <sys/time.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// @brief This function will enable the periodic keep_alive messages of TCP.
@@ -28,7 +26,6 @@ namespace os
 /// @param sockfd  the respected socket referred to by the file descriptor sockfd.
 bool TcpKeepAlive(int sockfd);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_TCP_KEEP_ALIVE_H

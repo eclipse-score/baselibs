@@ -16,9 +16,7 @@
 #include <score/assert.hpp>
 #include <type_traits>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 // Default constructor has special init so it has a different implementation
@@ -106,5 +104,4 @@ Any Any::CloneByValue() const noexcept
     return std::visit(Visitor{}, value_);
 }
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

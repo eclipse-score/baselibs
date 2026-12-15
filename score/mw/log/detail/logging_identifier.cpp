@@ -15,13 +15,7 @@
 #include <algorithm>
 #include <cstring>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 LoggingIdentifier::LoggingIdentifier(const std::string_view identifier) noexcept
@@ -54,7 +48,4 @@ bool operator!=(const LoggingIdentifier& lhs, const LoggingIdentifier& rhs) noex
     return !(lhs == rhs);
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

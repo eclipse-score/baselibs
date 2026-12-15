@@ -22,9 +22,7 @@
 #include "score/memory.hpp"
 #include "score/os/errno.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Signal
@@ -84,7 +82,6 @@ class Signal
     Signal() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

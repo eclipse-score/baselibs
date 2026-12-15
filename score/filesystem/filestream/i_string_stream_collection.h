@@ -18,9 +18,7 @@
 
 #include <sstream>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 /// @brief The IStringStreamCollection interface combines FileFactoryFake and StandardFilesystemFake.
@@ -38,7 +36,6 @@ class IStringStreamCollection
     virtual ~IStringStreamCollection();
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILESTREAM_I_STRING_STREAM_COLLECTION_H

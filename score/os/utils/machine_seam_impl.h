@@ -15,9 +15,7 @@
 
 #include "score/os/utils/machine_seam.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MachineImpl final : public Machine
@@ -27,7 +25,6 @@ class MachineImpl final : public Machine
     bool is_qemu() const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

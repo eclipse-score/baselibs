@@ -16,11 +16,7 @@
 #include "score/result/error.h"
 #include <string_view>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief Error code that method can return
@@ -116,8 +112,6 @@ score::result::Error MakeError(const score::analysis::tracing::ErrorCode code,
 ///
 /// @return True if error is recoverable, otherwise false
 bool IsErrorRecoverable(const score::analysis::tracing::ErrorCode code) noexcept;
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_ERROR_CODE_ERROR_CODE_H

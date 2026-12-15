@@ -17,11 +17,7 @@
 #include "shared_memory_location.h"
 #include "types.h"
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 /// @brief Internal data structure for SharedMemoryChunk
 ///
@@ -46,8 +42,6 @@ using SharedMemoryChunk = CanaryWrapper<SharedMemoryChunkData, std::uint32_t>;
 /// @brief Equality operator for SharedMemoryChunk
 bool operator==(const SharedMemoryChunk& lhs, const SharedMemoryChunk& rhs) noexcept;
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif

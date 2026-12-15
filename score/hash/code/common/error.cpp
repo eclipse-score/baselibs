@@ -13,9 +13,7 @@
 
 #include "score/hash/code/common/error.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 namespace
@@ -73,5 +71,4 @@ score::result::Error MakeError(const score::hash::ErrorCode code, const std::str
     return {static_cast<score::result::ErrorCode>(code), hash_error_domain, user_message};
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

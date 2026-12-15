@@ -24,9 +24,7 @@
 #include <iostream>
 #include <thread>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -145,5 +143,4 @@ TEST_F(SocketTCPTest, CreationFailed)
 
 }  // namespace
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

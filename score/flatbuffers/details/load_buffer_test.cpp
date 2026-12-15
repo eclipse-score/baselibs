@@ -27,13 +27,7 @@
 #include <iterator>
 #include <vector>
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace unit_test
+namespace score::flatbuffers::unit_test
 {
 
 using ::testing::_;
@@ -518,6 +512,4 @@ TEST(LoadBufferPublicApiTest, PmrVectorOverloadErrorPathReturnsError)
     EXPECT_EQ(result.error(), score::os::Error::Code::kNoSuchFileOrDirectory);
 }
 
-}  // namespace unit_test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::unit_test

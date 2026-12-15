@@ -27,13 +27,7 @@
 #error "flatbuffers string tests require FLATBUFFERS_HAS_STRING_VIEW"
 #endif
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace test
+namespace score::flatbuffers::test
 {
 
 using namespace ::flatbuffers;
@@ -265,6 +259,4 @@ TEST(StringFreeFunctionTest, ConvenienceGettersReturnEmptyForANullString)
     EXPECT_TRUE(GetStringView(nullptr).empty());
 }
 
-}  // namespace test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::test

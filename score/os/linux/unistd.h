@@ -15,14 +15,12 @@
 
 #include <unistd.h>
 #include <cstdint>
-namespace score
-{
-namespace os
+
+namespace score::os
 {
 std::int32_t daemon(const std::int32_t nochdir, const std::int32_t noclose);
 
 std::int32_t pipe2(std::int32_t pipedes[2], const std::int32_t flags);
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_UNISTD_H

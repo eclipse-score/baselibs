@@ -18,13 +18,7 @@
 
 #include "gmock/gmock.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class BackendMock : public Backend
@@ -35,9 +29,6 @@ class BackendMock : public Backend
     MOCK_METHOD((LogRecord&), GetLogRecord, (const SlotHandle&), (override));
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_BACKEND_MOCK_H

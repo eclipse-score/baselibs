@@ -21,9 +21,7 @@
 #include <thread>
 #include <unordered_map>
 
-namespace score::os
-{
-namespace test
+namespace score::os::test
 {
 
 using namespace ::testing;
@@ -142,5 +140,4 @@ TEST(NetIfTest, ShouldReturnErrorOnEmptyIfName)
 #endif
 }
 
-}  // namespace test
-}  // namespace score::os
+}  // namespace score::os::test

@@ -24,9 +24,7 @@
 #include <cstdint>
 #include <thread>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// \brief Extension of std::condition_variable_any with support to get woken up via score::cpp::stop_token
@@ -346,6 +344,6 @@ class InterruptibleConditionalVariableBasic
 
 using InterruptibleConditionalVariable = InterruptibleConditionalVariableBasic<std::mutex, std::condition_variable>;
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
+
 #endif  // SCORE_LIB_CONCURRENCY_CONDITION_VARIABLE_H

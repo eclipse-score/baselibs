@@ -47,9 +47,7 @@
 #include <string>
 #include <string_view>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -350,5 +348,4 @@ BENCHMARK(BM_RealisticConfig_FromBuffer)->RangeMultiplier(8)->Range(8, 4096);
 BENCHMARK(BM_RealisticConfig_FromFile)->RangeMultiplier(8)->Range(8, 4096);
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

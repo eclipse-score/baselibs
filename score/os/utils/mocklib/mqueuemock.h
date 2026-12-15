@@ -20,9 +20,7 @@
 #include <gmock/gmock.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MQueueMock
@@ -46,7 +44,6 @@ class MQueueMock
     MOCK_METHOD(SUintAndError, get_mq_st_mode, ());
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_MOCKLIB_MQUEUEMOCK_H

@@ -18,15 +18,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
-{
-namespace mock
+namespace score::mw::log::detail::mock
 {
 
 class MessageBuilderMock : public IMessageBuilder
@@ -39,10 +31,6 @@ class MessageBuilderMock : public IMessageBuilder
     MOCK_METHOD(void, SetNextMessage, (LogRecord&), (noexcept, override));
 };
 
-}  // namespace mock
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail::mock
 
 #endif  // SCORE_MW_LOG_DETAIL_TEXT_RECORDER_MOCK_MESSAGE_BUILDER_MOCK_H

@@ -21,9 +21,7 @@
 
 #include <chrono>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 using FileTime = std::chrono::time_point<std::chrono::system_clock>;
@@ -181,8 +179,7 @@ class IStandardFilesystem : public os::ObjectSeam<IStandardFilesystem>
     virtual Result<bool> IsEmpty(const Path& path) const noexcept = 0;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 /* operator in local namespace will lead to build error due to name lookup algorithm */
 // coverity[autosar_cpp14_m7_3_1_violation] see above

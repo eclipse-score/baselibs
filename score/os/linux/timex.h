@@ -16,14 +16,11 @@
 #include <time.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 std::int32_t clock_adjtime(const clockid_t clkid, struct timex* tx);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_TIMEX_H

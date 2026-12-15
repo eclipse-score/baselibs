@@ -20,11 +20,7 @@
 #include <memory>
 #include <thread>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 namespace
@@ -362,6 +358,4 @@ TEST_F(FixtureMQueueStringShould, timedBlockMessage)
     EXPECT_FALSE(result.second);
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

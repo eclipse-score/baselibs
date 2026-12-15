@@ -20,9 +20,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 static constexpr std::size_t max_groupname_length{20U};
@@ -69,7 +67,6 @@ class Grp : public ObjectSeam<Grp>
     Grp() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_GRP_H

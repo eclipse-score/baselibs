@@ -18,9 +18,7 @@
 #include <score/static_vector.hpp>
 #include <score/utility.hpp>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 OpensslHashCalculator::OpensslHashCalculator(const HashAlgorithm algorithm,
@@ -132,5 +130,4 @@ const openssl::IOpensslLib& OpensslHashCalculator::GetDefaultOpenSslImpl()
     return impl;
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 InotifyEvent MakeFakeEvent(const std::int32_t wd,
@@ -45,7 +43,6 @@ class InotifyInstanceMock : public InotifyInstance
                 (noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_INOTIFY_INOTIFY_INSTANCE_MOCK_H

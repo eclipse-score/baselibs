@@ -17,13 +17,7 @@
 
 #include "gmock/gmock.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class ConfigurationFileDiscovererMock final : public IConfigurationFileDiscoverer
@@ -32,9 +26,6 @@ class ConfigurationFileDiscovererMock final : public IConfigurationFileDiscovere
     MOCK_METHOD((std::vector<std::string>), FindConfigurationFiles, (), (const, noexcept, override));
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_CONFIGURATION_FILE_DISCOVERER_MOCK_H

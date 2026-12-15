@@ -18,9 +18,7 @@
 
 #include <string>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -114,5 +112,4 @@ TEST(FileFactoryFakeTest, OpenRegularFileFailsToOpenStringStream)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

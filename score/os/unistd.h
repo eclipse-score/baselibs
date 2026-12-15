@@ -27,9 +27,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /// \brief OS-independent abstraction of https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/unistd.h.html
@@ -243,8 +241,7 @@ class UnistdImpl final : public Unistd
 // coverity[autosar_cpp14_a2_10_4_violation]
 static utils::StaticDestructionGuard<internal::UnistdImpl> nifty_counter;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

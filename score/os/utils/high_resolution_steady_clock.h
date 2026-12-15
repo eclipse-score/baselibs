@@ -15,9 +15,7 @@
 
 #include <chrono>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 ///
@@ -65,7 +63,6 @@ class HighResolutionSteadyClock
     }
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // #ifndef SCORE_LIB_OS_UTILS_HIGH_RESOLUTION_STEADY_CLOCK_H

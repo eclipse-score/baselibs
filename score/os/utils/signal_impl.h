@@ -15,9 +15,7 @@
 
 #include "score/os/utils/signal.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SignalImpl : public Signal
@@ -48,7 +46,6 @@ class SignalImpl : public Signal
     score::cpp::expected<std::int32_t, Error> Kill(const pid_t pid, const std::int32_t sig) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_SIGNAL_IMPL_H

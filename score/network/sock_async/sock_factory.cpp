@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/network/sock_async/sock_factory.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 SocketFactory::SocketFactory() noexcept : sock_ctrl_(std::make_shared<SocketCtrl>()) {}
 
@@ -42,5 +40,4 @@ std::shared_ptr<SocketAsync> SocketFactory::CreateSocket(SockType sock_type,
     return std::make_shared<score::os::SocketUdp>(sock_ctrl_, endp);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

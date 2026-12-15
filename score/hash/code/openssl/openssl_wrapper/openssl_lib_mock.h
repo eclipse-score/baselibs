@@ -18,11 +18,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace hash
-{
-namespace openssl
+namespace score::hash::openssl
 {
 
 /// @brief This class mocks the Openssl library for the purpose of unit testing.
@@ -48,8 +44,6 @@ class OpensslLibMock : public IOpensslLib
     MOCK_METHOD(void, ResetDigestCtx, (StructDigestCtx * ctx), (const, noexcept, override));
 };
 
-}  // namespace openssl
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash::openssl
 
 #endif  // SCORE_LIB_HASH_CODE_OPENSSL_LIB_MOCK_H

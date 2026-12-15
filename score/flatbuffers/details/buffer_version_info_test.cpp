@@ -17,11 +17,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace flatbuffers
-{
-namespace unit_test
+namespace score::flatbuffers::unit_test
 {
 
 struct InequalityParam
@@ -76,6 +72,4 @@ TEST_P(BufferVersionInfoEqualityTest, OperatorNotEquals)
     EXPECT_EQ(p.lhs != p.rhs, !p.expected_equal);
 }
 
-}  // namespace unit_test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::unit_test

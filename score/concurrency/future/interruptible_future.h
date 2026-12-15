@@ -20,9 +20,7 @@
 
 #include "score/expected.hpp"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace detail
 {
@@ -360,7 +358,6 @@ class InterruptibleFuture<void> : protected score::concurrency::detail::BaseInte
     using BaseInterruptibleFuture::StealState;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_INTERRUPTIBLE_FUTURE_H

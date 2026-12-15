@@ -16,9 +16,7 @@
 #include "score/os/acl.h"
 #include <score/utility.hpp>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class AclInstance final : public ::score::os::Acl
@@ -79,7 +77,6 @@ class AclInstance final : public ::score::os::Acl
     acl_perm_t ConvertToPlatformDependentPermission(const ::score::os::Acl::Permission permission) const noexcept;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_ACL_IMPL_H

@@ -22,13 +22,7 @@
 #include <utility>
 #include <vector>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 template <typename Element>
@@ -122,9 +116,6 @@ auto WaitFreeStack<Element, AtomicIndirectorType>::Find(const FindPredicate<Elem
     return score::cpp::nullopt;
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_WAIT_FREE_STACK_WAIT_FREE_STACK_H

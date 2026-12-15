@@ -17,13 +17,7 @@
 #include <string>
 #include <vector>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class IConfigurationFileDiscoverer
@@ -49,9 +43,6 @@ class IConfigurationFileDiscoverer
     virtual std::vector<std::string> FindConfigurationFiles() const noexcept = 0;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_ICONFIGURATION_FILE_DISCOVERER_H

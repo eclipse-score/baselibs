@@ -16,11 +16,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 NvConfig::NvConfig(std::unordered_map<std::string, config::NvMsgDescriptor> map) : INvConfig(), typemap_{std::move(map)}
@@ -42,6 +38,4 @@ const config::NvMsgDescriptor* NvConfig::GetDltMsgDesc(const std::string& type_n
     }
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

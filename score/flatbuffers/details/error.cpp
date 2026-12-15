@@ -13,9 +13,7 @@
 
 #include "score/flatbuffers/error.hpp"
 
-namespace score
-{
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 namespace
@@ -51,5 +49,4 @@ score::result::Error MakeError(const ErrorCode code, const std::string_view user
     return {static_cast<score::result::ErrorCode>(code), flatbuffers_error_domain, user_message};
 }
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers

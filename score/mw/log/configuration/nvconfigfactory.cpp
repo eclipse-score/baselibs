@@ -14,11 +14,7 @@
 
 #include <iostream>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace
@@ -250,7 +246,6 @@ INvConfig::ReadResult NvConfigFactory::HandleParseResult(const score::json::Obje
     return INvConfig::ReadResult::kOK;
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
-   //
+}  // namespace score::mw::log
+
+//

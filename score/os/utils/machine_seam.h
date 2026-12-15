@@ -15,9 +15,7 @@
 
 #include "score/os/ObjectSeam.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Machine : public ObjectSeam<Machine>
@@ -38,7 +36,6 @@ class Machine : public ObjectSeam<Machine>
     Machine() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

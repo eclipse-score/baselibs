@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "score/mw/log/slot_handle.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace
@@ -126,6 +122,4 @@ bool operator==(const SlotHandle::RecorderIdentifier& l_value, const SlotHandle:
     return l_value.value == r_value.value;
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

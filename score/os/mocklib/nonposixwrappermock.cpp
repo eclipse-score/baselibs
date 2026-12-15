@@ -13,9 +13,7 @@
 #include "score/os/mocklib/nonposixwrappermock.h"
 #include <functional>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -136,5 +134,4 @@ std::int32_t shmctl(std::int32_t shmid, std::int32_t cmd, struct shmid_ds* buf)
     return shmctl_callback(shmid, cmd, buf);
 }
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os

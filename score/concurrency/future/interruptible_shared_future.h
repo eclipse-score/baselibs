@@ -19,9 +19,7 @@
 
 #include "score/expected.hpp"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 // Suppress "AUTOSAR C++14 M3-2-3" rule finding. This rule states: "A type, object or function that is used in multiple
 // translation units shall be declared in one and only one file.".
@@ -221,7 +219,6 @@ class InterruptibleSharedFuture<void> : protected score::concurrency::detail::Ba
     using BaseInterruptibleFuture::StealState;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_INTERRUPTIBLE_SHARED_FUTURE_H

@@ -18,11 +18,7 @@
 #include <score/variant.hpp>
 #include <variant>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief MetaInfoVariants class
@@ -35,8 +31,6 @@ class MetaInfoVariants
     using StdType = std::variant<AraComMetaInfo, DltMetaInfo>;
 };
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_META_INFO_VARIANTS_H

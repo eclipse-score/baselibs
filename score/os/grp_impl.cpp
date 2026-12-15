@@ -19,9 +19,7 @@
 #include <cstdint>
 #include <cstring>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 score::cpp::expected<GroupBuffer, Error> GrpImpl::getgrnam(const std::string& group) const noexcept
 {
@@ -76,5 +74,4 @@ GroupBuffer GrpImpl::GroupToGroupBuffer(const struct group& native_group) noexce
     return group_buffer;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

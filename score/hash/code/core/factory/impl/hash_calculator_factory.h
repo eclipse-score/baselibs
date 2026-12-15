@@ -17,9 +17,7 @@
 #include "score/hash/code/core/factory/i_hash_calculator_factory.h"
 #include "score/hash/code/openssl/openssl_hash_calculator.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 /// @brief Factory class implementation providing the required objects of HashCalculator and Hash object with the hash
 /// value for the given input.
@@ -36,7 +34,6 @@ class HashCalculatorFactory final : public IHashCalculatorFactory
     score::cpp::optional<std::reference_wrapper<const openssl::IOpensslLib>> openssl_lib_;
 };
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_HASH_CODE_CORE_FACTORY_IMPL_HASHCALCULATOR_FATCORY_H

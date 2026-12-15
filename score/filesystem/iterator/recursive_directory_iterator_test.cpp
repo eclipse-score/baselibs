@@ -23,9 +23,7 @@
 #include <sys/stat.h>
 #include <vector>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -378,5 +376,4 @@ TEST_F(RecursiveDirectoryIteratorFixture, FailedSymlinkStatus)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

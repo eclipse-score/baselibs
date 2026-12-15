@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 struct PthreadWrapperMock
@@ -31,7 +29,6 @@ struct PthreadWrapperMock
     MOCK_METHOD(std::int32_t, pthread_getname_np, (const pthread_t thread, char* const name, const std::size_t length));
 };
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_PTHREADWRAPPERMOCK_H

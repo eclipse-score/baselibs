@@ -18,9 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class LinuxPthread final : public score::os::Pthread
@@ -36,7 +34,6 @@ class LinuxPthread final : public score::os::Pthread
                                                  const std::size_t length) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_PTHREAD_H

@@ -17,9 +17,7 @@
 #include <new>
 #include <type_traits>
 
-namespace score
-{
-namespace utils
+namespace score::utils
 {
 
 /// \brief An abstraction of the Nifty Counter Idiom which ensures that variables with static storage duration are only
@@ -124,7 +122,6 @@ class StaticDestructionGuard
     }
 };
 
-}  // namespace utils
-}  // namespace score
+}  // namespace score::utils
 
 #endif  // SCORE_LIB_UTILS_STATIC_DESTRUCTION_GUARD_H

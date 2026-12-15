@@ -16,9 +16,7 @@
 
 #include "score/os/sys_wait.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SysWaitImpl final : public SysWait
@@ -31,7 +29,6 @@ class SysWaitImpl final : public SysWait
                                                std::int32_t* const stat_loc,
                                                const std::int32_t options) const noexcept override;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SYS_WAIT_IMPL_H

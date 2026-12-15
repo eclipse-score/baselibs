@@ -14,9 +14,7 @@
 
 #include <score/assert.hpp>
 
-namespace score
-{
-namespace safecpp
+namespace score::safecpp
 {
 
 std::int32_t InstrumentedMemoryResource::GetNumberOfAllocations() const noexcept
@@ -52,5 +50,4 @@ bool InstrumentedMemoryResource::do_is_equal(const memory_resource& resource) co
     return false;
 }
 
-}  // namespace safecpp
-}  // namespace score
+}  // namespace score::safecpp

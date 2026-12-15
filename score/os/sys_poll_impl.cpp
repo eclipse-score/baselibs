@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/sys_poll_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // Justification: The global namespace shall only contain main, namespace declarations and extern ""C"" declarations.
@@ -39,5 +37,4 @@ score::cpp::expected<std::int32_t, Error> SysPollImpl::poll(struct pollfd* fds,
     return ret;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

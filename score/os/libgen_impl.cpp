@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/libgen_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 char* LibgenImpl::base_name(char* const path) const noexcept
 {
@@ -26,5 +24,4 @@ char* LibgenImpl::dirname(char* const path) const noexcept
     return ::dirname(path);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

@@ -13,9 +13,7 @@
 #include "score/os/ioctl_impl.h"
 #include <sys/ioctl.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 score::cpp::expected_blank<Error> IoctlImpl::ioctl(const std::int32_t d,
                                                    const std::int32_t request,
@@ -30,5 +28,4 @@ score::cpp::expected_blank<Error> IoctlImpl::ioctl(const std::int32_t d,
     }
     return {};
 }
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

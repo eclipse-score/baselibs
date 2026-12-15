@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "dirent_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<DIR*, score::os::Error> DirentImpl::opendir(const char* const name) const noexcept
@@ -78,5 +76,4 @@ score::cpp::expected_blank<score::os::Error> DirentImpl::closedir(DIR* const dir
     return {};
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

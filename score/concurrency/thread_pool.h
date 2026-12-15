@@ -30,9 +30,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /**
@@ -104,7 +102,6 @@ class ThreadPool final : public Executor
     score::cpp::pmr::vector<score::cpp::jthread> pool_{this->GetMemoryResource()};
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_THREADPOOL_H

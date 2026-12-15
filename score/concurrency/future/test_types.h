@@ -13,11 +13,7 @@
 #ifndef SCORE_LIB_CONCURRENCY_FUTURE_TEST_TYPES_H
 #define SCORE_LIB_CONCURRENCY_FUTURE_TEST_TYPES_H
 
-namespace score
-{
-namespace concurrency
-{
-namespace testing
+namespace score::concurrency::testing
 {
 
 class CopyAndMovableType
@@ -91,8 +87,6 @@ class ThrowingMoveOnlyType : public CopyAndMovableType
     ~ThrowingMoveOnlyType() = default;
 };
 
-}  // namespace testing
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::testing
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_TEST_TYPES_H

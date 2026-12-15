@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/filesystem/file_status.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 FileStatus::FileStatus() noexcept : FileStatus{FileType::kNone} {}
@@ -56,5 +54,4 @@ bool operator==(const FileStatus& lhs, const FileStatus& rhs) noexcept
     return (lhs.Type() == rhs.Type()) && (lhs.Permissions() == rhs.Permissions());
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

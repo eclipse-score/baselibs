@@ -17,13 +17,7 @@
 
 #include <score/optional.hpp>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 /// \brief Provides user feedback in case of errors during initialization of the logging library.
@@ -34,9 +28,6 @@ void ReportInitializationError(const score::result::Error& error,
                                const std::string_view context_info = "",
                                const score::cpp::optional<std::string_view> app_id = {}) noexcept;
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_INITIALIZATION_REPORTER_H

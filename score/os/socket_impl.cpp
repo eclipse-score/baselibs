@@ -13,9 +13,7 @@
 #include "score/os/socket_impl.h"
 #include <type_traits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<std::int32_t, Error> SocketImpl::socket(const Domain domain,
@@ -365,5 +363,4 @@ std::int32_t SocketImpl::domain_to_native(const Domain domain) const noexcept
     }
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

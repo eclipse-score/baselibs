@@ -15,9 +15,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -74,5 +72,4 @@ TEST(Machine, is_sctf_false)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

@@ -19,9 +19,7 @@
 #include <future>
 #include <utility>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /**
@@ -59,7 +57,6 @@ class Task
     virtual score::cpp::stop_source GetStopSource() const noexcept = 0;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_TASK_H

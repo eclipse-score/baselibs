@@ -15,9 +15,7 @@
 
 #include "score/os/sys_uio.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SysUioImpl final : public SysUio
@@ -28,7 +26,6 @@ class SysUioImpl final : public SysUio
                                                      const std::int32_t count) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SYS_UIO_IMPL_H

@@ -14,9 +14,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -48,5 +46,4 @@ score::result::Error MakeError(const ErrorCode code, const std::string_view user
     return {static_cast<score::result::ErrorCode>(code), kResourceManagerErrorDomain, user_message};
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

@@ -18,9 +18,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MountMock : public Mount
@@ -33,7 +31,6 @@ class MountMock : public Mount
     MOCK_METHOD((score::cpp::expected_blank<Error>), umount, (const char*), (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_MOUNT_MOCK_H

@@ -18,9 +18,7 @@
 // For std::hash
 #include <optional>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class InotifyWatchDescriptor
@@ -38,8 +36,7 @@ bool operator==(const InotifyWatchDescriptor& lhs, const InotifyWatchDescriptor&
 
 bool operator!=(const InotifyWatchDescriptor& lhs, const InotifyWatchDescriptor& rhs) noexcept;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace std
 {
