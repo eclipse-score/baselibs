@@ -446,6 +446,7 @@ since they would require high amount of work. Please be aware and note:
 - No support for duplicate member names in an object (parsing fails)
 - No support for online schema validation (we expect that this is done offline)
 - Only support for JSON Standard [RFC-8259](https://datatracker.ietf.org/doc/html/rfc8259), plus the number extension described in [Number grammar](#number-grammar)
+- Strings and object member names must be well-formed UTF-8 according to [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629); parsing fails for other bytes, e.g. Latin-1 text or binary data
 
 ### Number grammar
 

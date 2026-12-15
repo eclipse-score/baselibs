@@ -146,12 +146,12 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :id: comp_saf_fmea__json__invalid_input_accepted
    :fault_id: MF_01_07
    :failure_effect: Malformed JSON is accepted and deserialized, so safety requirements may be violated.
-   :mitigated_by: comp_req__vajson__validation[version==3], comp_req__vajson__number_grammar[version==1], comp_req__json__duplicate_member_names[version==1]
+   :mitigated_by: comp_req__vajson__validation[version==3], comp_req__vajson__number_grammar[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__vajson__utf8_validation[version==1]
    :sufficient: yes
    :status: draft
-   :version: 1
+   :version: 2
 
-   The parser rejects malformed input, numbers outside the accepted grammar and duplicate member names.
+   The parser rejects malformed input, numbers outside the accepted grammar, strings that are not well-formed UTF-8 and duplicate member names.
 
 .. comp_saf_fmea:: JSON Wrong Value
    :violates: comp_arc_sta__baselibs__json[version==7]

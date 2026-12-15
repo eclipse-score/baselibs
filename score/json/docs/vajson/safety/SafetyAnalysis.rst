@@ -31,7 +31,7 @@ is documented in :need:`doc__json_fmea` and :need:`doc__json_dfa`.
    * - Upstream safety requirement
      - S-CORE need
    * - ``CREQ-Json-Validation``
-     - :need:`comp_req__vajson__validation`
+     - :need:`comp_req__vajson__validation`, :need:`comp_req__vajson__utf8_validation`
    * - ``CREQ-Json-Deserialization``
      - :need:`comp_req__json__deserialization`, :need:`comp_req__vajson__hex_integers`,
        :need:`comp_req__vajson__number_grammar`
@@ -173,13 +173,16 @@ is documented in :need:`doc__json_fmea` and :need:`doc__json_dfa`.
 
         .. fm:: FM-VaJson-InvalidCharacters Input contains invalid characters.
             :details: The input contains characters that are not valid, i.e. unescaped characters in the range U+0000 to
-                      U+001F inside strings or keys.
+                      U+001F or byte sequences that are not well-formed UTF-8 inside strings or keys.
             :effect:  Invalid data is deserialized and, thus, safety requirements are violated.
             :measure: Check for invalid characters in the input data during deserialization.
                       This is verified by the following test cases:
                       - StructureParserInvalidTest.*
                       - StructureParserInvalidTest.RejectsUnescapedControlCharacterInString
                       - StructureParserInvalidTest.RejectsUnescapedControlCharacterInKey
+                      - StructureParserInvalidTest.RejectsInvalidUtf8InString
+                      - StructureParserInvalidTest.RejectsInvalidUtf8InKey
+                      - Utf8ValidationTest.*
 
         .. fm:: FM-VaJson-InvalidEscapeSequence Input contains invalid escape sequences.
             :details: The input contains invalid escape sequences not specified in the JSON specification.
@@ -249,6 +252,7 @@ is documented in :need:`doc__json_fmea` and :need:`doc__json_dfa`.
             :measure: VaJson decodes the two character escape sequences and the \uXXXX escape sequences into UTF-8,
                       combining a UTF-16 surrogate pair into the single code point it denotes, and passes all other
                       string content through unchanged.
+                      String content that is not well-formed UTF-8 is rejected, see FM-VaJson-InvalidCharacters.
                       Escape sequences that are malformed or that contain an unpaired surrogate are rejected as
                       invalid JSON, so they cannot reach the user misinterpreted.
                       Correct behaviour is verified by the following test cases:
@@ -256,6 +260,7 @@ is documented in :need:`doc__json_fmea` and :need:`doc__json_dfa`.
                       - StructureParserStringTest.DecodesUnicodeEscapesToUtf8
                       - StructureParserStringTest.DecodesUnicodeEscapesAtUtf8LengthBoundaries
                       - StructureParserStringTest.DecodesUnicodeEscapeInKey
+                      - StructureParserStringTest.PassesValidUtf8Through
                       - StructureParserInvalidTest.RejectsTruncatedUnicodeEscape
                       - StructureParserInvalidTest.RejectsNonHexadecimalUnicodeEscape
                       - StructureParserInvalidTest.RejectsLoneHighSurrogate

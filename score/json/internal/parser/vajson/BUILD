@@ -36,6 +36,7 @@ cc_library(
         "types.h",
     ],
     features = COMPILER_WARNING_FEATURES,
+    implementation_deps = ["@score_baselibs//score/json/internal/utf8:utf8_validation"],
     tags = ["FFI"],
     deps = [
         "@score_baselibs//score/filesystem",
