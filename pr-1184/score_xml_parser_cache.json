@@ -50150,7 +50150,7 @@
   {
     "name": "SemaphoreTestFixture__FailureSemTryWait",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": 227,
+    "line": 226,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50162,7 +50162,7 @@
   {
     "name": "SemaphoreTestFixture__SuccessSemPost",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": 253,
+    "line": 251,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50174,7 +50174,7 @@
   {
     "name": "SemaphoreTestFixture__SuccessTimedWaitFailure",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": 277,
+    "line": 275,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50186,7 +50186,7 @@
   {
     "name": "SemaphoreTestFixture__SuccessTimedWaitMonotonic",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": 293,
+    "line": 291,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50198,7 +50198,7 @@
   {
     "name": "SemaphoreTestFixture__FailureTimedWaitMonotonic",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": 314,
+    "line": 312,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50210,7 +50210,7 @@
   {
     "name": "SemaphoreTestFixture__TimeoutTimedWaitMonotonic",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": 332,
+    "line": 330,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50222,7 +50222,7 @@
   {
     "name": "SemaphoreTestFixture__SuccessSemDestroy",
     "file": "score/os/test/semaphore_test.cpp",
-    "line": 364,
+    "line": 362,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
