@@ -298,7 +298,7 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConsoleConfiguredShallReturnCo
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallFallBackToConsole)
 {
-    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("Description", "RecorderFactory falls back to console logging if no log mode is configured.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -318,7 +318,7 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallFallB
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallFallBackToConsole)
 {
-    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("Description", "RecorderFactory falls back to console logging in case of invalid log mode.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -337,7 +337,7 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallFallBackToC
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallFallBackToConsole)
 {
-    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("Description", "RecorderFactory falls back to console logging in case of out of range log mode.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -451,7 +451,7 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture,
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationShallCreateConsoleRecorderOnlyOnce)
 {
-    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("Description",
                    "CreateFromConfiguration shall not create a second console recorder when the console fallback for "
                    "an unavailable log mode was already added.");
