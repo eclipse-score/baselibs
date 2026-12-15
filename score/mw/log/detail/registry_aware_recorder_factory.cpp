@@ -139,6 +139,11 @@ std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateFromConfiguration(
     {
         if (IsBackendAvailable(mode))
         {
+            if ((mode == LogMode::kConsole) && console_already_added)
+            {
+                continue;
+            }
+
             auto recorder = CreateRecorderForMode(mode, result.value(), memory_resource);
             if (recorder != nullptr)
             {
