@@ -425,6 +425,29 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture,
     }
 }
 
+TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationShallCreateConsoleRecorderOnlyOnce)
+{
+    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("Description",
+                   "CreateFromConfiguration shall not create a second console recorder when the console fallback for "
+                   "an unavailable log mode was already added.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    ASSERT_TRUE(IsBackendAvailable(LogMode::kConsole));
+    gBackendCreators[ModeToSlotIndex(LogMode::kRemote)] = nullptr;
+
+    for (const auto* log_modes : {R"({"logMode": "kRemote|kConsole"})", R"({"logMode": "kConsole|kRemote"})"})
+    {
+        SetupTempConfigFile(log_modes);
+
+        RegistryAwareRecorderFactory factory;
+        auto recorder = factory.CreateFromConfiguration(score::cpp::pmr::get_default_resource());
+
+        EXPECT_TRUE(IsRecorderOfType<TextRecorder>(recorder)) << log_modes;
+    }
+}
+
 TEST_F(RegistryAwareRecorderFactoryConfigFixture,
        CreateFromConfigurationWithUnavailableModeConsoleAvailableFallsBackToConsole)
 {
