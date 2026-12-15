@@ -133,6 +133,51 @@ TEST_F(SlotDrainerFixture, IncompleteWriteFileShouldMakeFlushSpansReturnWouldBlo
     unit.Flush();
 }
 
+TEST_F(SlotDrainerFixture, SlotBeingFlushedShallBeReleasedEvenIfQueueIsRefilledMeanwhile)
+{
+    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
+    RecordProperty("Description",
+                   "The slot which is partially written shall be released after it is flushed, independent of later "
+                   "queued slots.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    constexpr std::size_t kQueueCapacity = 1024UL;
+    constexpr SlotIndex kUnusedSlot = 7U;
+
+    SlotDrainer unit(
+        std::move(message_builder_), allocator_, file_descriptor_, std::move(unistd_ptr_), kLimitSlotsInOneCycle);
+
+    EXPECT_CALL(*raw_message_builder_mock_, GetNextSpan)
+        .WillOnce(Return(OptionalSpan{}))
+        .WillOnce(Return(SpanData(data_table_, sizeof(data_table_))))
+        .WillRepeatedly(Return(OptionalSpan{}));
+    EXPECT_CALL(*raw_message_builder_mock_, SetNextMessage(_)).Times(::testing::AnyNumber());
+
+    bool first_write = true;
+    EXPECT_CALL(*unistd_mock_, write(file_descriptor_, _, _))
+        .WillRepeatedly([&first_write](int, const void*, size_t size) {
+            const auto written = first_write ? size_t{1} : size;
+            first_write = false;
+            return static_cast<ssize_t>(written);
+        });
+
+    const auto slot = allocator_->AcquireSlotToWrite();
+    ASSERT_TRUE(slot.has_value());
+    unit.PushBack(SlotHandle{static_cast<SlotIndex>(slot.value())});
+    unit.Flush();
+    ASSERT_EQ(allocator_->GetUsedCount(), 1UL);
+
+    for (std::size_t i = 0; i < kQueueCapacity; i++)
+    {
+        unit.PushBack(SlotHandle{kUnusedSlot});
+    }
+    unit.Flush();
+
+    EXPECT_EQ(allocator_->GetUsedCount(), 0UL);
+}
+
 TEST_F(SlotDrainerFixture, TestOneSlotOneSpan)
 {
     RecordProperty("Description", "Writes shall succeed in case of proper arguments.");
