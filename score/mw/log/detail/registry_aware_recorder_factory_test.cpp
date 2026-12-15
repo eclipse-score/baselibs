@@ -274,18 +274,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConfigurationErrorShallFallbac
     }
 }
 
-TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallReturnEmptyRecorder)
-{
-    RecordProperty("Description", "RecorderFactory can return empty recorder if no recorder is configured.");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-
-    SetConfigurationWithLogMode({});
-
-    auto recorder = CreateFromConfiguration();
-    EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
-}
-
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConsoleConfiguredShallReturnConsoleRecorder)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__console_backend");
@@ -328,17 +316,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallFallB
     }
 }
 
-TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallReturnEmptyRecorder)
-{
-    RecordProperty("Description", "RecorderFactory will create EmptyRecorder in case of invalid log mode.");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-
-    SetConfigurationWithLogMode({LogMode::kInvalid});
-    auto recorder = CreateFromConfiguration();
-    EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
-}
-
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallFallBackToConsole)
 {
     RecordProperty("Requirement", "SCR-861534");
@@ -356,19 +333,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallFallBackToC
     {
         EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
     }
-}
-
-TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallReturnEmptyRecorder)
-{
-    RecordProperty("Description", "RecorderFactory will create EmptyRecorder in case of out of range log mode.");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-
-    const LogMode out_of_range_log_mode = static_cast<LogMode>(240);
-
-    SetConfigurationWithLogMode({out_of_range_log_mode});
-    auto recorder = CreateFromConfiguration();
-    EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
 }
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallFallBackToConsole)
