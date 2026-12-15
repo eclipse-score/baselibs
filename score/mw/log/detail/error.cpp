@@ -41,7 +41,7 @@ std::string_view score::mw::log::detail::ErrorDomain::MessageFor(const score::re
             error_msg = "Unsupported LogMode encountered in the RecorderFactory, using EmptyRecorder instead.";
             break;
         case Error::kNoLogModeSpecified:
-            error_msg = "No log mode in configuration, using EmptyRecorder instead.";
+            error_msg = "No log mode could be used from the configuration, using console logging instead.";
             break;
         case Error::kReceiverInitializationError:
             error_msg = "Failed to initialize message passing receiver.";

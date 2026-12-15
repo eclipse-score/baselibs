@@ -49,16 +49,6 @@ std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateRecorderFromLogMod
     return recorder;
 }
 
-/*
-Deviation from Rule A15-5-3:
-- The std::terminate() function shall not be called implicitly.
-Justification:
-- std::terminate() could be invoked as this function is noexcept function but result.value() may throw an exception.
-- However, we only call result.value() after confirming result.has_value(), so there's no scenario where
-std::bad_variant_access can occur.
-- Therefore, it's safe to suppress this warning here.
-*/
-// coverity[autosar_cpp14_a15_5_3_violation]
 std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateFromConfiguration(
     const std::unique_ptr<const ITargetConfigReader> config_reader,
     score::cpp::pmr::memory_resource* memory_resource) const noexcept
@@ -68,48 +58,9 @@ std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateFromConfiguration(
         ReportInitializationError(score::mw::log::detail::Error::kMemoryResourceError);
         return CreateStub();
     }
-    const auto result = config_reader->ReadConfig();
-
-    if (!result.has_value())
-    {
-        ReportInitializationError(result.error(), "Failed to load configuration files. Fallback to console logging.");
-        return CreateWithConsoleLoggingOnly(memory_resource);
-    }
-
-    std::vector<std::unique_ptr<Recorder>> recorders;
-    std::ignore = std::for_each(
-        result->GetLogMode().begin(),
-        result->GetLogMode().end(),
-        [this, &result, &recorders, &memory_resource](const auto& log_mode) {
-            // LCOV_EXCL_START : no branches to test
-            std::ignore = recorders.emplace_back(CreateRecorderFromLogMode(log_mode, result.value(), memory_resource));
-            // LCOV_EXCL_STOP
-        });
-
-    if (recorders.empty())
-    {
-        ReportInitializationError(Error::kNoLogModeSpecified);
-        return std::make_unique<EmptyRecorder>();
-    }
-
-    if (recorders.size() == 1U)
-    {
-        return std::move(recorders[0]);
-    }
-
-    // Composite recorder is needed if there are more than one activate recorder.
-    return std::make_unique<CompositeRecorder>(std::move(recorders));
+    return CreateFromConfigurationResult(config_reader->ReadConfig(), memory_resource);
 }
 
-/*
-Deviation from Rule A15-5-3:
-- The std::terminate() function shall not be called implicitly.
-Justification:
-- std::terminate() could be invoked as this function is noexcept but result.value() may throw.
-- However, we only call result.value() after confirming result.has_value(), so no
-  std::bad_variant_access can occur.
-*/
-// coverity[autosar_cpp14_a15_5_3_violation]
 std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateFromConfiguration(
     score::cpp::pmr::memory_resource* memory_resource) const noexcept
 {
@@ -124,8 +75,22 @@ std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateFromConfiguration(
                                                       score::os::Stdlib::Default(memory_resource),
                                                       score::os::Unistd::Default(memory_resource))};
 
-    const auto result = config_reader.ReadConfig();
+    return CreateFromConfigurationResult(config_reader.ReadConfig(), memory_resource);
+}
 
+/*
+Deviation from Rule A15-5-3:
+- The std::terminate() function shall not be called implicitly.
+Justification:
+- std::terminate() could be invoked as this function is noexcept but result.value() may throw.
+- However, we only call result.value() after confirming result.has_value(), so no
+  std::bad_variant_access can occur.
+*/
+// coverity[autosar_cpp14_a15_5_3_violation]
+std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateFromConfigurationResult(
+    const score::Result<Configuration>& result,
+    score::cpp::pmr::memory_resource* memory_resource) const noexcept
+{
     if (!result.has_value())
     {
         ReportInitializationError(result.error(), "Failed to load configuration files. Fallback to console logging.");
