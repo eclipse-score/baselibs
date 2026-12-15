@@ -221,4 +221,21 @@ TEST(StructureParserStringTest, DecodesUnicodeEscapeInKey)
                            "b"}));
 }
 
+/// Tests that valid UTF-8 present directly in the input is passed on unchanged.
+TEST(StructureParserStringTest, PassesValidUtf8Through)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode, comp_req__vajson__utf8_validation");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("Description",
+                   "Check that two, three and four byte UTF-8 sequences in a key and a string value, also directly "
+                   "before an escape sequence, reach the callbacks unchanged.");
+
+    JsonData data{std::string_view{"{\"k\xC3\xA4\":\"\xE2\x82\xAC\xF0\x9F\x98\x80\\n\"}"}};
+    DynamicStringParser parser{data};
+    ASSERT_TRUE(parser.Parse().has_value());
+    EXPECT_EQ(parser.keys, (Strings{"k\xC3\xA4"}));
+    EXPECT_EQ(parser.strings, (Strings{"\xE2\x82\xAC\xF0\x9F\x98\x80\n"}));
+}
+
 }  // namespace score::json::internal::parser

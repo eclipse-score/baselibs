@@ -27,6 +27,7 @@ using namespace std::string_view_literals;
 
 TEST(Utf8ValidationTest, AcceptsWellFormedSequencesAtTheirBoundaries)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__vajson__utf8_validation");
     RecordProperty("Description",
                    "Check that the first and last well-formed sequence of each row of Unicode table 3-7 is accepted.");
     RecordProperty("TestType", "requirements-based");
@@ -65,6 +66,7 @@ TEST(Utf8ValidationTest, AcceptsWellFormedSequencesAtTheirBoundaries)
 
 TEST(Utf8ValidationTest, RejectsIllFormedSequences)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__vajson__utf8_validation");
     RecordProperty("Description",
                    "Check that byte sequences just outside each row of Unicode table 3-7 and truncated sequences are "
                    "rejected.");

@@ -83,6 +83,21 @@ In addition, the following VaJson-specific requirements apply:
 
    VaJson shall encode and decode UTF-8 encoded strings, including the escape sequences defined by RFC 8259.
 
+.. comp_req:: UTF-8 validation of parsed strings
+   :id: comp_req__vajson__utf8_validation
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_vajson[version==1]
+
+   VaJson shall reject a string or an object member name that is not well-formed UTF-8 as malformed JSON.
+
+   Note: Well-formed UTF-8 is defined by RFC 3629.
+   It excludes overlong encodings, encoded surrogates, truncated sequences and code points above U+10FFFF.
+
 Safety Impact
 =============
 
