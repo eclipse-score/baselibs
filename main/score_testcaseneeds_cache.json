@@ -4160,7 +4160,7 @@
   {
     "name": "TestThreadLoadTracking__NoWorkNoWaitShallReturnEmptyOptional",
     "file": "score/concurrency/thread_load_tracking/thread_load_tracking_test.cpp",
-    "line": "25",
+    "line": "27",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4174,7 +4174,7 @@
   {
     "name": "TestThreadLoadTracking__OnlyWorkShallReturnHundredPercent",
     "file": "score/concurrency/thread_load_tracking/thread_load_tracking_test.cpp",
-    "line": "32",
+    "line": "37",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4188,7 +4188,7 @@
   {
     "name": "TestThreadLoadTracking__OnlyWaitShallReturnHundredPercent",
     "file": "score/concurrency/thread_load_tracking/thread_load_tracking_test.cpp",
-    "line": "49",
+    "line": "57",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4202,7 +4202,7 @@
   {
     "name": "TestThreadLoadTracking__HalfWaitHalfWorkShallReturnFiftyPercentWorkLoad",
     "file": "score/concurrency/thread_load_tracking/thread_load_tracking_test.cpp",
-    "line": "66",
+    "line": "77",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
