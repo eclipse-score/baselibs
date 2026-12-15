@@ -31,7 +31,7 @@
 #include "score/flatbuffers/common/buffer_version_envelope_generated.h"
 #include "score/flatbuffers/error.hpp"
 
-#include "flatbuffers/base.h"
+#include <flatbuffers/base.h>
 
 #include <score/span.hpp>
 

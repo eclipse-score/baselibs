@@ -58,9 +58,11 @@ class BufferVersionInfo
     BufferVersionInfo() noexcept : major_version{0U}, minor_version{0U}, identifier_{} {}
 
     // Core Guidelines C.131: avoid trivial getters and setters.
-    // NOLINTNEXTLINE(cppcoreguidelines-non-private-member-variables-in-classes, misc-non-private-member-variables-in-classes)
+    // NOLINTNEXTLINE(cppcoreguidelines-non-private-member-variables-in-classes,
+    // misc-non-private-member-variables-in-classes)
     uint16_t major_version;
-    // NOLINTNEXTLINE(cppcoreguidelines-non-private-member-variables-in-classes, misc-non-private-member-variables-in-classes)
+    // NOLINTNEXTLINE(cppcoreguidelines-non-private-member-variables-in-classes,
+    // misc-non-private-member-variables-in-classes)
     uint16_t minor_version;
 
     /// @brief Returns a view of the 4-char file identifier.

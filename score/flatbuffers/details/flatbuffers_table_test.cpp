@@ -10,16 +10,16 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-#include "flatbuffers/table.h"
+#include <flatbuffers/table.h>
 
 #include <cstdint>
 #include <cstring>
 #include <iterator>
 #include <vector>
 
-#include "flatbuffers/flatbuffer_builder.h"
-#include "flatbuffers/verifier.h"
 #include "gtest/gtest.h"
+#include <flatbuffers/flatbuffer_builder.h>
+#include <flatbuffers/verifier.h>
 
 namespace score::flatbuffers::test
 {

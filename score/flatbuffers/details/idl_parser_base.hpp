@@ -10,9 +10,9 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-#ifndef SCORE_LIB_FLATBUFFERS_DETAILS_IDL_PARSER_BASE_HPP
-#define SCORE_LIB_FLATBUFFERS_DETAILS_IDL_PARSER_BASE_HPP
+#ifndef SCORE_FLATBUFFERS_DETAILS_IDL_PARSER_BASE_HPP
+#define SCORE_FLATBUFFERS_DETAILS_IDL_PARSER_BASE_HPP
 
-#include "flatbuffers/base.h"
+#include <flatbuffers/base.h>
 
-#endif  // SCORE_LIB_FLATBUFFERS_DETAILS_IDL_PARSER_BASE_HPP
+#endif  // SCORE_FLATBUFFERS_DETAILS_IDL_PARSER_BASE_HPP
