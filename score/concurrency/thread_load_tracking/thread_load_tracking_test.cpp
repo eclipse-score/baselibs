@@ -12,6 +12,8 @@
  ********************************************************************************/
 #include "score/concurrency/thread_load_tracking/thread_load_tracking.h"
 
+#include "score/quality/compiler_warnings/warnings.h"
+
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
@@ -24,7 +26,10 @@ const std::chrono::steady_clock::time_point kStartingPoint = std::chrono::steady
 
 TEST(TestThreadLoadTracking, NoWorkNoWaitShallReturnEmptyOptional)
 {
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     ThreadLoadTracking tracking{};
+    DISABLE_WARNING_POP
     const auto result = tracking.Calculate();
     EXPECT_FALSE(result.work_load_percent.has_value());
 }
@@ -38,7 +43,10 @@ TEST(TestThreadLoadTracking, OnlyWorkShallReturnHundredPercent)
         i++;
         return time_point;
     };
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     ThreadLoadTracking tracking{std::move(now_function_mock)};
+    DISABLE_WARNING_POP
 
     tracking.StartWorking();
 
@@ -55,7 +63,10 @@ TEST(TestThreadLoadTracking, OnlyWaitShallReturnHundredPercent)
         i++;
         return time_point;
     };
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     ThreadLoadTracking tracking{std::move(now_function_mock)};
+    DISABLE_WARNING_POP
 
     tracking.StartWaiting();
 
@@ -74,7 +85,10 @@ TEST(TestThreadLoadTracking, HalfWaitHalfWorkShallReturnFiftyPercentWorkLoad)
         i++;
         return time_point;
     };
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     ThreadLoadTracking tracking{std::move(now_function_mock)};
+    DISABLE_WARNING_POP
 
     auto wait = tracking.StartWaiting();
     wait.End();
