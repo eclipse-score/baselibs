@@ -20,19 +20,22 @@
 namespace
 {
 template <typename T>
-void timepoint_to_timespec(const std::chrono::time_point<T, std::chrono::nanoseconds> tp, struct timespec* abs_time)
+int timepoint_to_timespec(const std::chrono::time_point<T, std::chrono::nanoseconds> tp, struct timespec* abs_time)
 {
-    if (abs_time)
+    // only handle valid timepoint parameters
+    if (abs_time && std::chrono::duration_cast<std::chrono::nanoseconds>(tp.time_since_epoch()).count() >= 0)
     {
         abs_time->tv_sec = std::chrono::duration_cast<std::chrono::seconds>(tp.time_since_epoch()).count();
         abs_time->tv_nsec = std::chrono::duration_cast<std::chrono::nanoseconds>(tp.time_since_epoch()).count() %
                             std::chrono::nanoseconds::period::den;
+        return 0;
     }
+    return 1;
 }
-template void timepoint_to_timespec<std::chrono::steady_clock>(
+template int timepoint_to_timespec<std::chrono::steady_clock>(
     const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> tp,
     struct timespec* abs_time);
-template void timepoint_to_timespec<std::chrono::system_clock>(
+template int timepoint_to_timespec<std::chrono::system_clock>(
     const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> tp,
     struct timespec* abs_time);
 }  // namespace
@@ -151,7 +154,10 @@ score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait(
 {
     // convert time_point to timespec
     struct timespec abs_time{};
-    timepoint_to_timespec(tp, &abs_time);
+    if (timepoint_to_timespec(tp, &abs_time) != 0)
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL));
+    }
     return sem_timedwait(sem, &abs_time);
 }
 score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_monotonic(
@@ -160,7 +166,10 @@ score::cpp::expected_blank<Error> SemaphoreImpl::sem_timedwait_monotonic(
 {
     // convert time_point to timespec
     struct timespec abs_time{};
-    timepoint_to_timespec(tp, &abs_time);
+    if (timepoint_to_timespec(tp, &abs_time) != 0)
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL));
+    }
     return sem_timedwait_monotonic(sem, &abs_time);
 }
 // SemaphoreImpl::sem_timedwait_monotonic() is platform-specific and lives in

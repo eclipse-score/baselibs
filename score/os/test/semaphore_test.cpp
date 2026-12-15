@@ -220,7 +220,7 @@ TEST_F(SemaphoreTestFixture, SuccessSemPost)
     unit_.sem_close(sem);
 }
 
-// Positive Negative for sem_timedwait()
+// Negative test for sem_timedwait()
 TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailure)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
@@ -229,11 +229,13 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailure)
     RecordProperty("DerivationTechnique", "boundary-values");
 
     timespec abs_time{0, -1};
-    const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
+    // set value to zero to enforce timeout evaluation over immediate acquiring of the semaphore
+    const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, 0);
     ASSERT_NE(sem, SEM_FAILED);
     ASSERT_TRUE(sem != nullptr);
     const auto ret = unit_.sem_timedwait(sem, &abs_time);
-    ASSERT_PRED1(SemAcquiredOrInvalid, ret);
+    ASSERT_FALSE(ret.has_value());
+    ASSERT_EQ(ret.error().GetOsDependentErrorCode(), EINVAL);
     unit_.sem_close(sem);
 }
 
@@ -269,11 +271,13 @@ TEST_F(SemaphoreTestFixture, FailureTimedWaitMonotonic)
 
     // An invalid nanoseconds field is rejected with EINVAL before the semaphore can be decremented.
     timespec abs_time{0, -1};
-    const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
+    // set value to zero to enforce timeout evaluation over immediate acquiring of the semaphore
+    const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, 0);
     ASSERT_NE(sem, SEM_FAILED);
     ASSERT_TRUE(sem != nullptr);
     const auto ret = unit_.sem_timedwait_monotonic(sem, &abs_time);
-    ASSERT_PRED1(SemAcquiredOrInvalid, ret);
+    ASSERT_FALSE(ret.has_value());
+    ASSERT_EQ(ret.error().GetOsDependentErrorCode(), EINVAL);
     unit_.sem_close(sem);
 }
 
@@ -322,6 +326,28 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWaitChrono)
     unit_.sem_close(ret.value());
 }
 
+// Timeout test for chrono wrapper of sem_timedwait()
+TEST_F(SemaphoreTestFixture, TimeoutTimedWaitChrono)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "SemaphoreTestFixture Timeout Timed Wait Monotonic");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    // Semaphore starts at 0 and nobody posts to it, so sem_timedwait_chrono() must block and
+    // return ETIMEDOUT once the deadline passes. Deadline is 5 ms from now on CLOCK_REALTIME.
+    const auto tp = std::chrono::time_point_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now() +
+                                                                           std::chrono::milliseconds{5});
+    const auto ret = unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, 0U);
+    ASSERT_TRUE(ret.has_value());
+    ASSERT_TRUE(ret.value() != nullptr);
+    const auto wait_result{unit_.sem_timedwait_chrono(ret.value(), tp)};
+    ASSERT_FALSE(wait_result.has_value());
+    EXPECT_EQ(wait_result.error().GetOsDependentErrorCode(), ETIMEDOUT);
+    EXPECT_GE(std::chrono::system_clock::now(), tp);
+    unit_.sem_close(ret.value());
+}
+
 // Positive Negative for chrono wrapper of sem_timedwait()
 TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailureChrono)
 {
@@ -330,13 +356,15 @@ TEST_F(SemaphoreTestFixture, SuccessTimedWaitFailureChrono)
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
+    // An invalid nanoseconds field is rejected with EINVAL before the semaphore can be decremented.
     const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> abs_time{
         std::chrono::nanoseconds{-1}};
-    const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
+    const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, 0);
     ASSERT_NE(sem, SEM_FAILED);
     ASSERT_TRUE(sem != nullptr);
     const auto ret = unit_.sem_timedwait(sem, abs_time);
-    ASSERT_PRED1(SemAcquiredOrInvalid, ret);
+    ASSERT_FALSE(ret.has_value());
+    ASSERT_EQ(ret.error().GetOsDependentErrorCode(), EINVAL);
     unit_.sem_close(sem);
 }
 
@@ -369,13 +397,16 @@ TEST_F(SemaphoreTestFixture, TimeoutTimedWaitMonotonicChrono)
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Semaphore starts at 0 and nobody posts to it, so sem_timedwait_monotonic() must block and
-    // return ETIMEDOUT once the deadline passes. Deadline is 10 ms from now on CLOCK_MONOTONIC.
+    // return ETIMEDOUT once the deadline passes. Deadline is 5 ms from now on CLOCK_MONOTONIC.
     const auto tp = std::chrono::time_point_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() +
                                                                            std::chrono::milliseconds{5});
     const auto ret = unit_.sem_open(m_name_.c_str(), Semaphore::OpenFlag::kCreate, Semaphore::ModeFlag::kReadUser, 0U);
     ASSERT_TRUE(ret.has_value());
     ASSERT_TRUE(ret.value() != nullptr);
-    ASSERT_FALSE(unit_.sem_timedwait_monotonic(ret.value(), tp).has_value());
+    const auto wait_result{unit_.sem_timedwait_monotonic_chrono(ret.value(), tp)};
+    ASSERT_FALSE(wait_result.has_value());
+    EXPECT_EQ(wait_result.error().GetOsDependentErrorCode(), ETIMEDOUT);
+    EXPECT_GE(std::chrono::steady_clock::now(), tp);
     unit_.sem_close(ret.value());
 }
 
@@ -390,11 +421,12 @@ TEST_F(SemaphoreTestFixture, FailureTimedWaitMonotonicChrono)
     // An invalid nanoseconds field is rejected with EINVAL before the semaphore can be decremented.
     const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> abs_time{
         std::chrono::nanoseconds{-1}};
-    const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, value_);
+    const auto sem = ::sem_open(m_name_.c_str(), O_CREAT, S_IRUSR, 0);
     ASSERT_NE(sem, SEM_FAILED);
     ASSERT_TRUE(sem != nullptr);
     const auto ret = unit_.sem_timedwait_monotonic(sem, abs_time);
-    ASSERT_PRED1(SemAcquiredOrInvalid, ret);
+    ASSERT_FALSE(ret.has_value());
+    ASSERT_EQ(ret.error().GetOsDependentErrorCode(), EINVAL);
     unit_.sem_close(sem);
 }
 
