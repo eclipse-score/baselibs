@@ -354,7 +354,7 @@ TEST(Semaphore, get_instance)
     EXPECT_NO_FATAL_FAILURE(Semaphore::instance());
 }
 
-// Positive test for sem_open()
+// Positive test for sem_destroy()
 TEST_F(SemaphoreTestFixture, SuccessSemDestroy)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
@@ -362,7 +362,7 @@ TEST_F(SemaphoreTestFixture, SuccessSemDestroy)
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    sem_t sem;
+    sem_t sem{};
     auto ret = unit_.sem_init(&sem, 0, value_);
     ASSERT_TRUE(ret.has_value());
     ret = unit_.sem_destroy(&sem);
