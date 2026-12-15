@@ -22,8 +22,8 @@ skinparam legend {
 
 
 legend top left
-<#White,#White>|<#WhiteSmoke>| Frontend class |
-|<#LightSteelBlue>      | Backend class |
+<#White,#White>|<#WhiteSmoke>| Public API class |
+|<#LightSteelBlue>      | Internal implementation class |
 end legend
 
 
