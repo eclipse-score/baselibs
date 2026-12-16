@@ -38,6 +38,7 @@ cc_library(
         "@score_baselibs//score/os:object_seam",
         "@score_baselibs//score/os:stat",
         "@score_baselibs//score/os:stdlib",
+        "@score_baselibs//score/os:time",
         "@score_baselibs//score/result",
     ],
 )
@@ -111,6 +112,7 @@ cc_test(
         "@score_baselibs//score/os/mocklib:fcntl_mock",
         "@score_baselibs//score/os/mocklib:grp_mock",
         "@score_baselibs//score/os/mocklib:stat_mock",
+        "@score_baselibs//score/os/mocklib:time_mock",
         "@score_baselibs//score/os/mocklib:unistd_mock",
     ],
 )
