@@ -333580,7 +333580,7 @@
   {
     "name": "RegistryAwareRecorderFactoryConfigFixture__CreateFromConfigurationWithUnavailableModeConsoleAvailableFallsBackToConsole",
     "file": "score/mw/log/detail/registry_aware_recorder_factory_test.cpp",
-    "line": "469",
+    "line": "472",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -333594,7 +333594,7 @@
   {
     "name": "RegistryAwareRecorderFactoryConfigFixture__CreateFromConfigurationWithNoAvailableBackendAndNoConsoleReturnsEmptyRecorder",
     "file": "score/mw/log/detail/registry_aware_recorder_factory_test.cpp",
-    "line": "497",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -333608,7 +333608,7 @@
   {
     "name": "RegistryAwareRecorderFactoryConfigFixture__CreateFromConfigurationWithMultipleAvailableModesReturnsCompositeRecorder",
     "file": "score/mw/log/detail/registry_aware_recorder_factory_test.cpp",
-    "line": "518",
+    "line": "521",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -333622,7 +333622,7 @@
   {
     "name": "RegistryAwareRecorderFactoryConfigFixture__CreateFromConfigurationAvailableBackendReturningNullRecorderResultsInEmpty",
     "file": "score/mw/log/detail/registry_aware_recorder_factory_test.cpp",
-    "line": "550",
+    "line": "553",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -333636,7 +333636,7 @@
   {
     "name": "RegistryAwareRecorderFactoryConfigFixture__CreateFromConfigurationConsoleFallbackCreatorReturningNullIsSkipped",
     "file": "score/mw/log/detail/registry_aware_recorder_factory_test.cpp",
-    "line": "575",
+    "line": "578",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
