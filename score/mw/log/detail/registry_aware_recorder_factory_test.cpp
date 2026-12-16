@@ -458,7 +458,10 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationShallCr
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "error-guessing");
 
-    ASSERT_TRUE(IsBackendAvailable(LogMode::kConsole));
+    if (!IsBackendAvailable(LogMode::kConsole))
+    {
+        GTEST_SKIP() << "Console backend is unavailable in this build configuration.";
+    }
     gBackendCreators[ModeToSlotIndex(LogMode::kRemote)] = nullptr;
 
     for (const auto* log_modes : {R"({"logMode": "kRemote|kConsole"})", R"({"logMode": "kConsole|kRemote"})"})
