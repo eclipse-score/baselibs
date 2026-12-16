@@ -15,9 +15,7 @@
 
 #include "score/os/inotify.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class InotifyImpl final : public Inotify
@@ -25,6 +23,7 @@ class InotifyImpl final : public Inotify
   public:
     constexpr InotifyImpl() = default;
     score::cpp::expected<std::int32_t, Error> inotify_init() const noexcept override;
+    [[nodiscard]] score::cpp::expected<std::int32_t, Error> inotify_init1(const InitFlag flags) const noexcept override;
 
     score::cpp::expected<std::int32_t, Error> inotify_add_watch(const std::int32_t fd,
                                                                 const char* const pathname,
@@ -41,7 +40,6 @@ std::uint32_t EventMaskToInteger(const Inotify::EventMask event_mask) noexcept;
 
 }  // namespace internal
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif

@@ -17,9 +17,7 @@
 
 #include <chrono>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 class ThreadLoadTracking;
@@ -54,6 +52,6 @@ class ThreadLoadTrackingToken
     bool end_called_;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
+
 #endif

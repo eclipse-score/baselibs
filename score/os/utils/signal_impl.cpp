@@ -15,9 +15,7 @@
 
 #include <score/utility.hpp>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -175,5 +173,4 @@ score::cpp::expected<std::int32_t, Error> SignalImpl::Kill(const pid_t pid, cons
     return ConvertReturnValueToExpected(ret);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

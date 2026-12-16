@@ -29,11 +29,7 @@
 #include <chrono>
 #include <type_traits>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 /*
 Deviation from Rule A0-1-3:
@@ -433,8 +429,6 @@ LogStream& operator<<(LogStream& log_stream, const score::result::Error& error) 
 /// \brief Global overload of a LogStream operator to enable translation from error to human readable representation)
 LogStream&& operator<<(LogStream&& log_stream, const score::result::Error& error) noexcept;
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_LOG_STREAM_H

@@ -21,9 +21,7 @@
 #include <netdb.h>
 #include <thread>
 
-namespace score::os
-{
-namespace test
+namespace score::os::test
 {
 
 using namespace ::testing;
@@ -211,5 +209,4 @@ TEST_F(NetdbTestFixture, UdpResolveTest)
     EXPECT_EQ(service_, "80");  // http is based on TCP
 }
 
-}  // namespace test
-}  // namespace score::os
+}  // namespace score::os::test

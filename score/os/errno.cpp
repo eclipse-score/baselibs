@@ -286,9 +286,7 @@ void score::os::seterrno(const std::int32_t new_errno)
     errno = new_errno;
 }
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 bool operator==(const score::os::Error& lhs, const score::os::Error& rhs) noexcept
@@ -317,5 +315,4 @@ bool operator!=(const score::os::Error& lhs, const score::os::Error::Code rhs) n
     return lhs.os_independent_error_ != rhs;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

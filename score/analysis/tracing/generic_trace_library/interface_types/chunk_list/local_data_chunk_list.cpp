@@ -15,11 +15,7 @@
 #include "score/analysis/tracing/generic_trace_library/interface_types/error_code/error_code.h"
 #include <cstring>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 LocalDataChunkList::LocalDataChunkList() : LocalDataChunkList(LocalDataChunk{}, false) {}
@@ -123,6 +119,4 @@ bool operator==(const LocalDataChunkList& lhs, const LocalDataChunkList& rhs) no
     return true;
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

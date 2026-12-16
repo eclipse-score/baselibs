@@ -21,11 +21,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 
 /**
@@ -216,8 +212,6 @@ class BaseInterruptiblePromise
     bool future_retrieved_;
 };
 
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_BASE_INTERRUPTIBLE_PROMISE_H

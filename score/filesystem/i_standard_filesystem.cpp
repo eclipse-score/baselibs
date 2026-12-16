@@ -14,9 +14,7 @@
 
 #include "score/filesystem/details/standard_filesystem.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 IStandardFilesystem::~IStandardFilesystem() noexcept = default;
@@ -42,5 +40,4 @@ bool IsValid(const PermOptions perm_options) noexcept
             ((operation == k_replace) || ((operation == k_add) || (operation == k_remove))));
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

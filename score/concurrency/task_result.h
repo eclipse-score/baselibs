@@ -21,9 +21,7 @@
 #include "score/concurrency/shared_task_result.h"
 #include "score/concurrency/task_result_base.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 /// \brief The TaskResult provides a mechanism to either access the result of an asynchronous running `Task` or gives
 /// the user the possibility to request an aborting of the running Task, in cases where the result is no longer
@@ -175,7 +173,6 @@ class TaskResult : public TaskResultBase
     score::cpp::stop_source dummy_stop_source_;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_TASK_RESULT_H

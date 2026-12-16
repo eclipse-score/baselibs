@@ -24,9 +24,7 @@
 #include <gmock/gmock.h>
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class NonPosixWrapperMock
@@ -50,7 +48,6 @@ class NonPosixWrapperMock
     MOCK_METHOD(std::int32_t, shmctl, (std::int32_t shmid, std::int32_t cmd, struct shmid_ds* buf));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // LIB_OS_LINUX_MOCKLIB_NONPOSIXWRAPPERMOCK_H

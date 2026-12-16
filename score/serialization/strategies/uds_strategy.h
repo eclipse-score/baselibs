@@ -26,9 +26,7 @@
 #include <array>
 #include <iterator>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 namespace helper
@@ -292,7 +290,6 @@ class UDSStrategy final : public UnsignedIntegralOnlyStrategy
     }
 };
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_STRATEGIES_UDS_STRATEGY_H

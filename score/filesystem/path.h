@@ -20,9 +20,7 @@
 #include <string>
 #include <vector>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace detail
 {
@@ -435,7 +433,6 @@ bool operator<(const Path& lhs, const Path& rhs) noexcept;
 bool operator==(const Path::iterator& l, const Path::iterator& r) noexcept;
 bool operator!=(const Path::iterator& l, const Path::iterator& r) noexcept;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_PATH_H

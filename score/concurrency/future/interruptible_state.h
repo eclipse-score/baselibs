@@ -29,9 +29,7 @@
 #include <mutex>
 #include <vector>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace detail
 {
@@ -330,7 +328,6 @@ class InterruptibleState<void> final : public score::concurrency::detail::TypedB
     bool triggered_{false};
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_INTERRUPTIBLE_STATE_H

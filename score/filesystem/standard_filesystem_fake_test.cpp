@@ -21,9 +21,7 @@
 #include <chrono>
 #include <thread>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -1109,5 +1107,4 @@ TEST(IsValid, NoOperation)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

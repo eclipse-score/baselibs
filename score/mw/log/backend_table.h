@@ -24,11 +24,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 /// \brief Plain function pointer type for backend recorder creation.
@@ -115,8 +111,6 @@ struct BackendRegistrant final
     }
 };
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_BACKEND_TABLE_H

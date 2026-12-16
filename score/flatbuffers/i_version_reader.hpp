@@ -23,9 +23,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace score
-{
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 /// @brief Abstract interface for reading and verifying the version information
@@ -102,7 +100,6 @@ class IVersionReader
     IVersionReader() = default;
 };
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers
 
 #endif  // SCORE_LIB_FLATBUFFERS_I_VERSION_READER_HPP

@@ -18,13 +18,7 @@
 #include "score/os/fcntl.h"
 #include <score/memory.hpp>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 template <typename DerivedRecorder>
 class LogRecorderFactory
@@ -55,9 +49,6 @@ class LogRecorderFactory
     friend DerivedRecorder;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_LOG_RECORDER_FACTORY_HPP

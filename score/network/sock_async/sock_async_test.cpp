@@ -24,10 +24,8 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
-namespace score
-{
 
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -829,5 +827,4 @@ TEST_F(SocketAsyncTest, WriteAsyncBytesNoData)
     ASSERT_EQ(stored_result, test_span.size());
 }
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

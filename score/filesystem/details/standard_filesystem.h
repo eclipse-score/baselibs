@@ -15,9 +15,7 @@
 
 #include "score/filesystem/i_standard_filesystem.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class StandardFilesystem final : public IStandardFilesystem
@@ -62,7 +60,6 @@ class StandardFilesystem final : public IStandardFilesystem
                                    const Result<FileStatus>& dest_status) const noexcept;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_DETAILS_STANDARD_FILESYSTEM_H

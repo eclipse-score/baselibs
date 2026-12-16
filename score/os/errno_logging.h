@@ -19,15 +19,12 @@
 namespace score
 {
 
-namespace mw
-{
-namespace log
+namespace mw::log
 {
 
 class LogStream;
 
-}  // namespace log
-}  // namespace mw
+}  // namespace mw::log
 
 namespace os
 {

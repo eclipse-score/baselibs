@@ -18,13 +18,7 @@
 
 #include "score/utils/meyer_singleton/meyer_singleton.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 Runtime& Runtime::Instance(Recorder* const recorder, score::cpp::pmr::memory_resource* memory_resource) noexcept
@@ -83,7 +77,4 @@ void Runtime::SetRecorder(Recorder* const recorder, score::cpp::pmr::memory_reso
     Instance(recorder, memory_resource).recorder_instance_ = recorder;
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

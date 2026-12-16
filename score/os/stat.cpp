@@ -16,9 +16,7 @@
 #include <array>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -108,5 +106,4 @@ std::unique_ptr<score::os::Stat> score::os::Stat::Default() noexcept
     return std::make_unique<score::os::StatImpl>();
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

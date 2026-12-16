@@ -32,9 +32,7 @@
 #include <fstream>
 #include <stack>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -2915,5 +2913,4 @@ TEST_F(WeaklyCanonicalFixture, CanResolveSymbolicLink)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

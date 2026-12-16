@@ -20,9 +20,7 @@
 
 #include <string_view>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 enum class ErrorCode : score::result::ErrorCode
@@ -39,6 +37,6 @@ enum class ErrorCode : score::result::ErrorCode
 
 score::result::Error MakeError(const score::hash::ErrorCode code, const std::string_view user_message = "") noexcept;
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
+
 #endif  // SCORE_LIB_HASH_CODE_COMMON_ERROR_H

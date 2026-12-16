@@ -30,9 +30,7 @@
 #include <string_view>
 #include <vector>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -456,5 +454,4 @@ TYPED_TEST(JsonWriterIntegerTest, FormatsIntegralValuesCorrectly)
 }
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

@@ -14,9 +14,7 @@
 #include "score/mw/log/logging.h"
 #include "score/os/unistd.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -98,5 +96,4 @@ std::int32_t SocketUdp::ConnectAsync([[maybe_unused]] AsyncConnectCallback cb) n
     return kExitNotSupported;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

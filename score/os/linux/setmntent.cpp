@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/linux/setmntent.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 FILE* setMntent(const char* const file, const char* const mode)
@@ -22,5 +20,4 @@ FILE* setMntent(const char* const file, const char* const mode)
     return ::setmntent(file, mode);
 }
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os

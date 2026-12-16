@@ -16,9 +16,7 @@
 #include <cstdio>
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // NOLINTNEXTLINE(cert-dcl50-cpp, modernize-avoid-variadic-functions)
@@ -54,5 +52,4 @@ void MockSyslog::syslog(std::int32_t priority, const char* format, ...) const no
     MockedSyslog(priority, message);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

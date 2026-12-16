@@ -13,13 +13,7 @@
 #include "score/mw/log/backend_table.h"
 #include "score/mw/log/detail/text_recorder/console_recorder_factory.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
@@ -56,7 +50,4 @@ Justification:
 const BackendRegistrant kConsoleRegistrant{LogMode::kConsole, &CreateConsoleRecorder};
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

@@ -15,9 +15,8 @@
 #include "score/os/socket.h"
 
 #include <iostream>
-namespace score
-{
-namespace os
+
+namespace score::os
 {
 
 namespace
@@ -210,5 +209,4 @@ void SocketAsync::Connect(AsyncConnectCallback u_cb)
     write_in_progress = false;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

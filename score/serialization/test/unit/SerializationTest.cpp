@@ -20,9 +20,7 @@
 
 #include <vector>
 
-namespace score
-{
-namespace testing
+namespace score::testing
 {
 
 class SerializationTest : public ::testing::Test
@@ -498,5 +496,4 @@ TEST_F(SerializationTest, serialize_in_place_uint16_to_array_with_insufficient_s
     ASSERT_EQ(offset, expected_initial_offset);
 }
 
-}  // namespace testing
-}  // namespace score
+}  // namespace score::testing

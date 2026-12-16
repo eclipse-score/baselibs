@@ -21,9 +21,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -518,5 +516,4 @@ TYPED_TEST(InterruptiblePromiseTest, RetrievingFutureTwiceReturnsFutureAlreadyRe
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

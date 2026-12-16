@@ -18,9 +18,7 @@
 
 #include "score/expected.hpp"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Vlan : public ObjectSeam<Vlan>
@@ -39,7 +37,6 @@ class Vlan : public ObjectSeam<Vlan>
     ~Vlan() override = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_NETWORK_VLAN_H

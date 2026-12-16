@@ -23,9 +23,7 @@
 #include <netinet/in.h>
 #include <sys/ioctl.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -289,5 +287,4 @@ TEST_F(NetUtilsTestFixture, SetIpAddress_ReturnsError_When_SettingIPAddressFails
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

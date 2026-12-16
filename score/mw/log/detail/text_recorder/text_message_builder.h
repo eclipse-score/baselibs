@@ -15,13 +15,7 @@
 
 #include "score/mw/log/detail/text_recorder/imessage_builder.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class TextMessageBuilder : public IMessageBuilder
@@ -47,9 +41,6 @@ class TextMessageBuilder : public IMessageBuilder
     LoggingIdentifier ecu_id_;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_TEXT_RECORDER_TEXT_MESSAGE_BUILDER_H

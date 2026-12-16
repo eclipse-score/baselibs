@@ -13,9 +13,7 @@
 #include "score/os/ifaddrs_impl.h"
 #include "score/os/errno.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 // LCOV_EXCL_START
 // It appears to be impossible to test it using a unit test.
@@ -41,5 +39,4 @@ void IfaddrsImpl::freeifaddrs(ifaddrs* ifa) const noexcept
 }
 // LCOV_EXCL_STOP
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

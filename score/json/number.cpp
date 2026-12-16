@@ -21,9 +21,7 @@
 #include <score/math.hpp>
 #include <cmath>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -228,5 +226,4 @@ template score::Result<double> Number::As() const noexcept;
 
 template score::Result<bool> Number::As() const noexcept;
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

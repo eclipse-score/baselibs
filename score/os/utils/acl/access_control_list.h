@@ -18,9 +18,7 @@
 #include <score/optional.hpp>
 #include <vector>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class AccessControlList : public IAccessControlList
@@ -70,7 +68,6 @@ class AccessControlList : public IAccessControlList
     std::string file_path_;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_ACL_ACCESS_CONTROL_LIST_H

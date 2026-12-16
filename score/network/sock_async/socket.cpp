@@ -15,9 +15,7 @@
 
 #include "score/mw/log/logging.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -201,5 +199,4 @@ void SocketBase::SetConnectCb(AsyncConnectCallback cb) noexcept
     connect_cb_ = std::move(cb);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

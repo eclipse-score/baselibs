@@ -22,9 +22,7 @@
 #include <chrono>
 #include <mutex>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// \brief Tracks the work load of a thread i.e. the ratio of working to waiting.
@@ -32,7 +30,8 @@ namespace concurrency
 /// the thread under test into "working" and "waiting". Thus the class is a good fit for threads that idle until some
 /// data is available, and then process the data until done.
 /// \note The public interface of this class shall be thread safe.
-class ThreadLoadTracking
+/// @deprecated ThreadLoadTracking is deprecated and will be removed with no replacement.
+class [[deprecated("ThreadLoadTracking is deprecated and will be removed with no replacement.")]] ThreadLoadTracking
 {
 
     // Suppres "AUTOSAR C++14 A11-3-1" rule finding: "Friend declarations shall not be used.".
@@ -82,7 +81,6 @@ class ThreadLoadTracking
     GetTimePointFunction get_time_now_;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif

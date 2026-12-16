@@ -20,9 +20,7 @@
 #include <cstdint>
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 struct SystemInfo
@@ -64,6 +62,6 @@ class Uname : public ObjectSeam<Uname>
     Uname() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif  // SCORE_LIB_OS_UNAME_H

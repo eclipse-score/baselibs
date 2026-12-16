@@ -17,9 +17,7 @@
 #include "score/stop_token.hpp"
 #include "score/utility.hpp"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /// \brief The TaskResultBase acts as a base class for TaskResult and SharedTaskResult
@@ -63,7 +61,6 @@ class TaskResultBase
     score::cpp::stop_source stop_source_;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_TASK_RESULT_BASE_H

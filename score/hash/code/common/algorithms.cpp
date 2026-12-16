@@ -13,9 +13,7 @@
 
 #include "score/hash/code/common/algorithms.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 score::cpp::optional<std::uint8_t> HashSizeInBytes(const HashAlgorithm algorithm) noexcept
@@ -113,5 +111,4 @@ HashAlgorithm IdentifyHash(std::size_t hash_size_in_bytes) noexcept
     return identifiedHash;
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

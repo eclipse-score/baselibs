@@ -17,9 +17,7 @@
 
 #include <sstream>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 score::Result<std::reference_wrapper<std::stringstream>> SimpleStringStreamCollection::OpenStringStream(
@@ -28,5 +26,4 @@ score::Result<std::reference_wrapper<std::stringstream>> SimpleStringStreamColle
     return files_[path];
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/datetime_converter/time_conversion.h"
 
-namespace score
-{
-namespace common
+namespace score::common
 {
 timespec timeout_in_timespec(const std::chrono::milliseconds timeout,
                              const std::chrono::time_point<std::chrono::system_clock> current_time)
@@ -23,5 +21,4 @@ timespec timeout_in_timespec(const std::chrono::milliseconds timeout,
     return duration_to_timespec(time_to_wait);
 }
 
-}  // namespace common
-}  // namespace score
+}  // namespace score::common

@@ -22,9 +22,7 @@
 #include <cstddef>
 #include <string_view>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 /// @brief Parses JSON with the vaJson parser.
@@ -53,7 +51,6 @@ class JsonParser : public IJsonParser
     "//score/json:json_literals instead")]]
 Any operator""_json(const char* const data, const size_t size);
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_JSON_PARSER_H

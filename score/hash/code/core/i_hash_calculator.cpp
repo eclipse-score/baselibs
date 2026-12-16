@@ -21,9 +21,7 @@
 
 #include <iostream>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 namespace
@@ -155,5 +153,4 @@ Result<void> IHashCalculator::UpdateFromStream(std::istream& input, const std::i
     return consumer.Consume(input);
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

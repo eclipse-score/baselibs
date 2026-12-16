@@ -15,9 +15,7 @@
 
 #include "score/os/getopt.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 class GetoptImpl final : public Getopt
 {
@@ -38,7 +36,6 @@ class GetoptImpl final : public Getopt
                              const option* const option,
                              std::int32_t* const index) const noexcept override;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_GETOPT_IMPL_H

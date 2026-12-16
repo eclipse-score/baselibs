@@ -14,9 +14,7 @@
 
 #include "score/filesystem/error.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 Result<std::reference_wrapper<std::stringstream>> BadStringStreamCollection::OpenStringStream(const Path&) noexcept
@@ -24,5 +22,4 @@ Result<std::reference_wrapper<std::stringstream>> BadStringStreamCollection::Ope
     return MakeUnexpected(ErrorCode::kCouldNotOpenFileStream);
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

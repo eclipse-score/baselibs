@@ -20,9 +20,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 constexpr std::size_t kMaxDigestSize{64U};
@@ -100,6 +98,6 @@ HashAlgorithm IdentifyHash(std::string_view hash_string) noexcept;
 /// @return HashAlgorithm   -the \p hash_size_in_bytes algorithm type
 HashAlgorithm IdentifyHash(std::size_t hash_size_in_bytes) noexcept;
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
+
 #endif  // SCORE_LIB_HASH_CODE_COMMON_ALGORITHM_H

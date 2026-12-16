@@ -19,11 +19,7 @@
 
 #include <sstream>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace
@@ -111,6 +107,4 @@ TEST_F(ErrorViaLogStreamFixture, StreamIntoMwLogStream2)
 }
 
 }  // namespace
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

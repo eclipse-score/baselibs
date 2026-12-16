@@ -17,9 +17,7 @@
 #include <functional>
 #include <string>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -306,5 +304,4 @@ TEST_F(ObjectTest, GetAttributePropagatesErrorThroughChainedCalls)
 }
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

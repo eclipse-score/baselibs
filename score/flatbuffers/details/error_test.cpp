@@ -15,11 +15,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace flatbuffers
-{
-namespace unit_test
+namespace score::flatbuffers::unit_test
 {
 
 TEST(FlatbuffersErrorDomainTest, ProvidesMessageForEveryErrorCode)
@@ -42,6 +38,4 @@ TEST(FlatbuffersErrorDomainTest, ProvidesMessageForEveryErrorCode)
     EXPECT_EQ(MakeError(static_cast<score::flatbuffers::ErrorCode>(99)).Message(), "Unknown FlatBuffers error");
 }
 
-}  // namespace unit_test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::unit_test

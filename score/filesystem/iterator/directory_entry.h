@@ -17,9 +17,7 @@
 #include "score/filesystem/file_status.h"
 #include "score/filesystem/path.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 /// @brief Represents a directory entry. The object stores a path as a member and may also store additional file
@@ -70,7 +68,6 @@ class DirectoryEntry
 bool operator==(const DirectoryEntry& l, const DirectoryEntry& r) noexcept;
 bool operator!=(const DirectoryEntry& l, const DirectoryEntry& r) noexcept;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_DIRECTORY_ENTRY_H

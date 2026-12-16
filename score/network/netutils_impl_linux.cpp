@@ -25,9 +25,7 @@
 #include <netinet/in.h>
 #include <sys/ioctl.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -168,5 +166,4 @@ score::cpp::expected_blank<score::os::Error> NetutilsImpl::set_alias_ip_address(
     return score::cpp::make_unexpected(Error::createFromErrno(0));
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

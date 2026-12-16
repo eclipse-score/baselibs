@@ -17,9 +17,7 @@
 #include "score/network/ipv4_address.h"
 #include <netinet/in.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 ///
 /// @brief NetEndpoint class encapsulates IP address for socket
@@ -44,7 +42,6 @@ class NetEndpoint
     std::uint16_t port_;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_NETWORK_NET_ENDPOINT_H

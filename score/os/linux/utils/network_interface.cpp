@@ -28,9 +28,7 @@ extern "C" {
 #include <sys/socket.h>
 }
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 void pIfaddrsDeleter(ifaddrs* const addList)
@@ -262,5 +260,4 @@ bool bFilterInterfaces(network_settings& net_set,
 
     return true;
 }
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

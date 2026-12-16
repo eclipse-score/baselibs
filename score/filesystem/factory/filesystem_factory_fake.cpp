@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/filesystem/factory/filesystem_factory_fake.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 using ::testing::Invoke;
@@ -43,5 +41,4 @@ FileFactoryFake& FilesystemFactoryFake::GetStreams() const noexcept
     return *streams_;
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

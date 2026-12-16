@@ -17,9 +17,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 using Perms = score::os::Stat::Mode;
@@ -77,7 +75,6 @@ class FileStatus final
 
 bool operator==(const FileStatus&, const FileStatus&) noexcept;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILE_STATUS_H

@@ -14,9 +14,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -144,5 +142,4 @@ TEST(GetOptTest, GetoptoptTest)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

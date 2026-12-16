@@ -27,9 +27,7 @@
 #include <sys/neutrino.h>
 #endif
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -554,5 +552,4 @@ TEST(PthreadSchedParamTest, GetSchedParamFailsWithJoinedThread)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

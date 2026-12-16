@@ -20,11 +20,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 class GlobImplTest : public ::testing::Test
@@ -255,6 +251,4 @@ TEST_F(GlobImplTest, DefaultWithMemoryResource)
     EXPECT_EQ(match_result->count, 3U) << "Should match exactly three test files.";
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

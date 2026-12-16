@@ -19,9 +19,7 @@
 #include "score/hash/code/core/i_hash_calculator.h"
 #include "score/result/result.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 /// @brief Interface class for factory providing required object of HashCalculator and the Hash object with the hash
@@ -71,7 +69,6 @@ class IHashCalculatorFactory
                                        std::int64_t max_read) const noexcept;
 };
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_HASH_CODE_CORE_FACTORY_I_HASHCALCULATOR_FATCORY_H

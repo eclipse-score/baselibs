@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/network/sock_async/sock_ctrl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -226,5 +224,4 @@ void SocketCtrl::RemoveSocket(std::int32_t socket_fd)
     }
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

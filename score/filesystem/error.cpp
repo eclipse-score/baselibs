@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/filesystem/error.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 namespace
@@ -148,5 +146,4 @@ score::result::Error MakeError(const ErrorCode code, const std::string_view user
     return {static_cast<score::result::ErrorCode>(code), filesystem_error_domain, user_message};
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

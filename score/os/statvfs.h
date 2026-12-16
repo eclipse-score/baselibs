@@ -23,9 +23,7 @@
 #include <sys/types.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Statvfs : public ObjectSeam<Statvfs>
@@ -45,6 +43,6 @@ class Statvfs : public ObjectSeam<Statvfs>
     Statvfs() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
+
 #endif  // SCORE_LIB_OS_STATVFS_H

@@ -19,9 +19,7 @@
 #include <cstdint>
 #include <limits>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -850,5 +848,4 @@ TEST(NumberTest, EqualityComparesTypeAndValue)
 }
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

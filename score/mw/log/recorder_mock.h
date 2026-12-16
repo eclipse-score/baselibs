@@ -16,11 +16,7 @@
 #include "gmock/gmock.h"
 #include "score/mw/log/recorder.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 class RecorderMock : public Recorder
@@ -157,8 +153,6 @@ class RecorderMock : public Recorder
     MOCK_METHOD(bool, IsLogEnabled, (const LogLevel&, const std::string_view context), (override, noexcept, const));
 };
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_RECORDER_MOCK_H

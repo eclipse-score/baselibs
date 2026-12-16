@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "my_custom_type_mw_log.h"
 
-namespace my
-{
-namespace custom
-{
-namespace type
+namespace my::custom::type
 {
 
 score::mw::log::LogStream& operator<<(score::mw::log::LogStream& log_stream,
@@ -27,6 +23,4 @@ score::mw::log::LogStream& operator<<(score::mw::log::LogStream& log_stream,
     return log_stream;
 }
 
-}  // namespace type
-}  // namespace custom
-}  // namespace my
+}  // namespace my::custom::type

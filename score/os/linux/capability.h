@@ -15,10 +15,7 @@
 
 #include "score/os/capability.h"
 
-namespace score
-{
-
-namespace os
+namespace score::os
 {
 
 class LinuxProcessCapabilitiesImpl : public ProcessCapabilities
@@ -50,8 +47,6 @@ class LinuxProcessCapabilitiesImpl : public ProcessCapabilities
                                                             const std::uint64_t arg5) noexcept override;
 };
 
-}  // namespace os
-
-}  // namespace score
+}  // namespace score::os
 
 #endif /* SCORE_LIB_OS_LINUX_CAPABILITY_H */

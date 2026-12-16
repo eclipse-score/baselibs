@@ -15,9 +15,7 @@
 
 #include <atomic>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /**
@@ -83,7 +81,6 @@ class Spinlock
   private:
     std::atomic<bool> atomic_lock;
 };
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_SPINLOCK_H

@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class FilesystemFactoryMock : public IFilesystemFactory
@@ -28,7 +26,6 @@ class FilesystemFactoryMock : public IFilesystemFactory
     MOCK_METHOD(Filesystem, CreateInstance, (), (const, noexcept, override));
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FACTORY_FILESYSTEM_FACTORY_MOCK_H

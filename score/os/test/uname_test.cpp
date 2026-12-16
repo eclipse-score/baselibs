@@ -15,9 +15,7 @@
 
 using ::testing::Return;
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class UnameTest : public ::testing::Test
@@ -88,5 +86,4 @@ TEST(UnameWrapperTest, Success)
     EXPECT_EQ(result, 0);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

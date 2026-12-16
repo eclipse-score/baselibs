@@ -19,9 +19,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 struct Filesystem
@@ -34,7 +32,6 @@ struct Filesystem
     std::shared_ptr<IFileFactory> streams;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILESYSTEM_STRUCT_H

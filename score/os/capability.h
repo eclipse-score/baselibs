@@ -21,10 +21,7 @@
 #include <memory>
 #include <vector>
 
-namespace score
-{
-
-namespace os
+namespace score::os
 {
 
 // light wrapper alias for cap_t which prevents leaking linux headers here
@@ -131,8 +128,6 @@ class ProcessCapabilities : public ObjectSeam<ProcessCapabilities>
         const std::vector<Capability>& required_capabilities);
 };
 
-}  // namespace os
-
-}  // namespace score
+}  // namespace score::os
 
 #endif

@@ -15,9 +15,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 namespace
 {
@@ -37,5 +35,4 @@ TEST(SerializationErrorTest, CanConvertToString)
 }
 
 }  // namespace
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization

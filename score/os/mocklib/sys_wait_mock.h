@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SysWaitMock : public SysWait
@@ -35,7 +33,6 @@ class SysWaitMock : public SysWait
                 (override, const, noexcept));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_SYS_WAIT_MOCK_H

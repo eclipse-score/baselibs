@@ -14,11 +14,7 @@
 
 #include <tuple>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 ShmDataChunkList::ShmDataChunkList() : ShmDataChunkList(SharedMemoryChunk{}, false) {}
@@ -117,6 +113,4 @@ bool operator==(const ShmDataChunkList& lhs, const ShmDataChunkList& rhs) noexce
     return true;
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

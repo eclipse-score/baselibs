@@ -19,13 +19,7 @@
 #include <string>
 #include <unordered_map>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace config
+namespace score::mw::log::config
 {
 
 class NvMsgDescriptor
@@ -105,9 +99,6 @@ class NvMsgDescriptor
     }
 };
 
-}  // namespace config
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::config
 
 #endif  // SCORE_MW_LOG_CONFIGURATION_NVMSGDESCRIPTOR_H

@@ -14,9 +14,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -75,5 +73,4 @@ TEST_F(ErrorTest, MessageForUnknown)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

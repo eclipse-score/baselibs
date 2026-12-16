@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/mocklib/sched_mock.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -114,5 +112,4 @@ TEST_F(SchedMockFixture, Sched_Get_Priority_Adjust_Call_Expected)
 #endif  //__QNX__
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
