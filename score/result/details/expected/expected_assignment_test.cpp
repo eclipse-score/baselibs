@@ -111,7 +111,7 @@ TEST(ExpectedTest, IsMoveAssignableWithError)
 
 TEST(ExpectedTest, MoveAssignmentHasCorrectNoexcept)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__result__exception_free_operation");
+    RecordProperty("PartiallyVerifies", "comp_req__result__type_safety");
     RecordProperty("Description",
                    "Check that expected's move assignment is noexcept only when both the value and error types "
                    "are themselves nothrow move-assignable and nothrow move-constructible.");
@@ -295,7 +295,7 @@ TEST(ExpectedTest, CanSwapWithMemberSwap)
 
 TEST(ExpectedTest, SwapHasCorrectNoexceptSpecification)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__result__exception_free_operation");
+    RecordProperty("PartiallyVerifies", "comp_req__result__type_safety");
     RecordProperty("Description",
                    "Check that expected's swap is noexcept only when both the value and error types are "
                    "themselves nothrow swappable.");
@@ -374,7 +374,7 @@ TEST(ExpectedVoidTest, IsMoveAssignableWithError)
 
 TEST(ExpectedVoidTest, MoveAssignmentHasCorrectNoexcept)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__result__exception_free_operation");
+    RecordProperty("PartiallyVerifies", "comp_req__result__type_safety");
     RecordProperty("Description",
                    "Check that expected<void, E>'s move assignment is noexcept only when E is itself nothrow "
                    "move-assignable and nothrow move-constructible.");
@@ -472,7 +472,7 @@ TEST(ExpectedVoidTest, CanSwapWithMemberSwap)
 
 TEST(ExpectedVoidTest, SwapHasCorrectNoexceptSpecification)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__result__exception_free_operation");
+    RecordProperty("PartiallyVerifies", "comp_req__result__type_safety");
     RecordProperty("Description",
                    "Check that expected<void, E>'s swap is noexcept only when E is itself nothrow swappable.");
     RecordProperty("TestType", "requirements-based");

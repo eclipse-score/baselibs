@@ -16,6 +16,14 @@
 Safety Manual VaJson
 ********************
 
+Vector created the safety manual below for the standalone VaJson product.
+It is retained as upstream evidence.
+The commented block is the upstream text and is not rendered.
+
+The assumptions that users of the JSON component must fulfill are the :ref:`Assumptions of Use of the JSON component <json_aou_requirements>`.
+
+The mapping of the upstream items to S-CORE needs is given in :doc:`SafetyAnalysis`.
+
 ..
     Assumed Safety Requirements
     ===========================

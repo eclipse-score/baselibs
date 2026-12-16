@@ -1,7 +1,7 @@
 ---
 name: requirements-management-skill
 description: >-
-   Requirements traceability for S-CORE baselibs Sphinx-Needs. Use when authoring or reviewing comp_req/aou_req requirements, looking up external feat_req/stkh_req needs, validating version-pinned links and safety consistency. Use also when authoring/reviewing/migrating C++ and Rust unit tests as those always need comp_req links and verification metadata.
+   Requirements traceability for S-CORE baselibs Sphinx-Needs. Use when authoring or reviewing comp_req/aou_req requirements, looking up external feat_req/stkh_req needs, validating version-pinned links and safety consistency, or authoring, reviewing, or migrating C++ gtest and Rust tests under score/.
 ---
 
 # Requirements Management Skill
@@ -35,9 +35,9 @@ description: >-
 
 ### Link tests to requirements
 
-1. Read [`test-to-requirement-linking.md`](test-to-requirement-linking.md) before authoring, reviewing, or migrating test metadata.
-2. Link C++ gtest and Rust unit tests to the `comp_req__...` they verify using the mandated metadata: `PartiallyVerifies` / `FullyVerifies`, `TestType`, `DerivationTechnique`, and `Description`.
-3. The route is complete when every affected test has correct metadata and the requirement it verifies exists.
+1. Read [`test-to-requirement-linking.md`](test-to-requirement-linking.md) for linking scope, metadata rules, and review criteria.
+2. Link each in-scope C++ gtest or Rust test under `score/` to the `comp_req__...` it verifies using `PartiallyVerifies` or `FullyVerifies`, `TestType`, `DerivationTechnique`, and `Description`, leaving out-of-scope tests unlinked.
+3. The route is complete when every touched test satisfies the scope rules in [`test-to-requirement-linking.md`](test-to-requirement-linking.md) and the documentation build reports no unresolved links.
 
 ## Requirement Types, Traceability & Naming
 

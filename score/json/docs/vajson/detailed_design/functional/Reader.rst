@@ -26,10 +26,13 @@ Deserialization
 
 Reading of JSON documents is done by the class score::json::internal::parser::StructureParser by implementing a SAX-style JSON parser.
 The JSON data must be provided to the parser as
-* a path to a file
+
+* a path to a file together with the maximum size of the file, or
 * a character buffer.
 
-The JSON document size and the number of concurrently parsed documents is not restricted by vaJson.
+Reading from a file fails if the path does not refer to a regular file, if the file cannot be read or if the file is
+larger than the maximum size.
+The number of concurrently parsed documents is not restricted by vaJson.
 
 Sequences
 ^^^^^^^^^
@@ -105,4 +108,5 @@ Error reporting
     :safety: ASIL_D
     :trace: CREQ-Json-Validation
 
-Upon detection of an error, the parser returns from Parse() with the error of the JSON library that describes it.
+Upon detection of an error, the parser returns from Parse() with a score::Result<void> that holds the error of the
+JSON library that describes it.
