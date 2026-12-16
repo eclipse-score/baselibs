@@ -46,6 +46,12 @@ class TimeImpl final : public Time
 
     score::cpp::expected<std::int32_t, Error> clock_getcpuclockid(const pid_t pid,
                                                                   clockid_t& clock_id) const noexcept override;
+
+    [[nodiscard]] score::cpp::expected<std::int32_t, Error> clock_nanosleep(
+        const clockid_t clock_id,
+        const std::int32_t flags,
+        const struct timespec* const request,
+        struct timespec* const remain) const noexcept override;
 };
 
 }  // namespace score::os

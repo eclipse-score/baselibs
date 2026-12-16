@@ -52,6 +52,10 @@ class TimeMock : public Time
                 clock_getcpuclockid,
                 (const pid_t, clockid_t&),
                 (const, noexcept, override));
+    MOCK_METHOD((score::cpp::expected<std::int32_t, Error>),
+                clock_nanosleep,
+                (const clockid_t, const std::int32_t, const struct timespec*, struct timespec*),
+                (const, noexcept, override));
 };
 
 }  // namespace score::os
