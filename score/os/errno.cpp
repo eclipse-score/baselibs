@@ -124,6 +124,15 @@ score::os::Error::Code convertErrnoToCode(const std::int32_t error_number) noexc
         // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
         case ETIMEDOUT:
             return score::os::Error::Code::kKernelTimeout;
+        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
+        case E2BIG:
+            return score::os::Error::Code::kArgumentListTooLong;
+        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
+        case ENOEXEC:
+            return score::os::Error::Code::kExecFormatError;
+        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
+        case ETXTBSY:
+            return score::os::Error::Code::kTextFileBusy;
         default:
             break;
     }

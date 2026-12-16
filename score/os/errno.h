@@ -66,7 +66,11 @@ class Error final
         kGlobAborted,
         kGlobNoMatch,
         kGlobNoSpace,
-        kUnexpected,                      // use when an error appears that is not represented as OS agnostic
+        kUnexpected,  // use when an error appears that is not represented as OS agnostic
+        // The new codes must stay before the explicitly initialized enumerators below, which restart the counting.
+        kArgumentListTooLong,
+        kExecFormatError,
+        kTextFileBusy,
         kReadOnlyFileSystem = EROFS,      // shall be removed once the transition is completed
         kNoSuchFileOrDirectory = ENOENT,  // shall be removed once the transition is completed
         kNoSuchProcess,
