@@ -185,7 +185,7 @@ InotifyInstanceImpl::Read() noexcept
 score::cpp::expected<NonBlockingFileDescriptor, Error>
 InotifyInstanceImpl::InitializeInotify(Inotify& inotify, Fcntl& fcntl, const std::shared_ptr<Unistd>& unistd) noexcept
 {
-    const auto expected_inotify_file_descriptor = inotify.inotify_init();
+    const auto expected_inotify_file_descriptor = inotify.inotify_init1(Inotify::InitFlag::kCloseOnExec);
     if (!(expected_inotify_file_descriptor.has_value()))
     {
         return score::cpp::make_unexpected(expected_inotify_file_descriptor.error());
