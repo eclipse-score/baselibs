@@ -18,9 +18,6 @@ cc_library(
     testonly = True,
     srcs = ["udp_socket_mock.cpp"],
     hdrs = ["udp_socket_mock.h"],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],
     deps = [
         "@googletest//:gtest",

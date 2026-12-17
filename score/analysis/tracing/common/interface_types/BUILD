@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "generic_trace_api_types",
@@ -22,7 +21,6 @@ cc_library(
     hdrs = [
         "types.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//score/analysis/tracing:__subpackages__",
@@ -37,7 +35,6 @@ cc_library(
     name = "shared_memory_location",
     srcs = ["shared_memory_location.cpp"],
     hdrs = ["shared_memory_location.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//score/analysis/tracing:__subpackages__",
@@ -51,7 +48,6 @@ cc_library(
     name = "shared_memory_chunk",
     srcs = ["shared_memory_chunk.cpp"],
     hdrs = ["shared_memory_chunk.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//score/analysis/tracing:__subpackages__",

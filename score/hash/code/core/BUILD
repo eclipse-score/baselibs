@@ -13,10 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
-COMPILER_WARNING_FEATURES = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "core",
     srcs = [
@@ -29,7 +25,6 @@ cc_library(
         "i_hash_calculator.h",
         "typed_hash.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/hash:__subpackages__"],
     deps = [
@@ -46,7 +41,6 @@ cc_library(
     hdrs = [
         "hash_calculator_mock.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         "@score_baselibs//score/hash/code/common",
@@ -59,7 +53,6 @@ cc_test(
         "hash_test.cpp",
         "typed_hash_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":core",

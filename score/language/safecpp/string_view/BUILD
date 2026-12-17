@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "null_termination_violation_policies",
     srcs = ["null_termination_violation_policies.cpp"],
     hdrs = ["null_termination_violation_policies.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -31,7 +29,7 @@ cc_gtest_unit_test(
     srcs = [
         "null_termination_violation_policies_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "throws_upon_exception",
     ],
     deps = [
@@ -43,7 +41,6 @@ cc_library(
     name = "null_termination_check",
     srcs = ["null_termination_check.cpp"],
     hdrs = ["null_termination_check.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -60,7 +57,7 @@ cc_gtest_unit_test(
     srcs = [
         "null_termination_check_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "throws_upon_exception",
     ],
     deps = [
@@ -73,7 +70,6 @@ cc_library(
     name = "char_traits_wrapper",
     srcs = ["char_traits_wrapper.cpp"],
     hdrs = ["char_traits_wrapper.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -87,7 +83,6 @@ cc_library(
     name = "zstring_view",
     srcs = ["zstring_view.cpp"],
     hdrs = ["zstring_view.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -103,7 +98,6 @@ cc_gtest_unit_test(
     srcs = [
         "zstring_view_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":zstring_view",
         "@score_baselibs//score/language/futurecpp",

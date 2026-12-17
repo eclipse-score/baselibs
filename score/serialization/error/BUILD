@@ -19,7 +19,6 @@ cc_library(
     hdrs = ["serialization_error.h"],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["FFI"],
@@ -36,7 +35,6 @@ cc_test(
     features = [
         "aborts_upon_exception",
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["unit"],

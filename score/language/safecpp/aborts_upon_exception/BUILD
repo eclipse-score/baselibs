@@ -16,9 +16,6 @@ load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 cc_library(
     name = "abortsuponexception",
     srcs = ["aborts_upon_exception.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],
 )
 

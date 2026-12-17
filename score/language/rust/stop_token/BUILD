@@ -14,13 +14,11 @@
 load("@cxx.rs//tools/bazel:rust_cxx_bridge.bzl", "rust_cxx_bridge")
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "stop_token_adapter",
     srcs = ["cpp/stop_token_adapter.cpp"],
     hdrs = ["cpp/stop_token_adapter.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = ["@score_baselibs//score/language/futurecpp"],
 )
@@ -30,7 +28,6 @@ cc_library(
     testonly = True,
     srcs = ["cpp/stop_token_consumer.cpp"],
     hdrs = ["cpp/stop_token_consumer.h"],
-    features = COMPILER_WARNING_FEATURES,
     deps = ["@score_baselibs//score/language/futurecpp"],
 )
 

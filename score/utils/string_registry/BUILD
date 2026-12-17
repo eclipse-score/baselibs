@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test", "cc_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "string_registry",
@@ -23,7 +22,6 @@ cc_library(
     hdrs = [
         "string_registry.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",
@@ -38,7 +36,6 @@ cc_gtest_unit_test(
     ],
     features = [
         "aborts_upon_exception",
-        "strict_warnings",
     ],
     deps = [
         ":string_registry",
@@ -50,7 +47,6 @@ cc_library(
     hdrs = [
         "registry_string_view.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",
@@ -64,7 +60,6 @@ cc_unit_test(
     ],
     features = [
         "aborts_upon_exception",
-        "strict_warnings",
     ],
     deps = [
         ":registry_string_view",

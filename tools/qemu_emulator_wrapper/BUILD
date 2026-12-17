@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_binary")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("//tools/qemu_emulator_wrapper:qemu.bzl", "qemu_aarch64")
 
 exports_files(
@@ -24,7 +23,6 @@ cc_binary(
     name = "qemu_wrapper_smoke_binary",
     testonly = True,
     srcs = ["qemu_wrapper_smoke_binary.cpp"],
-    features = COMPILER_WARNING_FEATURES,
 )
 
 # The host-side harness launches QEMU itself, so override the configured --run_under.

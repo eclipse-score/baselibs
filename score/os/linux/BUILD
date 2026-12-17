@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 exports_files([
     "capability.h",
@@ -57,7 +56,6 @@ cc_library(
         "timex.cpp",
         "unistd.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     linkopts = [
         "-lrt",
         "-lpthread",

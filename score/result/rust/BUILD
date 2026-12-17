@@ -14,14 +14,12 @@
 load("@cxx.rs//tools/bazel:rust_cxx_bridge.bzl", "rust_cxx_bridge")
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@rules_rust//rust:defs.bzl", "rust_doc", "rust_library", "rust_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "ffi_test_helpers",
     testonly = True,
     srcs = ["ffi_test_helpers.cpp"],
     hdrs = [],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         "@score_baselibs//score/result:error",
         "@score_baselibs//score/result:error_msg_mapping",
@@ -57,7 +55,6 @@ alias(
 cc_library(
     name = "result_cxx",
     hdrs = ["result_cxx.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         "@cxx.rs//:core",

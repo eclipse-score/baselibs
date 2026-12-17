@@ -12,14 +12,13 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_test")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_test(
     name = "abortable_blocking_reader_test",
     srcs = [
         "abortable_blocking_reader_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -41,7 +40,6 @@ cc_test(
     srcs = [
         "tcp_keep_alive_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -56,7 +54,6 @@ cc_test(
     srcs = [
         "mqueueintegration_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -69,7 +66,6 @@ cc_test(
     srcs = [
         "mqunit_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -82,7 +78,6 @@ cc_test(
 cc_test(
     name = "signal_test",
     srcs = ["signal_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -94,7 +89,6 @@ cc_test(
 cc_test(
     name = "thread_test",
     srcs = ["thread_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -106,7 +100,6 @@ cc_test(
 cc_test(
     name = "pmutex_test",
     srcs = ["pmutexTest.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -117,7 +110,6 @@ cc_test(
 cc_test(
     name = "high_resolution_steady_clock_test",
     srcs = ["high_resolution_steady_clock_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -128,7 +120,6 @@ cc_test(
 cc_test(
     name = "spinlock_test",
     srcs = ["spinlocktest.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -139,7 +130,6 @@ cc_test(
 cc_test(
     name = "path_test",
     srcs = ["path_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "unit",
     ],
@@ -153,7 +143,6 @@ cc_test(
 cc_test(
     name = "detect_os_test",
     srcs = ["detect_os_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "unit",
     ],
@@ -167,7 +156,6 @@ cc_test(
 cc_test(
     name = "machine_test",
     srcs = ["machine_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     local_defines = select({
         "@score_baselibs//bazel/settings/qemu:on_qemu": ["MACHINE_QEMU"],
         "//conditions:default": [],

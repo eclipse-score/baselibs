@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_test")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 package(default_visibility = [
     "@score_baselibs//score/os/test:__subpackages__",
@@ -61,7 +60,7 @@ test_suite(
 cc_test(
     name = "netdb_test",
     srcs = ["netdb_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     linkopts = [
@@ -80,7 +79,7 @@ cc_test(
 cc_test(
     name = "net_if_test",
     srcs = ["net_if_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     linkopts = [
@@ -100,7 +99,7 @@ cc_test(
 cc_test(
     name = "ifaddrs_test",
     srcs = ["ifaddrs_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     linkopts = [
@@ -118,7 +117,7 @@ cc_test(
 cc_test(
     name = "arpa_inet_test",
     srcs = ["arpa_inet_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     linkopts = [
@@ -136,7 +135,7 @@ cc_test(
 cc_test(
     name = "memory_allocator_test",
     srcs = ["memory_allocator_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -148,7 +147,7 @@ cc_test(
 cc_test(
     name = "sched_test",
     srcs = ["sched_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["manual"],
@@ -161,7 +160,6 @@ cc_test(
 cc_test(
     name = "sys_poll_test",
     srcs = ["sys_poll_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["manual"],
     deps = [
         "@googletest//:gtest_main",
@@ -172,7 +170,6 @@ cc_test(
 cc_test(
     name = "sys_uio_test",
     srcs = ["sys_uio_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -183,7 +180,7 @@ cc_test(
 cc_test(
     name = "errno_test",
     srcs = ["errno_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -200,7 +197,7 @@ cc_test(
 cc_test(
     name = "mqueue_test",
     srcs = ["mqueue_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -214,7 +211,7 @@ cc_test(
 cc_test(
     name = "statvfs_test",
     srcs = ["statvfs_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -227,7 +224,7 @@ cc_test(
 cc_test(
     name = "libgen_test",
     srcs = ["libgen_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["manual"],
@@ -240,7 +237,7 @@ cc_test(
 cc_test(
     name = "time_test",
     srcs = ["time_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["manual"],
@@ -256,7 +253,7 @@ cc_test(
         "fcntl_impl_test.cpp",
         "fcntl_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -270,7 +267,7 @@ cc_test(
 cc_test(
     name = "stat_test",
     srcs = ["stat_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = [
@@ -288,7 +285,7 @@ cc_test(
     srcs = [
         "inotify_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -304,7 +301,7 @@ cc_test(
     srcs = [
         "ioctl_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     linkopts = [
@@ -325,7 +322,7 @@ cc_test(
     srcs = [
         "acl_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -341,7 +338,7 @@ cc_test(
     srcs = [
         "spawn_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["manual"],
@@ -357,7 +354,7 @@ cc_test(
     srcs = [
         "semaphore_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -371,7 +368,7 @@ cc_test(
 cc_test(
     name = "pthread_test",
     srcs = ["pthread_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -385,7 +382,7 @@ cc_test(
 cc_test(
     name = "uname_test",
     srcs = ["uname_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -399,7 +396,7 @@ cc_test(
 cc_test(
     name = "ftw_test",
     srcs = ["ftw_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = [
@@ -417,7 +414,7 @@ cc_test(
     srcs = [
         "ObjectSeam_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -433,7 +430,7 @@ cc_test(
     srcs = [
         "socket_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -453,7 +450,7 @@ cc_test(
         "mmanTest.cpp",
         "unistdTest.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -470,7 +467,7 @@ cc_test(
 cc_test(
     name = "sched_mock_test",
     srcs = ["sched_mock_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -485,7 +482,7 @@ cc_test(
     srcs = [
         "capability_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -502,7 +499,7 @@ cc_test(
     srcs = [
         "dirent_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -515,7 +512,7 @@ cc_test(
 cc_test(
     name = "stdio_test",
     srcs = ["stdio_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -528,7 +525,7 @@ cc_test(
 cc_test(
     name = "grp_test",
     srcs = ["grp_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -541,7 +538,7 @@ cc_test(
 cc_test(
     name = "stdlib_impl_test",
     srcs = ["stdlib_impl_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -556,7 +553,7 @@ cc_test(
     srcs = [
         "string_impl_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -571,7 +568,7 @@ cc_test(
     srcs = [
         "sys_wait_impl_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -584,7 +581,7 @@ cc_test(
 cc_test(
     name = "getopt_test",
     srcs = ["getopt_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -597,7 +594,7 @@ cc_test(
 cc_test(
     name = "string_test",
     srcs = ["string_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -610,7 +607,7 @@ cc_test(
 cc_test(
     name = "mount_test",
     srcs = ["mount_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -626,7 +623,7 @@ cc_test(
         "glob_impl_test.cpp",
         "glob_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],
@@ -639,7 +636,6 @@ cc_test(
 cc_test(
     name = "sigevent_test",
     srcs = ["sigevent_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -654,7 +650,6 @@ cc_test(
 cc_test(
     name = "version_test",
     srcs = ["version_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -668,7 +663,7 @@ cc_test(
 cc_test(
     name = "dlfcn_impl_test",
     srcs = ["dlfcn_impl_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = ["unit"],

@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "type_traits",
     srcs = ["type_traits.cpp"],
     hdrs = ["type_traits.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/language/safecpp/safe_math:__subpackages__"],
 )
@@ -27,7 +25,6 @@ cc_library(
 cc_gtest_unit_test(
     name = "unit_test",
     srcs = ["type_traits_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/language/safecpp/safe_math:__pkg__",
     ],

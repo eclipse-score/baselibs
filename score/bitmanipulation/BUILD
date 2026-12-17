@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 cc_test(
@@ -20,7 +19,6 @@ cc_test(
     srcs = ["bit_manipulation_test.cpp"],
     features = [
         "aborts_upon_exception",
-        "strict_warnings",
     ],
     tags = ["unit"],
     deps = [
@@ -34,7 +32,6 @@ cc_test(
     srcs = ["bitmask_operators_test.cpp"],
     features = [
         "aborts_upon_exception",
-        "strict_warnings",
     ],
     tags = ["unit"],
     deps = [
@@ -47,7 +44,6 @@ cc_library(
     name = "bitmanipulation",
     srcs = ["bit_manipulation.cpp"],
     hdrs = ["bit_manipulation.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -58,7 +54,6 @@ cc_library(
     name = "bitmask_operators",
     srcs = ["bitmask_operators.cpp"],
     hdrs = ["bitmask_operators.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only

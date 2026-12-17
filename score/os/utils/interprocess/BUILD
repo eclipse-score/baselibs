@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "interprocess_mutex",
     srcs = ["interprocess_mutex.cpp"],
     hdrs = ["interprocess_mutex.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/concurrency:__pkg__",
@@ -34,7 +32,6 @@ cc_library(
     name = "interprocess_conditional_variable",
     srcs = ["interprocess_conditional_variable.cpp"],
     hdrs = ["interprocess_conditional_variable.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/concurrency:__pkg__",
@@ -50,7 +47,6 @@ cc_library(
     name = "interprocess_notification",
     srcs = ["interprocess_notification.cpp"],
     hdrs = ["interprocess_notification.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":interprocess_conditional_variable",
@@ -63,13 +59,11 @@ cc_library(
 cc_gtest_unit_test(
     name = "interprocess_conditional_variable_test",
     srcs = ["interprocess_conditional_variable_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [":interprocess_conditional_variable"],
 )
 
 cc_gtest_unit_test(
     name = "interprocess_notification_test",
     srcs = ["interprocess_notification_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [":interprocess_notification"],
 )

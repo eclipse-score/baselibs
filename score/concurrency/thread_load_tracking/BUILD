@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "thread_load_tracking",
@@ -28,7 +27,6 @@ cc_library(
         "work_load.h",
     ],
     deprecation = "Deprecated and will be removed with no replacement.",
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -44,7 +42,7 @@ cc_gtest_unit_test(
     srcs = [
         "thread_load_tracking_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     deps = [

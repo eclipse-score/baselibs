@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "channel_mock",
@@ -58,7 +57,6 @@ cc_library(
     testonly = True,
     srcs = ["mock_inout.cpp"],
     hdrs = ["mock_inout.h"],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
     deps = [
@@ -72,7 +70,6 @@ cc_library(
     testonly = True,
     srcs = ["mock_mman.cpp"],
     hdrs = ["mock_mman.h"],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
     deps = [
@@ -112,7 +109,6 @@ cc_library(
     testonly = True,
     srcs = ["mock_pathmgr.cpp"],
     hdrs = ["mock_pathmgr.h"],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
     deps = [
@@ -171,7 +167,6 @@ cc_library(
     testonly = True,
     srcs = ["mock_resmgr.cpp"],
     hdrs = ["mock_resmgr.h"],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [
         "@score_baselibs//score/os:__subpackages__",

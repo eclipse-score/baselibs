@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@rules_rust//rust:defs.bzl", "rust_doc", "rust_library", "rust_test")
-load("//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 rust_library(
     name = "libcpp",
@@ -42,7 +41,6 @@ cc_library(
     name = "ffi_test_helpers",
     srcs = ["ffi_test_helpers.cpp"],
     hdrs = [],
-    features = COMPILER_WARNING_FEATURES,
 )
 
 rust_doc(

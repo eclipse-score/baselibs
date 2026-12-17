@@ -13,10 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
-COMPILER_WARNING_FEATURES = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "openssl_cal",
     srcs = [
@@ -25,7 +21,6 @@ cc_library(
     hdrs = [
         "openssl_hash_calculator.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         "@score_baselibs//score/hash/code/common",
@@ -39,7 +34,6 @@ cc_test(
     srcs = [
         "openssl_hash_calculator_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         "@googletest//:gtest",

@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 cc_library(
@@ -20,7 +19,6 @@ cc_library(
     hdrs = [
         "filesystem.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",
@@ -38,7 +36,6 @@ cc_library(
     hdrs = [
         "filesystem_mock.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//visibility:public",  # platform_only
     ],
@@ -59,7 +56,6 @@ cc_library(
     hdrs = [
         "filesystem_struct.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [":__subpackages__"],
     deps = [
@@ -73,7 +69,6 @@ cc_library(
     name = "path",
     srcs = ["path.cpp"],
     hdrs = ["path.h"],
-    features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         "@score_baselibs//score/language/futurecpp",
     ],
@@ -85,7 +80,6 @@ cc_library(
     name = "error",
     srcs = ["error.cpp"],
     hdrs = ["error.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [":__subpackages__"],
     deps = ["@score_baselibs//score/result"],
@@ -95,7 +89,6 @@ cc_library(
     name = "file_status",
     srcs = ["file_status.cpp"],
     hdrs = ["file_status.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [":__subpackages__"],
     deps = ["@score_baselibs//score/os:stat"],
@@ -117,7 +110,6 @@ cc_library(
         "iterator/directory_iterator.h",
         "iterator/recursive_directory_iterator.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         "@score_baselibs//score/language/futurecpp",
     ],
@@ -149,7 +141,6 @@ cc_library(
         "standard_filesystem_fake.h",
         "standard_filesystem_mock.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         ":__subpackages__",
     ],
@@ -178,7 +169,6 @@ cc_test(
         "path_test.cpp",
         "standard_filesystem_fake_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":standard_filesystem",

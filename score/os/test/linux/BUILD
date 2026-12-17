@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_test")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 test_suite(
     name = "unit_tests_linux",
@@ -27,7 +26,6 @@ test_suite(
 cc_test(
     name = "unistd_test",
     srcs = ["unistd_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "unit",
     ],
@@ -45,7 +43,6 @@ cc_test(
     srcs = [
         "pthread_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "unit",
     ],
@@ -61,7 +58,6 @@ cc_test(
     srcs = [
         "syslog_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "unit",
     ],

@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 cc_library(
@@ -28,7 +27,6 @@ cc_library(
         "error_code.h",
         "error_domain.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
 )
@@ -36,7 +34,6 @@ cc_library(
 cc_library(
     name = "result",
     hdrs = ["result.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -52,7 +49,6 @@ cc_library(
 cc_library(
     name = "result_for_rust",
     hdrs = ["result.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -67,7 +63,6 @@ cc_library(
     name = "error_msg_mapping",
     srcs = ["error_msg_mapping.cpp"],
     hdrs = ["error_msg_mapping.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/result:__subpackages__",
@@ -83,7 +78,6 @@ cc_gtest_unit_test(
         "dummy_error_code.h",
         "error_msg_mapping_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":error_msg_mapping",
         ":result",
@@ -97,7 +91,6 @@ cc_gtest_unit_test(
         "error_test.cpp",
         "result_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":error",
         ":result",

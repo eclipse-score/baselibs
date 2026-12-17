@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "serializer",
     srcs = ["serializer.cpp"],
     hdrs = ["serializer.h"],
-    features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         "@score_baselibs//score/json/internal/writer/vajson:formatting_writer",
         "@score_baselibs//score/language/futurecpp",
@@ -36,6 +34,5 @@ cc_library(
 cc_gtest_unit_test(
     name = "serializer_test",
     srcs = ["serializer_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [":serializer"],
 )

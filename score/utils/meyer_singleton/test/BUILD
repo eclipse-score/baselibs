@@ -12,14 +12,12 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "single_test_per_process_fixture",
     testonly = True,
     srcs = ["single_test_per_process_fixture.cpp"],
     hdrs = ["single_test_per_process_fixture.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         "@googletest//:gtest",

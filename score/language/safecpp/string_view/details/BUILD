@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "zspan",
     srcs = ["zspan.cpp"],
     hdrs = ["zspan.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/language/safecpp/string_view:__pkg__",
@@ -34,7 +32,7 @@ cc_gtest_unit_test(
     srcs = [
         "zspan_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "throws_upon_exception",
     ],
     visibility = [

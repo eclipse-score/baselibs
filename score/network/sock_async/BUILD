@@ -21,9 +21,6 @@ cc_library(
     hdrs = [
         "sock_async.h",
     ],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],  # platform_only
     deps = [
         "@score_baselibs//score/concurrency:thread_pool",
@@ -39,9 +36,6 @@ cc_library(
     name = "net_endpoint",
     srcs = ["net_endpoint.cpp"],
     hdrs = ["net_endpoint.h"],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],  # platform_only
     deps = [
         "@score_baselibs//score/network:ipv4_address",
@@ -55,9 +49,6 @@ cc_library(
     ],
     hdrs = [
         "sock_factory.h",
-    ],
-    features = [
-        "strict_warnings",
     ],
     visibility = ["//visibility:public"],  # platform_only
     deps = [
@@ -73,9 +64,6 @@ cc_library(
     name = "socket_ctrl",
     srcs = ["sock_ctrl.cpp"],
     hdrs = ["sock_ctrl.h"],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],  # platform_only
     deps = [
         "@score_baselibs//score/concurrency:thread_pool",
@@ -90,9 +78,6 @@ cc_library(
         "socket.cpp",
         "socket.h",
     ],
-    features = [
-        "strict_warnings",
-    ],
     deps = [
         "@score_baselibs//score/language/futurecpp",
         "@score_baselibs//score/mw/log:frontend",
@@ -105,9 +90,6 @@ cc_library(
 cc_test(
     name = "sock_async_test",
     srcs = ["sock_async_test.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     flaky = True,
     tags = ["unit"],
     deps = [
@@ -124,9 +106,6 @@ cc_test(
 cc_test(
     name = "socket_test",
     srcs = ["socket_test.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["unit"],
     visibility = ["@score_baselibs//score/network/sock_async:__pkg__"],
     deps = [

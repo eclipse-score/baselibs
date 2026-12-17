@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
-load("//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "guarded_upstream",
     srcs = ["cpp/guarded_upstream.cpp"],
     hdrs = ["cpp/guarded_upstream.h"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         "//score/language/futurecpp",
         "//score/mw/log",
@@ -31,7 +29,6 @@ cc_library(
     name = "memory_resource_handle",
     srcs = ["cpp/memory_resource_handle.cpp"],
     hdrs = ["cpp/memory_resource_handle.h"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [":guarded_upstream"],
 )
 
@@ -39,7 +36,6 @@ cc_library(
     name = "memres_cpp",
     srcs = ["cpp/ffi.cpp"],
     hdrs = ["cpp/ffi.h"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [":memory_resource_handle"],
 )
 
@@ -56,7 +52,6 @@ rust_library(
 cc_test(
     name = "memres_test",
     srcs = ["test/memres_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":memres_cpp",

@@ -13,10 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
-COMPILER_WARNING_FEATURES = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "openssl_lib",
     srcs = [
@@ -27,7 +23,6 @@ cc_library(
         "i_openssl_lib.h",
         "openssl_lib_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["@score_baselibs//score/hash:__subpackages__"],
     deps = [
         "@score_baselibs//score/language/futurecpp",
@@ -43,7 +38,6 @@ cc_library(
         "i_openssl_lib.h",
         "openssl_lib_mock.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":openssl_lib",
@@ -56,7 +50,6 @@ cc_test(
     srcs = [
         "openssl_lib_impl_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     deps = [
         ":openssl_lib",

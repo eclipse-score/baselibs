@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@rules_rust//rust:defs.bzl", "rust_binary")
-load("//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "example_helpers",
     srcs = ["example_helpers.cpp"],
     hdrs = ["example_helpers.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//score/language/rust/memres:__pkg__"],
     deps = ["//score/language/futurecpp"],
 )

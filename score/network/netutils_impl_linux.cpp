@@ -138,7 +138,7 @@ score::cpp::optional<std::uint32_t> NetutilsImpl::get_default_gateway_ip4() cons
     {
         std::uint8_t* pRtAttrByte =
             reinterpret_cast<std::uint8_t*>(RTM_RTA(NLMSG_DATA(reinterpret_cast<nlmsghdr*>(pNlByte))));
-        int rt_attribute_len = RTM_PAYLOAD(reinterpret_cast<nlmsghdr*>(pNlByte));
+        int rt_attribute_len = static_cast<int>(RTM_PAYLOAD(reinterpret_cast<nlmsghdr*>(pNlByte)));
 
         for (; RTA_OK(reinterpret_cast<rtattr*>(pRtAttrByte), rt_attribute_len);
              pRtAttrByte =

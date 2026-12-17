@@ -26,9 +26,6 @@ cc_library(
         "i_crc32.h",
         "lookup_table.h",
     ],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -41,9 +38,6 @@ cc_library(
     hdrs = [
         "crc32_mock.h",
     ],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],
     deps = [
         ":crc_ieee",
@@ -53,9 +47,6 @@ cc_library(
 cc_test(
     name = "unit_test_ieee",
     srcs = ["crc32_ieee_test.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["unit"],
     visibility = ["@score_baselibs//score/hash:__pkg__"],
     deps = [

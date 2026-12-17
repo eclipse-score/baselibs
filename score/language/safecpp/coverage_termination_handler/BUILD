@@ -12,14 +12,12 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "coverage_termination_handler",
     testonly = True,
     srcs = ["coverage_termination_handler.cpp"],
     hdrs = ["coverage_termination_handler.h"],
-    features = COMPILER_WARNING_FEATURES,
     linkopts = ["-lgcov"],
     visibility = [
         "//visibility:public",  # platform_only

@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "acl_mock",
@@ -31,7 +30,6 @@ cc_library(
     testonly = True,
     srcs = ["mock_syslog.cpp"],
     hdrs = ["mock_syslog.h"],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:linux"],
     visibility = ["//visibility:public"],
     deps = [
@@ -446,7 +444,6 @@ cc_library(
     testonly = True,
     srcs = ["sched_mock.cpp"],
     hdrs = ["sched_mock.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         "@googletest//:gtest",
@@ -473,7 +470,6 @@ cc_library(
     testonly = True,
     srcs = ["ifaddrs_mock.cpp"],
     hdrs = ["ifaddrs_mock.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//visibility:public",  # platform_only
     ],
@@ -488,7 +484,6 @@ cc_library(
     testonly = True,
     srcs = ["capability_mock.cpp"],
     hdrs = ["capability_mock.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//visibility:public",  # platform_only
     ],

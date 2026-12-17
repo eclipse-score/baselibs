@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 cc_library(
@@ -25,7 +24,6 @@ cc_library(
         "acl.h",
         "acl_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/os:__subpackages__",
@@ -53,7 +51,6 @@ cc_library(
         "dirent.h",
         "dirent_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -72,7 +69,6 @@ cc_library(
         "stat.h",
         "stat_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -92,7 +88,6 @@ cc_library(
         "fcntl.h",
         "fcntl_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -113,7 +108,6 @@ cc_library(
         "getopt.h",
         "getopt_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -132,7 +126,6 @@ cc_library(
         "inotify.h",
         "inotify_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/os:__subpackages__",
@@ -159,7 +152,6 @@ cc_library(
         "ioctl.h",
         "ioctl_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -178,7 +170,6 @@ cc_library(
         "grp.h",
         "grp_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -197,7 +188,6 @@ cc_library(
         "libgen.h",
         "libgen_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/os:__subpackages__",
@@ -212,7 +202,6 @@ cc_library(
     name = "mqueue",
     srcs = ["mqueue.cpp"],
     hdrs = ["mqueue.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -244,7 +233,6 @@ cc_library(
         "semaphore.h",
         "semaphore_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -272,7 +260,6 @@ cc_library(
         "statvfs.h",
         "statvfs_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -286,7 +273,6 @@ cc_library(
     name = "unistd",
     srcs = ["unistd.cpp"],
     hdrs = ["unistd.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -307,7 +293,6 @@ cc_library(
         "syslog.h",
         "syslog_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:linux"],
     visibility = ["//visibility:public"],
     deps = [
@@ -329,7 +314,6 @@ cc_library(
         "arpa_inet.h",
         "netinet_in.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":errno",
@@ -341,7 +325,6 @@ cc_library(
     name = "netdb",
     srcs = ["netdb.cpp"],
     hdrs = ["netdb.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":errno",
@@ -354,7 +337,6 @@ cc_library(
     name = "net_if",
     srcs = ["net_if.cpp"],
     hdrs = ["net_if.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":errno",
@@ -373,7 +355,6 @@ cc_library(
         "socket.h",
         "socket_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":errno",
@@ -397,7 +378,6 @@ cc_library(
         "ifaddrs.h",
         "ifaddrs_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":errno",
@@ -415,7 +395,6 @@ cc_library(
         "sys_poll.h",
         "sys_poll_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -434,7 +413,6 @@ cc_library(
         "sys_uio.h",
         "sys_uio_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -458,7 +436,6 @@ cc_library(
         "capability.h",
     ],
     defines = ["ALLOW_QM"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     #if its a host build for linux do link with TP/libpcap
     deps = select({
@@ -483,7 +460,6 @@ cc_library(
         "mount.h",
         "mount_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -511,7 +487,6 @@ cc_library(
         "stdio.h",
         "stdio_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -531,7 +506,6 @@ cc_library(
         "stdlib.h",
         "stdlib_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -549,7 +523,6 @@ cc_library(
         "dlfcn.h",
         "dlfcn_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -571,7 +544,6 @@ cc_library(
         "string.h",
         "string_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -590,7 +562,6 @@ cc_library(
         "time.h",
         "time_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -603,7 +574,6 @@ cc_library(
     name = "mman",
     srcs = ["mman.cpp"],
     hdrs = ["mman.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -623,7 +593,6 @@ cc_library(
         "errno.h",
         "errno_decl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     # TODO: (Ticket-75170) Clarify if amp is allowed to be used in ASIL B context
@@ -634,7 +603,6 @@ cc_library(
     name = "errno_logging",
     srcs = ["errno_logging.cpp"],
     hdrs = ["errno_logging.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -662,7 +630,6 @@ cc_library(
     hdrs = [
         "pthread.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:private"],  # only to be used via above alias
@@ -682,7 +649,6 @@ cc_library(
     hdrs = [
         "pthread.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     linkopts = ["-lpthread"],
     target_compatible_with = select({
         "@platforms//os:qnx": ["@platforms//:incompatible"],
@@ -707,7 +673,6 @@ alias(
 
 cc_library(
     name = "rt_qnx",
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:private"],  # only to be used via above alias
@@ -715,7 +680,6 @@ cc_library(
 
 cc_library(
     name = "rt_default",
-    features = COMPILER_WARNING_FEATURES,
     linkopts = ["-lrt"],
     target_compatible_with = select({
         "@platforms//os:qnx": ["@platforms//:incompatible"],
@@ -727,7 +691,6 @@ cc_library(
 cc_library(
     name = "object_seam",
     hdrs = ["ObjectSeam.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
 )
@@ -742,7 +705,6 @@ cc_library(
         "sched.h",
         "sched_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -761,7 +723,6 @@ cc_library(
         "spawn.h",
         "spawn_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -780,7 +741,6 @@ cc_library(
         "sys_wait.h",
         "sys_wait_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -799,7 +759,6 @@ cc_library(
         "uname.h",
         "uname_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -818,7 +777,6 @@ cc_library(
         "glob.h",
         "glob_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -839,7 +797,6 @@ cc_library(
     hdrs = [
         "sigevent_error.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -859,7 +816,6 @@ cc_library(
         "sigevent.h",
         "sigevent_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -877,7 +833,6 @@ cc_library(
     hdrs = [
         "version.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = select({

@@ -19,7 +19,6 @@ cc_library(
     hdrs = ["unsigned_integral_only_strategy.h"],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["FFI"],
@@ -37,7 +36,6 @@ cc_library(
     hdrs = ["uds_strategy.h"],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["FFI"],
@@ -61,7 +59,6 @@ cc_library(
     ],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["FFI"],
@@ -76,7 +73,6 @@ cc_library(
     hdrs = ["uds_strategy_serialization_test_helper.h"],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     visibility = ["//visibility:public"],  # platform_only
@@ -98,7 +94,6 @@ cc_test(
     features = [
         "aborts_upon_exception",
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["unit"],
@@ -117,7 +112,6 @@ cc_test(
     features = [
         "aborts_upon_exception",
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["unit"],

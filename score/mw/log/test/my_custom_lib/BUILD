@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "my_custom_type_mw_log",
@@ -24,7 +23,6 @@ cc_library(
         "my_custom_type.h",
         "my_custom_type_mw_log.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//visibility:public",
     ],

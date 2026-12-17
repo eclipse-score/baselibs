@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_baselibs//score/quality/clang_tidy:extra_checks.bzl", "clang_tidy_extra_checks")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
@@ -25,7 +24,6 @@ cc_library(
     name = "endianness",
     srcs = ["endianness.cpp"],
     hdrs = ["endianness.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = ["@score_baselibs//score/language/futurecpp"],
@@ -35,7 +33,6 @@ cc_library(
     name = "data_type_size_info",
     srcs = ["data_type_size_info.cpp"],
     hdrs = ["data_type_size_info.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = ["@score_baselibs//score/language/futurecpp"],
@@ -46,7 +43,6 @@ cc_library(
     hdrs = [
         "pmr_ring_buffer.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -63,7 +59,6 @@ cc_test(
     ],
     features = [
         "aborts_upon_exception",
-        "strict_warnings",
     ],
     tags = ["unit"],
     deps = [
@@ -79,7 +74,6 @@ cc_test(
     ],
     features = [
         "aborts_upon_exception",
-        "strict_warnings",
     ],
     tags = ["unit"],
     deps = [
@@ -91,7 +85,7 @@ cc_test(
 cc_unit_test(
     name = "data_type_size_info_test",
     srcs = ["data_type_size_info_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         # These tests catch exceptions instead of using gtest EXPECT_DEATH so we disable aborts_upon_exception.
         "-aborts_upon_exception",
     ],
