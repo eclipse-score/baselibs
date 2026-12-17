@@ -16,6 +16,7 @@
 #include "gtest/gtest.h"
 
 #include <fcntl.h>
+#include <cerrno>
 #include <cstdint>
 
 namespace score
@@ -106,13 +107,17 @@ TEST_F(SpawnTest, posix_spawnattr_setflags_failure)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
     RecordProperty("Description",
-                   "Check that posix_spawnattr_setflags with an invalid flag mask (-1) returns an error.");
+                   "Check that posix_spawnattr_setflags reports its returned error code instead of a stale errno.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto invalid_flag{-1};
+    const auto previous_errno = score::os::geterrno();
+    score::os::seterrno(EACCES);
     const auto result = score::os::Spawn::instance().posix_spawnattr_setflags(&attr, invalid_flag);
+    score::os::seterrno(previous_errno);
     ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error().GetOsDependentErrorCode(), EINVAL);
 
     std::int16_t get_flags{0};
     ASSERT_EQ(::posix_spawnattr_getflags(&attr, &get_flags), 0);
