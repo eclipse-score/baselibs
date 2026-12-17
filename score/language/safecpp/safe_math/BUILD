@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "safe_math",
     srcs = ["safe_math.cpp"],
     hdrs = ["safe_math.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -41,7 +39,6 @@ cc_library(
     name = "return_mode",
     srcs = ["return_mode.cpp"],
     hdrs = ["return_mode.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/language/safecpp/safe_math:__subpackages__"],
     deps = ["@score_baselibs//score/result"],
@@ -51,7 +48,6 @@ cc_library(
     name = "error",
     srcs = ["error.cpp"],
     hdrs = ["error.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/language/safecpp/safe_math:__subpackages__"],
     deps = ["@score_baselibs//score/result"],
@@ -60,6 +56,5 @@ cc_library(
 cc_gtest_unit_test(
     name = "error_test",
     srcs = ["error_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [":error"],
 )

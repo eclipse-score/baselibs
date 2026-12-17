@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 package(default_visibility = ["@score_baselibs//score/json:__subpackages__"])
 
@@ -35,7 +34,6 @@ cc_library(
         "structure_validator.h",
         "types.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     deps = [
         "@score_baselibs//score/filesystem",
@@ -65,7 +63,6 @@ cc_gtest_unit_test(
         "structure_parser_valid_test.cpp",
         "structure_validator_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":structure_parser_stub",
         ":vajson",
@@ -76,7 +73,6 @@ cc_library(
     name = "structure_parser_stub",
     testonly = True,
     hdrs = ["structure_parser_stub.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:private"],
     deps = [":vajson"],
 )

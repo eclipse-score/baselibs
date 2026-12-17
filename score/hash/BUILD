@@ -14,13 +14,8 @@
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
-COMPILER_WARNING_FEATURES = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "hash",
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//visibility:public",
     ],
@@ -31,7 +26,6 @@ cc_library(
 
 cc_library(
     name = "safe_hash",
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -42,7 +36,6 @@ cc_library(
 cc_library(
     name = "hash_mock",
     testonly = True,
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         "@score_baselibs//score/hash/code/core:hash_cal_mock",

@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_baselibs//score/quality/clang_tidy:extra_checks.bzl", "clang_tidy_extra_checks")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
@@ -21,7 +20,6 @@ cc_library(
     name = "flag_owner",
     srcs = ["flag_owner.cpp"],
     hdrs = ["flag_owner.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
 )
@@ -30,7 +28,6 @@ cc_library(
     name = "scope_exit",
     srcs = ["scope_exit.cpp"],
     hdrs = ["scope_exit.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -50,7 +47,6 @@ cc_gtest_unit_test(
 cc_gtest_unit_test(
     name = "scope_exit_test",
     srcs = ["scope_exit_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":scope_exit",
         "@score_baselibs//score/language/safecpp/scoped_function:move_only_scoped_function",

@@ -12,12 +12,10 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "mqueue_headers",
     hdrs = ["mqueue.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/os/utils/mocklib:__subpackages__"],
     deps = [
@@ -29,7 +27,6 @@ cc_library(
 cc_library(
     name = "mqueue",
     srcs = ["mqueue.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":mqueue_headers",
@@ -46,7 +43,6 @@ cc_library(
         "signal.h",
         "signal_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/os/utils/mocklib:__subpackages__"],
     deps = [
@@ -61,7 +57,6 @@ cc_library(
         "signal.cpp",
         "signal_impl.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -74,7 +69,6 @@ cc_library(
 cc_library(
     name = "thread_headers",
     hdrs = ["thread.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/os/utils/mocklib:__subpackages__"],
 )
@@ -87,7 +81,6 @@ cc_library(
         "@platforms//os:linux": ["thread_linux.cpp"],
         "@platforms//os:qnx": ["thread_qnx.cpp"],
     }),
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -101,7 +94,6 @@ cc_library(
     name = "high_resolution_steady_clock",
     hdrs = ["high_resolution_steady_clock.h"],
     deprecation = "Deprecated, please use //platform/aas/mw/time/HighPrecisionLocalSteadyClock instead",
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
 )
@@ -110,7 +102,6 @@ cc_library(
     name = "spinlock",
     srcs = ["spinlock.cpp"],
     hdrs = ["spinlock.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
 )
 
@@ -119,7 +110,6 @@ cc_library(
     hdrs = [
         "path.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
 )
@@ -133,7 +123,6 @@ cc_library(
         "@platforms//os:qnx": ["path_qnx.cpp"],
         "//conditions:default": ["path_linux.cpp"],
     }),
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -151,7 +140,6 @@ cc_library(
         "machine_seam.h",
         "machine_seam_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
 )
@@ -163,7 +151,6 @@ cc_library(
         "machine_seam.cpp",
         "machine_seam_impl.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     local_defines = select({
         "@score_baselibs//bazel/settings/qemu:on_qemu": ["MACHINE_QEMU"],
         "//conditions:default": [],
@@ -180,7 +167,6 @@ cc_library(
     name = "detect_os",
     srcs = ["detect_os.cpp"],
     hdrs = ["detect_os.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [
@@ -196,7 +182,6 @@ cc_library(
         "@platforms//os:qnx": ["tcp_keep_alive_qnx.cpp"],
     }),
     hdrs = ["tcp_keep_alive.h"],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = select({
         "@platforms//os:qnx": ["@score_bazel_platforms//:qnx7_1"],  # TODO: Ticket-213412 QNX8 TCP statistics are not supported yet
         "//conditions:default": [],
@@ -213,7 +198,6 @@ cc_library(
     name = "abortable_blocking_reader",
     srcs = ["abortable_blocking_reader.cpp"],
     hdrs = ["abortable_blocking_reader.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/os/utils:__subpackages__"],
     deps = [

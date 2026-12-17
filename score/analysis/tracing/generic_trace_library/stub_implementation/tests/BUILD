@@ -12,14 +12,12 @@
 # *******************************************************************************
 
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_gtest_unit_test(
     name = "generic_trace_api_stub_test",
     srcs = [
         "generic_trace_api_stub_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         "//score/analysis/tracing/generic_trace_library:implementation",
         "//score/analysis/tracing/generic_trace_library/interface_types:generic_trace_api",

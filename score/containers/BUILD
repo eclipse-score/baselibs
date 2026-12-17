@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test", "cc_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 cc_gtest_unit_test(
     name = "intrusive_list_test",
     srcs = ["intrusive_list_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":intrusivelist",
         "@score_baselibs//score/quality/compiler_warnings",
@@ -29,7 +27,7 @@ cc_gtest_unit_test(
 cc_unit_test(
     name = "dynamic_array_test",
     srcs = ["dynamic_array_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         # These tests catch exceptions instead of using gtest EXPECT_DEATH so we disable aborts_upon_exception.
         "-aborts_upon_exception",
     ],
@@ -50,7 +48,7 @@ cc_unit_test(
 cc_unit_test(
     name = "non_relocatable_vector_test",
     srcs = ["non_relocatable_vector_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         # These tests catch exceptions instead of using gtest EXPECT_DEATH so we disable aborts_upon_exception.
         "-aborts_upon_exception",
     ],
@@ -71,7 +69,7 @@ cc_unit_test(
 cc_unit_test(
     name = "non_relocatable_vector_special_member_funcs_test",
     srcs = ["non_relocatable_vector_special_member_funcs_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         # These tests catch exceptions instead of using gtest EXPECT_DEATH so we disable aborts_upon_exception.
         "-aborts_upon_exception",
     ],
@@ -92,7 +90,7 @@ cc_unit_test(
 cc_unit_test(
     name = "non_relocatable_vector_emplace_back_test",
     srcs = ["non_relocatable_vector_emplace_back_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         # These tests catch exceptions instead of using gtest EXPECT_DEATH so we disable aborts_upon_exception.
         "-aborts_upon_exception",
     ],
@@ -113,7 +111,7 @@ cc_unit_test(
 cc_unit_test(
     name = "non_relocatable_vector_capacity_test",
     srcs = ["non_relocatable_vector_capacity_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         # These tests catch exceptions instead of using gtest EXPECT_DEATH so we disable aborts_upon_exception.
         "-aborts_upon_exception",
     ],
@@ -135,7 +133,6 @@ cc_library(
     name = "dynamic_array",
     srcs = ["dynamic_array.cpp"],
     hdrs = ["dynamic_array.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -150,7 +147,6 @@ cc_library(
     name = "non_relocatable_vector",
     srcs = ["non_relocatable_vector.cpp"],
     hdrs = ["non_relocatable_vector.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -162,7 +158,6 @@ cc_library(
     name = "intrusivelist",
     srcs = ["intrusive_list.cpp"],
     hdrs = ["intrusive_list.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only

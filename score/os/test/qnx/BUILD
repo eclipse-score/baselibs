@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_test")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 package(
     default_visibility = [
@@ -23,7 +22,6 @@ package(
 cc_test(
     name = "pathmgr_test",
     srcs = ["pathmgr_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -169,7 +167,6 @@ cc_test(
         "neutrino_showcase_test.cpp",
         "neutrino_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -218,7 +215,6 @@ cc_test(
     srcs = [
         "resmgr_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -235,7 +231,6 @@ cc_test(
     srcs = [
         "secpol_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -252,7 +247,6 @@ cc_test(
     srcs = [
         "slog2_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -322,7 +316,6 @@ cc_test(
     srcs = [
         "pthread_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -367,7 +360,6 @@ cc_test(
 cc_test(
     name = "inout_test",
     srcs = ["inout_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -386,7 +378,6 @@ cc_test(
 cc_test(
     name = "mman_test",
     srcs = ["mman_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -401,7 +392,6 @@ cc_test(
 cc_test(
     name = "fs_crypto_test",
     srcs = ["fs_crypto_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -417,7 +407,6 @@ cc_test(
 cc_test(
     name = "fs_crypto_impl_test",
     srcs = ["fs_crypto_impl_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -432,7 +421,6 @@ cc_test(
 cc_test(
     name = "sigevent_qnx_test",
     srcs = ["sigevent_qnx_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",
@@ -450,7 +438,6 @@ cc_test(
     srcs = [
         "qnx_version_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = [
         "manual",  # to disable using as host unit test in CI
         "unit",

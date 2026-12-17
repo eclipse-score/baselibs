@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "factory",
@@ -24,7 +23,6 @@ cc_library(
         "filesystem_factory.h",
         "i_filesystem_factory.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/filesystem:__subpackages__",
@@ -46,7 +44,6 @@ cc_library(
         "filesystem_factory_mock.h",
         "filesystem_factory_mock_objects.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/filesystem:__subpackages__",
     ],
@@ -66,7 +63,6 @@ cc_test(
         "filesystem_factory_mock_objects_test.cpp",
         "filesystem_factory_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     visibility = [
         "@score_baselibs//score/filesystem:__pkg__",

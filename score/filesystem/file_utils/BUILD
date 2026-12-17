@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "file_utils",
@@ -24,7 +23,6 @@ cc_library(
         "file_utils.h",
         "i_file_utils.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/filesystem:__subpackages__",
@@ -51,7 +49,6 @@ cc_library(
     hdrs = [
         "file_test_utils.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//visibility:public",  # platform_only
     ],
@@ -66,7 +63,6 @@ cc_library(
     testonly = True,
     srcs = ["file_utils_fake.cpp"],
     hdrs = ["file_utils_fake.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["@score_baselibs//score/filesystem:__subpackages__"],
     deps = [
         ":mock",
@@ -81,7 +77,6 @@ cc_library(
     hdrs = [
         "file_utils_mock.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/filesystem:__subpackages__",
     ],
@@ -98,7 +93,6 @@ cc_test(
         "file_utils_test.cpp",
         "i_file_utils_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     visibility = [
         "@score_baselibs//score/filesystem:__pkg__",

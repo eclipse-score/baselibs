@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 exports_files(["capability.h"])
 
@@ -26,7 +25,6 @@ cc_library(
         "channel.h",
         "channel_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -47,7 +45,6 @@ cc_library(
         "dispatch.h",
         "dispatch_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -68,7 +65,6 @@ cc_library(
         "devctl.h",
         "devctl_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -88,7 +84,6 @@ cc_library(
         "inout.h",
         "inout_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -107,7 +102,6 @@ cc_library(
         "mman.h",
         "mman_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -124,7 +118,6 @@ cc_library(
     hdrs = [
         "iofunc.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -143,7 +136,6 @@ cc_library(
     hdrs = [
         "pcap.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [
         "//tools/coverage:__pkg__",  # coverage scope (QNX)
@@ -166,7 +158,6 @@ cc_library(
         "pathmgr.h",
         "pathmgr_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
     deps = [
@@ -185,7 +176,6 @@ cc_library(
         "procmgr.h",
         "procmgr_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -205,7 +195,6 @@ cc_library(
         "neutrino.h",
         "neutrino_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -228,7 +217,6 @@ cc_library(
         "pci.h",
         "pci_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [
         "//tools/coverage:__pkg__",  # coverage scope (QNX)
@@ -255,7 +243,6 @@ cc_library(
         "resmgr.h",
         "resmgr_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [
@@ -277,7 +264,6 @@ cc_library(
         "timer.h",
         "timer_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -302,7 +288,6 @@ cc_library(
         "types/iofunc_types.h",
         "types/types.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [
@@ -322,7 +307,6 @@ cc_library(
         "secpol.h",
         "secpol_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -343,7 +327,6 @@ cc_library(
         "sysctl.h",
         "sysctl_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
     deps = [
@@ -362,7 +345,6 @@ cc_library(
         "slog2.h",
         "slog2_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -389,7 +371,6 @@ cc_library(
         "sysmgr.h",
         "sysmgr_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -407,7 +388,6 @@ cc_library(
     hdrs = [
         "secpolev.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [
         "//tools/coverage:__pkg__",  # coverage scope (QNX)
@@ -430,7 +410,6 @@ cc_library(
         "thread_ctl.h",
         "thread_ctl_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],
@@ -449,7 +428,6 @@ cc_library(
         "unistd.h",
         "unistd_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = ["//visibility:public"],  # platform_only
@@ -468,7 +446,6 @@ cc_library(
         "fs_crypto.h",
         "fs_crypto_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [
         "//tools/coverage:__pkg__",  # coverage scope (QNX)
@@ -495,7 +472,6 @@ cc_library(
         "sigevent_qnx.h",
         "sigevent_qnx_impl.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [
@@ -513,7 +489,6 @@ cc_library(
     hdrs = [
         "qnx_version.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
     visibility = [

@@ -13,10 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 
-COMPILER_WARNING_FEATURES = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "factory",
     srcs = [
@@ -25,7 +21,6 @@ cc_library(
     hdrs = [
         "i_hash_calculator_factory.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/hash:__subpackages__"],
     deps = [
@@ -41,7 +36,6 @@ cc_library(
     hdrs = [
         "hash_calculator_factory_mock.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":factory",

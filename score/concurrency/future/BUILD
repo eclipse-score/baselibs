@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "future",
@@ -37,7 +36,6 @@ cc_library(
         "interruptible_shared_future.h",
         "interruptible_state.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -55,7 +53,6 @@ cc_library(
     name = "test_types",
     srcs = ["test_types.cpp"],
     hdrs = ["test_types.h"],
-    features = COMPILER_WARNING_FEATURES,
 )
 
 cc_gtest_unit_test(
@@ -70,7 +67,7 @@ cc_gtest_unit_test(
         "interruptible_shared_future_test.cpp",
         "interruptible_state_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     deps = [

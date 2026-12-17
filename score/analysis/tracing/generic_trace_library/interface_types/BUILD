@@ -12,12 +12,10 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "generic_trace_api",
     hdrs = ["generic_trace_api.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//score/analysis/tracing/generic_trace_library:__pkg__",
@@ -32,7 +30,6 @@ cc_library(
 cc_library(
     name = "trace_library_interface",
     hdrs = ["i_trace_library.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//score/analysis/tracing/generic_trace_library:__subpackages__",
@@ -60,7 +57,6 @@ cc_library(
         "meta_info.h",
         "meta_info_variants.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//score/analysis/tracing:__subpackages__",
@@ -80,7 +76,6 @@ cc_library(
         "service_instance_element.h",
         "trace_point_type.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//score/analysis/tracing:__subpackages__",

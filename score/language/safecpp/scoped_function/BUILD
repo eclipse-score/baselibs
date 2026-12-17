@@ -13,13 +13,11 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "scope",
     srcs = ["scope.cpp"],
     hdrs = ["scope.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -34,7 +32,6 @@ cc_library(
 cc_gtest_unit_test(
     name = "scope_test",
     srcs = ["scope_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":copyable_scoped_function",
         ":move_only_scoped_function",
@@ -49,7 +46,6 @@ cc_library(
     name = "copyable_scoped_function",
     srcs = ["copyable_scoped_function.cpp"],
     hdrs = ["copyable_scoped_function.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -71,7 +67,6 @@ cc_library(
     name = "move_only_scoped_function",
     srcs = ["move_only_scoped_function.cpp"],
     hdrs = ["move_only_scoped_function.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -98,7 +93,6 @@ cc_gtest_unit_test(
         "scoped_function_invocation_test.cpp",
         "scoped_function_movability_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":copyable_scoped_function",
         ":move_only_scoped_function",

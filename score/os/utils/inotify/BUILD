@@ -12,13 +12,11 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
-load("@score_baselibs//score/os:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "inotify_event",
     srcs = ["inotify_event.cpp"],
     hdrs = ["inotify_event.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -34,7 +32,6 @@ cc_library(
     name = "inotify_instance",
     srcs = ["inotify_instance.cpp"],
     hdrs = ["inotify_instance.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -51,7 +48,6 @@ cc_library(
     name = "inotify_instance_impl",
     srcs = ["inotify_instance_impl.cpp"],
     hdrs = ["inotify_instance_impl.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -76,7 +72,6 @@ cc_library(
     testonly = True,
     srcs = ["inotify_instance_mock.cpp"],
     hdrs = ["inotify_instance_mock.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//visibility:public",  # platform_only
     ],
@@ -91,7 +86,6 @@ cc_library(
     testonly = True,
     srcs = ["inotify_instance_facade.cpp"],
     hdrs = ["inotify_instance_facade.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//visibility:public",  # platform_only
     ],
@@ -106,7 +100,6 @@ cc_library(
     name = "inotify_watch_descriptor",
     srcs = ["inotify_watch_descriptor.cpp"],
     hdrs = ["inotify_watch_descriptor.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -120,7 +113,7 @@ cc_test(
         "inotify_instance_impl_test.cpp",
         "inotify_watch_descriptor_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES + [
+    features = [
         "aborts_upon_exception",
     ],
     tags = [

@@ -13,10 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
-COMPILER_WARNING_FEATURES = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "factory_headers",
     hdrs = [
@@ -38,7 +34,6 @@ cc_library(
     hdrs = [
         "hash_calculator_factory.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["@score_baselibs//score/hash:__pkg__"],
     deps = [
         "@score_baselibs//score/hash/code/core/factory",
@@ -56,7 +51,6 @@ cc_library(
     hdrs = [
         "safe_hash_calculator_factory.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/hash:__pkg__"],
     deps = [
@@ -94,7 +88,6 @@ cc_test(
     srcs = [
         "hash_calculator_factory_ieee_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     visibility = ["@score_baselibs//score/hash/code/core:__pkg__"],
     deps = [

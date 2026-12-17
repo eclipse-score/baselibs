@@ -201,7 +201,9 @@ Tests use Google Test (`cc_gtest_unit_test` macro from `bazel/unit_tests.bzl`), 
 - **Visibility:** Use `visibility = ["//visibility:public"]` only for libraries with a public API consumed by users of `score_baselibs`.
   Be conservative: do not expose internal or helper libraries.
   Internal targets should use package-level or narrower visibility.
-- **Compiler warnings:** Use `features = COMPILER_WARNING_FEATURES` from `score/language/safecpp:toolchain_features.bzl`.
+- **Compiler warnings:** `strict_warnings` is enabled for all targets in `REPO.bazel`.
+  Do not add warning features to individual targets.
+  Use `features = ["-strict_warnings"]` only for code that cannot be fixed, such as Copybara-synced sources.
 
 ### Safety tags
 

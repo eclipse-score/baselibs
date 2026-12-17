@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "filestream",
@@ -29,7 +28,7 @@ cc_library(
         "file_stream.h",
         "i_file_factory.h",
     ],
-    features = COMPILER_WARNING_FEATURES + ["throws_upon_exception"],
+    features = ["throws_upon_exception"],
     implementation_deps = [
         "@score_baselibs//score/filesystem:file_status",
         "@score_baselibs//score/os:fcntl",
@@ -68,7 +67,6 @@ cc_library(
         "i_string_stream_collection.h",
         "simple_string_stream_collection.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["@score_baselibs//score/filesystem:__subpackages__"],
     deps = [
         ":filestream",
@@ -83,7 +81,6 @@ cc_test(
         "file_factory_test.cpp",
         "i_file_factory_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     visibility = [
         "@score_baselibs//score/filesystem:__pkg__",
@@ -120,7 +117,6 @@ cc_test(
     defines = [
         "STDIO_FILEBUF_BASE_TESTING",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     visibility = [
         "@score_baselibs//score/filesystem:__pkg__",

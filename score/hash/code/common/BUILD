@@ -13,10 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
-COMPILER_WARNING_FEATURES = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "common",
     srcs = [
@@ -27,7 +23,6 @@ cc_library(
         "algorithms.h",
         "error.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/hash:__subpackages__"],
     deps = [
@@ -45,7 +40,6 @@ cc_library(
     hdrs = [
         "gtest_printers.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = ["@score_baselibs//score/hash:__subpackages__"],
     deps = [
         ":common",
@@ -62,7 +56,6 @@ cc_test(
         "algorithms_test.cpp",
         "error_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     visibility = ["@score_baselibs//score/hash:__subpackages__"],
     deps = [

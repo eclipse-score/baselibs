@@ -13,10 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
-_compiler_warning_features = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "serialization",
     hdrs = [
@@ -26,7 +22,6 @@ cc_library(
         "include/serialization/visit_size.h",
         "include/serialization/visit_type_traits.h",
     ],
-    features = _compiler_warning_features,
     include_prefix = "static_reflection_with_serialization",
     strip_include_prefix = "include",
     tags = ["FFI"],
@@ -58,7 +53,6 @@ cc_test(
         "test/ut/test_skip_deserialize.cpp",
         "test/ut/visitor_test_types.h",
     ],
-    features = _compiler_warning_features,
     tags = ["unit"],
     visibility = [
         #"@score_baselibs//score/mw/log/test:__pkg__",
@@ -76,7 +70,6 @@ cc_test(
         "test/ut/test_size_visitor.cpp",
         "test/ut/visitor_test_types.h",
     ],
-    features = _compiler_warning_features,
     tags = ["unit"],
     visibility = [
         #"@score_baselibs//score/mw/log/test:__pkg__",
@@ -94,7 +87,6 @@ cc_test(
         "test/ut/test_visitor_type_traits.cpp",
         "test/ut/visitor_test_types.h",
     ],
-    features = _compiler_warning_features,
     tags = ["unit"],
     visibility = [
         "//visibility:public",

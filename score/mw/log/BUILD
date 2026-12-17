@@ -30,7 +30,6 @@ clang_tidy_extra_checks(
 COMPILER_WARNING_FEATURES = [
     "treat_warnings_as_errors",
     "additional_warnings",
-    "strict_warnings",
 ]
 
 alias(

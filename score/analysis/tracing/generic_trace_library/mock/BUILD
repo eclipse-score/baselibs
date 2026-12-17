@@ -12,13 +12,11 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
     name = "trace_library_mock",
     srcs = ["trace_library_mock.cpp"],
     hdrs = ["trace_library_mock.h"],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "//score/analysis/tracing/generic_trace_library:__pkg__",
         "//score/analysis/tracing/generic_trace_library/test:__subpackages__",

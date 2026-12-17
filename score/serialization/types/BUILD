@@ -19,7 +19,6 @@ cc_library(
     hdrs = ["length_prefixed_vector.h"],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["FFI"],
@@ -34,7 +33,6 @@ cc_test(
     ],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["unit"],

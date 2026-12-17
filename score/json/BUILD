@@ -13,7 +13,6 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 LIB_JSON_VISIBILITY = ["//visibility:public"]
@@ -33,7 +32,6 @@ cc_library(
         "number.h",
         "object.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = ["@score_baselibs//score/json:__subpackages__"],
     deps = [
@@ -47,7 +45,6 @@ cc_library(
     name = "parser_interface",
     srcs = ["i_json_parser.cpp"],
     hdrs = ["i_json_parser.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     deps = [
         ":model",
@@ -58,7 +55,6 @@ cc_library(
 cc_library(
     name = "formatting",
     hdrs = ["formatting.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/json/internal/writer:__pkg__",
@@ -70,7 +66,6 @@ cc_library(
     name = "writer_interface",
     srcs = ["i_json_writer.cpp"],
     hdrs = ["i_json_writer.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     deps = [
         ":model",
@@ -83,7 +78,6 @@ cc_library(
     name = "json_parser_impl",
     srcs = ["json_parser.cpp"],
     hdrs = ["json_parser.h"],
-    features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         "@score_baselibs//score/json/internal/parser/vajson",
         "@score_baselibs//score/language/futurecpp",
@@ -100,7 +94,6 @@ cc_library(
     name = "json_writer_impl",
     srcs = ["json_writer.cpp"],
     hdrs = ["json_writer.h"],
-    features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         ":model",
         "@score_baselibs//score/json/internal/writer:serializer",
@@ -115,7 +108,6 @@ cc_library(
 
 cc_library(
     name = "json",
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = LIB_JSON_VISIBILITY,
     deps = [
@@ -128,7 +120,6 @@ cc_library(
     name = "json_serializer",
     srcs = ["json_serializer.cpp"],
     hdrs = ["json_serializer.h"],
-    features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
         "//visibility:public",  # platform_only
@@ -163,7 +154,6 @@ cc_library(
         "i_json_parser_mock.h",
         "i_json_writer_mock.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = LIB_JSON_VISIBILITY,
     deps = [
         ":parser_interface",
@@ -177,7 +167,6 @@ cc_library(
     testonly = True,
     srcs = ["json_literals.cpp"],
     hdrs = ["json_literals.h"],
-    features = COMPILER_WARNING_FEATURES,
     implementation_deps = [":json_parser_impl"],
     visibility = LIB_JSON_VISIBILITY,
     deps = [":model"],
@@ -191,7 +180,6 @@ cc_gtest_unit_test(
         "number_test.cpp",
         "object_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/json:__pkg__",
     ],
@@ -203,7 +191,6 @@ cc_gtest_unit_test(
     srcs = [
         "json_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     visibility = [
         "@score_baselibs//score/json:__pkg__",
     ],
@@ -213,7 +200,6 @@ cc_gtest_unit_test(
 cc_gtest_unit_test(
     name = "json_parser_test",
     srcs = ["json_parser_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":json",
         "@score_baselibs//score/quality/compiler_warnings",
@@ -223,7 +209,6 @@ cc_gtest_unit_test(
 cc_gtest_unit_test(
     name = "json_literals_test",
     srcs = ["json_literals_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":json_literals",
         ":model",
@@ -233,7 +218,7 @@ cc_gtest_unit_test(
 cc_gtest_unit_test(
     name = "json_writer_test",
     srcs = ["json_writer_test.cpp"],
-    features = COMPILER_WARNING_FEATURES + ["test_warnings"],
+    features = ["test_warnings"],
     deps = [
         "@score_baselibs//score/filesystem:mock",
         "@score_baselibs//score/json",
@@ -245,7 +230,6 @@ cc_gtest_unit_test(
     srcs = ["json_test_suite_test.cpp"],
     data = ["@json_test_suite//:test_parsing"],
     env = {"JSON_TEST_SUITE_FILES": "$(rlocationpaths @json_test_suite//:test_parsing)"},
-    features = COMPILER_WARNING_FEATURES,
     # The QNX test runner copies only main-repo runfiles into the guest, not the external corpus.
     target_compatible_with = ["@platforms//os:linux"],
     deps = [":json"],
@@ -256,7 +240,6 @@ cc_gtest_unit_test(
     srcs = [
         "json_serializer_test.cpp",
     ],
-    features = COMPILER_WARNING_FEATURES,
     deps = [
         ":json_literals",
         ":json_serializer",

@@ -19,9 +19,6 @@ load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 cc_library(
     name = "static_destruction_guard",
     hdrs = ["static_destruction_guard.h"],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["FFI"],
     visibility = ["//visibility:public"],
 )
@@ -29,9 +26,6 @@ cc_library(
 cc_gtest_unit_test(
     name = "static_destruction_guard_test",
     srcs = ["static_destruction_guard_test.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["@score_baselibs//score/utils:__pkg__"],
     deps = [
         ":static_destruction_guard",
@@ -56,9 +50,6 @@ cc_test(
     name = "base64_unit_test",
     srcs = [
         "base64_test.cpp",
-    ],
-    features = [
-        "strict_warnings",
     ],
     tags = ["unit"],
     visibility = ["@score_baselibs//score/utils:__pkg__"],

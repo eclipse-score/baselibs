@@ -15,5 +15,5 @@
 # would defeat the `-w` and `-Wno-error` opt-outs of third-party code. Only levels belong here;
 # a REPO.bazel travels with the sources, so `warnings_as_errors` stays in .bazelrc.
 repo(features = [
-    "minimal_warnings",
+    "strict_warnings",
 ])

@@ -13,17 +13,12 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 
-_compiler_warning_features = [
-    "strict_warnings",
-]
-
 cc_library(
     name = "visitor",
     hdrs = [
         "include/visitor/visit.h",
         "include/visitor/visit_as_struct.h",
     ],
-    features = _compiler_warning_features,
     include_prefix = "static_reflection_with_serialization",
     strip_include_prefix = "include",
     tags = ["FFI"],
@@ -53,7 +48,6 @@ cc_test(
         "test/ut/test_struct_visitor.cpp",
         "test/ut/test_visitor.cpp",
     ],
-    features = _compiler_warning_features,
     tags = ["unit"],
     visibility = [
         #"@score_baselibs//score/mw/log/test:__pkg__",

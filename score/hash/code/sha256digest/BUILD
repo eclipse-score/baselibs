@@ -21,9 +21,6 @@ cc_library(
     hdrs = [
         "sha256digest.h",
     ],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     deps = [

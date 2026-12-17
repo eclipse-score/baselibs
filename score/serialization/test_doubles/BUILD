@@ -20,7 +20,6 @@ cc_library(
     hdrs = ["fake_serialization_strategy.h"],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     visibility = ["//score/serialization:__subpackages__"],

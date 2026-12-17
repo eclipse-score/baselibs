@@ -24,9 +24,6 @@ cc_library(
     name = "ipv4_address",
     srcs = ["ipv4_address.cpp"],
     hdrs = ["ipv4_address.h"],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],
 )
 
@@ -34,9 +31,6 @@ cc_library(
     name = "udp_socket",
     srcs = ["udp_socket.cpp"],
     hdrs = ["udp_socket.h"],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],
     deps = [
         ":ipv4_address",
@@ -52,9 +46,6 @@ cc_library(
     name = "vlan",
     srcs = ["vlan.cpp"],
     hdrs = ["vlan.h"],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],
     deps = [
         "@score_baselibs//score/language/futurecpp",

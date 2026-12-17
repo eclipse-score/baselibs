@@ -19,9 +19,6 @@ cc_library(
     hdrs = [
         "socket_tcp.h",
     ],
-    features = [
-        "strict_warnings",
-    ],
     visibility = ["//visibility:public"],
     deps = [
         "@score_baselibs//score/language/futurecpp",
@@ -37,9 +34,6 @@ cc_library(
 cc_test(
     name = "socket_tcp_test",
     srcs = ["socket_tcp_test.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["unit"],
     visibility = ["@score_baselibs//score/network/sock_async:__pkg__"],
     deps = [

@@ -19,7 +19,6 @@ cc_library(
     hdrs = ["type_traits.h"],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["FFI"],
@@ -39,7 +38,6 @@ cc_library(
     ],
     features = [
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["FFI"],
@@ -57,7 +55,6 @@ cc_test(
     features = [
         "aborts_upon_exception",
         "treat_warnings_as_errors",
-        "strict_warnings",
         "additional_warnings",
     ],
     tags = ["unit"],

@@ -26,9 +26,6 @@ test_suite(
 cc_test(
     name = "ipv4_address_test",
     srcs = ["ipv4_address_test.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -39,9 +36,6 @@ cc_test(
 cc_test(
     name = "udp_socket_test",
     srcs = ["udp_socket_test.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["unit"],
     deps = [
         "@googletest//:gtest_main",
@@ -55,9 +49,6 @@ cc_test(
 cc_test(
     name = "vlan_test",
     srcs = ["vlan_test.cpp"],
-    features = [
-        "strict_warnings",
-    ],
     tags = ["unit"],
     target_compatible_with = ["@platforms//os:qnx"],
     deps = [

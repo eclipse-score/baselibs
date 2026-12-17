@@ -12,7 +12,6 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
-load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_baselibs//score/quality/clang_tidy:extra_checks.bzl", "clang_tidy_extra_checks")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
@@ -45,7 +44,6 @@ cc_library(
     hdrs = [
         "string_comparison_adaptor.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     implementation_deps = ["@score_baselibs//score/language/futurecpp"],
     tags = ["FFI"],
     visibility = [
@@ -61,7 +59,6 @@ cc_test(
     ],
     features = [
         "aborts_upon_exception",
-        "strict_warnings",
     ],
     tags = ["unit"],
     deps = [
@@ -79,7 +76,6 @@ cc_library(
     hdrs = [
         "split_string_view.h",
     ],
-    features = COMPILER_WARNING_FEATURES,
     implementation_deps = ["@score_baselibs//score/language/futurecpp"],
     tags = ["FFI"],
     visibility = [
@@ -94,7 +90,6 @@ cc_test(
     ],
     features = [
         "aborts_upon_exception",
-        "strict_warnings",
     ],
     tags = ["unit"],
     deps = [
