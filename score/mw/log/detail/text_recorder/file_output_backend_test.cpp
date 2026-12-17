@@ -69,6 +69,7 @@ class FileOutputBackendFixture : public ::testing::Test
 
 TEST_F(FileOutputBackendFixture, ReserveSlotShouldTriggerFlushing)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__log__compat_os");
     RecordProperty("Description", "ReserveSlot shall trigger flushing.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -171,6 +172,7 @@ TEST_F(FileOutputBackendFixture, GetLogRecordReturnsObjectSameAsAllocatorWould)
 
 TEST_F(FileOutputBackendFixture, BackendConstructionShallCallNonBlockingFileSetup)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__log__compat_os");
     RecordProperty("Description",
                    "File backend construction shall return non blocking file setup. The component shall set the "
                    "FD_CLOEXEC (or O_CLOEXEC) flag on all the file descriptor it owns");

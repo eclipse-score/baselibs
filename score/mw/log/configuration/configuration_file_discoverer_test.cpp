@@ -132,7 +132,7 @@ class ConfigurationFileDiscovererFixture : public ::testing::Test
 
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindGlobalConfigurationFile)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config, comp_req__log__compat_os");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "Verifies that the discoverer shall find the global configuration file.");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -148,7 +148,7 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindGlobalConfiguratio
 
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInCwdEtc)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file_loc, comp_req__log__compat_os");
     RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
