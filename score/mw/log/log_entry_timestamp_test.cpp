@@ -100,19 +100,22 @@ TEST_F(LogEntryTimestampTest, LogStreamTimestampShallReflectCreationTime)
         std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
             .count());
 
+    std::uint64_t timestamp_at_creation{};
     {
-        detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX") << "test message";
+        auto stream{detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX")};
+        const auto after_creation{static_cast<std::uint64_t>(
+            std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+                .count())};
+        timestamp_at_creation = log_record_.GetLogEntry().timestamp_steady_nsec;
+        EXPECT_GE(timestamp_at_creation, before)
+            << "Steady timestamp shall not precede the time before LogStream creation.";
+        EXPECT_LE(timestamp_at_creation, after_creation)
+            << "Steady timestamp shall already be present immediately after LogStream creation.";
+        stream << "test message";
     }
 
-    const auto after = static_cast<std::uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
-            .count());
-
-    const auto& log_entry = log_record_.GetLogEntry();
-    EXPECT_GE(log_entry.timestamp_steady_nsec, before)
-        << "Steady timestamp shall not precede the time before LogStream creation.";
-    EXPECT_LE(log_entry.timestamp_steady_nsec, after)
-        << "Steady timestamp shall not exceed the time after LogStream destruction.";
+    EXPECT_EQ(log_record_.GetLogEntry().timestamp_steady_nsec, timestamp_at_creation)
+        << "Steady timestamp shall remain unchanged through logging and destruction.";
 }
 
 }  // namespace
