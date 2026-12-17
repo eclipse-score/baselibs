@@ -318,7 +318,7 @@ score::cpp::expected_blank<score::os::Error> score::os::internal::UnistdImpl::se
 // #ifdef, (3) #if, (4) #if defined, (5) #elif, (6) #else, (7) #define, (8) #endif, (9) #include.".
 // Rationale: The parameter type of setgroups() differs between Linux and QNX.
 // coverity[autosar_cpp14_a16_0_1_violation]
-#if defined(__QNX__)
+#ifdef __QNX__
     const auto native_size = static_cast<std::int32_t>(size);
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #else

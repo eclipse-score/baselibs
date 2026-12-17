@@ -145,7 +145,9 @@ class Unistd : public ObjectSeam<Unistd>
     /// async-signal-safe functions, as other threads might have held locks (e.g. of the memory allocator) at the time
     /// of the fork. Prefer calling it from a single-threaded process.
     /// On QNX the calling process needs the PROCMGR_AID_FORK ability.
-    /// Descriptors that are not close-on-exec are inherited by the child.
+    /// All open descriptors are inherited by the child, including those marked close-on-exec (FD_CLOEXEC). That flag
+    /// only closes them on a successful exec. A child that does not exec shall close the descriptors it does not need,
+    /// e.g. unused pipe ends, as they can otherwise keep the other end of a pipe from reporting end-of-file.
     /// @return The process ID of the child in the parent, 0 in the child.
     /// The error of the OS otherwise.
     [[nodiscard]] virtual score::cpp::expected<pid_t, score::os::Error> fork() const noexcept = 0;
