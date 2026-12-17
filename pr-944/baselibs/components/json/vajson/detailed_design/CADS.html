@@ -522,7 +522,7 @@
                   
   <section id="vajson-detailed-design">
 <h1>VaJson Detailed Design<a class="headerlink" href="#vajson-detailed-design" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-45c0baf0">
+<div class="need_container docutils container" id="SNCB-9add068f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__vajson_detailed_design">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -542,7 +542,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/implementation/implementation_workproducts.html#wp__sw_implementation">wp__sw_implementation</a></span></span></div>
 </span></div>
@@ -568,6 +568,9 @@
 </div>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">#</a></h2>
+<p>This is the detailed design of the vaJson component, see <a class="reference internal" href="../architecture/index.html#doc__vajson_architecture" title="doc__vajson_architecture"><em class="xref need">VaJson Architecture (doc__vajson_architecture)</em></a>.
+It describes the parser and the writer of vaJson from the functional, logical and structural point of view.
+The design of the public API and the data model of the JSON component is described in the README of the component.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="functional/Functional.html">Functional</a><ul>
@@ -583,23 +586,33 @@
 <li class="toctree-l3"><a class="reference internal" href="functional/Reader.html#error-reporting">Error reporting</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="functional/Writer.html">Writer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="functional/Writer.html#layout">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="functional/Writer.html#encoding">Encoding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="functional/Writer.html#numbers">Numbers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="functional/Writer.html#error-reporting">Error reporting</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="logical/Logical.html">Logical</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="logical/Reader.html">Reader</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="logical/Reader.html#parser">Parser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="logical/Reader.html#util">Util</a></li>
 <li class="toctree-l3"><a class="reference internal" href="logical/Reader.html#diagrams">Diagrams</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="logical/Reader.html#structureparser">StructureParser</a></li>
 <li class="toctree-l4"><a class="reference internal" href="logical/Reader.html#jsondata">JsonData</a></li>
-<li class="toctree-l4"><a class="reference internal" href="logical/Reader.html#util">Util</a></li>
+<li class="toctree-l4"><a class="reference internal" href="logical/Reader.html#id1">Util</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="logical/Writer.html">Writer</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="structural/Structural.html">Structural</a></li>
 <li class="toctree-l1"><a class="reference internal" href="concepts/Concepts.html">Concepts</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="concepts/Reader.html">Templates and Polymorphism</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/Reader.html">Polymorphism</a></li>
 </ul>
 </li>
 </ul>
