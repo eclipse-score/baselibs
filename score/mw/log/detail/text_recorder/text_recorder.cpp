@@ -15,12 +15,22 @@
 #include "score/mw/log/detail/dlt_argument_counter.h"
 #include "score/mw/log/detail/log_record.h"
 #include "score/mw/log/detail/text_recorder/text_format.h"
+#include "score/os/utils/high_resolution_steady_clock.h"
+
+#include <chrono>
 
 namespace score::mw::log::detail
 {
 
 namespace
 {
+
+template <typename Clock>
+std::uint64_t NowInNanoseconds() noexcept
+{
+    return static_cast<std::uint64_t>(
+        std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count());
+}
 
 template <typename T>
 inline void GenericLog(const SlotHandle& slot_handle, detail::Backend& backend, const T data) noexcept
@@ -90,6 +100,8 @@ score::cpp::optional<SlotHandle> TextRecorder::StartRecord(const std::string_vie
         log_entry.ctx_id = detail::LoggingIdentifier{context_id};
         log_entry.num_of_args = 0U;
         log_entry.log_level = log_level;
+        log_entry.timestamp_steady_nsec = NowInNanoseconds<score::os::HighResolutionSteadyClock>();
+        log_entry.timestamp_system_nsec = NowInNanoseconds<std::chrono::system_clock>();
         payload.GetVerbosePayload().Reset();
     }
 

@@ -20,11 +20,7 @@
 
 #include <chrono>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 namespace
 {
@@ -120,6 +116,4 @@ TEST_F(LogEntryTimestampTest, LogStreamTimestampShallReflectCreationTime)
 }
 
 }  // namespace
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
