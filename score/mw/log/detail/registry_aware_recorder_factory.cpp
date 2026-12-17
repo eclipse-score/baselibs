@@ -70,7 +70,7 @@ std::unique_ptr<Recorder> RegistryAwareRecorderFactory::CreateFromConfiguration(
         return CreateWithConsoleLoggingOnly(memory_resource);
     }
 
-    TargetConfigReader config_reader{
+    const TargetConfigReader config_reader{
         std::make_unique<ConfigurationFileDiscoverer>(score::os::Path::Default(memory_resource),
                                                       score::os::Stdlib::Default(memory_resource),
                                                       score::os::Unistd::Default(memory_resource))};
