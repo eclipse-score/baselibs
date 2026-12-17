@@ -10,15 +10,15 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-#include "flatbuffers/string.h"
+#include <flatbuffers/string.h>
 
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <string_view>
 
-#include "flatbuffers/flatbuffer_builder.h"
 #include "gtest/gtest.h"
+#include <flatbuffers/flatbuffer_builder.h>
 
 // string.h declares the string_view accessors only when FlatBuffers detects a usable string_view type.
 // This repository is C++17, so <string_view> is always available; fail loudly if that ever stops holding,

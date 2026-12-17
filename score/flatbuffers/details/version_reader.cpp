@@ -29,15 +29,13 @@ namespace
 
 inline score::Result<BufferVersionInfo> GetVersionVecImpl(const std::vector<uint8_t>& buf) noexcept
 {
-    if (!buf.empty())
-    {
-        return detail::GetVersionImpl<>(score::cpp::span<const uint8_t>{buf.data(), buf.size()});
-    }
-    else
+    if (buf.empty())
     {
         // Avoid calling GetVersionImpl with a null/zero-size span.
         return MakeUnexpected(ErrorCode::kVerificationFailed);
     }
+
+    return detail::GetVersionImpl<>(score::cpp::span<const uint8_t>{buf.data(), buf.size()});
 }
 
 inline score::Result<void> VerifyVersionImpl(const score::cpp::span<const uint8_t> buf,
@@ -50,7 +48,7 @@ inline score::Result<void> VerifyVersionImpl(const score::cpp::span<const uint8_
         return score::MakeUnexpected<void>(result.error());
     }
 
-    const auto& actual = result.value();
+    const auto& actual = *result;
 
     const bool match = (mode == VersionMatchMode::kMinorMinimum) ? ((actual.identifier() == expected.identifier()) &&
                                                                     (actual.major_version == expected.major_version) &&
@@ -69,15 +67,13 @@ inline score::Result<void> VerifyVersionImpl(const std::vector<uint8_t>& buf,
                                              const BufferVersionInfo& expected,
                                              const VersionMatchMode mode) noexcept
 {
-    if (!buf.empty())
-    {
-        return VerifyVersionImpl(score::cpp::span<const uint8_t>{buf.data(), buf.size()}, expected, mode);
-    }
-    else
+    if (buf.empty())
     {
         // Avoid calling VerifyVersionImpl with a null/zero-size span.
         return MakeUnexpected(ErrorCode::kVerificationFailed);
     }
+
+    return VerifyVersionImpl(score::cpp::span<const uint8_t>{buf.data(), buf.size()}, expected, mode);
 }
 
 }  // namespace
