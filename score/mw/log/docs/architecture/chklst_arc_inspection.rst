@@ -132,8 +132,11 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - ARC_03_01
       - Is the architectural element modular and encapsulated?
       - Check e.g. that only minimal interfaces are used. Design should be object oriented. Interfaces and interactions are clearly defined. Usage of access types (private, protected) properly set. Limited global variables.
-      -
-      -
+      - yes
+      - All OS interactions are encapsulated via OSAL (``score::os``), fulfilling :need:`comp_req__log__compat_os`.
+        The frontend uses ``score::os::Fcntl``, ``score::os::Unistd``, ``score::os::Path``, ``score::os::Stdlib``, and ``score::os::HighResolutionSteadyClock`` instead of raw POSIX calls.
+        Platform-specific code is limited to guarded ``#ifdef __QNX__`` blocks in ``LogEntry`` (``slog2_code`` field), ``TextRecorder`` (``LogSlog2Message`` handling), and ``NonBlockingWriter`` (write size limit).
+        The test suite is registered for both platforms via ``cc_unit_test_suites_for_host_and_qnx``.
       -
     * - ARC_03_02
       - Is the suitability of the software architecture for future modifications and maintainability considered?
