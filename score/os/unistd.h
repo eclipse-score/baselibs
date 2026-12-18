@@ -24,6 +24,7 @@
 #include <pwd.h>
 #include <sys/types.h>
 #include <unistd.h>  // remove after transition
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 
@@ -120,6 +121,50 @@ class Unistd : public ObjectSeam<Unistd>
     virtual pid_t getppid() const noexcept = 0;
     virtual score::cpp::expected_blank<score::os::Error> setuid(const uid_t uid) const noexcept = 0;
     virtual score::cpp::expected_blank<score::os::Error> setgid(const gid_t gid) const noexcept = 0;
+
+    /// @brief Sets the process group ID of the process @p pid to @p pgid.
+    /// @param pid Target process. 0 means the calling process.
+    /// @param pgid Target process group. 0 means the process ID of @p pid.
+    /// @return Nothing on success, the error of the OS otherwise.
+    virtual score::cpp::expected_blank<score::os::Error> setpgid(const pid_t pid, const pid_t pgid) const noexcept = 0;
+
+    /// @brief Sets the supplementary group IDs of the calling process.
+    /// A @p size of 0 with a null @p list removes all supplementary groups.
+    /// Requires the privilege to change group IDs (CAP_SETGID on Linux, PROCMGR_AID_SETGID on QNX).
+    /// QNX was observed to check the privilege only if the call changes the groups of the process.
+    /// @param size Number of entries in @p list.
+    /// @param list Array of group IDs.
+    /// @return Nothing on success.
+    /// An error for EINVAL if @p size is larger than the OS can express.
+    /// The error of the OS otherwise.
+    virtual score::cpp::expected_blank<score::os::Error> setgroups(const std::size_t size,
+                                                                   const gid_t* const list) const noexcept = 0;
+
+    /// @brief Creates a child process that is a copy of the calling process.
+    /// Only the calling thread exists in the child. Until the child calls execve() it shall use only
+    /// async-signal-safe functions, as other threads might have held locks (e.g. of the memory allocator) at the time
+    /// of the fork. Prefer calling it from a single-threaded process.
+    /// On QNX the calling process needs the PROCMGR_AID_FORK ability.
+    /// All open descriptors are inherited by the child, including those marked close-on-exec (FD_CLOEXEC). That flag
+    /// only closes them on a successful exec. A child that does not exec shall close the descriptors it does not need,
+    /// e.g. unused pipe ends, as they can otherwise keep the other end of a pipe from reporting end-of-file.
+    /// @return The process ID of the child in the parent, 0 in the child.
+    /// The error of the OS otherwise.
+    [[nodiscard]] virtual score::cpp::expected<pid_t, score::os::Error> fork() const noexcept = 0;
+
+    /// @brief Replaces the calling process image with the program at @p path.
+    /// On success it does not return. Hence, a returned value is always an error.
+    /// @param path Path of the program to execute.
+    /// @param argv Null-terminated argument vector. It shall contain at least argv[0], since QNX rejects an empty
+    /// vector with EINVAL.
+    /// @param envp Null-terminated environment vector.
+    /// @return The error of the OS, e.g. ENOENT, EACCES, ENOEXEC, E2BIG or ETXTBSY.
+    // Wrapped function requires C-style array params
+    // NOLINTBEGIN(modernize-avoid-c-arrays) see comment above
+    [[nodiscard]] virtual score::cpp::expected_blank<score::os::Error> execve(const char* const path,
+                                                                              char* const argv[],
+                                                                              char* const envp[]) const noexcept = 0;
+    // NOLINTEND(modernize-avoid-c-arrays)
 
     virtual score::cpp::expected<ssize_t, score::os::Error> readlink(const char* const path,
                                                                      char* const buf,
@@ -221,6 +266,16 @@ class UnistdImpl final : public Unistd
 
     score::cpp::expected_blank<score::os::Error> setuid(const uid_t uid) const noexcept override;
     score::cpp::expected_blank<score::os::Error> setgid(const gid_t gid) const noexcept override;
+    score::cpp::expected_blank<score::os::Error> setpgid(const pid_t pid, const pid_t pgid) const noexcept override;
+    score::cpp::expected_blank<score::os::Error> setgroups(const std::size_t size,
+                                                           const gid_t* const list) const noexcept override;
+    [[nodiscard]] score::cpp::expected<pid_t, score::os::Error> fork() const noexcept override;
+    // Wrapped function requires C-style array params
+    // NOLINTBEGIN(modernize-avoid-c-arrays) see comment above
+    [[nodiscard]] score::cpp::expected_blank<score::os::Error> execve(const char* const path,
+                                                                      char* const argv[],
+                                                                      char* const envp[]) const noexcept override;
+    // NOLINTEND(modernize-avoid-c-arrays)
     score::cpp::expected<ssize_t, score::os::Error> readlink(const char* const path,
                                                              char* const buf,
                                                              const size_t bufsize) const noexcept override;

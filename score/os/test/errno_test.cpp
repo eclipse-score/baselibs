@@ -16,6 +16,7 @@
 #include "score/os/errno_logging.h"
 
 #include <glob.h>
+#include <array>
 #include <sstream>
 
 #include <gtest/gtest.h>
@@ -254,10 +255,35 @@ TEST(Error, ErrorCodeConversion)
         {EEXIST, Error::Code::kObjectExists},
         {ESRCH, Error::Code::kNoSuchProcess},
         {ENOSYS, Error::Code::kFileSystemDoesNotSupportTheOperation},
-        {ENOLCK, Error::Code::kKernelOutOfMemoryForAllocatingLocks}};
+        {ENOLCK, Error::Code::kKernelOutOfMemoryForAllocatingLocks},
+        {E2BIG, Error::Code::kArgumentListTooLong},
+        {ENOEXEC, Error::Code::kExecFormatError},
+        {ETXTBSY, Error::Code::kTextFileBusy}};
     for (const auto& error : error_code_map)
     {
         EXPECT_EQ(Error::createFromErrno(error.first), error.second);
+    }
+}
+
+TEST(Error, ExecErrorCodesAreDistinguishable)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that the error codes for E2BIG, ENOEXEC and ETXTBSY do not compare equal to the codes of "
+                   "other errno values, in particular EINVAL.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const std::array<Error::Code, 3> exec_codes{
+        Error::Code::kArgumentListTooLong, Error::Code::kExecFormatError, Error::Code::kTextFileBusy};
+    const std::array<std::int32_t, 9> other_errors{
+        EINVAL, EISDIR, ENOTDIR, EBADF, ENFILE, ESRCH, EROFS, ENOENT, ENOLCK};
+    for (const auto code : exec_codes)
+    {
+        for (const auto other_error : other_errors)
+        {
+            EXPECT_NE(Error::createFromErrno(other_error), code);
+        }
     }
 }
 
