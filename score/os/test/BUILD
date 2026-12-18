@@ -51,6 +51,9 @@ test_suite(
         ":sys_wait_impl_test",
         ":uname_test",
         ":version_test",
+        "@score_baselibs//score/os/test/android:android_log_mock_test",
+        "@score_baselibs//score/os/test/android:android_log_test",
+        "@score_baselibs//score/os/test/android:shm_android_test",
         "@score_baselibs//score/os/test/linux:unit_tests_linux",
     ],
     visibility = [
