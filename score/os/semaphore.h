@@ -21,6 +21,7 @@
 
 #include <semaphore.h>
 #include <unistd.h>
+#include <chrono>
 
 namespace score::os
 {
@@ -67,6 +68,12 @@ class Semaphore : public ObjectSeam<Semaphore>
     virtual score::cpp::expected_blank<Error> sem_timedwait_monotonic(
         sem_t* const sem,
         const struct timespec* const abs_time) const noexcept = 0;
+    virtual score::cpp::expected_blank<Error> sem_timedwait_chrono(
+        sem_t* const sem,
+        const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> abs_time) const noexcept = 0;
+    virtual score::cpp::expected_blank<Error> sem_timedwait_monotonic_chrono(
+        sem_t* const sem,
+        const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> abs_time) const noexcept = 0;
     virtual score::cpp::expected_blank<Error> sem_getvalue(sem_t* const sem,
                                                            std::int32_t* const sval) const noexcept = 0;
 
