@@ -127,6 +127,50 @@ TEST_F(SlotDrainerFixture, IncompleteWriteFileShouldMakeFlushSpansReturnWouldBlo
     unit.Flush();
 }
 
+TEST_F(SlotDrainerFixture, SlotBeingFlushedShallBeReleasedEvenIfQueueIsRefilledMeanwhile)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
+    RecordProperty("Description",
+                   "The slot which is partially written shall be released after it is flushed, independent of later "
+                   "queued slots.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    constexpr std::size_t kQueueCapacity = 1024UL;
+    constexpr SlotIndex kUnusedSlot = 7U;
+
+    SlotDrainer unit(
+        std::move(message_builder_), allocator_, file_descriptor_, std::move(unistd_ptr_), kLimitSlotsInOneCycle);
+
+    EXPECT_CALL(*raw_message_builder_mock_, GetNextSpan)
+        .WillOnce(Return(OptionalSpan{}))
+        .WillOnce(Return(SpanData(data_table_, sizeof(data_table_))))
+        .WillRepeatedly(Return(OptionalSpan{}));
+    EXPECT_CALL(*raw_message_builder_mock_, SetNextMessage(_)).Times(::testing::AnyNumber());
+
+    bool first_write = true;
+    EXPECT_CALL(*unistd_mock_, write(file_descriptor_, _, _))
+        .WillRepeatedly([&first_write](int, const void*, size_t size) {
+            const auto written = first_write ? size_t{1} : size;
+            first_write = false;
+            return static_cast<ssize_t>(written);
+        });
+
+    const auto slot = allocator_->AcquireSlotToWrite();
+    ASSERT_TRUE(slot.has_value());
+    unit.PushBack(SlotHandle{static_cast<SlotIndex>(slot.value())});
+    unit.Flush();
+    ASSERT_EQ(allocator_->GetUsedCount(), 1UL);
+
+    for (std::size_t i = 0; i < kQueueCapacity; i++)
+    {
+        unit.PushBack(SlotHandle{kUnusedSlot});
+    }
+    unit.Flush();
+
+    EXPECT_EQ(allocator_->GetUsedCount(), 0UL);
+}
+
 TEST_F(SlotDrainerFixture, TestOneSlotOneSpan)
 {
     RecordProperty("Description", "Writes shall succeed in case of proper arguments.");
@@ -169,7 +213,7 @@ TEST_F(SlotDrainerFixture, TestTooManySlotsForSingleCallShallNotBeAbleToFlushAll
 
     constexpr std::size_t kLimitNumberOfSlotsProcessedInOneCall = 2UL;
     constexpr std::size_t kNumberOfSlotsQueued = 3UL;
-    constexpr std::size_t kNumberOfUnflushedSlots = 1UL;
+    constexpr std::size_t kNumberOfUnflushedSlots = 2UL;
 
     //  Given SlotDrainer set to limit number of slots processed in one call to:
     SlotDrainer unit(std::move(message_builder_),
@@ -196,6 +240,43 @@ TEST_F(SlotDrainerFixture, TestTooManySlotsForSingleCallShallNotBeAbleToFlushAll
 
     //  Expectation is that one slot is left unflushed:
     EXPECT_EQ(allocator_->GetUsedCount(), kNumberOfUnflushedSlots);
+}
+
+TEST_F(SlotDrainerFixture, SlotLimitShallNotProcessOneMoreThanConfigured)
+{
+    RecordProperty("Description",
+                   "With limit_slots_in_one_cycle = N, at most N slots shall be processed "
+                   "per Flush call, not N+1.");
+    RecordProperty("TestType", "design-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    constexpr std::size_t kLimit = 2UL;
+    constexpr std::size_t kSlotsQueued = 4UL;
+
+    SlotDrainer unit(std::move(message_builder_), allocator_, file_descriptor_, std::move(unistd_ptr_), kLimit);
+
+    EXPECT_CALL(*raw_message_builder_mock_, GetNextSpan)
+        .WillOnce(Return(OptionalSpan{}))         // initial: no leftover spans
+        .WillRepeatedly(Return(OptionalSpan{}));  // all slots have empty spans (instant flush)
+
+    EXPECT_CALL(*raw_message_builder_mock_, SetNextMessage(_)).Times(testing::AnyNumber());
+
+    for (std::size_t i = 0; i < kSlotsQueued; i++)
+    {
+        const auto slot = allocator_->AcquireSlotToWrite();
+        ASSERT_TRUE(slot.has_value());
+        unit.PushBack(SlotHandle{static_cast<SlotIndex>(slot.value())});
+    }
+
+    unit.Flush();
+
+    // With limit = 2, exactly 2 slots should be processed and released.
+    // The remaining 2 should still be in the queue (acquired but not released).
+    // If the off-by-one bug is present, 3 slots are processed instead of 2.
+    const auto remaining = allocator_->GetUsedCount();
+    EXPECT_EQ(remaining, kSlotsQueued - kLimit)
+        << "Expected " << (kSlotsQueued - kLimit) << " slots remaining, but got " << remaining
+        << ". The slot limit may be off by one.";
 }
 
 }  // namespace
