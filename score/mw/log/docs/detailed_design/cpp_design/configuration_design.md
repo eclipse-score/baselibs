@@ -9,7 +9,7 @@ target.
 
 For Verbose Logging, an adaptive application on target loads two configuration files:
 
-1. The ECU-wide configuration file under `/etc/ecu_logging_config.json`.
+1. The ECU-wide configuration file under `/etc/ecu_logging_config.json`, unless the `MW_LOG_ECU_CONFIG_FILE` environmental variable names an existing file.
 2. The environmental config file from the path saved under `MW_LOG_CONFIG_FILE` environmental variable
       or
    The application-specific configuration file under `<binary path>/../etc/logging.json`, `<cwd>/etc/logging.json` or `<cwd>/logging.json`, the first existing file in this order wins.
@@ -21,7 +21,7 @@ context-specific log levels may be provided.
 
 Note that for non-verbose logging there is a third configuration file:
 
-3. The non-verbose message configuration: `/opt/datarouter/etc/class-id.json`
+3. The non-verbose message configuration: `/opt/datarouter/etc/class-id.json`, unless the `MW_LOG_NV_CONFIG_FILE` environmental variable names an existing file.
 
 `class-id.json` provides the logging level that a non-verbose message shall use
 when sent using the `TRACE()` macro. This design document focuses on the

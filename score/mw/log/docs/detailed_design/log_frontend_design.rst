@@ -53,7 +53,7 @@ Static Diagrams for Unit Interactions
    :security: NO
    :safety: ASIL_B
    :status: valid
-   :fulfils: comp_req__log__cfg_file[version==1], comp_req__log__cfg_file_loc[version==1], comp_req__log__global_config[version==1], comp_req__log__cfg_defaults[version==1], comp_req__log__cfg_precedence[version==1], comp_req__log__cfg_syntax_err[version==1], comp_req__log__cfg_invalid[version==1], comp_req__log__cfg_log_ecu_id[version==1], comp_req__log__cfg_log_app_id[version==1]
+   :fulfils: comp_req__log__cfg_file[version==1], comp_req__log__cfg_file_loc[version==1], comp_req__log__global_config[version==2], comp_req__log__cfg_defaults[version==1], comp_req__log__cfg_precedence[version==1], comp_req__log__cfg_syntax_err[version==1], comp_req__log__cfg_invalid[version==1], comp_req__log__cfg_log_ecu_id[version==1], comp_req__log__cfg_log_app_id[version==1]
    :belongs_to: comp__log[version==1]
 
    .. uml:: _assets/configuration_static.puml
@@ -111,7 +111,7 @@ Dynamic Diagrams for Unit Interactions
    :security: NO
    :safety: ASIL_B
    :status: valid
-   :fulfils: comp_req__log__cfg_file[version==1], comp_req__log__cfg_file_loc[version==1], comp_req__log__global_config[version==1], comp_req__log__cfg_defaults[version==1], comp_req__log__cfg_precedence[version==1], comp_req__log__cfg_syntax_err[version==1], comp_req__log__cfg_invalid[version==1]
+   :fulfils: comp_req__log__cfg_file[version==1], comp_req__log__cfg_file_loc[version==1], comp_req__log__global_config[version==2], comp_req__log__cfg_defaults[version==1], comp_req__log__cfg_precedence[version==1], comp_req__log__cfg_syntax_err[version==1], comp_req__log__cfg_invalid[version==1]
    :belongs_to: comp__log[version==1]
 
    .. uml:: _assets/configuration_sequence.puml

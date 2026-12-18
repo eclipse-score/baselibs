@@ -83,12 +83,24 @@ Configuration
    :security: NO
    :safety: QM
    :satisfied_by: comp__log[version==1]
-   :version: 1
+   :version: 2
 
     ``mw::log`` shall load configurations from a global configuration file.
 
-    The global configuration shall be loaded from
-    ``/etc/ecu_logging_config.json``
+    The global configuration shall be loaded from the file named by the environmental variable ``MW_LOG_ECU_CONFIG_FILE`` if that file exists, otherwise from ``/etc/ecu_logging_config.json``.
+
+
+.. comp_req:: Non-Verbose Configuration File Location
+   :id: comp_req__log__nv_cfg_file_loc
+   :status: valid
+   :derived_from: feat_req__logging__config_fallback[version==1]
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :satisfied_by: comp__log[version==1]
+   :version: 1
+
+    The non-verbose message configuration shall be loaded from the file named by the environmental variable ``MW_LOG_NV_CONFIG_FILE`` if that file exists, otherwise from ``/opt/datarouter/etc/class-id.json``.
 
 
 .. comp_req:: Logging Configuration File Defaults

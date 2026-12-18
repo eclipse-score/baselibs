@@ -32,6 +32,8 @@ const std::string kLocalConfigFileInExecPath{"/opt/app/etc/logging.json"};
 const std::string kExecPath{"/opt/app/bin/app"};
 const score::os::Error kError{score::os::Error::createFromErrno(0)};
 const char* gKEnvConfigFilePath = "/persistent/app/logging.json";
+constexpr const char* kEnvGlobalConfigVariable{"MW_LOG_ECU_CONFIG_FILE"};
+constexpr const char* kEnvGlobalConfigFilePath{"/persistent/ecu_logging_config.json"};
 
 class ConfigurationFileDiscovererFixture : public ::testing::Test
 {
@@ -55,6 +57,14 @@ class ConfigurationFileDiscovererFixture : public ::testing::Test
             });
 
         ON_CALL(*stdlib_mock, getenv(_)).WillByDefault(::testing::Return(const_cast<char*>(gKEnvConfigFilePath)));
+        ON_CALL(*stdlib_mock, getenv(::testing::StrEq(kEnvGlobalConfigVariable)))
+            .WillByDefault(::testing::Return(nullptr));
+    }
+
+    void SetGlobalConfigEnvironmentValue(const char* value)
+    {
+        ON_CALL(*stdlib_mock, getenv(::testing::StrEq(kEnvGlobalConfigVariable)))
+            .WillByDefault(::testing::Return(const_cast<char*>(value)));
     }
 
     void TearDown() override {}
@@ -138,6 +148,82 @@ TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindGlobalConfiguratio
     const auto result = discoverer.FindConfigurationFiles();
     EXPECT_EQ(result.size(), 1);
     EXPECT_EQ(result.at(0), kGlobalConfigFile);
+}
+
+TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallUseGlobalConfigurationFileFromEnvironment)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("Description",
+                   "Check that the discoverer uses the file named by MW_LOG_ECU_CONFIG_FILE instead of the default "
+                   "global configuration file when that file exists.");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    // When ...
+    SetGlobalConfigEnvironmentValue(kEnvGlobalConfigFilePath);
+    AddExistingFile(kEnvGlobalConfigFilePath);
+    AddExistingFile(kGlobalConfigFile);
+
+    // ... then ...
+    const auto result = discoverer.FindConfigurationFiles();
+    ASSERT_EQ(result.size(), 1);
+    EXPECT_EQ(result.at(0), kEnvGlobalConfigFilePath);
+}
+
+TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFallBackToDefaultGlobalConfigurationFileIfEnvironmentIsEmpty)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("Description",
+                   "Check that the discoverer uses the default global configuration file when MW_LOG_ECU_CONFIG_FILE "
+                   "is empty.");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    // When ...
+    SetGlobalConfigEnvironmentValue("");
+    AddExistingFile(kGlobalConfigFile);
+
+    // ... then ...
+    const auto result = discoverer.FindConfigurationFiles();
+    ASSERT_EQ(result.size(), 1);
+    EXPECT_EQ(result.at(0), kGlobalConfigFile);
+}
+
+TEST_F(ConfigurationFileDiscovererFixture,
+       DiscovererShallFallBackToDefaultGlobalConfigurationFileIfEnvironmentFileMissing)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("Description",
+                   "Check that the discoverer uses the default global configuration file when MW_LOG_ECU_CONFIG_FILE "
+                   "names a file that does not exist.");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    // When ...
+    SetGlobalConfigEnvironmentValue(kEnvGlobalConfigFilePath);
+    AddExistingFile(kGlobalConfigFile);
+
+    // ... then ...
+    const auto result = discoverer.FindConfigurationFiles();
+    ASSERT_EQ(result.size(), 1);
+    EXPECT_EQ(result.at(0), kGlobalConfigFile);
+}
+
+TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindNoGlobalConfigurationFileIfNeitherExists)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("Description",
+                   "Check that the discoverer returns no global configuration file when neither the file named by "
+                   "MW_LOG_ECU_CONFIG_FILE nor the default global configuration file exists.");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    // When ...
+    SetGlobalConfigEnvironmentValue(kEnvGlobalConfigFilePath);
+
+    // ... then ...
+    const auto result = discoverer.FindConfigurationFiles();
+    EXPECT_EQ(result.size(), 0);
 }
 
 TEST_F(ConfigurationFileDiscovererFixture, DiscovererShallFindConfigurationFileInCwdEtc)

@@ -92,7 +92,7 @@ See [registry_aware_recorder_factory.md](./design/registry_aware_recorder_factor
 
 The configuration of `mw::log` is done via `.json` files.
 
-* **ecu_logging_config.json** - one file per ECU,
+* **ecu_logging_config.json** - one file per ECU, loaded from `/etc/ecu_logging_config.json` unless the `MW_LOG_ECU_CONFIG_FILE` environmental variable names an existing file,
 * the environment config file indicated by the `MW_LOG_CONFIG_FILE` environmental variable.
 * **logging.json** - one file per application. Besides that there is the one default
 logging.json which is used when the particular file for the given app is missing.
