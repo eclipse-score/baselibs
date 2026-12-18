@@ -194,6 +194,15 @@ bazel_dep(name = "score_docs_as_code", version = "10.0.0")
 bazel_dep(name = "score_process_description", version = "2.3.2")
 
 bazel_dep(name = "score_tooling", version = "3.2.1", dev_dependency = True)
+bazel_dep(name = "score_tools", version = "0.0.6", dev_dependency = True)
+
+# v0.0.6 was tagged before eclipse-score/tools#98 (Bazel launcher tracing for
+# statically linked S-CORE GCC) was merged; pin main until the next release.
+git_override(
+    module_name = "score_tools",
+    commit = "8828b9fe4e7552bdf1b7f52bee8dba8b0a563bed",
+    remote = "https://github.com/eclipse-score/tools.git",
+)
 
 # LLVM source-based coverage pipeline (successor of @score_tooling//coverage),
 # see tools/coverage/. 0.2.0 fixes eclipse-score/baselibs#558 and
