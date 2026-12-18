@@ -12,6 +12,8 @@
 # *******************************************************************************
 name: Bazel Build (QNX)
 on:
+  pull_request:
+    types: [opened, reopened, synchronize]
   pull_request_target:
     types: [opened, reopened, synchronize]
   push:
@@ -21,61 +23,186 @@ on:
     types: [checks_requested]
   workflow_call:
   workflow_dispatch:
+permissions:
+  contents: read
+# A new PR revision cancels pending approval or execution of the previous one.
+# Each PR event has its own group so the skipped event cannot cancel the other.
+# Other runs never cancel a running one; a newer run on the same branch
+# replaces a pending one, so cache warm-ups build on each other.
+concurrency:
+  group: qnx-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}
 jobs:
-  qnx-build:
+  qnx:
     name: Build and Test ${{ matrix.name }}
+    # Internal PRs run on pull_request. Fork PRs need approval and PRs opened by
+    # Dependabot receive no Actions secrets on pull_request, so both run on
+    # pull_request_target. The other PR event skips this job.
+    if: >-
+      !github.event.pull_request ||
+      (github.event_name == 'pull_request_target') ==
+      (github.event.pull_request.head.repo.full_name != github.repository ||
+       github.event.pull_request.user.login == 'dependabot[bot]')
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: score-qnx-x86_64
-            bazel-config: score-qnx-x86_64-sdp_8.0.5
+            # Names artifacts and caches, which do not allow the slashes of name.
+            id: score-qnx-x86_64
+            bazel-configs: score-qnx-x86_64-sdp_8.0.5
             working-directory: "."
-            bazel-target: "//score/..."
-            bazel-disk-cache: score-qnx-x86_64
-            bazel-test-target: >-
+            build-targets: "//score/..."
+            test-targets: >-
               //score/...
               -//score/language/futurecpp/tests:memory_resource_test
               -//score/os/test:asil_qm_test
               -//score/os/test:grp_test
           - name: score-qnx-aarch64
-            bazel-config: score-qnx-aarch64-sdp_8.0.5
+            id: score-qnx-aarch64
+            bazel-configs: score-qnx-aarch64-sdp_8.0.5
             working-directory: "."
-            bazel-target: "//score/..."
-            bazel-disk-cache: score-qnx-aarch64
-            bazel-test-target: >-
+            build-targets: "//score/..."
+            test-targets: >-
               //score/...
               -//score/language/futurecpp/tests:memory_resource_test
               -//score/os/utils/inotify:unit_test
-            extra-bazel-test-flags: "--test_timeout=120,600,1800,7200" # Increase test timeout due to QEMU emulation
-          - name: x86_64-qnx (examples/integration)
-            bazel-config: x86_64-qnx-sdp_8.0.5
-            working-directory: "examples/integration"
-            bazel-target: "//..."
-            bazel-disk-cache: x86_64-qnx-integration
-            bazel-test-target: "//..."
-          - name: aarch64-qnx (examples/integration)
-            bazel-config: aarch64-qnx-sdp_8.0.5
-            working-directory: "examples/integration"
-            bazel-target: "//..."
-            bazel-disk-cache: aarch64-qnx-integration
-            bazel-test-target: "//..."
-            extra-bazel-test-flags: "--test_timeout=120,600,1800,7200" # Increase test timeout due to QEMU emulation
-    uses: eclipse-score/cicd-workflows/.github/workflows/qnx-build.yml@f606cc0c3fccd3e85dcc6d112f3f1f9aed7efdb8 # main on 2026-11-06
+            test-args: "--test_timeout=120,600,1800,7200" # Increase test timeout due to QEMU emulation
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@59bdabd07a2efc7a77e3b406c61505b3bdd30c75 # bazel/v0.3.0
     permissions:
       contents: read
-      pull-requests: read
     with:
-      bazel-target: ${{ matrix.bazel-target }}
-      bazel-config: ${{ matrix.bazel-config }}
-      bazel-test-target: ${{ matrix.bazel-test-target }}
-      test-log-artifact-name: qnx-testlogs-${{ matrix.bazel-disk-cache }}-${{ github.run_attempt }}
-      credential-helper: ".github/tools/qnx_credential_helper.py"
-      bazel-disk-cache: ${{ matrix.bazel-disk-cache }}
+      setup-qnx-sdp: true
+      # The tests run in a QNX VM.
+      setup-qemu: true
+      build-targets: ${{ matrix.build-targets }}
+      test-targets: ${{ matrix.test-targets }}
+      bazel-configs: ${{ matrix.bazel-configs }}
+      test-args: ${{ matrix.test-args || '' }}
       working-directory: ${{ matrix.working-directory }}
-      extra-bazel-test-flags: ${{ matrix.extra-bazel-test-flags }}
+      # Keep cached build results separate for each platform and workspace.
+      # Reuses the cache names of the former qnx-build.yml call.
+      cache-key: qnx-build${{ matrix.id }}
+      disk-cleanup-level: 4
+      artifact-name: qnx-testlogs-${{ matrix.id }}-${{ github.run_attempt }}
     secrets:
-      score-qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
-      score-qnx-user: ${{ secrets.SCORE_QNX_USER }}
-      score-qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
-      qnx-sdp-github-token: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+      qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
+      qnx-user: ${{ secrets.SCORE_QNX_USER }}
+      qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
+      # For SDP release downloads from eclipse-score/qnx_sdp_pkg.
+      github-token: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+  qnx-integration:
+    name: Build and Test ${{ matrix.name }}
+    # Reported but not required, like before the migration.
+    # Internal PRs run on pull_request. Fork PRs need approval and PRs opened by
+    # Dependabot receive no Actions secrets on pull_request, so both run on
+    # pull_request_target. The other PR event skips this job.
+    if: >-
+      !github.event.pull_request ||
+      (github.event_name == 'pull_request_target') ==
+      (github.event.pull_request.head.repo.full_name != github.repository ||
+       github.event.pull_request.user.login == 'dependabot[bot]')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: x86_64-qnx (examples/integration)
+            # Names artifacts and caches, which do not allow the slashes of name.
+            id: x86_64-qnx-integration
+            bazel-configs: x86_64-qnx-sdp_8.0.5
+            # This example is a separate Bazel workspace with its own configuration.
+            working-directory: "examples/integration"
+            build-targets: "//..."
+            test-targets: "//..."
+          - name: aarch64-qnx (examples/integration)
+            id: aarch64-qnx-integration
+            bazel-configs: aarch64-qnx-sdp_8.0.5
+            working-directory: "examples/integration"
+            build-targets: "//..."
+            test-targets: "//..."
+            test-args: "--test_timeout=120,600,1800,7200" # Increase test timeout due to QEMU emulation
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@59bdabd07a2efc7a77e3b406c61505b3bdd30c75 # bazel/v0.3.0
+    permissions:
+      contents: read
+    with:
+      setup-qnx-sdp: true
+      # The tests run in a QNX VM.
+      setup-qemu: true
+      build-targets: ${{ matrix.build-targets }}
+      test-targets: ${{ matrix.test-targets }}
+      bazel-configs: ${{ matrix.bazel-configs }}
+      test-args: ${{ matrix.test-args || '' }}
+      working-directory: ${{ matrix.working-directory }}
+      # Keep cached build results separate for each platform and workspace.
+      # Reuses the cache names of the former qnx-build.yml call.
+      cache-key: qnx-build${{ matrix.id }}
+      disk-cleanup-level: 4
+      artifact-name: qnx-testlogs-${{ matrix.id }}-${{ github.run_attempt }}
+    secrets:
+      qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
+      qnx-user: ${{ secrets.SCORE_QNX_USER }}
+      qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
+      # For SDP release downloads from eclipse-score/qnx_sdp_pkg.
+      github-token: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+  qnx-mergeable:
+    name: QNX mergeable
+    # qnx-integration stays informational, as before the migration.
+    needs: [qnx]
+    # Repeats the qnx condition, so the collector is skipped together with it.
+    # always() lets it report failures and cancellations.
+    if: >-
+      always() && (
+      !github.event.pull_request ||
+      (github.event_name == 'pull_request_target') ==
+      (github.event.pull_request.head.repo.full_name != github.repository ||
+       github.event.pull_request.user.login == 'dependabot[bot]'))
+    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - name: Check job results
+        env:
+          # These jobs must succeed.
+          REQUIRED: >-
+            qnx=${{ needs.qnx.result }}
+        run: |
+          set -euo pipefail
+          status=0
+          for job in ${REQUIRED}; do
+            if [[ "${job#*=}" != "success" ]]; then
+              echo "::error::${job%%=*} must succeed, but its result is ${job#*=}."
+              status=1
+            fi
+          done
+          exit "${status}"
+  # TEMPORARY: reports the QNX check names still required in .eclipsefdn and
+  # passes only when the qnx job succeeds. Remove it once .eclipsefdn requires
+  # the new names.
+  legacy-qnx-checks:
+    name: Build and Test ${{ matrix.name }} / Build QNX target
+    needs: [qnx]
+    # Same as qnx-mergeable: skipped together with qnx, but always() reports
+    # its failures instead of skipping, which would satisfy the required check.
+    # It ignores qnx-integration, which was never required.
+    if: >-
+      always() && (
+      !github.event.pull_request ||
+      (github.event_name == 'pull_request_target') ==
+      (github.event.pull_request.head.repo.full_name != github.repository ||
+       github.event.pull_request.user.login == 'dependabot[bot]'))
+    strategy:
+      matrix:
+        name: [score-qnx-x86_64, score-qnx-aarch64]
+    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - name: Check the QNX result
+        env:
+          # needs only provides the combined result of both qnx matrix entries.
+          RESULT: ${{ needs.qnx.result }}
+        run: |
+          if [[ "${RESULT}" != "success" ]]; then
+            echo "::error::qnx must succeed, but its result is ${RESULT}."
+            exit 1
+          fi
