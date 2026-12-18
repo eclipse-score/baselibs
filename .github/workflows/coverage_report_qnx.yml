@@ -106,7 +106,7 @@ jobs:
           GH_TOKEN: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
         run: |
           set -euo pipefail
-          bazel coverage --lockfile_mode=error --config=qnx_cov_sdp_8.0.5 --build_tests_only \
+          bazel coverage --lockfile_mode=error --config=qnx_cov --build_tests_only \
             -- //score/... \
             -//score/language/futurecpp/tests:memory_resource_test \
             -//score/os/test:asil_qm_test \
