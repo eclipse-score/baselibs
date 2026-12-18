@@ -17,6 +17,16 @@
 namespace score::os
 {
 
+namespace
+{
+
+Error CreateErrorFromPosixSpawnResult(const std::int32_t result) noexcept
+{
+    return Error::createFromErrno(result);
+}
+
+}  // namespace
+
 score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_init(posix_spawnattr_t* const attrp) const noexcept
 {
     // Manual code analysis:
@@ -26,7 +36,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_init(posix_
     const std::int32_t result = ::posix_spawnattr_init(attrp);
     if (result != 0)  // LCOV_EXCL_BR_LINE
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());  // LCOV_EXCL_LINE
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));  // LCOV_EXCL_LINE
     }
     return result;
 }
@@ -42,7 +52,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_destroy(
     const std::int32_t result = ::posix_spawnattr_destroy(attrp);
     if (result != 0)  // LCOV_EXCL_BR_LINE
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());  // LCOV_EXCL_LINE
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));  // LCOV_EXCL_LINE
     }
     return result;
 }
@@ -54,7 +64,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getflags(
     const std::int32_t result = ::posix_spawnattr_getflags(attrp, flags_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -65,7 +75,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setflags(po
     const std::int32_t result = ::posix_spawnattr_setflags(attrp, flags);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -77,7 +87,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getsigdefau
     const std::int32_t result = ::posix_spawnattr_getsigdefault(attrp, sigset_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -89,7 +99,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setsigdefau
     const std::int32_t result = ::posix_spawnattr_setsigdefault(attrp, sigset_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -100,7 +110,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getsigmask(
     const std::int32_t result = ::posix_spawnattr_getsigmask(attrp, sigset_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -112,7 +122,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setsigmask(
     const std::int32_t result = ::posix_spawnattr_setsigmask(attrp, sigset_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -123,7 +133,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getpgroup(c
     const std::int32_t result = ::posix_spawnattr_getpgroup(attrp, pid_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -134,7 +144,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setpgroup(p
     const std::int32_t result = ::posix_spawnattr_setpgroup(attrp, pid);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -146,7 +156,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getschedpar
     const std::int32_t result = ::posix_spawnattr_getschedparam(attrp, sched_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -158,7 +168,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setschedpar
     const std::int32_t result = ::posix_spawnattr_setschedparam(attrp, sched_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -170,7 +180,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getschedpol
     const std::int32_t result = ::posix_spawnattr_getschedpolicy(attrp, policy_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -182,7 +192,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setschedpol
     const std::int32_t result = ::posix_spawnattr_setschedpolicy(attrp, policy);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -197,7 +207,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawn_file_actions_in
         // Failure only happens when insufficient memory exists to initialize the spawn attributes object. There is no
         // way to reliably create an error case in the scope of a unit test. Error is communicated via non-zero return
         // value. In case of an error the error code is provided by the return value of the function call.
-        return score::cpp::make_unexpected(Error::createFromErrno());  // LCOV_EXCL_LINE
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));  // LCOV_EXCL_LINE
     }
     return result;
 }
@@ -214,7 +224,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawn_file_actions_de
     const std::int32_t result = ::posix_spawn_file_actions_destroy(fact_p);
     if (result != 0)  // LCOV_EXCL_BR_LINE
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());  // LCOV_EXCL_LINE
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));  // LCOV_EXCL_LINE
     }
     return result;
 }
@@ -226,7 +236,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawn_file_actions_ad
     const std::int32_t result = ::posix_spawn_file_actions_addclose(fact_p, fd);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -239,7 +249,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawn_file_actions_ad
     const std::int32_t result = ::posix_spawn_file_actions_adddup2(fact_p, fd, new_fd);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -254,7 +264,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawn_file_actions_ad
     const std::int32_t result = ::posix_spawn_file_actions_addopen(fact_p, new_fd, path, oflags, omode);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -273,7 +283,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawn(
     const std::int32_t result = ::posix_spawn(pid, path, file_actions, attrp, argv, envp);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -292,7 +302,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnp(
     const std::int32_t result = ::posix_spawnp(pid, file, file_actions, attrp, argv, envp);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -312,7 +322,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::pthread_spawnattr_getrunmas
     const std::int32_t result = ::pthread_spawnattr_getrunmask_np(attrp, runmask_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -324,7 +334,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::pthread_spawnattr_setrunmas
     const std::int32_t result = ::pthread_spawnattr_setrunmask_np(attrp, runmask);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -336,7 +346,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getrunmask(
     const std::int32_t result = ::posix_spawnattr_getrunmask(attrp, runmask_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -347,7 +357,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setrunmask(
     const std::int32_t result = ::posix_spawnattr_setrunmask(attrp, runmask);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -359,7 +369,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getxflags(c
     const std::int32_t result = ::posix_spawnattr_getxflags(attrp, flags_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -370,7 +380,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setxflags(p
     const std::int32_t result = ::posix_spawnattr_setxflags(attrp, flags);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -381,7 +391,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getsigignor
     const std::int32_t result = ::posix_spawnattr_getsigignore(attrp, sigset_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -393,7 +403,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setsigignor
     const std::int32_t result = ::posix_spawnattr_setsigignore(attrp, sigset_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -404,7 +414,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getstackmax
     const std::int32_t result = ::posix_spawnattr_getstackmax(attrp, size_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -415,7 +425,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setstackmax
     const std::int32_t result = ::posix_spawnattr_setstackmax(attrp, size);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -428,7 +438,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getnode(con
     const std::int32_t result = ::posix_spawnattr_getnode(attrp, node_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
     // coverity[autosar_cpp14_a16_0_1_violation] see rationale above
@@ -448,7 +458,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setnode(pos
     const std::int32_t result = ::posix_spawnattr_setnode(attrp, node);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
     // coverity[autosar_cpp14_a16_0_1_violation] see rationale above
@@ -467,7 +477,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getcred(con
     const std::int32_t result = ::posix_spawnattr_getcred(attrp, uid_p, gid_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -479,7 +489,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setcred(pos
     const std::int32_t result = ::posix_spawnattr_setcred(attrp, uid, gid);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -490,7 +500,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_gettypeid(c
     const std::int32_t result = ::posix_spawnattr_gettypeid(attrp, type_id_p);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -501,7 +511,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_settypeid(p
     const std::int32_t result = ::posix_spawnattr_settypeid(attrp, type_id);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -512,7 +522,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setasid(pos
     const std::int32_t result = ::posix_spawnattr_setasid(attrp, asid);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -524,7 +534,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_getaslr(
     const std::int32_t result = ::posix_spawnattr_getaslr(attrp, aslr);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -536,7 +546,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setaslr(
     const std::int32_t result = ::posix_spawnattr_setaslr(attrp, aslr);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }
@@ -547,7 +557,7 @@ score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_setcwd_np(p
     const std::int32_t result = ::posix_spawnattr_setcwd_np(attrp, dirfd);
     if (result != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(CreateErrorFromPosixSpawnResult(result));
     }
     return result;
 }

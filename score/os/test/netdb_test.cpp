@@ -19,6 +19,7 @@
 #include <ifaddrs.h>
 #include <net/if.h>
 #include <netdb.h>
+#include <cerrno>
 #include <thread>
 
 namespace score::os::test
@@ -169,6 +170,33 @@ TEST_F(NetdbTestFixture, ShouldFailOnInvalidArguments)
     result_ = subject_.getnameinfo(
         reinterpret_cast<sockaddr*>(&addr_), 0U, nullptr, 0U, nullptr, 0U, Netdb::NameFlag::kNameReq);
     ASSERT_FALSE(result_.has_value());
+}
+
+TEST_F(NetdbTestFixture, ShouldReportGetnameinfoErrorCode)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that getnameinfo reports its EAI_FAMILY result rather than the current errno value.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    addr_.sin_family = 223;
+    addr_.sin_port = htons(80);
+    addr_.sin_addr.s_addr = htonl(0x7f000001u);
+    const auto previous_errno = geterrno();
+    seterrno(EACCES);
+
+    result_ = subject_.getnameinfo(reinterpret_cast<sockaddr*>(&addr_),
+                                   sizeof(addr_),
+                                   host_buffer_.data(),
+                                   static_cast<unsigned int>(host_buffer_.size()),
+                                   service_buffer_.data(),
+                                   static_cast<unsigned int>(service_buffer_.size()),
+                                   Netdb::NameFlag{0});
+    seterrno(previous_errno);
+    ASSERT_FALSE(result_.has_value());
+    EXPECT_EQ(result_.error(), Error::Code::kInvalidArgument);
+    EXPECT_EQ(result_.error().GetOsDependentErrorCode(), EAI_FAMILY);
 }
 
 TEST_F(NetdbTestFixture, UdpResolveTest)

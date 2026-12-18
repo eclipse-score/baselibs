@@ -624,6 +624,10 @@ cc_library(
         "errno_decl.h",
     ],
     features = COMPILER_WARNING_FEATURES,
+    linkopts = select({
+        "@platforms//os:qnx": ["-lsocket"],
+        "//conditions:default": [],
+    }),
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     # TODO: (Ticket-75170) Clarify if amp is allowed to be used in ASIL B context

@@ -33,9 +33,11 @@ class NetdbImpl final : public Netdb
                                                   const socklen_t servlen,
                                                   const NameFlag flags) const noexcept override
     {
-        if (::getnameinfo(sa, salen, host, hostlen, serv, servlen, nameflag_to_nativeflag(flags)) != 0)
+        const std::int32_t result =
+            ::getnameinfo(sa, salen, host, hostlen, serv, servlen, nameflag_to_nativeflag(flags));
+        if (result != 0)
         {
-            return score::cpp::make_unexpected(score::os::Error::createFromErrno());
+            return score::cpp::make_unexpected(score::os::Error::createFromNetdbError(result));
         }
         return {};
     }

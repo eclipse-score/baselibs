@@ -89,6 +89,9 @@ class Error final
     /// \brief Creates an Error instance from a glob error code.
     static Error createFromGlobError(const std::int32_t glob_error) noexcept;
 
+    /// \brief Creates an Error from a getnameinfo error code, using errno for EAI_SYSTEM.
+    static Error createFromNetdbError(const std::int32_t error_number) noexcept;
+
     /// \brief Creates an flock specific Error instance .
     static Error createFromErrnoFlockSpecific(const std::int32_t error_number) noexcept;
 
@@ -121,13 +124,23 @@ class Error final
     std::int32_t GetOsDependentErrorCode() const noexcept;
 
   private:
-    /// \brief This class shall only be instantiated by createFromErrno().
+    enum class ErrorStringFormat : std::uint8_t
+    {
+        kErrno,
+        kNetdb,
+    };
+
+    /// \brief This class shall only be instantiated by its factory functions.
     /// \param os_independent_error The OS-independent error code.
-    /// \param os_dependent_error_code errno
-    Error(const Code os_independent_error, const std::int32_t os_dependent_error_code) noexcept;
+    /// \param os_dependent_error_code The original OS-dependent error code.
+    /// \param error_string_format The formatter used for the OS-dependent error code.
+    Error(const Code os_independent_error,
+          const std::int32_t os_dependent_error_code,
+          const ErrorStringFormat error_string_format) noexcept;
 
     Code os_independent_error_;
     std::int32_t os_dependent_error_code_;
+    ErrorStringFormat error_string_format_;
 
     // Necessary to allow access to os_dependent_error_code_ variable.
     // Suppress "AUTOSAR C++14 A11-3-1" rule finding: "Friend declarations shall not be used.".
@@ -135,6 +148,9 @@ class Error final
     // function. This is intended for functionality.
     // coverity[autosar_cpp14_a11_3_1_violation]
     friend std::ostream& operator<<(std::ostream& ostream, const score::os::Error& error);
+
+    // coverity[autosar_cpp14_a13_5_5_violation] See comparison-operator justification above.
+    friend bool operator==(const Error& lhs, const Error& rhs) noexcept;
 };
 
 /// \brief Equality comparison operator
