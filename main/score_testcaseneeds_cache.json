@@ -1064,6 +1064,20 @@
     "FullyVerifies": null
   },
   {
+    "name": "TypeTraitsTest__IsSharedLockableCompileTimeChecks",
+    "file": "score/concurrency/type_traits_test.cpp",
+    "line": "283",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__concurrency__synchronized_shared",
+    "FullyVerifies": null
+  },
+  {
     "name": "LongRunningThreadsContainer__ConstructionAndDestructionOnStack",
     "file": "score/concurrency/long_running_threads_container_test.cpp",
     "line": "24",
@@ -3278,7 +3292,7 @@
   {
     "name": "SynchronizedTest__TestSynchronizedWrapperTemplate",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "216",
+    "line": "231",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3292,7 +3306,7 @@
   {
     "name": "SynchronizedTest__TestConcurrency",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "230",
+    "line": "245",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3306,7 +3320,7 @@
   {
     "name": "SynchronizedTest__LockMethodBasic",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "257",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3320,7 +3334,7 @@
   {
     "name": "SynchronizedTest__TryLockSupportsMutableConstAndUnavailableLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "271",
+    "line": "286",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3334,7 +3348,7 @@
   {
     "name": "SynchronizedTest__TryLockForSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "325",
+    "line": "340",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3348,7 +3362,7 @@
   {
     "name": "SynchronizedTest__TryLockUntilSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "383",
+    "line": "398",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3360,9 +3374,23 @@
     "FullyVerifies": "comp_req__concurrency__synchronized_until"
   },
   {
+    "name": "SynchronizedTest__SharedLockProvidesConstAccessAndRequiresSharedMutexes",
+    "file": "score/concurrency/synchronized_test.cpp",
+    "line": "454",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__concurrency__synchronized_shared",
+    "FullyVerifies": null
+  },
+  {
     "name": "SynchronizedTest__TestStructLockReturnValue",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "439",
+    "line": "535",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3376,7 +3404,7 @@
   {
     "name": "SynchronizedTest__TestStructConstLockBehavior",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "456",
+    "line": "552",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3390,7 +3418,7 @@
   {
     "name": "SynchronizedTest__TestStructWithLockVariations",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "470",
+    "line": "566",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3404,7 +3432,7 @@
   {
     "name": "SynchronizedTest__TestStructMemberFunctionPointers",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "487",
+    "line": "583",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3418,7 +3446,7 @@
   {
     "name": "SynchronizedTest__TestStructFreeFunctionPointers",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "498",
+    "line": "594",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3432,7 +3460,7 @@
   {
     "name": "SynchronizedTest__TestStructLockNonConst",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "507",
+    "line": "603",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3446,7 +3474,7 @@
   {
     "name": "SynchronizedTest__TestStructLockConst",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "520",
+    "line": "616",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3460,7 +3488,7 @@
   {
     "name": "SynchronizedTest__TestStructLambdaCaptureModes",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "532",
+    "line": "628",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3474,7 +3502,7 @@
   {
     "name": "SynchronizedTest__TestStructVoidReturningLambdas",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "557",
+    "line": "653",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3488,7 +3516,7 @@
   {
     "name": "SynchronizedTest__TestStructCopyVsMoveSemantics",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "568",
+    "line": "664",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3502,7 +3530,7 @@
   {
     "name": "SynchronizedTest__TestMoveOnlyObject",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "584",
+    "line": "680",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3516,7 +3544,7 @@
   {
     "name": "SynchronizedTest__TestNoCopyNoMoveObject",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "593",
+    "line": "689",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3530,7 +3558,7 @@
   {
     "name": "SynchronizedTest__TestDefaultConstructedObject",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "602",
+    "line": "698",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3544,7 +3572,7 @@
   {
     "name": "SynchronizedTest__TestParameterizedConstruction",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "611",
+    "line": "707",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3558,7 +3586,7 @@
   {
     "name": "SynchronizedTest__TestCtadConstruction",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "625",
+    "line": "721",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3572,7 +3600,7 @@
   {
     "name": "SynchronizedTest__TestInitializerListConstruction",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "632",
+    "line": "728",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3586,7 +3614,7 @@
   {
     "name": "SynchronizedTest__TestPiecewiseConstruction",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "650",
+    "line": "746",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3600,7 +3628,7 @@
   {
     "name": "SynchronizedTest__TestConstOperations",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "662",
+    "line": "758",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3614,7 +3642,7 @@
   {
     "name": "SynchronizedTest__LockAndWithLock",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "673",
+    "line": "769",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3628,7 +3656,7 @@
   {
     "name": "SynchronizedTest__ConstNonConstCallableTest",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "708",
+    "line": "804",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3642,7 +3670,7 @@
   {
     "name": "SynchronizedTest__TestStructExceptionSafetyDetailed",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "735",
+    "line": "831",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",

@@ -936,6 +936,18 @@
     "url": ""
   },
   {
+    "name": "TypeTraitsTest__IsSharedLockableCompileTimeChecks",
+    "file": "score/concurrency/type_traits_test.cpp",
+    "line": 283,
+    "need": "comp_req__concurrency__synchronized_shared",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "ThreadPool__ExecutesSubmittedCallables",
     "file": "score/concurrency/long_running_threads_container_test.cpp",
     "line": 41,
@@ -1646,7 +1658,7 @@
   {
     "name": "SynchronizedTest__TryLockSupportsMutableConstAndUnavailableLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 271,
+    "line": 286,
     "need": "comp_req__concurrency__synchronized_try_lock",
     "verify_type": "fully",
     "result": "passed",
@@ -1658,7 +1670,7 @@
   {
     "name": "SynchronizedTest__TryLockForSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 325,
+    "line": 340,
     "need": "comp_req__concurrency__synchronized_for",
     "verify_type": "fully",
     "result": "passed",
@@ -1670,9 +1682,21 @@
   {
     "name": "SynchronizedTest__TryLockUntilSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 383,
+    "line": 398,
     "need": "comp_req__concurrency__synchronized_until",
     "verify_type": "fully",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "SynchronizedTest__SharedLockProvidesConstAccessAndRequiresSharedMutexes",
+    "file": "score/concurrency/synchronized_test.cpp",
+    "line": 454,
+    "need": "comp_req__concurrency__synchronized_shared",
+    "verify_type": "partially",
     "result": "passed",
     "result_text": "",
     "repo_name": "score_baselibs",
