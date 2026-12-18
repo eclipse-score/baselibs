@@ -63,7 +63,8 @@ class InotifyInstanceImplTest : public ::testing::Test
         // implementation.
 
         inotify_mock_ = std::make_unique<::testing::NiceMock<InotifyMock>>();
-        ON_CALL(*inotify_mock_, inotify_init()).WillByDefault(::testing::Return(InotifyImpl{}.inotify_init()));
+        ON_CALL(*inotify_mock_, inotify_init1(Inotify::InitFlag::kCloseOnExec))
+            .WillByDefault(::testing::Return(InotifyImpl{}.inotify_init1(Inotify::InitFlag::kCloseOnExec)));
         ON_CALL(*inotify_mock_, inotify_add_watch(testing::_, testing::_, testing::_))
             .WillByDefault([](auto fd, const auto name, auto mask) {
                 return InotifyImpl{}.inotify_add_watch(fd, name, mask);
@@ -73,7 +74,7 @@ class InotifyInstanceImplTest : public ::testing::Test
         });
 
         unistd_mock_ = std::make_shared<::testing::NiceMock<UnistdMock>>();
-        ON_CALL(*unistd_mock_, pipe(::testing::_)).WillByDefault([](auto fds) {
+        ON_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec)).WillByDefault([](auto fds, auto) {
             return internal::UnistdImpl{}.pipe(fds);
         });
         ON_CALL(*unistd_mock_, read(testing::_, testing::_, testing::_)).WillByDefault([](auto fd, auto buf, auto len) {
@@ -163,7 +164,7 @@ TEST_F(InotifyInstanceImplTest, ConstructsWithDefaultConstructor)
 
 TEST_F(InotifyInstanceImplTest, CreatesNewInotifyInstanceWhenConstructed)
 {
-    EXPECT_CALL(*inotify_mock_, inotify_init());
+    EXPECT_CALL(*inotify_mock_, inotify_init1(Inotify::InitFlag::kCloseOnExec));
 
     InotifyInstanceImpl inotify_instance{inotify_mock_, fcntl_, syspoll_mock_, unistd_mock_};
     EXPECT_TRUE(inotify_instance.IsValid().has_value());
@@ -172,7 +173,8 @@ TEST_F(InotifyInstanceImplTest, CreatesNewInotifyInstanceWhenConstructed)
 TEST_F(InotifyInstanceImplTest, SetsErrorIfCreationOfNewInotifyInstanceFailsWhenConstructed)
 {
     const auto error = Error::createFromErrno(EINVAL);
-    EXPECT_CALL(*inotify_mock_, inotify_init()).WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
+    EXPECT_CALL(*inotify_mock_, inotify_init1(Inotify::InitFlag::kCloseOnExec))
+        .WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
 
     InotifyInstanceImpl inotify_instance{inotify_mock_, fcntl_, syspoll_mock_, unistd_mock_};
     ASSERT_FALSE(inotify_instance.IsValid().has_value());
@@ -194,7 +196,8 @@ TEST_F(InotifyInstanceImplTest, SetsErrorIfMakingInotifyInstanceNonblockingFails
 TEST_F(InotifyInstanceImplTest, SetsErrorIfCreationOfAbortableBlockingReaderFailsWhenConstructed)
 {
     const auto error = Error::createFromErrno(EINVAL);
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_)).WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
+        .WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
 
     InotifyInstanceImpl inotify_instance{inotify_mock_, fcntl_, syspoll_mock_, unistd_mock_};
     ASSERT_FALSE(inotify_instance.IsValid().has_value());
@@ -204,15 +207,16 @@ TEST_F(InotifyInstanceImplTest, SetsErrorIfCreationOfAbortableBlockingReaderFail
 TEST_F(InotifyInstanceImplTest, ClosesInotifyInstanceWhenDestructed)
 {
     score::cpp::expected<std::int32_t, Error> inotify_fd;
-    EXPECT_CALL(*inotify_mock_, inotify_init()).WillOnce([&inotify_fd]() {
+    EXPECT_CALL(*inotify_mock_, inotify_init1(Inotify::InitFlag::kCloseOnExec)).WillOnce([&inotify_fd]() {
         return inotify_init_(inotify_fd);
     });
 
     std::int32_t signaling_fd;
     std::int32_t signaled_fd;
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_)).WillOnce([&signaling_fd, &signaled_fd](auto fds) {
-        return pipe_(fds, signaling_fd, signaled_fd);
-    });
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
+        .WillOnce([&signaling_fd, &signaled_fd](auto fds, auto) {
+            return pipe_(fds, signaling_fd, signaled_fd);
+        });
 
     InotifyInstanceImpl inotify_instance{inotify_mock_, fcntl_, syspoll_mock_, unistd_mock_};
 
@@ -227,15 +231,16 @@ TEST_F(InotifyInstanceImplTest, ClosesInotifyInstanceWhenDestructed)
 TEST_F(InotifyInstanceImplTest, ClosesInotifyInstanceWhenCloseIsCalled)
 {
     score::cpp::expected<std::int32_t, Error> inotify_fd;
-    EXPECT_CALL(*inotify_mock_, inotify_init()).WillOnce([&inotify_fd]() {
+    EXPECT_CALL(*inotify_mock_, inotify_init1(Inotify::InitFlag::kCloseOnExec)).WillOnce([&inotify_fd]() {
         return inotify_init_(inotify_fd);
     });
 
     std::int32_t signaling_fd;
     std::int32_t signaled_fd;
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_)).WillOnce([&signaling_fd, &signaled_fd](auto fds) {
-        return pipe_(fds, signaling_fd, signaled_fd);
-    });
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
+        .WillOnce([&signaling_fd, &signaled_fd](auto fds, auto) {
+            return pipe_(fds, signaling_fd, signaled_fd);
+        });
 
     InotifyInstanceImpl inotify_instance{inotify_mock_, fcntl_, syspoll_mock_, unistd_mock_};
 
@@ -272,7 +277,8 @@ TEST_F(InotifyInstanceImplTest, CreatesWatchWhenCallingAddWatch)
 TEST_F(InotifyInstanceImplTest, ChecksStateWhenCallingAddWatch)
 {
     const auto error = Error::createFromErrno(EINVAL);
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_)).WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
+        .WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
 
     EXPECT_CALL(*inotify_mock_, inotify_add_watch(testing::_, ::testing::_, ::testing::_)).Times(0);
 
@@ -328,7 +334,8 @@ TEST_F(InotifyInstanceImplTest, RemovesWatchWhenCallingRemoveWatch)
 TEST_F(InotifyInstanceImplTest, ChecksStateWhenCallingRemoveWatch)
 {
     const auto error = Error::createFromErrno(EINVAL);
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_)).WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
+        .WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
     EXPECT_CALL(*inotify_mock_, inotify_rm_watch(testing::_, ::testing::_)).Times(0);
 
     InotifyInstanceImpl inotify_instance{inotify_mock_, fcntl_, syspoll_mock_, unistd_mock_};
@@ -361,7 +368,8 @@ TEST_F(InotifyInstanceImplTest, ReturnsErrorWhenCallingRemoveWatchAndFails)
 TEST_F(InotifyInstanceImplTest, ChecksStateWhenCallingRead)
 {
     const auto error = Error::createFromErrno(EINVAL);
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_)).WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
+        .WillOnce(::testing::Return(score::cpp::make_unexpected(error)));
 
     InotifyInstanceImpl inotify_instance{inotify_mock_, fcntl_, syspoll_mock_, unistd_mock_};
     ASSERT_FALSE(inotify_instance.IsValid().has_value());

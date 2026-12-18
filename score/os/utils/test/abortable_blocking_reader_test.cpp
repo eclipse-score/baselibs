@@ -344,7 +344,7 @@ class AbortableBlockingReaderTest : public ::testing::Test
         ON_CALL(*syspoll_mock_, poll(testing::_, testing::_, testing::_)).WillByDefault(::testing::Invoke(poll_));
 
         unistd_mock_ = std::make_shared<::testing::NiceMock<UnistdMock>>();
-        ON_CALL(*unistd_mock_, pipe(::testing::_)).WillByDefault([](auto fds) {
+        ON_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec)).WillByDefault([](auto fds, auto) {
             return internal::UnistdImpl{}.pipe(fds);
         });
         ON_CALL(*unistd_mock_, read(testing::_, testing::_, testing::_)).WillByDefault([](auto fd, auto buf, auto len) {
@@ -427,7 +427,7 @@ TEST_F(AbortableBlockingReaderTest, CreatesNewPipeWhenConstructed)
     RecordProperty("TestingTechnique", "Interface test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_));
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec));
 
     AbortableBlockingReader reader{fcntl_mock_, syspoll_mock_, unistd_mock_};
     ASSERT_TRUE(reader.IsValid());
@@ -442,7 +442,7 @@ TEST_F(AbortableBlockingReaderTest, MarkedInvalidIfPipeCreationFailedDuringConst
     RecordProperty("TestingTechnique", "Interface test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_))
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
         .WillOnce(::testing::Return(score::cpp::make_unexpected(Error::createFromErrno(EPERM))));
 
     AbortableBlockingReader reader{fcntl_mock_, syspoll_mock_, unistd_mock_};
@@ -497,9 +497,10 @@ TEST_F(AbortableBlockingReaderTest, ClosesPipeWhenDestructed)
 
     std::int32_t signaled_fd;
     std::int32_t signaling_fd;
-    ON_CALL(*unistd_mock_, pipe(::testing::_)).WillByDefault([&signaled_fd, &signaling_fd](auto fds) {
-        return pipe_(fds, signaled_fd, signaling_fd);
-    });
+    ON_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
+        .WillByDefault([&signaled_fd, &signaling_fd](auto fds, auto) {
+            return pipe_(fds, signaled_fd, signaling_fd);
+        });
 
     EXPECT_CALL(*unistd_mock_, close(::testing::Eq(::testing::ByRef(signaled_fd))));
     EXPECT_CALL(*unistd_mock_, close(::testing::Eq(::testing::ByRef(signaling_fd))));
@@ -516,7 +517,7 @@ TEST_F(AbortableBlockingReaderTest, CanOnlyCallReadIfMarkedValid)
     RecordProperty("TestingTechnique", "Interface test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
 
-    EXPECT_CALL(*unistd_mock_, pipe(::testing::_))
+    EXPECT_CALL(*unistd_mock_, pipe2(::testing::_, Unistd::PipeFlag::kCloseOnExec))
         .WillOnce(::testing::Return(score::cpp::make_unexpected(Error::createFromErrno(EPERM))));
 
     AbortableBlockingReader reader{fcntl_mock_, syspoll_mock_, unistd_mock_};
