@@ -41,7 +41,7 @@ score::cpp::expected<sem_t*, Error> SemaphoreImpl::sem_open(const char* const pa
                                                             const std::uint32_t value) const noexcept
 {
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg): POSIX method accepts c-style vararg.
-    sem_t* const ret = ::sem_open(pathname, openflag_to_nativeflag(oflag), modeflag_to_nativeflag(mode), value);
+    const sem_t* const ret = ::sem_open(pathname, openflag_to_nativeflag(oflag), modeflag_to_nativeflag(mode), value);
     // Suppress "AUTOSAR C++14 M5-2-8" rule finding: "An object with integer type or pointer to void type shall not be
     // converted to an object with pointer type."
     // Suppress "AUTOSAR C++14 M5-2-9" rule finding: "A cast shall not
@@ -60,7 +60,7 @@ score::cpp::expected<sem_t*, Error> SemaphoreImpl::sem_open(const char* const pa
                                                             const Semaphore::OpenFlag oflag) const noexcept
 {
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg): POSIX method accepts c-style vararg.
-    sem_t* const ret = ::sem_open(pathname, openflag_to_nativeflag(oflag));
+    const sem_t* const ret = ::sem_open(pathname, openflag_to_nativeflag(oflag));
     // Suppress "AUTOSAR C++14 M5-2-8" rule finding: "An object with integer type or pointer to void type shall not be
     // converted to an object with pointer type."
     // Suppress "AUTOSAR C++14 M5-2-9" rule finding: "A cast shall not

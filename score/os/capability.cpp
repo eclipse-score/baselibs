@@ -82,7 +82,7 @@ score::cpp::expected_blank<Error> ProcessCapabilities::DropUnwantedCapabilities(
         return score::cpp::make_unexpected(get_process_capabilities_result.error());
     }
 
-    ProcessCapabilitySets process_capabilities = std::move(get_process_capabilities_result).value();
+    const ProcessCapabilitySets process_capabilities = std::move(get_process_capabilities_result).value();
 
     const score::cpp::expected_blank<Error> drop_from_permitted_set_result = this->SetCapabilitiesInCapabilitySet(
         process_capabilities, CapabilitySets::Permitted, capabilities_to_drop, false);
@@ -130,7 +130,7 @@ score::cpp::expected_blank<Error> ProcessCapabilities::ActivateRequiredCapabilit
         return score::cpp::make_unexpected(get_process_capabilities_result.error());
     }
 
-    ProcessCapabilitySets process_capabilities = std::move(get_process_capabilities_result).value();
+    const ProcessCapabilitySets process_capabilities = std::move(get_process_capabilities_result).value();
 
     const score::cpp::expected_blank<Error> raise_in_effective_set_result = this->SetCapabilitiesInCapabilitySet(
         process_capabilities, CapabilitySets::Effective, required_capabilities, true);

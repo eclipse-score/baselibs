@@ -19,7 +19,7 @@ score::cpp::expected<DIR*, score::os::Error> DirentImpl::opendir(const char* con
 {
     // Suppressed here because usage of this OSAL method is on banned list
     // NOLINTNEXTLINE(score-banned-function) see comment above
-    DIR* const dir_ptr = ::opendir(name);
+    DIR const* const dir_ptr = ::opendir(name);
     if (dir_ptr == nullptr)
     {
         return score::cpp::make_unexpected(score::os::Error::createFromErrno());
@@ -39,7 +39,7 @@ score::cpp::expected<struct dirent*, score::os::Error> DirentImpl::readdir(DIR* 
     score::os::seterrno(END_OF_DIRECTORY);
     // Suppressed here because usage of this OSAL method is on banned list
     // NOLINTNEXTLINE(score-banned-function) see comment above
-    struct dirent* const dirent_ptr = ::readdir(dirp);
+    struct dirent const* const dirent_ptr = ::readdir(dirp);
     // LCOV_EXCL_START: readdir error path and its internal handling cannot be safely triggered in a unit test on QNX.
     if ((dirent_ptr == nullptr) && (score::os::geterrno() != END_OF_DIRECTORY))
     {

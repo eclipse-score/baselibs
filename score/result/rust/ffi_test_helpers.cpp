@@ -189,7 +189,7 @@ void print_score_result_memory_layout()
 
     printf("  Success result: ");
     const uint8_t* success_bytes = reinterpret_cast<const uint8_t*>(&success_result);
-    size_t success_size = std::min(sizeof(success_result), size_t(64));
+    const size_t success_size = std::min(sizeof(success_result), size_t(64));
     for (size_t i = 0; i < success_size; ++i)
     {
         printf("%02x ", success_bytes[i]);
@@ -200,7 +200,7 @@ void print_score_result_memory_layout()
 
     printf("  Error result:   ");
     const uint8_t* error_bytes = reinterpret_cast<const uint8_t*>(&error_result);
-    size_t error_size = std::min(sizeof(error_result), size_t(64));
+    const size_t error_size = std::min(sizeof(error_result), size_t(64));
     for (size_t i = 0; i < error_size; ++i)
     {
         printf("%02x ", error_bytes[i]);
@@ -212,7 +212,7 @@ void print_score_result_memory_layout()
     // Also dump the Error object itself
     printf("  Error object:   ");
     const uint8_t* error_obj_bytes = reinterpret_cast<const uint8_t*>(&error);
-    size_t error_obj_size = std::min(sizeof(error), size_t(64));
+    const size_t error_obj_size = std::min(sizeof(error), size_t(64));
     for (size_t i = 0; i < error_obj_size; ++i)
     {
         printf("%02x ", error_obj_bytes[i]);
@@ -236,7 +236,7 @@ void print_score_result_memory_layout()
 
     printf("\n  Bool success result: ");
     const uint8_t* bool_success_bytes = reinterpret_cast<const uint8_t*>(&bool_success);
-    size_t bool_success_size = std::min(sizeof(bool_success), size_t(32));
+    const size_t bool_success_size = std::min(sizeof(bool_success), size_t(32));
     for (size_t i = 0; i < bool_success_size; ++i)
     {
         printf("%02x ", bool_success_bytes[i]);
@@ -245,7 +245,7 @@ void print_score_result_memory_layout()
 
     printf("  Bool error result:   ");
     const uint8_t* bool_error_bytes = reinterpret_cast<const uint8_t*>(&bool_error);
-    size_t bool_error_size = std::min(sizeof(bool_error), size_t(32));
+    const size_t bool_error_size = std::min(sizeof(bool_error), size_t(32));
     for (size_t i = 0; i < bool_error_size; ++i)
     {
         printf("%02x ", bool_error_bytes[i]);

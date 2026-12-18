@@ -85,7 +85,7 @@ RecursiveDirectoryIterator::pointer RecursiveDirectoryIterator::operator->() con
 bool RecursiveDirectoryIterator::OperatorIncFolderHelper(const FileType file_type) noexcept
 {
     bool is_folder{file_type == FileType::kDirectory};
-    bool is_not_symlink_folder = (is_folder && (!follow_directory_symlink_));
+    const bool is_not_symlink_folder = (is_folder && (!follow_directory_symlink_));
 
     if (is_not_symlink_folder)
     {

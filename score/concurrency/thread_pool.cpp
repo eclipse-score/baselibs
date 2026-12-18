@@ -107,7 +107,7 @@ void score::concurrency::ThreadPool::InternalShutdown() noexcept
     // we set this flag as first step so that no new tasks will get added to our queue
     shutdown_reqested_.store(true);
 
-    std::lock_guard<std::mutex> lock{queue_mutex_};
+    const std::lock_guard<std::mutex> lock{queue_mutex_};
     for (auto& task_stop_source : active_)
     {
         score::cpp::ignore = task_stop_source.request_stop();

@@ -28,7 +28,7 @@ namespace common
 {
 std::size_t get_string_as_hash(const std::string& name)
 {
-    std::hash<std::string> hash_fn;
+    const std::hash<std::string> hash_fn;
     return hash_fn(name);
 }
 }  // namespace common
@@ -89,7 +89,7 @@ std::pair<ssize_t, bool> MQueue::MQueuePrivate::timed_receive(char* const msg,
     }
 
     auto result = score::cpp::expected<ssize_t, score::os::Error>{};
-    timespec times = score::common::timeout_in_timespec(timeout, std::chrono::system_clock::now());
+    const timespec times = score::common::timeout_in_timespec(timeout, std::chrono::system_clock::now());
 
     do
     {
@@ -301,7 +301,7 @@ ssize_t MQueue::MQueuePrivate::timed_send(const char* const msg,
                                           const size_t length,
                                           const std::chrono::milliseconds timeout) const noexcept
 {
-    timespec times = score::common::timeout_in_timespec(timeout, std::chrono::system_clock::now());
+    const timespec times = score::common::timeout_in_timespec(timeout, std::chrono::system_clock::now());
     auto result = score::cpp::expected_blank<score::os::Error>{};
 
     do

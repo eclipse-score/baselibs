@@ -31,7 +31,7 @@ class ReservedData
     ReservedData(ByteVector& buffer, const std::size_t reserve_size) noexcept
         : buffer_(buffer), old_size_(buffer.size()), total_used_{0UL}, reserved_{0UL}
     {
-        std::size_t max_possible_length_to_copy =
+        const std::size_t max_possible_length_to_copy =
             (buffer_.capacity() > old_size_) ? (buffer_.capacity() - old_size_) : 0UL;
 
         reserved_ = ((reserve_size == 0UL) || (reserve_size > max_possible_length_to_copy))
@@ -44,7 +44,7 @@ class ReservedData
         //  size types are mixed
         reserved_ = std::min(kMaxSignedTypeSize, reserved_);
 
-        std::size_t new_size = helper::HandleAddOverflow(reserved_, old_size_);
+        const std::size_t new_size = helper::HandleAddOverflow(reserved_, old_size_);
         buffer_.resize(new_size);
     }
     ReservedData(ReservedData&&) noexcept = delete;
@@ -54,7 +54,7 @@ class ReservedData
 
     ~ReservedData()
     {
-        std::size_t new_size = helper::HandleAddOverflow(total_used_, old_size_);
+        const std::size_t new_size = helper::HandleAddOverflow(total_used_, old_size_);
         buffer_.resize(new_size);
     }
 

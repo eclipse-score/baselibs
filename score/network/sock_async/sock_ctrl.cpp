@@ -116,8 +116,8 @@ void SocketCtrl::StopPoll(const CtrlMsg ctrl_msg)
 
 void SocketCtrl::HandlePoll(const score::cpp::stop_token token)
 {
-    score::cpp::expected<ssize_t, Error> result;
-    score::cpp::stop_callback callback(token, [this]() noexcept {
+    const score::cpp::expected<ssize_t, Error> result;
+    const score::cpp::stop_callback callback(token, [this]() noexcept {
         if (!closeCtrl_.load())
         {
             CtrlMsg ctrl_msg;
@@ -171,7 +171,7 @@ void SocketCtrl::HandlePoll(const score::cpp::stop_token token)
                         break;
                     case CtrlMsg::OprType::STOP_OPR:
                     {
-                        std::lock_guard<std::mutex> lock(mtx_);
+                        const std::lock_guard<std::mutex> lock(mtx_);
                         closeCtrl_.store(true);
                         cv_.notify_all();
                     }
@@ -181,7 +181,7 @@ void SocketCtrl::HandlePoll(const score::cpp::stop_token token)
                     default:
                         mw::log::LogError(kLogContext) << "Unsupported operation!!!";
                         {
-                            std::lock_guard<std::mutex> lock(mtx_);
+                            const std::lock_guard<std::mutex> lock(mtx_);
                             closeCtrl_.store(true);
                         }
                         return;
