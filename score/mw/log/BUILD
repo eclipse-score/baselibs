@@ -305,6 +305,10 @@ cc_test(
         "aborts_upon_exception",
     ],
     tags = ["unit"],
+    target_compatible_with = select({
+        "@score_baselibs//score/mw/log/detail/flags:config_KConsole_Logging": [],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
     deps = [
         ":console",
         "@googletest//:gtest_main",

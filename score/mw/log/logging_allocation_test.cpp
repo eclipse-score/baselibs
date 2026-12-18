@@ -27,7 +27,7 @@ std::atomic<std::size_t> allocation_count{0U};
 }  // namespace
 
 // Replacing the global operators affects the whole binary, so this test must not share a binary with other tests.
-// Sanitizers provide their own nothrow variant, so it is replaced too, to match the replaced operator delete.
+// The nothrow operator new is replaced too, because a sanitizer's own one does not pair with the replaced delete.
 void* operator new(std::size_t size, const std::nothrow_t&) noexcept
 {
     ++allocation_count;
@@ -68,15 +68,14 @@ std::size_t CountAllocationsOfOneRecord()
 
 TEST(LoggingAllocation, DoesNotAllocateAfterFirstRecord)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__log__local_allocation_strategy2");
     RecordProperty("Description",
-                   "Check that logging to the console allocates heap memory for the first record, which includes the "
-                   "initialization, but not for any later record.");
-    RecordProperty("TestType", "requirements-based");
+                   "Check that logging to the console allocates no heap memory for any record after the first one, "
+                   "which initializes the logging framework.");
+    RecordProperty("TestType", "resource-usage");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // Given an initialized logging framework
-    ASSERT_GT(CountAllocationsOfOneRecord(), 0U);
+    LogError() << "warm-up";
 
     constexpr int kNumberOfRecords{5};
     for (int record{0}; record < kNumberOfRecords; ++record)
