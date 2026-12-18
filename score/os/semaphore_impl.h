@@ -48,6 +48,20 @@ class SemaphoreImpl final : public Semaphore
     score::cpp::expected_blank<Error> sem_timedwait_monotonic(sem_t* const sem, const struct timespec* const abs_time)
         const noexcept override;
 
+    score::cpp::expected_blank<Error> sem_timedwait_chrono(
+        sem_t* const sem,
+        const std::chrono::time_point<std::chrono::system_clock, std::chrono::nanoseconds> tp,
+        const bool resume_on_eintr) const noexcept override;
+
+    score::cpp::expected_blank<Error> sem_timedwait_monotonic_chrono(
+        sem_t* const sem,
+        const std::chrono::time_point<std::chrono::steady_clock, std::chrono::nanoseconds> tp,
+        const bool resume_on_eintr) const noexcept override;
+
+    score::cpp::expected_blank<Error> sem_waittimeout(sem_t* const sem,
+                                                      const std::chrono::nanoseconds timeout,
+                                                      const bool resume_on_eintr) const noexcept override;
+
     score::cpp::expected_blank<Error> sem_getvalue(sem_t* const sem, std::int32_t* const sval) const noexcept override;
 
   private:
