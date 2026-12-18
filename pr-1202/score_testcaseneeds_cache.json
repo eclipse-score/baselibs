@@ -329651,10 +329651,10 @@
     "repo_name": "score_baselibs",
     "hash": "",
     "url": "",
-    "TestType": "requirements-based",
+    "TestType": "resource-usage",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__log__local_allocation_strategy2",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {

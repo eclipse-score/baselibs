@@ -41952,18 +41952,6 @@
     "url": ""
   },
   {
-    "name": "LoggingAllocation__DoesNotAllocateAfterFirstRecord",
-    "file": "score/mw/log/logging_allocation_test.cpp",
-    "line": 69,
-    "need": "comp_req__log__local_allocation_strategy2",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": ""
-  },
-  {
     "name": "LogStreamFixture__CanLogACustomType",
     "file": "score/mw/log/log_stream_test.cpp",
     "line": 734,
