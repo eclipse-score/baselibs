@@ -94,7 +94,7 @@ score::cpp::expected<AclInstance::Tag, score::os::Error> AclInstance::acl_get_ta
 
 score::cpp::expected<void*, score::os::Error> AclInstance::acl_get_qualifier(const Acl::Entry entry) const noexcept
 {
-    void* const qualifier = ::acl_get_qualifier(entry);
+    const void* const qualifier = ::acl_get_qualifier(entry);
     if (qualifier != nullptr)
     {
         return qualifier;

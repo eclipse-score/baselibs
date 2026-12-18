@@ -203,7 +203,7 @@ Result<void> FileUtils::CreateDirectories(const Path& path, const score::os::Sta
 // coverity[autosar_cpp14_a15_5_3_violation : FALSE]
 Result<void> FileUtils::ChangeGroup(const Path& path, const std::string& group_name) const noexcept
 {
-    std::lock_guard<std::mutex> guard{groupname_mutex_};
+    const std::lock_guard<std::mutex> guard{groupname_mutex_};
     // NOLINTNEXTLINE(score-banned-function): Banned because not thread safe, with mutex, caveat solved.
     const auto group_name_result = os::Grp::instance().getgrnam(group_name.c_str());
     if (!group_name_result.has_value())
@@ -231,7 +231,7 @@ Result<void> FileUtils::ChangeGroup(const Path& path, const gid_t group_id) cons
 // coverity[autosar_cpp14_a15_5_3_violation : FALSE]
 Result<bool> FileUtils::ValidateGroup(const Path& path, const std::string& group_name) const noexcept
 {
-    std::lock_guard<std::mutex> guard{groupname_mutex_};
+    const std::lock_guard<std::mutex> guard{groupname_mutex_};
     // NOLINTNEXTLINE(score-banned-function): Banned because not thread safe, with mutex, caveat solved.
     const auto groupResult = os::Grp::instance().getgrnam(group_name.c_str());
     if (!groupResult.has_value())

@@ -18,7 +18,7 @@ SocketFactory::SocketFactory() noexcept : sock_ctrl_(std::make_shared<SocketCtrl
 
 SocketFactory::~SocketFactory()
 {
-    CtrlMsg ctrl_msg = CtrlMsg(CtrlMsg::OprType::STOP_OPR, 0);
+    const CtrlMsg ctrl_msg = CtrlMsg(CtrlMsg::OprType::STOP_OPR, 0);
     sock_ctrl_->StopPoll(ctrl_msg);
 }
 

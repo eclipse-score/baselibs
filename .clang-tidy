@@ -110,7 +110,6 @@ WarningsAsErrors: >
   -cppcoreguidelines-use-default-member-init,
   -cppcoreguidelines-virtual-class-destructor,
   -misc-anonymous-namespace-in-header,
-  -misc-const-correctness,
   -misc-header-include-cycle,
   -misc-misplaced-const,
   -misc-multiple-inheritance,

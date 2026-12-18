@@ -390,7 +390,7 @@ score::cpp::expected_blank<score::os::Error> score::os::internal::UnistdImpl::ch
 score::cpp::expected<char*, score::os::Error> score::os::internal::UnistdImpl::getcwd(char* const buf,
                                                                                       const size_t size) const noexcept
 {
-    char* const result = ::getcwd(buf, size);
+    const char* const result = ::getcwd(buf, size);
     if (nullptr == result)
     {
         return score::cpp::make_unexpected(score::os::Error::createFromErrno());

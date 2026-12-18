@@ -228,7 +228,7 @@ Result<IdentityMetadata> GetIdentityMetadata(const Path& path)
         return MakeUnexpected(ErrorCode::kNotImplemented);
     }
 
-    os::Stat::Mode mode = os::IntegerToMode(buffer.st_mode);
+    const os::Stat::Mode mode = os::IntegerToMode(buffer.st_mode);
     // Suppress "AUTOSAR C++14 A4-7-1" rule finding. This rule states: "An integer expression shall not lead to data
     // loss."
     // Rationale: QNX defined uid_t as uint32_t, so no data loss expected
@@ -327,7 +327,7 @@ Result<std::unique_ptr<FileStream>> FileFactory::AtomicUpdate(const Path& path,
     }
 
     auto filename = path.Filename();
-    if (std::string_view filename_view{filename.Native()}; filename_view.empty())
+    if (const std::string_view filename_view{filename.Native()}; filename_view.empty())
     {
         // Path has no filename component
         return MakeUnexpected(filesystem::ErrorCode::kCouldNotOpenFileStream);

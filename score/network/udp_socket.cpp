@@ -250,7 +250,8 @@ score::os::UdpSocket::TryReceiveMultipleMessagesWithAddress(unsigned char* const
             // target.
             // coverity[autosar_cpp14_m5_2_8_violation]
             const auto* const sock_addr = static_cast<sockaddr_in*>(msgs[i].msg_hdr.msg_name);
-            Ipv4Address sender_address = score::os::Ipv4Address::CreateFromUint32NetOrder(sock_addr->sin_addr.s_addr);
+            const Ipv4Address sender_address =
+                score::os::Ipv4Address::CreateFromUint32NetOrder(sock_addr->sin_addr.s_addr);
             result.emplace_back(msgs[i].msg_len, std::move(sender_address));
         }
         return result;

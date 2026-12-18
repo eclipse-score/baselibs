@@ -30,7 +30,7 @@ std::int32_t UnameImpl::UnameWrapper(struct utsname* info)
     {
         // POSIX function requires C-style array
         // NOLINTNEXTLINE(*array-to-pointer-decay, hicpp-no-array-decay) see comment above
-        SystemInfo info{sysinfo.sysname, sysinfo.nodename, sysinfo.release, sysinfo.version, sysinfo.machine};
+        const SystemInfo info{sysinfo.sysname, sysinfo.nodename, sysinfo.release, sysinfo.version, sysinfo.machine};
         std::ignore = returnValue.emplace(info);
     }
     return returnValue;

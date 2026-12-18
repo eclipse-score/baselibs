@@ -53,7 +53,7 @@ namespace
 
 score::cpp::expected<void*, Error> DlfcnImpl::dlopen(const char* const file_name, const DlOpenFlag flags) const noexcept
 {
-    void* const handle{::dlopen(file_name, DlOpenFlagsToNative(flags))};
+    const void* const handle{::dlopen(file_name, DlOpenFlagsToNative(flags))};
     if (handle == nullptr)
     {
         static_cast<void>(CacheDlError());
@@ -68,7 +68,7 @@ score::cpp::expected<void*, Error> DlfcnImpl::dlsym(void* const handle, const ch
     // POSIX mandates: clear dlerror(), call dlsym(), then check dlerror() to detect failure
     // (dlsym may legitimately return nullptr for a valid symbol).
     static_cast<void>(::dlerror());
-    void* const symbol{::dlsym(handle, symbol_name)};
+    const void* const symbol{::dlsym(handle, symbol_name)};
     if (CacheDlError())
     {
         return score::cpp::make_unexpected(Error::createUnspecifiedError());

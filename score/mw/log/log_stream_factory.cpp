@@ -21,7 +21,7 @@ score::mw::log::LogStream score::mw::log::detail::LogStreamFactory::GetStream(
 {
     if (not ThreadLocalGuard::IsWithingLogging())
     {
-        ThreadLocalGuard guard{};
+        const ThreadLocalGuard guard{};
         // Unnamed object ok, since it will be moved out of this function
         // NOLINTNEXTLINE(score-no-unnamed-temporary-objects): See above
         return score::mw::log::LogStream{Runtime::GetRecorder(), Runtime::GetFallbackRecorder(), log_level, context_id};

@@ -31,7 +31,7 @@ score::cpp::expected<void*, Error> MmanImpl::mmap(void* const addr,
                                                   const std::int32_t fd,
                                                   const std::int64_t offset) const noexcept
 {
-    void* const ret{::mmap(addr, length, ProtectionToInteger(protection), MapFlagsToInteger(flags), fd, offset)};
+    const void* const ret{::mmap(addr, length, ProtectionToInteger(protection), MapFlagsToInteger(flags), fd, offset)};
     // Suppress "autosar_cpp14_m5_2_9_violation" rule finding. This rule states: "A cast shall not
     // convert a pointer type to an integral type."
     // Rationale: Cast is happening outside our code domain

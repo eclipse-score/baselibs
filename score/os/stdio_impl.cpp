@@ -16,7 +16,7 @@ namespace score::os
 {
 score::cpp::expected<FILE*, Error> StdioImpl::fopen(const char* const filename, const char* const mode) const noexcept
 {
-    FILE* const ret = ::fopen(filename, mode);
+    FILE const* const ret = ::fopen(filename, mode);
     if (ret == nullptr)
     {
         return score::cpp::make_unexpected(score::os::Error::createFromErrno());
@@ -52,7 +52,7 @@ score::cpp::expected<FILE*, Error> StdioImpl::popen(const char* const filename, 
 {
     // Suppressed here because usage of this OSAL method is on banned list
     // NOLINTNEXTLINE(score-banned-function) see comment above
-    FILE* const ret = ::popen(filename, mode);
+    FILE const* const ret = ::popen(filename, mode);
     if (ret == nullptr)
     {
         return score::cpp::make_unexpected(score::os::Error::createFromErrno());

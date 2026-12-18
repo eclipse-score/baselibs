@@ -27,7 +27,7 @@ void LongRunningThreadsContainer::Shutdown() noexcept
 
 void LongRunningThreadsContainer::InternalShutdown() noexcept
 {
-    std::unique_lock<std::mutex> lock{mutex_};
+    const std::unique_lock<std::mutex> lock{mutex_};
     for (auto& task_stop_source : active_)
     {
         score::cpp::ignore = task_stop_source.request_stop();
@@ -47,7 +47,7 @@ std::size_t LongRunningThreadsContainer::MaxConcurrencyLevel() const noexcept
 
 void LongRunningThreadsContainer::Enqueue(score::cpp::pmr::unique_ptr<Task> task)
 {
-    std::unique_lock<std::mutex> lock{mutex_};
+    const std::unique_lock<std::mutex> lock{mutex_};
     if (stop_source_.stop_requested())
     {
         (*task)(stop_source_.get_token());

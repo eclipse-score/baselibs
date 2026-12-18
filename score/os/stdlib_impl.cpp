@@ -87,7 +87,7 @@ auto StdlibImpl::unsetenv(const char* const name) const noexcept -> Result<int>
 
 Result<char*> StdlibImpl::realpath(const char* const path, char* const resolved_path) const noexcept
 {
-    char* const res = ::realpath(path, resolved_path);
+    const char* const res = ::realpath(path, resolved_path);
     if (res == nullptr)
     {
         return score::cpp::make_unexpected(score::os::Error::createFromErrno());

@@ -62,7 +62,7 @@ void ThreadLoadTracking::TrackWaitDuration(const TrackingResolution& duration, s
 
 WorkLoad ThreadLoadTracking::Calculate() noexcept
 {
-    std::lock_guard<std::mutex> lock{mutex_};
+    const std::lock_guard<std::mutex> lock{mutex_};
 
     // coverity[autosar_cpp14_m8_5_2_violation] kept for the sake of zero-initialization
     WorkLoad result{};
