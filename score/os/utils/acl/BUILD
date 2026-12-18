@@ -56,6 +56,14 @@ cc_library(
 cc_test(
     name = "unit_test",
     srcs = ["access_control_list_test.cpp"],
+    data = select({
+        "@score_baselibs//third_party/acl:linux_aarch64": ["@score_baselibs//third_party/acl:acl_test_runtime"],
+        "//conditions:default": [],
+    }),
+    env = select({
+        "@score_baselibs//third_party/acl:linux_aarch64": {"QEMU_SET_ENV": "LD_LIBRARY_PATH=third_party/acl/test_runtime"},
+        "//conditions:default": {},
+    }),
     features = COMPILER_WARNING_FEATURES,
     tags = ["unit"],
     visibility = [

@@ -325,6 +325,14 @@ cc_test(
     srcs = [
         "acl_test.cpp",
     ],
+    data = select({
+        "@score_baselibs//third_party/acl:linux_aarch64": ["@score_baselibs//third_party/acl:acl_test_runtime"],
+        "//conditions:default": [],
+    }),
+    env = select({
+        "@score_baselibs//third_party/acl:linux_aarch64": {"QEMU_SET_ENV": "LD_LIBRARY_PATH=third_party/acl/test_runtime"},
+        "//conditions:default": {},
+    }),
     features = COMPILER_WARNING_FEATURES + [
         "aborts_upon_exception",
     ],
