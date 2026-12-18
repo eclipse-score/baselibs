@@ -43,6 +43,7 @@ const SlotHandle kHandle{3};
 
 TEST(LogStream, CorrectlyHandleStartStop)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__log__compat_languages");
     RecordProperty("Description", "Verifies the ability to start and stop stream.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
