@@ -12,6 +12,7 @@
  ********************************************************************************/
 #include "score/os/unistd.h"
 #include "score/os/utils/signal_impl.h"
+#include "score/quality/compiler_warnings/warnings.h"
 
 #include <score/callback.hpp>
 #include <score/memory.hpp>
@@ -672,7 +673,11 @@ TEST_F(UnistdFixture, NanosleepReturnsNonErrorIfPassValidSleepParam)
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     timespec req{0, 10};
+    // The deprecated function is called on purpose, to test it until it is removed.
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     const auto val = unit_->nanosleep(&req, nullptr);
+    DISABLE_WARNING_POP
 
     EXPECT_TRUE(val.has_value());
 }
@@ -685,7 +690,11 @@ TEST_F(UnistdFixture, NanosleepReturnsErrorIfPassInvalidSleepParam)
     RecordProperty("DerivationTechnique", "boundary-values");
 
     timespec req{0, -10};
+    // The deprecated function is called on purpose, to test it until it is removed.
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     const auto val = unit_->nanosleep(&req, nullptr);
+    DISABLE_WARNING_POP
     EXPECT_FALSE(val.has_value());
 }
 

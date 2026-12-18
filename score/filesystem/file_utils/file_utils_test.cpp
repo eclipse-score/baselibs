@@ -19,6 +19,7 @@
 #include "score/os/mocklib/grpmock.h"
 #include "score/os/mocklib/stat_mock.h"
 #include "score/os/mocklib/stdlib_mock.h"
+#include "score/os/mocklib/time_mock.h"
 #include "score/os/mocklib/unistdmock.h"
 
 #include <gmock/gmock.h>
@@ -64,6 +65,7 @@ class FileUtilsTest : public ::testing::Test
     score::os::MockGuard<score::os::StatMock> stat_mock_;
     score::os::MockGuard<score::os::StdlibMock> stdlib_mock_;
     score::os::MockGuard<score::os::GrpMock> grp_mock_;
+    score::os::MockGuard<score::os::TimeMock> time_mock_;
     score::os::MockGuard<score::os::UnistdMock> unistd_mock_;
     score::os::MockGuard<score::os::FcntlMock> fcntl_mock_;
 
@@ -234,7 +236,7 @@ TEST_F(FileUtilsTest, CreateDirectories_AbsolutePathRetryTest)
     RecordProperty("DerivationTechnique", "requirements-analysis");
     EXPECT_CALL(*filesystemMock_, Status(_)).WillRepeatedly(Return(FileStatus{FileType::kNotFound}));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/dir1"})).WillOnce(Return(no_error));
-    EXPECT_CALL(*unistd_mock_, nanosleep(_, _)).Times(3).WillRepeatedly(Return(os_no_error));
+    EXPECT_CALL(*time_mock_, nanosleep(_, _)).Times(3).WillRepeatedly(Return(0));
     Sequence s1;
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/dir1/dir2"}))
         .Times(3)
@@ -264,7 +266,7 @@ TEST_F(FileUtilsTest, CreateDirectories_AbsolutePathRetryFailTest)
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/dir1"})).WillOnce(Return(no_error));
     EXPECT_CALL(*filesystemMock_, Permissions(Path{"/dir1"}, permissions, PermOptions::kReplace))
         .WillOnce(Return(no_error));
-    EXPECT_CALL(*unistd_mock_, nanosleep(_, _)).Times(3).WillRepeatedly(Return(os_no_error));
+    EXPECT_CALL(*time_mock_, nanosleep(_, _)).Times(3).WillRepeatedly(Return(0));
     EXPECT_CALL(*filesystemMock_, CreateDirectory(Path{"/dir1/dir2"}))
         .Times(4)
         .WillRepeatedly(Return(error_create_directory));

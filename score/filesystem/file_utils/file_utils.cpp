@@ -17,6 +17,7 @@
 #include "score/os/fcntl.h"
 #include "score/os/grp.h"
 #include "score/os/stdlib.h"
+#include "score/os/time.h"
 #include "score/os/unistd.h"
 
 #include <score/assert.hpp>
@@ -129,7 +130,7 @@ Result<void> FileUtils::CreatePath(const Path& final_path,
             if (creation_retry_counter != 0U)
             {
                 --creation_retry_counter;
-                std::ignore = os::Unistd::instance().nanosleep(&creation_retry_delay, nullptr);
+                std::ignore = os::Time::instance().nanosleep(&creation_retry_delay, nullptr);
                 // coverity[autosar_cpp14_a4_7_1_violation] Values are chosen to not lead to data loss
                 creation_retry_delay.tv_nsec *= creation_retry_factor;  // shall not be larger than 1 second
 

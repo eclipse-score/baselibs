@@ -126,8 +126,9 @@ class Unistd : public ObjectSeam<Unistd>
                                                                      const size_t bufsize) const noexcept = 0;
     virtual score::cpp::expected_blank<score::os::Error> fsync(const std::int32_t fd) const noexcept = 0;
     virtual score::cpp::expected_blank<score::os::Error> fdatasync(const std::int32_t fd) const noexcept = 0;
-    virtual score::cpp::expected_blank<score::os::Error> nanosleep(const struct timespec* const req,
-                                                                   struct timespec* const rem) const noexcept = 0;
+    /// @deprecated Use score::os::Time::nanosleep(), because nanosleep() is declared in <time.h>.
+    [[deprecated("Use score::os::Time::nanosleep() instead.")]] virtual score::cpp::expected_blank<score::os::Error>
+    nanosleep(const struct timespec* const req, struct timespec* const rem) const noexcept = 0;
     virtual score::cpp::expected<std::int64_t, score::os::Error> sysconf(const std::int32_t name) const noexcept = 0;
     virtual score::cpp::expected_blank<score::os::Error> link(const char* const oldpath,
                                                               const char* const newpath) const noexcept = 0;

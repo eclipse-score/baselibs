@@ -103,4 +103,15 @@ score::cpp::expected<std::int32_t, Error> TimeImpl::clock_getcpuclockid(const pi
     return ret;
 }
 
+score::cpp::expected<std::int32_t, Error> TimeImpl::nanosleep(const struct timespec* const request,
+                                                              struct timespec* const remain) const noexcept
+{
+    const std::int32_t ret{::nanosleep(request, remain)};
+    if (ret < 0)
+    {
+        return score::cpp::make_unexpected(Error::createFromErrno());
+    }
+    return ret;
+}
+
 }  // namespace score::os
