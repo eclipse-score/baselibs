@@ -32,6 +32,7 @@ const auto kContext = std::string_view{"MYCT"};
 
 TEST(Logging, CanSetAndRetrieveDefaultRecorder)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__log__compat_languages");
     RecordProperty("Description", "Verify the ability of retrieving the default logger.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
