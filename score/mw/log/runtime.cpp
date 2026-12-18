@@ -28,7 +28,7 @@ Runtime& Runtime::Instance(Recorder* const recorder, score::cpp::pmr::memory_res
 
 Runtime::Runtime(Recorder* const recorder, score::cpp::pmr::memory_resource* memory_resource) noexcept
 {
-    ThreadLocalGuard guard{};
+    const ThreadLocalGuard guard{};
     const auto recorder_factory = CreateRecorderFactory();
     if (recorder == nullptr)
     {

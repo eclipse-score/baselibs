@@ -21,7 +21,6 @@ score::cpp::expected<std::int32_t, score::os::Error> SignalHandling::PThreadBloc
 {
     sigset_t sig_set;
 
-    score::cpp::expected<std::int32_t, score::os::Error> return_error_result{};
     auto result = signal.SigEmptySet(sig_set);
     if (result.has_value())
     {
@@ -42,7 +41,6 @@ score::cpp::expected<std::int32_t, score::os::Error> SignalHandling::PThreadUnbl
 {
     sigset_t sig_set;
 
-    score::cpp::expected<std::int32_t, score::os::Error> return_error_result{};
     auto result = signal.SigEmptySet(sig_set);
     if (result.has_value())
     {

@@ -440,7 +440,7 @@ ReturnValue LogStream::CallOnRecorder(ReturnValue (Recorder::*arbitrary_function
         */
         // coverity[autosar_cpp14_m0_1_3_violation]
         // coverity[autosar_cpp14_m0_1_9_violation]
-        detail::ThreadLocalGuard guard{};
+        const detail::ThreadLocalGuard guard{};
         // Checker overly strict, pointer of object not null and only existing functions called (ensure by typeset)
         // NOLINTNEXTLINE(score-no-pointer-to-member): See above
         return (recorder_.*arbitrary_function)(std::forward<ArgsPassed>(args)...);

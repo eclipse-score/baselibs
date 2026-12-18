@@ -97,7 +97,7 @@ score::cpp::expected<InotifyWatchDescriptor, Error> InotifyInstanceImpl::AddWatc
     }
 
     {
-        std::shared_lock<std::shared_timed_mutex> lock{inotify_file_descriptor_mutex_};
+        const std::shared_lock<std::shared_timed_mutex> lock{inotify_file_descriptor_mutex_};
         const auto expected_watch_descriptor =
             inotify_->inotify_add_watch(inotify_file_descriptor_, pathname.c_str(), event_mask);
         if (!expected_watch_descriptor.has_value())
@@ -117,7 +117,7 @@ score::cpp::expected_blank<Error> InotifyInstanceImpl::RemoveWatch(InotifyWatchD
     }
 
     {
-        std::shared_lock<std::shared_timed_mutex> lock{inotify_file_descriptor_mutex_};
+        const std::shared_lock<std::shared_timed_mutex> lock{inotify_file_descriptor_mutex_};
         const auto result = inotify_->inotify_rm_watch(inotify_file_descriptor_, watch_descriptor.GetUnderlying());
         if (!result.has_value())
         {

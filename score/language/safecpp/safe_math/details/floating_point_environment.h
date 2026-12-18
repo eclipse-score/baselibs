@@ -45,7 +45,7 @@ class FloatingPointEnvironment
     template <ReturnMode return_mode = kDefaultReturnMode, class F, class T = std::invoke_result_t<F>>
     static auto CalculateAndVerify(const F& calculation) noexcept -> ModeBasedReturnType<T, return_mode>
     {
-        FloatingPointEnvironment floating_point_environment{};
+        const FloatingPointEnvironment floating_point_environment{};
         const T result = calculation();
 
         score::Result<void> potential_error = floating_point_environment.Test();

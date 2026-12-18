@@ -193,7 +193,7 @@ score::cpp::expected<score::cpp::span<std::uint8_t>, Error> AbortableBlockingRea
     const NonBlockingFileDescriptor& file_descriptor,
     const score::cpp::span<std::uint8_t> buffer) noexcept
 {
-    std::shared_lock<std::shared_timed_mutex> lock{mutex_};
+    const std::shared_lock<std::shared_timed_mutex> lock{mutex_};
 
     if (!(IsValid().has_value()))
     {

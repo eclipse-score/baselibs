@@ -76,7 +76,7 @@ void score::concurrency::InterruptibleState<void>::TriggerContinuations()
         // iteration over continuation_callbacks_ during callback execution
         // coverity[autosar_cpp14_m0_1_3_violation]
         // coverity[autosar_cpp14_m0_1_9_violation]
-        std::lock_guard<std::mutex> lock{continuation_callback_mutex_};
+        const std::lock_guard<std::mutex> lock{continuation_callback_mutex_};
         triggered_ = true;
     }
     for (auto& callback : continuation_callbacks_)

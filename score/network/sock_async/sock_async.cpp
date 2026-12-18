@@ -59,7 +59,7 @@ std::int32_t SocketAsync::WriteAsync(std::shared_ptr<std::vector<score::cpp::spa
 
 void SocketAsync::Read(std::shared_ptr<std::vector<score::cpp::span<std::uint8_t>>> messages, AsyncCallback u_cb)
 {
-    AsyncCallback u_cb_ = std::move(u_cb);
+    const AsyncCallback u_cb_ = std::move(u_cb);
     score::cpp::expected<ssize_t, Error> ret;
     const std::size_t msg_count = messages->size();
 
@@ -127,7 +127,7 @@ void SocketAsync::Read(std::shared_ptr<std::vector<score::cpp::span<std::uint8_t
 
 void SocketAsync::Write(std::shared_ptr<std::vector<score::cpp::span<std::uint8_t>>> messages, AsyncCallback u_cb)
 {
-    AsyncCallback u_cb_ = std::move(u_cb);
+    const AsyncCallback u_cb_ = std::move(u_cb);
     score::cpp::expected<ssize_t, Error> ret;
     const std::size_t msg_count = messages->size();
 

@@ -122,7 +122,7 @@ class InterruptibleConditionalVariableBasic
     {
         // coverity[autosar_cpp14_m0_1_9_violation] false-positive
         // coverity[autosar_cpp14_m0_1_3_violation] false-positive
-        std::lock_guard<Mutex> guard(internal_mutex_);
+        const std::lock_guard<Mutex> guard(internal_mutex_);
         internal_condition_variable_.notify_one();
     }
 
@@ -131,7 +131,7 @@ class InterruptibleConditionalVariableBasic
     {
         // coverity[autosar_cpp14_m0_1_9_violation] false-positive
         // coverity[autosar_cpp14_m0_1_3_violation] false-positive
-        std::lock_guard<Mutex> guard(internal_mutex_);
+        const std::lock_guard<Mutex> guard(internal_mutex_);
         internal_condition_variable_.notify_all();
     }
 
@@ -146,13 +146,14 @@ class InterruptibleConditionalVariableBasic
     {
         // coverity[autosar_cpp14_m0_1_9_violation] false-positive
         // coverity[autosar_cpp14_m0_1_3_violation] false-positive
-        DestructionGuard guard_destruction{entry_counter_};
+        const DestructionGuard guard_destruction{entry_counter_};
         if (token.stop_requested())
         {
             return stop_waiting();
         }
         // coverity[autosar_cpp14_m0_1_9_violation] false-positive
         // coverity[autosar_cpp14_m0_1_3_violation] false-positive
+        // NOLINTNEXTLINE(misc-const-correctness): RAII registration object, intentionally kept non-const.
         score::cpp::stop_callback callback(token, [this]() noexcept {
             notify_all();
         });
@@ -168,7 +169,7 @@ class InterruptibleConditionalVariableBasic
                 }
                 // coverity[autosar_cpp14_m0_1_9_violation] false-positive
                 // coverity[autosar_cpp14_m0_1_3_violation] false-positive
-                UnlockGuard<Lockable> guard_unlock(lock);
+                const UnlockGuard<Lockable> guard_unlock(lock);
                 // Move the lock to avoid false-flag from thread-sanitizer
                 std::unique_lock<std::remove_reference_t<Mutex>> second_internal_lock(std::move(first_internal_lock));
                 internal_condition_variable_.wait(second_internal_lock);
@@ -204,6 +205,7 @@ class InterruptibleConditionalVariableBasic
 
         // coverity[autosar_cpp14_m0_1_9_violation] false-positive
         // coverity[autosar_cpp14_m0_1_3_violation] false-positive
+        // NOLINTNEXTLINE(misc-const-correctness): RAII registration object, intentionally kept non-const.
         score::cpp::stop_callback callback(token, [this]() noexcept {
             notify_all();
         });
@@ -256,6 +258,7 @@ class InterruptibleConditionalVariableBasic
 
         // coverity[autosar_cpp14_m0_1_9_violation] false-positive
         // coverity[autosar_cpp14_m0_1_3_violation] false-positive
+        // NOLINTNEXTLINE(misc-const-correctness): RAII registration object, intentionally kept non-const.
         score::cpp::stop_callback callback(token, [this]() noexcept {
             notify_all();
         });  // GCOV_EXCL_START: false-positive, covered by WaitUntilImmediatelyReturnsTrueWithPredicate
