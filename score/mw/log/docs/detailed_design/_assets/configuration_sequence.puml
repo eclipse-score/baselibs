@@ -54,7 +54,7 @@ note right of CFD
   config files.
 end note
 
-CFD -> OS: access(/etc/ecu_logging_config.json)
+CFD -> OS: access(configured global path)
 alt MW_LOG_CONFIG_FILE is defined
   CFD -> OS: access(MW_LOG_CONFIG_FILE)
 else MW_LOG_CONFIG_FILE is undefined

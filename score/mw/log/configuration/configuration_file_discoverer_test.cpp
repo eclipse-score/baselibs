@@ -11,6 +11,7 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 #include "score/mw/log/configuration/configuration_file_discoverer.h"
+#include "score/mw/log/configuration/global_config_path.h"
 #include "score/os/libgen.h"
 #include "score/os/mocklib/stdlib_mock.h"
 #include "score/os/mocklib/unistdmock.h"
@@ -25,7 +26,7 @@ namespace score::mw::log::detail
 namespace
 {
 
-const std::string kGlobalConfigFile{"/etc/ecu_logging_config.json"};
+const std::string kGlobalConfigFile{kGlobalConfigPath.c_str()};
 const std::string kLocalConfigFileInPwdEtc{"etc/logging.json"};
 const std::string kLocalConfigFileInPwd{"logging.json"};
 const std::string kLocalConfigFileInExecPath{"/opt/app/etc/logging.json"};
