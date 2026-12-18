@@ -54,6 +54,7 @@ class LoggerFixture : public BasicLoggerFixture
 
 TEST_F(LoggerFixture, CanLogVerboseWithContext)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__log__compat_languages");
     RecordProperty("Description", "Verify the ability of logging verbose message.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
