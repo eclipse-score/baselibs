@@ -38,3 +38,10 @@ Architecture Coverage
    :maxdepth: 1
 
    requirements_statistics
+
+Software Bill of Materials
+--------------------------
+
+The Software Bill of Materials (SBOM) lists the external dependencies of the public libraries in the Linux x86_64 build.
+Every CI build generates it.
+Each `Baselibs release <https://github.com/eclipse-score/baselibs/releases>`_ attaches it in SPDX 2.3 (``sbom_product.spdx.json``) and CycloneDX 1.6 (``sbom_product.cdx.json``).

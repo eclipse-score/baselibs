@@ -1,0 +1,35 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+# Product SBOM (//:sbom_product) of the public libraries for the Linux x86_64 build.
+# release.yml attaches the uploaded SPDX and CycloneDX files to the release.
+name: SBOM
+permissions:
+  contents: read
+  actions: write
+on:
+  workflow_dispatch:
+  workflow_call:
+jobs:
+  sbom:
+    name: Product SBOM
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@59bdabd07a2efc7a77e3b406c61505b3bdd30c75 # bazel/v0.3.0
+    with:
+      build-targets: "//:sbom_product"
+      bazel-configs: score-linux-x86_64
+      cache-key: ${{ github.workflow }}-sbom
+      # Name kept stable: release.yml downloads it by name.
+      artifact-name: ${{ github.event.repository.name }}_sbom
+      extra-artifact-paths: |
+        bazel-bin/tools/sbom/sbom_product.spdx.json
+        bazel-bin/tools/sbom/sbom_product.cdx.json
+      retention-days: 10
