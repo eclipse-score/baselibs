@@ -125,17 +125,25 @@ class TargetConfigReaderFixture : public ::testing::Test
     std::string GetPath(const std::string& file_name)
     {
         const std::string default_path = "score/mw/log/configuration/test/data/" + file_name;
-
-        std::ifstream file(default_path);
-        if (file.is_open())
+        const std::string candidates[] = {
+            "score/mw/log/configuration/test/data/ecu_config.json",
+            "external/safe_posix_platform/score/mw/log/configuration/test/data/ecu_config.json",
+#ifdef MW_LOG_TEST_DATA_ROOTPATH
+            MW_LOG_TEST_DATA_ROOTPATH,
+#endif
+#ifdef MW_LOG_TEST_DATA_EXECPATH
+            MW_LOG_TEST_DATA_EXECPATH,
+#endif
+        };
+        for (const auto& candidate : candidates)
         {
-            file.close();
-            return default_path;
+            if (std::ifstream{candidate}.is_open())
+            {
+                return candidate.substr(0, candidate.find_last_of('/') + 1U) + file_name;
+            }
         }
-        else
-        {
-            return "external/safe_posix_platform/" + default_path;
-        }
+        ADD_FAILURE() << "Cannot locate configuration test data";
+        return default_path;
     }
 
     std::vector<std::string> configuration_file_paths_{KEcuConfigFile(), KAppConfigFile()};
@@ -158,6 +166,7 @@ TEST_F(TargetConfigReaderFixture, NoConfigFilesShallFail)
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseEcuIdFromEcuConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__global_config, comp_req__log__cfg_log_ecu_id");
+    RecordProperty("lobster-tracing", "comp_req__log__global_config@1, comp_req__log__cfg_log_ecu_id@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the DLT ECU ID from the configuration file correctly.");
@@ -170,6 +179,9 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppIdFromAppConfig)
 {
     RecordProperty("PartiallyVerifies",
                    "comp_req__log__cfg_file, comp_req__log__cfg_precedence, comp_req__log__cfg_log_app_id");
+    RecordProperty("lobster-tracing",
+                   "comp_req__log__cfg_file@1, comp_req__log__cfg_precedence@1, "
+                   "comp_req__log__cfg_log_app_id@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the DLT Application ID from the configuration file correctly.");
@@ -181,6 +193,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppIdFromAppConfig)
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelFromAppConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
@@ -193,6 +206,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelFromAppConfig)
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogModeFromAppConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_file@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the logging mode from the configuration file correctly.");
@@ -226,6 +240,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseBufferOverwriteOnFullSta
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseStackBufferSizeFromEcuConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_buffer_size@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
@@ -238,6 +253,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseStackBufferSizeFromEcuCo
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseRingBufferSizeFromEcuConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_buffer_size@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
@@ -262,6 +278,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelConsoleFromEcuCo
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogFilePathFromAppConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_sink_device");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_sink_device@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the default log file path for console logging from the "
@@ -274,6 +291,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogFilePathFromAppConfig
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseContextLogLevelFromEcuAndAppConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_precedence");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_precedence@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse and combine the context log levels from the "
@@ -286,6 +304,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseContextLogLevelFromEcuAn
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseNumberOfSlots)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_buffer_size@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "TargetConfigReader shall parse the number of slots for preallocation correctly.");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -296,6 +315,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseNumberOfSlots)
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseSlotSizeBytes)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_buffer_size@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "TargetConfigReader shall parse the size of the slots for preallocation correctly.");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -327,6 +347,7 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseDataRouterUid)
 TEST_F(TargetConfigReaderFixture, AppConfigSyntaxErrorShallFallbackToEcuConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_syntax_err");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_syntax_err@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
@@ -359,6 +380,7 @@ TEST_F(TargetConfigReaderFixture, WrongStructureConfigFileShallCauseDefaultAppId
 TEST_F(TargetConfigReaderFixture, WrongLogLevelValueShallFallbackToEcuConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_invalid@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the ECU config file if the if the logLevelThresholdConsole "
@@ -375,6 +397,7 @@ TEST_F(TargetConfigReaderFixture, WrongLogLevelValueShallFallbackToEcuConfig)
 TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogLevelFallbackToEcuConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_invalid@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
@@ -391,6 +414,7 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogLevelFallbackToEcuConfig)
 TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogModeFallbackToEcuConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_invalid@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
@@ -407,6 +431,7 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogModeFallbackToEcuConfig)
 TEST_F(TargetConfigReaderFixture, AppConfigInvalidContextConfigFallbackToEcuConfig)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_invalid@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
@@ -438,6 +463,7 @@ TEST_F(TargetConfigReaderFixture, WrongEntriesToContextConfigslShallReturnEmptyC
 TEST_F(TargetConfigReaderFixture, WhenInvalidFilePathReaderShallReturnDefaultAppId)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_defaults@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default application id if the configuration file "
@@ -454,6 +480,7 @@ TEST_F(TargetConfigReaderFixture, WhenInvalidFilePathReaderShallReturnDefaultApp
 TEST_F(TargetConfigReaderFixture, EmptyConfigFileShallCauseDefaultAppId)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_defaults@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default application id if the configuration file "
@@ -470,6 +497,7 @@ TEST_F(TargetConfigReaderFixture, EmptyConfigFileShallCauseDefaultAppId)
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallFallBackToContextLogLevelDefaultWhenNoValidValueInConfigurationFiles)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_defaults@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default context log level values if there is no "

@@ -17,6 +17,13 @@ local_path_override(
     path = "../..",
 )
 
+# Overrides apply only in the root module; mirror baselibs' temporary SPN macros pin.
+git_override(
+    module_name = "score_tooling",
+    commit = "64ce975a186bfb4ed642141c89446502ffa026d7",
+    remote = "https://github.com/eclipse-score/tooling.git",
+)
+
 bazel_dep(name = "rules_cc", version = "0.2.17")
 bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "rules_rust", version = "0.68.2-score")
