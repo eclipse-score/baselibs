@@ -17,7 +17,7 @@
     },
     {
       "branches": {
-        "percent": 95,
+        "percent": 96,
         "total": 282
       },
       "files": {
@@ -81,12 +81,12 @@
         "total": 368
       },
       "files": {
-        "measured": 25,
-        "total": 30
+        "measured": 24,
+        "total": 31
       },
       "lines": {
         "percent": 89,
-        "total": 1434
+        "total": 1427
       },
       "primary_need_id": "comp__baselibs_flatbuffers"
     },
