@@ -438,6 +438,23 @@ cc_test(
 )
 
 cc_test(
+    name = "log_entry_timestamp_test",
+    srcs = [
+        "log_entry_timestamp_test.cpp",
+    ],
+    features = COMPILER_WARNING_FEATURES + [
+        "aborts_upon_exception",
+    ],
+    tags = ["unit"],
+    deps = [
+        ":minimal",
+        "@googletest//:gtest_main",
+        "@score_baselibs//score/mw/log/detail:backend_mock",
+        "@score_baselibs//score/mw/log/detail/text_recorder",
+    ],
+)
+
+cc_test(
     name = "backend_table_test",
     srcs = ["backend_table_test.cpp"],
     features = COMPILER_WARNING_FEATURES + [
@@ -468,6 +485,7 @@ cc_unit_test_suites_for_host_and_qnx(
     name = "unit_tests",
     cc_unit_tests = [
         ":backend_table_test",
+        ":log_entry_timestamp_test",
         ":log_stream_test",
         ":log_types_test",
         ":log_level_test",
