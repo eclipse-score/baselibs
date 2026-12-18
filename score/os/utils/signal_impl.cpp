@@ -43,6 +43,17 @@ score::cpp::expected<std::int32_t, Error> ConvertReturnValueToExpected(const std
     }
     return {value};
 }
+
+/* pthread_sigmask() and sigwait() return 0 on success and the error number on failure. They never return -1 and do
+ * not set errno, so the return value must not be passed to ConvertReturnValueToExpected(). */
+score::cpp::expected<std::int32_t, Error> ConvertErrorNumberToExpected(const std::int32_t error_number)
+{
+    if (error_number != 0)
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno(error_number));
+    }
+    return {error_number};
+}
 }  // namespace
 
 score::cpp::expected<std::int32_t, Error> SignalImpl::SigEmptySet(sigset_t& set) const noexcept
@@ -62,7 +73,7 @@ score::cpp::expected<std::int32_t, Error> SignalImpl::PthreadSigMask(const sigse
     // Suppressed here because usage of this OSAL method is on banned list
     // NOLINTNEXTLINE(score-banned-function) see comment above
     const std::int32_t ret = ::pthread_sigmask(SignalValueToPosixType(SignalValue::SigSetMask), &signals, nullptr);
-    return ConvertReturnValueToExpected(ret);
+    return ConvertErrorNumberToExpected(ret);
 }
 
 score::cpp::expected<std::int32_t, Error> SignalImpl::PthreadSigMask(const std::int32_t how,
@@ -71,7 +82,7 @@ score::cpp::expected<std::int32_t, Error> SignalImpl::PthreadSigMask(const std::
     // Suppressed here because usage of this OSAL method is on banned list
     // NOLINTNEXTLINE(score-banned-function) see comment above
     const std::int32_t ret = ::pthread_sigmask(how, &set, nullptr);
-    return ConvertReturnValueToExpected(ret);
+    return ConvertErrorNumberToExpected(ret);
 }
 
 score::cpp::expected<std::int32_t, Error> SignalImpl::PthreadSigMask(const std::int32_t how,
@@ -81,7 +92,7 @@ score::cpp::expected<std::int32_t, Error> SignalImpl::PthreadSigMask(const std::
     // Suppressed here because usage of this OSAL method is on banned list
     // NOLINTNEXTLINE(score-banned-function) see comment above
     const std::int32_t ret = ::pthread_sigmask(how, &set, &oldset);
-    return ConvertReturnValueToExpected(ret);
+    return ConvertErrorNumberToExpected(ret);
 }
 
 score::cpp::expected<std::int32_t, Error> SignalImpl::SendSelfSigterm() const noexcept
@@ -110,7 +121,7 @@ score::cpp::expected<std::int32_t, Error> SignalImpl::GetCurrentBlockedSignals(s
     // NOLINTBEGIN(score-banned-function) see comment above
     const std::int32_t ret = ::pthread_sigmask(SignalValueToPosixType(SignalValue::SigBlock), nullptr, &signals);
     // NOLINTEND(score-banned-function) see comment above
-    return ConvertReturnValueToExpected(ret);
+    return ConvertErrorNumberToExpected(ret);
 }
 
 score::cpp::expected<std::int32_t, Error> SignalImpl::IsSignalBlocked(const std::int32_t signal_id) const noexcept
@@ -151,7 +162,7 @@ score::cpp::expected<std::int32_t, Error> SignalImpl::SigFillSet(sigset_t& set) 
 score::cpp::expected<std::int32_t, Error> SignalImpl::SigWait(const sigset_t& set, std::int32_t& sig) const noexcept
 {
     const std::int32_t ret = ::sigwait(&set, &sig);
-    return ConvertReturnValueToExpected(ret);
+    return ConvertErrorNumberToExpected(ret);
 }
 /* LCOV_EXCL_STOP */
 
