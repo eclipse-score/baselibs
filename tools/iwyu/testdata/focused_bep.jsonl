@@ -1,0 +1,2 @@
+{"id":{"actionCompleted":{"primaryOutput":"bazel-out/k8-fastbuild/bin/score/os/capability.score%2Fos%2Fcapability.h.iwyu.txt","label":"//score/os:capability","configuration":{"id":"e85be9241edae4bfcbc0a1fcb9bc3c0dbb5b770f733322dc6e1ad72beae81615"}}},"action":{"type":"iwyu","exitCode":1}}
+{"id":{"buildFinished":{}},"finished":{"exitCode":{"name":"BUILD_FAILURE","code":1},"finishTimeMillis":"1797027011481"}}

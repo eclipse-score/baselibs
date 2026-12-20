@@ -1,0 +1,14 @@
+score/os/capability.h should add these lines:
+#include <cstdint>                // for uint64_t, int32_t, uint8_t
+
+score/os/capability.h should remove these lines:
+
+The full include-list for score/os/capability.h:
+#include <cstdint>                // for uint64_t, int32_t, uint8_t
+#include <functional>             // for function
+#include <memory>                 // for unique_ptr
+#include <vector>                 // for vector
+#include "score/expected.hpp"     // for expected_blank, expected
+#include "score/os/ObjectSeam.h"  // for ObjectSeam
+#include "score/os/errno.h"       // for Error
+---
