@@ -44,8 +44,8 @@ score::cpp::expected<std::int32_t, Error> ConvertReturnValueToExpected(const std
     return {value};
 }
 
-/* pthread_sigmask() and sigwait() return 0 on success and the error number on failure. They never return -1 and do
- * not set errno, so the return value must not be passed to ConvertReturnValueToExpected(). */
+// pthread_sigmask() and sigwait() return 0 on success and the error number on failure.
+// They never return -1 and do not set errno, so the return value must not be passed to ConvertReturnValueToExpected().
 score::cpp::expected<std::int32_t, Error> ConvertErrorNumberToExpected(const std::int32_t error_number)
 {
     if (error_number != 0)

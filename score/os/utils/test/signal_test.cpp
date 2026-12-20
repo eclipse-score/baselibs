@@ -247,7 +247,7 @@ TEST_F(SignalTest, PthreadSigMaskWithInvalidHowReturnsErrorFromReturnValue)
     ASSERT_TRUE(unit_->SigAddSet(sigset, SIGUSR1).has_value());
 
     errno = EACCES;
-    const auto val = unit_->PthreadSigMask(kInvalidHow, sigset);
+    const auto val{unit_->PthreadSigMask(kInvalidHow, sigset)};
     ASSERT_FALSE(val.has_value());
     EXPECT_EQ(val.error(), Error::Code::kInvalidArgument);
     EXPECT_EQ(val.error().GetOsDependentErrorCode(), EINVAL);
@@ -268,7 +268,7 @@ TEST_F(SignalTest, PthreadSigMaskWithOldSetAndInvalidHowReturnsErrorFromReturnVa
     ASSERT_TRUE(unit_->SigAddSet(sigset, SIGUSR1).has_value());
 
     errno = EACCES;
-    const auto val = unit_->PthreadSigMask(kInvalidHow, sigset, oldsigset);
+    const auto val{unit_->PthreadSigMask(kInvalidHow, sigset, oldsigset)};
     ASSERT_FALSE(val.has_value());
     EXPECT_EQ(val.error(), Error::Code::kInvalidArgument);
     EXPECT_EQ(val.error().GetOsDependentErrorCode(), EINVAL);
