@@ -502,7 +502,7 @@
                   
   <section id="json-library">
 <h1>JSON-Library<a class="headerlink" href="#json-library" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-6b326eeb">
+<div class="need_container docutils container" id="SNCB-cae9598d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__json">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -523,7 +523,7 @@
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">component_request</span></span></span></div>
 <div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_baselibs</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/change_management_workproducts.html#wp__cmpt_request">wp__cmpt_request</a></span></span></div>
 </span></div>
@@ -551,19 +551,12 @@
 </div>
 <section id="abstract">
 <h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
-<p>This component request proposes the integration of a safe JSON-Library with parsing functionality.</p>
+<p>This component request describes a safe JSON-Library that parses JSON data into a data model and writes a data model as JSON data.
+The library has one parser implementation and one writer implementation.</p>
 <section id="basic-functionality">
 <h3>Basic Functionality<a class="headerlink" href="#basic-functionality" title="Link to this heading">#</a></h3>
-<p>The component shall support parsing JSON data and convert that information to a compatible user format.</p>
-</section>
-<section id="future-extensions">
-<h3>Future Extensions<a class="headerlink" href="#future-extensions" title="Link to this heading">#</a></h3>
-<p>The component shall support a future extension for serializing from user format into JSON data.</p>
-<p>Optional extensions which may be added if required:</p>
-<ul class="simple">
-<li><p>JSON schema validation.</p></li>
-<li><p>Compile-time parsing (used for test purposes to ensure that a component with errors cannot exist even in the absence of a pipeline).</p></li>
-</ul>
+<p>The component supports parsing JSON data and converting that information to a compatible user format.
+The component supports writing the user format as compact or pretty-printed JSON data.</p>
 </section>
 </section>
 <section id="motivation">
@@ -574,12 +567,11 @@ There is currently no solution for this inside S-CORE.</p>
 </section>
 <section id="rationale">
 <h2>Rationale<a class="headerlink" href="#rationale" title="Link to this heading">#</a></h2>
-<p>A JSON-Library with parsing functionality needs to be introduced in S-CORE software platform due to specific functional dependencies of different features (ex: IPC).</p>
-<p>Further details are available in the following section:
-.. _Specification:</p>
+<p>A JSON-Library with parsing and writing functionality is part of the S-CORE software platform due to specific functional dependencies of different features (ex: IPC).</p>
+<p>Further details are available in the following section:</p>
 </section>
 <section id="specification">
-<h2>Specification<a class="headerlink" href="#specification" title="Link to this heading">#</a></h2>
+<span id="id1"></span><h2>Specification<a class="headerlink" href="#specification" title="Link to this heading">#</a></h2>
 <p>The following details and requirements describe the aspects of current feature in the context of S-CORE.</p>
 <section id="general-considerations">
 <h3>General considerations<a class="headerlink" href="#general-considerations" title="Link to this heading">#</a></h3>
@@ -591,6 +583,8 @@ There is currently no solution for this inside S-CORE.</p>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__duplicate_member_names" title="comp_req__json__duplicate_member_names"><em class="xref need">Duplicate object member names (comp_req__json__duplicate_member_names)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__parsing_error_reason" title="comp_req__json__parsing_error_reason"><em class="xref need">Parsing error reason (comp_req__json__parsing_error_reason)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__io_error" title="comp_req__json__io_error"><em class="xref need">I/O error (comp_req__json__io_error)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements/index.html#comp_req__json__regular_file" title="comp_req__json__regular_file"><em class="xref need">Regular files only (comp_req__json__regular_file)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements/index.html#comp_req__json__max_file_size" title="comp_req__json__max_file_size"><em class="xref need">Maximum file size (comp_req__json__max_file_size)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__deserialization_error_field" title="comp_req__json__deserialization_error_field"><em class="xref need">Failing field of a deserial... (comp_req__json__deserialization_error_field)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__null_to_empty_optional" title="comp_req__json__null_to_empty_optional"><em class="xref need">Null into an empty optional... (comp_req__json__null_to_empty_optional)</em></a></p></li>
 </ul>
@@ -622,11 +616,17 @@ For them to reach full coverage, they need to be easily able to mock or fake the
 </section>
 <section id="backwards-compatibility">
 <h2>Backwards Compatibility<a class="headerlink" href="#backwards-compatibility" title="Link to this heading">#</a></h2>
-<p>As there is currently no previous solution in S-CORE, no backwards compatibility is required.</p>
+<p>The public API and the observable behavior of the parser and the writer are unchanged by the consolidation on one parser and one writer implementation.</p>
 </section>
 <section id="security-impact">
 <h2>Security Impact<a class="headerlink" href="#security-impact" title="Link to this heading">#</a></h2>
-<p>[How could a malicious user take advantage of this new/modified component?]</p>
+<p>The parser processes data that may come from an untrusted source.
+It rejects malformed JSON, files that are not regular files and files larger than 64 MiB.
+The integrity and the access control of the JSON data are Assumptions of Use:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="requirements/index.html#aou_req__json__data_integrity" title="aou_req__json__data_integrity"><em class="xref need">JSON data integrity (aou_req__json__data_integrity)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements/index.html#aou_req__json__access_control" title="aou_req__json__access_control"><em class="xref need">Access control (aou_req__json__access_control)</em></a></p></li>
+</ul>
 </section>
 <section id="safety-impact">
 <h2>Safety Impact<a class="headerlink" href="#safety-impact" title="Link to this heading">#</a></h2>
@@ -634,14 +634,16 @@ For them to reach full coverage, they need to be easily able to mock or fake the
 <ul class="simple">
 <li><p><a class="reference internal" href="requirements/index.html#comp_req__json__asil" title="comp_req__json__asil"><em class="xref need">JSON library ASIL level (comp_req__json__asil)</em></a></p></li>
 </ul>
+<p>The failure modes of the component and their mitigations are analyzed in <a class="reference internal" href="safety_analysis/fmea.html#doc__json_fmea" title="doc__json_fmea"><em class="xref need">JSON FMEA (doc__json_fmea)</em></a> and <a class="reference internal" href="safety_analysis/dfa.html#doc__json_dfa" title="doc__json_dfa"><em class="xref need">JSON DFA (doc__json_dfa)</em></a>.</p>
 </section>
 <section id="license-impact">
 <h2>License Impact<a class="headerlink" href="#license-impact" title="Link to this heading">#</a></h2>
-<p>[How could the copyright impacted by the license of the new contribution?]</p>
+<p>The vaJson parser is licensed under the Apache License Version 2.0, see <a class="reference internal" href="vajson/index.html#doc__vajson" title="doc__vajson"><em class="xref need">vajson (doc__vajson)</em></a>.
+No other third-party JSON library is used.</p>
 </section>
 <section id="how-to-teach-this">
 <h2>How to Teach This<a class="headerlink" href="#how-to-teach-this" title="Link to this heading">#</a></h2>
-<p>[How to teach users, new and experienced, how to apply the CR to their work.]</p>
+<p>The usage of the parser, the writer and the data model is described in the README of the component.</p>
 </section>
 </section>
 
@@ -694,7 +696,6 @@ For them to reach full coverage, they need to be easily able to mock or fake the
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-functionality">Basic Functionality</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#future-extensions">Future Extensions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">Motivation</a></li>

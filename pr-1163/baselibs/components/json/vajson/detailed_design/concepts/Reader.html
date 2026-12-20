@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Templates and Polymorphism &#8212; S-CORE Baselibs  documentation</title>
+    <title>Polymorphism &#8212; S-CORE Baselibs  documentation</title>
   
   
   
@@ -509,7 +509,7 @@
     
     <li class="breadcrumb-item"><a href="Concepts.html" class="nav-link">Concepts</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Templates and Polymorphism</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Polymorphism</span></li>
   </ul>
 </nav>
 </div>
@@ -526,8 +526,21 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="templates-and-polymorphism">
-<h1>Templates and Polymorphism<a class="headerlink" href="#templates-and-polymorphism" title="Link to this heading">#</a></h1>
+  <section id="polymorphism">
+<h1>Polymorphism<a class="headerlink" href="#polymorphism" title="Link to this heading">#</a></h1>
+<p>The parser interface uses dynamic polymorphism.
+The event handlers are virtual functions of the abstract class <code class="docutils literal notranslate"><span class="pre">StructureParser</span></code>.
+A user of the parser derives from this class and overrides all event handlers.
+The correct event handler is selected at run time.</p>
+<p>Advantages:</p>
+<ul class="simple">
+<li><p>No overloaded functions and templates.</p></li>
+<li><p>Fewer violations of the coding guidelines.</p></li>
+</ul>
+<p>Disadvantages:</p>
+<ul class="simple">
+<li><p>There may be a performance impact due to the organization of the virtual method table.</p></li>
+</ul>
 </section>
 
 
