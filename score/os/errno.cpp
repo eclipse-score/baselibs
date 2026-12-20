@@ -168,7 +168,7 @@ score::os::Error::Code convertGlobErrorToCode(const std::int32_t glob_error) noe
     return score::os::Error::Code::kUnexpected;
 }
 
-score::os::Error::Code convertNetdbErrorToCode(const std::int32_t error_number) noexcept
+score::os::Error::Code ConvertNetdbErrorToCode(const std::int32_t error_number) noexcept
 {
     // coverity[autosar_cpp14_m6_4_3_violation] see Note 1
     switch (error_number)
@@ -191,12 +191,11 @@ score::os::Error::Code convertNetdbErrorToCode(const std::int32_t error_number) 
             return score::os::Error::Code::kNotEnoughSpace;
         // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
         case EAI_NONAME:
-            return score::os::Error::Code::kNoSuchDeviceOrAddress;
 #if defined(EAI_NODATA) && (EAI_NODATA != EAI_NONAME)
         // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
         case EAI_NODATA:
-            return score::os::Error::Code::kNoSuchDeviceOrAddress;
 #endif
+            return score::os::Error::Code::kNoSuchDeviceOrAddress;
 #ifdef EAI_SERVICE
         // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
         case EAI_SERVICE:
@@ -262,14 +261,14 @@ score::os::Error score::os::Error::createFromGlobError(const std::int32_t glob_e
     return Error{error_code, glob_error, ErrorStringFormat::kErrno};
 }
 
-score::os::Error score::os::Error::createFromNetdbError(const std::int32_t error_number) noexcept
+score::os::Error score::os::Error::CreateFromNetdbError(const std::int32_t error_number) noexcept
 {
     if (error_number == EAI_SYSTEM)
     {
         return createFromErrno();
     }
 
-    return Error{convertNetdbErrorToCode(error_number), error_number, ErrorStringFormat::kNetdb};
+    return Error{ConvertNetdbErrorToCode(error_number), error_number, ErrorStringFormat::kNetdb};
 }
 
 score::os::Error::Error(const Code os_independent_error,
@@ -308,7 +307,6 @@ std::array<char, 32> score::os::Error::ToStringContainer(const score::os::Error&
         const auto message_size = std::strlen(message);
         const auto copy_size = std::min(message_size, result.size() - 1U);
         score::cpp::ignore = std::memcpy(result.data(), message, copy_size);
-        result[copy_size] = '\0';
     }
     else
     {
@@ -317,7 +315,7 @@ std::array<char, 32> score::os::Error::ToStringContainer(const score::os::Error&
         /*As per *man 3 strerror_r* since _GNU_SOURCE is defined: the GNU-specific strerror_r() returns a pointer to a
         string  containing the  error  message.  This may be either a pointer to a string that the function stores in
         buf, or a pointer to some (immutable) static  string (in which case buf is unused). */
-        const auto msg = strerror_r(error.os_dependent_error_code_, result.data(), result.size());
+        auto* const msg = strerror_r(error.os_dependent_error_code_, result.data(), result.size());
         score::cpp::ignore = memcpy(result.data(), msg, result.size());
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #else

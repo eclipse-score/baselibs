@@ -90,7 +90,7 @@ class Error final
     static Error createFromGlobError(const std::int32_t glob_error) noexcept;
 
     /// \brief Creates an Error from a getnameinfo error code, using errno for EAI_SYSTEM.
-    static Error createFromNetdbError(const std::int32_t error_number) noexcept;
+    static Error CreateFromNetdbError(const std::int32_t error_number) noexcept;
 
     /// \brief Creates an flock specific Error instance .
     static Error createFromErrnoFlockSpecific(const std::int32_t error_number) noexcept;

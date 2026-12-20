@@ -220,11 +220,11 @@ TEST(Error, CreateFromNetdbErrorNoName)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
     RecordProperty("Description",
-                   "Check that createFromNetdbError maps EAI_NONAME without treating it as an errno value.");
+                   "Check that CreateFromNetdbError maps EAI_NONAME without treating it as an errno value.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    const auto error = Error::createFromNetdbError(EAI_NONAME);
+    const auto error = Error::CreateFromNetdbError(EAI_NONAME);
     EXPECT_EQ(error, Error::Code::kNoSuchDeviceOrAddress);
     EXPECT_EQ(error.GetOsDependentErrorCode(), EAI_NONAME);
 }
@@ -237,7 +237,7 @@ TEST(Error, CreateFromNetdbErrorMapsCodes)
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto expect_error_mapping = [](const std::int32_t error_number, const Error::Code expected_error) {
-        const auto error = Error::createFromNetdbError(error_number);
+        const auto error = Error::CreateFromNetdbError(error_number);
         EXPECT_EQ(error, expected_error);
         EXPECT_EQ(error.GetOsDependentErrorCode(), error_number);
     };
@@ -272,7 +272,7 @@ TEST(Error, CreateFromNetdbErrorSystemUsesErrno)
 
     const auto previous_errno = geterrno();
     seterrno(EACCES);
-    const auto error = Error::createFromNetdbError(EAI_SYSTEM);
+    const auto error = Error::CreateFromNetdbError(EAI_SYSTEM);
     seterrno(previous_errno);
 
     EXPECT_EQ(error, Error::Code::kPermissionDenied);
@@ -286,7 +286,7 @@ TEST(Error, NetdbErrorStringUsesNetdbFormatter)
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    const auto error = Error::createFromNetdbError(EAI_NONAME);
+    const auto error = Error::CreateFromNetdbError(EAI_NONAME);
     const auto formatted_error = error.ToStringContainer(error);
     const auto* const expected_message = ::gai_strerror(EAI_NONAME);
     ASSERT_NE(expected_message, nullptr);
@@ -302,7 +302,7 @@ TEST(Error, ErrorsFromDifferentFormattersCompareUnequal)
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    const auto netdb_error = Error::createFromNetdbError(EAI_NONAME);
+    const auto netdb_error = Error::CreateFromNetdbError(EAI_NONAME);
     const auto errno_error = Error::createFromErrno(EAI_NONAME);
     EXPECT_NE(netdb_error, errno_error);
 }
