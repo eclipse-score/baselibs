@@ -23,6 +23,7 @@
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <algorithm>
 #include <array>
 #include <chrono>
 #include <limits>
@@ -1400,7 +1401,10 @@ TEST_F(UnistdFixture, SetgroupsReturnsErrorIfCallerIsNotPrivileged)
 #if defined(__QNX__)
         const auto remove_setgid_capability = PROCMGR_AID_SETGID | PROCMGR_AOP_DENY | PROCMGR_ADN_ROOT;
         const auto cap_result = procmgr_ability(0, remove_setgid_capability, PROCMGR_AID_EOL);
-        EXPECT_EQ(cap_result, 0);
+        if (cap_result != 0)
+        {
+            return false;  // without the removed ability the EPERM below would not prove anything
+        }
 #else
         if (::geteuid() == 0)
         {
@@ -1417,6 +1421,47 @@ TEST_F(UnistdFixture, SetgroupsReturnsErrorIfCallerIsNotPrivileged)
         const std::size_t size = (current_group_count > 0) ? 0U : groups.size();
         const auto result = unit_->setgroups(size, groups.data());
         return !result.has_value() && (result.error() == Error::createFromErrno(EPERM));
+    });
+}
+
+TEST_F(UnistdFixture, SetgroupsSetsAndClearsSupplementaryGroups)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that setgroups applies the given group list and that a size of 0 removes all groups.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    if (::geteuid() != 0)
+    {
+        GTEST_SKIP() << "Changing the supplementary groups requires a privileged process.";
+    }
+
+    // The child changes only its own groups, so the process of the test keeps its groups
+    ForkAndExpectTrue([this]() noexcept {
+        const std::array<gid_t, 2> groups{1001, 1002};
+        if (!unit_->setgroups(groups.size(), groups.data()).has_value())
+        {
+            return false;
+        }
+        std::array<gid_t, 8> current_groups{};
+        const int count = ::getgroups(static_cast<int>(current_groups.size()), current_groups.data());
+        if (count != static_cast<int>(groups.size()))
+        {
+            return false;
+        }
+        const auto end = current_groups.begin() + count;
+        if ((std::find(current_groups.begin(), end, groups[0]) == end) ||
+            (std::find(current_groups.begin(), end, groups[1]) == end))
+        {
+            return false;
+        }
+
+        if (!unit_->setgroups(0U, nullptr).has_value())
+        {
+            return false;
+        }
+        return ::getgroups(0, nullptr) == 0;
     });
 }
 
