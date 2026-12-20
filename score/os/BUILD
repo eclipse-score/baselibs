@@ -339,15 +339,26 @@ cc_library(
 
 cc_library(
     name = "netdb",
-    srcs = ["netdb.cpp"],
-    hdrs = ["netdb.h"],
+    srcs = [
+        "netdb.cpp",
+        "netdb_error.cpp",
+    ],
+    hdrs = [
+        "netdb.h",
+        "netdb_error.h",
+    ],
     features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":errno",
         ":object_seam",
         "@score_baselibs//score/bitmanipulation:bitmask_operators",
-    ],
+    ] + select({
+        "@platforms//os:qnx": [
+            "//third_party/libsocket",
+        ],
+        "//conditions:default": [],
+    }),
 )
 
 cc_library(
@@ -624,10 +635,6 @@ cc_library(
         "errno_decl.h",
     ],
     features = COMPILER_WARNING_FEATURES,
-    linkopts = select({
-        "@platforms//os:qnx": ["-lsocket"],
-        "//conditions:default": [],
-    }),
     tags = ["FFI"],
     visibility = ["//visibility:public"],
     # TODO: (Ticket-75170) Clarify if amp is allowed to be used in ASIL B context

@@ -15,7 +15,6 @@
 #include <score/utility.hpp>
 
 #include <glob.h>
-#include <netdb.h>
 #include <algorithm>
 #include <array>
 #include <cerrno>
@@ -168,50 +167,6 @@ score::os::Error::Code convertGlobErrorToCode(const std::int32_t glob_error) noe
     return score::os::Error::Code::kUnexpected;
 }
 
-score::os::Error::Code ConvertNetdbErrorToCode(const std::int32_t error_number) noexcept
-{
-    // coverity[autosar_cpp14_m6_4_3_violation] see Note 1
-    switch (error_number)
-    {
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_AGAIN:
-            return score::os::Error::Code::kResourceTemporarilyUnavailable;
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_BADFLAGS:
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_FAMILY:
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_SOCKTYPE:
-            return score::os::Error::Code::kInvalidArgument;
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_FAIL:
-            return score::os::Error::Code::kUnexpected;
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_MEMORY:
-            return score::os::Error::Code::kNotEnoughSpace;
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_NONAME:
-#if defined(EAI_NODATA) && (EAI_NODATA != EAI_NONAME)
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_NODATA:
-#endif
-            return score::os::Error::Code::kNoSuchDeviceOrAddress;
-#ifdef EAI_SERVICE
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_SERVICE:
-            return score::os::Error::Code::kOperationNotSupported;
-#endif
-#ifdef EAI_OVERFLOW
-        // coverity[autosar_cpp14_m6_4_5_violation] see Note 1
-        case EAI_OVERFLOW:
-            return score::os::Error::Code::kValueTooLargeForDataType;
-#endif
-        default:
-            break;
-    }
-    return score::os::Error::Code::kUnexpected;
-}
-
 score::os::Error::Code convertFlockErrorToCode(const std::int32_t error) noexcept
 {
     // coverity[autosar_cpp14_m6_4_3_violation] see Note 1
@@ -233,12 +188,12 @@ score::os::Error::Code convertFlockErrorToCode(const std::int32_t error) noexcep
 
 score::os::Error score::os::Error::createFromErrno(const std::int32_t error_number) noexcept
 {
-    return Error{convertErrnoToCode(error_number), error_number, ErrorStringFormat::kErrno};
+    return Error{convertErrnoToCode(error_number), error_number, nullptr};
 }
 
 score::os::Error score::os::Error::createFromErrnoFlockSpecific(const std::int32_t error_number) noexcept
 {
-    return Error{convertFlockErrorToCode(error_number), error_number, ErrorStringFormat::kErrno};
+    return Error{convertFlockErrorToCode(error_number), error_number, nullptr};
 }
 
 score::os::Error score::os::Error::createFromErrno() noexcept
@@ -246,37 +201,34 @@ score::os::Error score::os::Error::createFromErrno() noexcept
     // Suppress "AUTOSAR C++14 M19-3-1", The rule states: "The error indicator errno shall not be used."
     // Using library-defined macro to ensure correct operation.
     // coverity[autosar_cpp14_m19_3_1_violation]
-    return Error{convertErrnoToCode(errno), errno, ErrorStringFormat::kErrno};
+    return Error{convertErrnoToCode(errno), errno, nullptr};
 }
 
 score::os::Error score::os::Error::createUnspecifiedError() noexcept
 {
-    return Error{score::os::Error::Code::kUnexpected, -1, ErrorStringFormat::kErrno};
+    return Error{score::os::Error::Code::kUnexpected, -1, nullptr};
 }
 
 score::os::Error score::os::Error::createFromGlobError(const std::int32_t glob_error) noexcept
 {
     const auto error_code = convertGlobErrorToCode(glob_error);
 
-    return Error{error_code, glob_error, ErrorStringFormat::kErrno};
+    return Error{error_code, glob_error, nullptr};
 }
 
-score::os::Error score::os::Error::CreateFromNetdbError(const std::int32_t error_number) noexcept
+score::os::Error score::os::Error::CreateFromDomainError(const Code os_independent_error,
+                                                         const std::int32_t os_dependent_error_code,
+                                                         const ErrorStringFunction error_string_function) noexcept
 {
-    if (error_number == EAI_SYSTEM)
-    {
-        return createFromErrno();
-    }
-
-    return Error{ConvertNetdbErrorToCode(error_number), error_number, ErrorStringFormat::kNetdb};
+    return Error{os_independent_error, os_dependent_error_code, error_string_function};
 }
 
 score::os::Error::Error(const Code os_independent_error,
                         const std::int32_t os_dependent_error_code,
-                        const ErrorStringFormat error_string_format) noexcept
+                        const ErrorStringFunction error_string_function) noexcept
     : os_independent_error_{os_independent_error},
       os_dependent_error_code_{os_dependent_error_code},
-      error_string_format_{error_string_format}
+      error_string_function_{error_string_function}
 {
 }
 
@@ -301,9 +253,9 @@ std::array<char, 32> score::os::Error::ToStringContainer(const score::os::Error&
 {
     std::array<char, 32> result{};
 
-    if (error.error_string_format_ == ErrorStringFormat::kNetdb)
+    if (error.error_string_function_ != nullptr)
     {
-        const auto* const message = ::gai_strerror(error.os_dependent_error_code_);
+        const auto* const message = error.error_string_function_(error.os_dependent_error_code_);
         const auto message_size = std::strlen(message);
         const auto copy_size = std::min(message_size, result.size() - 1U);
         score::cpp::ignore = std::memcpy(result.data(), message, copy_size);
@@ -362,7 +314,7 @@ namespace score::os
 bool operator==(const score::os::Error& lhs, const score::os::Error& rhs) noexcept
 {
     return lhs.GetOsDependentErrorCode() == rhs.GetOsDependentErrorCode() &&
-           lhs.error_string_format_ == rhs.error_string_format_;
+           lhs.error_string_function_ == rhs.error_string_function_;
 }
 
 bool operator!=(const score::os::Error& lhs, const Error& rhs) noexcept

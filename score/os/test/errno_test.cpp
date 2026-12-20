@@ -16,10 +16,6 @@
 #include "score/os/errno_logging.h"
 
 #include <glob.h>
-#include <netdb.h>
-#include <algorithm>
-#include <cstring>
-#include <limits>
 #include <sstream>
 #include <string_view>
 
@@ -216,95 +212,66 @@ TEST(Error, CreateFromGlobErrorNotImplemented)
     EXPECT_EQ(error1, Error::Code::kUnexpected);
 }
 
-TEST(Error, CreateFromNetdbErrorNoName)
+const char* DomainErrorString(const std::int32_t) noexcept
+{
+    return "domain error";
+}
+
+const char* OtherDomainErrorString(const std::int32_t) noexcept
+{
+    return "this description is longer than the 31 characters that fit the container";
+}
+
+TEST(Error, CreateFromDomainErrorKeepsCodes)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
     RecordProperty("Description",
-                   "Check that CreateFromNetdbError maps EAI_NONAME without treating it as an errno value.");
+                   "Check that CreateFromDomainError retains the OS-independent and OS-dependent error codes.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    const auto error = Error::CreateFromNetdbError(EAI_NONAME);
+    const auto error = Error::CreateFromDomainError(Error::Code::kNoSuchDeviceOrAddress, 1234, &DomainErrorString);
     EXPECT_EQ(error, Error::Code::kNoSuchDeviceOrAddress);
-    EXPECT_EQ(error.GetOsDependentErrorCode(), EAI_NONAME);
+    EXPECT_EQ(error.GetOsDependentErrorCode(), 1234);
 }
 
-TEST(Error, CreateFromNetdbErrorMapsCodes)
+TEST(Error, DomainErrorStringUsesErrorStringFunction)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
-    RecordProperty("Description", "Check that getnameinfo error codes map to OS-independent Error codes.");
+    RecordProperty("Description",
+                   "Check that an error of another domain is described by its error string function and that a "
+                   "long description is truncated to the container size.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    const auto expect_error_mapping = [](const std::int32_t error_number, const Error::Code expected_error) {
-        const auto error = Error::CreateFromNetdbError(error_number);
-        EXPECT_EQ(error, expected_error);
-        EXPECT_EQ(error.GetOsDependentErrorCode(), error_number);
-    };
+    const auto error = Error::CreateFromDomainError(Error::Code::kUnexpected, 1, &DomainErrorString);
+    EXPECT_EQ(std::string_view{error.ToStringContainer(error).data()}, "domain error");
 
-    expect_error_mapping(EAI_AGAIN, Error::Code::kResourceTemporarilyUnavailable);
-    expect_error_mapping(EAI_BADFLAGS, Error::Code::kInvalidArgument);
-    expect_error_mapping(EAI_FAMILY, Error::Code::kInvalidArgument);
-    expect_error_mapping(EAI_SOCKTYPE, Error::Code::kInvalidArgument);
-    expect_error_mapping(EAI_FAIL, Error::Code::kUnexpected);
-    expect_error_mapping(EAI_MEMORY, Error::Code::kNotEnoughSpace);
-    expect_error_mapping(EAI_NONAME, Error::Code::kNoSuchDeviceOrAddress);
-
-#if defined(EAI_NODATA) && (EAI_NODATA != EAI_NONAME)
-    expect_error_mapping(EAI_NODATA, Error::Code::kNoSuchDeviceOrAddress);
-#endif
-#ifdef EAI_SERVICE
-    expect_error_mapping(EAI_SERVICE, Error::Code::kOperationNotSupported);
-#endif
-#ifdef EAI_OVERFLOW
-    expect_error_mapping(EAI_OVERFLOW, Error::Code::kValueTooLargeForDataType);
-#endif
-
-    expect_error_mapping(std::numeric_limits<std::int32_t>::max(), Error::Code::kUnexpected);
+    const auto long_error = Error::CreateFromDomainError(Error::Code::kUnexpected, 1, &OtherDomainErrorString);
+    const auto formatted_error = long_error.ToStringContainer(long_error);
+    EXPECT_EQ(std::string_view{formatted_error.data()},
+              std::string_view{OtherDomainErrorString(1)}.substr(0U, formatted_error.size() - 1U));
 }
 
-TEST(Error, CreateFromNetdbErrorSystemUsesErrno)
+TEST(Error, ErrorsFromDifferentDomainsCompareUnequal)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
-    RecordProperty("Description", "Check that EAI_SYSTEM maps the current errno to the returned Error.");
+    RecordProperty("Description",
+                   "Check that equal numeric codes from different error domains are distinct errors, while errors "
+                   "of the same domain and code are equal.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    const auto previous_errno = geterrno();
-    seterrno(EACCES);
-    const auto error = Error::CreateFromNetdbError(EAI_SYSTEM);
-    seterrno(previous_errno);
+    const auto domain_error = Error::CreateFromDomainError(Error::Code::kInvalidArgument, EINVAL, &DomainErrorString);
+    const auto same_domain_error =
+        Error::CreateFromDomainError(Error::Code::kInvalidArgument, EINVAL, &DomainErrorString);
+    const auto other_domain_error =
+        Error::CreateFromDomainError(Error::Code::kInvalidArgument, EINVAL, &OtherDomainErrorString);
+    const auto errno_error = Error::createFromErrno(EINVAL);
 
-    EXPECT_EQ(error, Error::Code::kPermissionDenied);
-    EXPECT_EQ(error.GetOsDependentErrorCode(), EACCES);
-}
-
-TEST(Error, NetdbErrorStringUsesNetdbFormatter)
-{
-    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
-    RecordProperty("Description", "Check that a netdb error is formatted using gai_strerror.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
-
-    const auto error = Error::CreateFromNetdbError(EAI_NONAME);
-    const auto formatted_error = error.ToStringContainer(error);
-    const auto* const expected_message = ::gai_strerror(EAI_NONAME);
-    ASSERT_NE(expected_message, nullptr);
-    const auto expected_size = std::min(std::strlen(expected_message), formatted_error.size() - 1U);
-
-    EXPECT_EQ(std::string_view{formatted_error.data()}, std::string_view(expected_message, expected_size));
-}
-
-TEST(Error, ErrorsFromDifferentFormattersCompareUnequal)
-{
-    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
-    RecordProperty("Description", "Check that equal numeric codes from errno and netdb are distinct errors.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
-
-    const auto netdb_error = Error::CreateFromNetdbError(EAI_NONAME);
-    const auto errno_error = Error::createFromErrno(EAI_NONAME);
-    EXPECT_NE(netdb_error, errno_error);
+    EXPECT_EQ(domain_error, same_domain_error);
+    EXPECT_NE(domain_error, other_domain_error);
+    EXPECT_NE(domain_error, errno_error);
 }
 
 TEST(Error, CreateFromErrnoFlockSpecificOperationNotSupported)

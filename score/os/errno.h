@@ -89,8 +89,18 @@ class Error final
     /// \brief Creates an Error instance from a glob error code.
     static Error createFromGlobError(const std::int32_t glob_error) noexcept;
 
-    /// \brief Creates an Error from a getnameinfo error code, using errno for EAI_SYSTEM.
-    static Error CreateFromNetdbError(const std::int32_t error_number) noexcept;
+    /// \brief Function that describes an OS-dependent error code of a domain other than errno.
+    /// \detail The function shall not return nullptr and the returned string shall be null-terminated.
+    using ErrorStringFunction = const char* (*)(std::int32_t) noexcept;
+
+    /// \brief Creates an Error instance from an error code of a domain other than errno, e.g. the EAI_* codes of
+    ///        getnameinfo. Errors of different domains compare unequal even if their numeric codes are equal.
+    /// \param os_independent_error The OS-independent error code.
+    /// \param os_dependent_error_code The original OS-dependent error code.
+    /// \param error_string_function Describes the OS-dependent error code. Shall not be nullptr.
+    static Error CreateFromDomainError(const Code os_independent_error,
+                                       const std::int32_t os_dependent_error_code,
+                                       const ErrorStringFunction error_string_function) noexcept;
 
     /// \brief Creates an flock specific Error instance .
     static Error createFromErrnoFlockSpecific(const std::int32_t error_number) noexcept;
@@ -124,23 +134,17 @@ class Error final
     std::int32_t GetOsDependentErrorCode() const noexcept;
 
   private:
-    enum class ErrorStringFormat : std::uint8_t
-    {
-        kErrno,
-        kNetdb,
-    };
-
     /// \brief This class shall only be instantiated by its factory functions.
     /// \param os_independent_error The OS-independent error code.
     /// \param os_dependent_error_code The original OS-dependent error code.
-    /// \param error_string_format The formatter used for the OS-dependent error code.
+    /// \param error_string_function Describes the OS-dependent error code, nullptr for errno values.
     Error(const Code os_independent_error,
           const std::int32_t os_dependent_error_code,
-          const ErrorStringFormat error_string_format) noexcept;
+          const ErrorStringFunction error_string_function) noexcept;
 
     Code os_independent_error_;
     std::int32_t os_dependent_error_code_;
-    ErrorStringFormat error_string_format_;
+    ErrorStringFunction error_string_function_;
 
     // Necessary to allow access to os_dependent_error_code_ variable.
     // Suppress "AUTOSAR C++14 A11-3-1" rule finding: "Friend declarations shall not be used.".

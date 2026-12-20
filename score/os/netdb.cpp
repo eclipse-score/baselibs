@@ -12,6 +12,8 @@
  ********************************************************************************/
 #include "score/os/netdb.h"
 
+#include "score/os/netdb_error.h"
+
 extern "C" {
 #include <netdb.h>
 }
@@ -37,7 +39,7 @@ class NetdbImpl final : public Netdb
             ::getnameinfo(sa, salen, host, hostlen, serv, servlen, nameflag_to_nativeflag(flags));
         if (result != 0)
         {
-            return score::cpp::make_unexpected(score::os::Error::CreateFromNetdbError(result));
+            return score::cpp::make_unexpected(score::os::CreateErrorFromNetdbResult(result));
         }
         return {};
     }
