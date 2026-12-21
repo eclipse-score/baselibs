@@ -19,7 +19,6 @@
     - [Number grammar](#number-grammar)
   - [Requirements](#requirements)
   - [Assumptions of Use](#assumptions-of-use)
-  - [Deprecated `score::json::operator""_json`](#deprecated-scorejsonoperator_json)
 
 This JSON library is designed as an abstraction layer over the underlying JSON implementation. At the moment it
 uses vaJson from Vector for parsing, which is ASIL D certified. Serialization is built on the vaJson writer.
@@ -336,7 +335,7 @@ Where available, the user message of the error names the reason.
 | `kWrongType`    | A value is requested as a type it does not have or cannot be converted to, e.g. a fractional number as an integer type. |
 | `kOutOfRange`   | A number is requested as a type whose range does not include it. |
 | `kKeyNotFound`  | An object has no member with the requested name. |
-| `kInvalidValue` | A value has the expected type, but its content is not accepted, e.g. NaN or infinity cannot be written as JSON. |
+| `kInvalidValue` | A value has the expected type, but its content is not accepted, e.g. NaN, infinity or a string that is not valid UTF-8 cannot be written as JSON. |
 
 `kInvalidFilePath` and `kUnknownError` are not reported by this library.
 
@@ -446,6 +445,7 @@ since they would require high amount of work. Please be aware and note:
 - No support for duplicate member names in an object (parsing fails)
 - No support for online schema validation (we expect that this is done offline)
 - Only support for JSON Standard [RFC-8259](https://datatracker.ietf.org/doc/html/rfc8259), plus the number extension described in [Number grammar](#number-grammar)
+- Strings and object member names must be well-formed UTF-8 according to [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629); parsing and writing fail for other bytes, e.g. Latin-1 text or binary data
 
 ### Number grammar
 
@@ -499,18 +499,3 @@ This library provides the functionality to read and write JSON files/data from a
 buffer used to initialize vaJson where safety requirements are assumed.
 - The user of MICROSAR Adaptive Safe shall ensure the integrity of the file when
 initializing vaJson from a path to the file where safety requirements are assumed.
-
-## Deprecated `score::json::operator""_json`
-
-The `_json` literal declared in `score/json/json_parser.h` is deprecated; each use emits a deprecation warning.
-Its replacement, `score::json::literals::operator""_json`, behaves the same and comes from the test-only target `//score/json:json_literals`.
-The deprecated literal will be deleted in the next breaking release.
-
-To migrate:
-
-1. Add `@score_baselibs//score/json:json_literals` to the `deps` of the test target.
-2. Include `score/json/json_literals.h`.
-3. Replace `using score::json::operator""_json;` with `using score::json::literals::operator""_json;`.
-
-Prefer this using-declaration over `using namespace score::json::literals;`.
-Inside `namespace score::json`, the using-directive makes the call ambiguous while the deprecated literal still exists.

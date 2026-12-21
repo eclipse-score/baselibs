@@ -15,6 +15,7 @@
 
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
+#include <array>
 #include <initializer_list>
 #include <string>
 #include <string_view>
@@ -28,6 +29,16 @@ namespace score::json::internal::parser
 {
 namespace
 {
+
+/// One byte sequence of each class of invalid UTF-8.
+constexpr std::array<std::string_view, 6U> kInvalidUtf8{
+    "\xFF"sv,              // byte that never occurs in UTF-8
+    "\x80"sv,              // continuation byte without a lead byte
+    "\xC0\xAF"sv,          // overlong encoding of '/'
+    "\xE2\x82"sv,          // truncated sequence
+    "\xED\xA0\x80"sv,      // encoded surrogate U+D800
+    "\xF4\x90\x80\x80"sv,  // code point above U+10FFFF
+};
 
 /// Helper: assert that the given JSON string is rejected with kParsingError.
 void AssertInvalid(std::string_view json)
@@ -311,6 +322,38 @@ TEST(StructureParserInvalidTest, RejectsUnescapedControlCharacterInKey)
     RecordProperty("Description", "Check that an object key containing an unescaped tab character is rejected.");
 
     AssertInvalid("{\"a\tb\":1}");
+}
+
+TEST(StructureParserInvalidTest, RejectsInvalidUtf8InString)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__vajson__utf8_validation");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("Description",
+                   "Check that a string value containing each class of invalid UTF-8 is rejected, also directly "
+                   "before and after an escape sequence.");
+
+    for (const std::string_view invalid : kInvalidUtf8)
+    {
+        SCOPED_TRACE(testing::PrintToString(invalid));
+        AssertInvalid(std::string{R"(["a)"} + std::string{invalid} + R"(b"])");
+        AssertInvalid(std::string{R"(["a)"} + std::string{invalid} + R"(\nb"])");
+        AssertInvalid(std::string{R"(["a\n)"} + std::string{invalid} + R"(b"])");
+    }
+}
+
+TEST(StructureParserInvalidTest, RejectsInvalidUtf8InKey)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__vajson__utf8_validation");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    RecordProperty("Description", "Check that an object key containing each class of invalid UTF-8 is rejected.");
+
+    for (const std::string_view invalid : kInvalidUtf8)
+    {
+        SCOPED_TRACE(testing::PrintToString(invalid));
+        AssertInvalid(std::string{R"({"a)"} + std::string{invalid} + R"(b":1})");
+    }
 }
 
 TEST(StructureParserInvalidTest, RejectsDocumentWithOnlyWhitespace)

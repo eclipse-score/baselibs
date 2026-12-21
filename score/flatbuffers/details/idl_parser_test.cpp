@@ -11,7 +11,7 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 
-#include "flatbuffers/base.h"
+#include <flatbuffers/base.h>
 
 #include <gtest/gtest.h>
 

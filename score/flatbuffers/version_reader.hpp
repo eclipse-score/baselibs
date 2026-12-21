@@ -28,9 +28,6 @@ namespace score::flatbuffers
 class VersionReader : public IVersionReader
 {
   public:
-    VersionReader() = default;
-    ~VersionReader() override = default;
-
     /// @copydoc IVersionReader::GetVersion(score::cpp::span<const uint8_t>)
     score::Result<BufferVersionInfo> GetVersion(score::cpp::span<const uint8_t> buf) noexcept override;
 

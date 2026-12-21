@@ -8824,7 +8824,7 @@
     "@@score_bazel_cpp_toolchains+//extensions:gcc.bzl%gcc": {
       "general": {
         "bzlTransitiveDigest": "xq3umoU/mEMaK/EuUbroheEpRAeebK7O4J/Q/gY4924=",
-        "usagesDigest": "u01dwLNeO9aG2ETq3UGyo9CWHgAdFCMmgltL3VxzQEo=",
+        "usagesDigest": "KDYpRu52vE+5RH/07CBd9nBiujcgRPLHcW4FkMtbrvM=",
         "recordedInputs": [
           "REPO_MAPPING:bazel_tools,rules_cc rules_cc+",
           "REPO_MAPPING:score_bazel_cpp_toolchains+,bazel_tools bazel_tools",
@@ -8864,24 +8864,6 @@
               "patches": [],
               "sha256": "7279b1adb50361b21f5266b001980b6febb35fa8d83170901196b9edae3f06d9",
               "strip_prefix": "aarch64-unknown-linux-gnu",
-              "type": ""
-            }
-          },
-          "qnx_sdp_8_0_4_pkg": {
-            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
-            "attributes": {
-              "urls": [
-                "https://www.qnx.com/download/download/88447/installation_qnx_804_260520.tar.xz"
-              ],
-              "build_file": "@@score_bazel_cpp_toolchains+//packages/qnx/sdp/8.0:sdp.BUILD",
-              "files": {},
-              "patch_args": [],
-              "patch_cmds": [],
-              "patch_strip": 0,
-              "patch_tool": "",
-              "patches": [],
-              "sha256": "146312c0bf22aab66e8294a06403f2ec6cfeeb074d8fa11549faffd84b7fe778",
-              "strip_prefix": "",
               "type": ""
             }
           },
@@ -8968,60 +8950,6 @@
               "license_info_value": "",
               "license_path": "/opt/score_qnx/license/licenses",
               "sdk_version": "",
-              "sdp_version": "8.0.4",
-              "tc_compiler_library_search_paths": [],
-              "tc_cpu": "x86_64",
-              "tc_identifier": "sdp_8.0.0",
-              "tc_os": "qnx",
-              "tc_pkg_repo": "qnx_sdp_8_0_4_pkg",
-              "tc_tool_suffix": "_x86_64",
-              "tc_system_toolchain": false,
-              "tc_runtime_ecosystem": "",
-              "gcc_version": "12.2.0",
-              "cc_toolchain_config": "@@score_bazel_cpp_toolchains+//templates:cc_toolchain_config.bzl.template",
-              "use_base_constraints_only": false
-            }
-          },
-          "score_qcc_aarch64_toolchain": {
-            "repoRuleId": "@@score_bazel_cpp_toolchains+//rules:gcc.bzl%gcc_toolchain",
-            "attributes": {
-              "extra_compile_flags": [],
-              "extra_c_compile_flags": [],
-              "extra_cxx_compile_flags": [],
-              "extra_known_features": [],
-              "extra_enabled_features": [],
-              "extra_link_flags": [],
-              "license_info_variable": "",
-              "license_info_value": "",
-              "license_path": "/opt/score_qnx/license/licenses",
-              "sdk_version": "",
-              "sdp_version": "8.0.4",
-              "tc_compiler_library_search_paths": [],
-              "tc_cpu": "aarch64",
-              "tc_identifier": "sdp_8.0.0",
-              "tc_os": "qnx",
-              "tc_pkg_repo": "qnx_sdp_8_0_4_pkg",
-              "tc_tool_suffix": "_aarch64",
-              "tc_system_toolchain": false,
-              "tc_runtime_ecosystem": "",
-              "gcc_version": "12.2.0",
-              "cc_toolchain_config": "@@score_bazel_cpp_toolchains+//templates:cc_toolchain_config.bzl.template",
-              "use_base_constraints_only": false
-            }
-          },
-          "score_qcc_x86_64_toolchain_805": {
-            "repoRuleId": "@@score_bazel_cpp_toolchains+//rules:gcc.bzl%gcc_toolchain",
-            "attributes": {
-              "extra_compile_flags": [],
-              "extra_c_compile_flags": [],
-              "extra_cxx_compile_flags": [],
-              "extra_known_features": [],
-              "extra_enabled_features": [],
-              "extra_link_flags": [],
-              "license_info_variable": "",
-              "license_info_value": "",
-              "license_path": "/opt/score_qnx/license/licenses",
-              "sdk_version": "",
               "sdp_version": "8.0.5",
               "tc_compiler_library_search_paths": [],
               "tc_cpu": "x86_64",
@@ -9036,7 +8964,7 @@
               "use_base_constraints_only": false
             }
           },
-          "score_qcc_aarch64_toolchain_805": {
+          "score_qcc_aarch64_toolchain": {
             "repoRuleId": "@@score_bazel_cpp_toolchains+//rules:gcc.bzl%gcc_toolchain",
             "attributes": {
               "extra_compile_flags": [],
@@ -9069,9 +8997,8 @@
     "@@score_rules_imagefs+//extensions:imagefs.bzl%imagefs": {
       "general": {
         "bzlTransitiveDigest": "4qMGnB7+T2rXYxW5iSvXX6nlCv/jNBvR6B0r5AHvEQQ=",
-        "usagesDigest": "cQBYi8oFUbZkaYqjOkBydyNI7r3C5/4Q2axEW/QbuZE=",
+        "usagesDigest": "DmxriagDxqgc2tefcsC1czcGwPbskjD2MO8JipJCSOw=",
         "recordedInputs": [
-          "REPO_MAPPING:,qnx_sdp_8_0_4_pkg score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_4_pkg",
           "REPO_MAPPING:,qnx_sdp_8_0_5_pkg score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg",
           "REPO_MAPPING:score_rules_imagefs+,bazel_tools bazel_tools",
           "REPO_MAPPING:score_rules_imagefs+,score_rules_imagefs score_rules_imagefs+"
@@ -9082,32 +9009,12 @@
             "attributes": {
               "tc_cpu": "x86_64",
               "tc_os": "qnx",
-              "tc_pkg_repo": "'@@score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_4_pkg'",
-              "sdp_version": "8.0.0",
-              "tc_type": "ifs"
-            }
-          },
-          "score_qnx_aarch64_ifs_toolchain": {
-            "repoRuleId": "@@score_rules_imagefs+//rules/qnx:imagefs_toolchain.bzl%imagefs_toolchain",
-            "attributes": {
-              "tc_cpu": "aarch64",
-              "tc_os": "qnx",
-              "tc_pkg_repo": "'@@score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_4_pkg'",
-              "sdp_version": "8.0.0",
-              "tc_type": "ifs"
-            }
-          },
-          "score_qnx_x86_64_ifs_toolchain_805": {
-            "repoRuleId": "@@score_rules_imagefs+//rules/qnx:imagefs_toolchain.bzl%imagefs_toolchain",
-            "attributes": {
-              "tc_cpu": "x86_64",
-              "tc_os": "qnx",
               "tc_pkg_repo": "'@@score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg'",
               "sdp_version": "8.0.0",
               "tc_type": "ifs"
             }
           },
-          "score_qnx_aarch64_ifs_toolchain_805": {
+          "score_qnx_aarch64_ifs_toolchain": {
             "repoRuleId": "@@score_rules_imagefs+//rules/qnx:imagefs_toolchain.bzl%imagefs_toolchain",
             "attributes": {
               "tc_cpu": "aarch64",

@@ -79,17 +79,9 @@ build:score-linux-aarch64-gcc15 --config=score-linux-aarch64
 build:score-linux-aarch64-gcc15 --platforms=@score_bazel_platforms//:aarch64-linux-gcc_15.3.0-posix
 build:score-linux-aarch64-gcc15 --extra_toolchains=@score_gcc_aarch64_toolchain_gcc15//:aarch64-linux-gcc_15.3.0
 
-# Same as the QNX configs above, but with the QNX SDP 8.0.5 from a private GitHub release.
-# Fetching the SDP requires a GitHub token with read access to eclipse-score/qnx_sdp_pkg (GH_TOKEN or ~/.netrc).
-# The toolchains registered last via --extra_toolchains have the highest priority and override the inherited ones.
-# The overridden SDP is not downloaded.
-# This config is temporary and will be removed once QNX SDP 8.0.5 becomes the default.
+# Deprecated aliases kept for compatibility; QNX SDP 8.0.5 is now the default and these will be removed.
 build:score-qnx-x86_64-sdp_8.0.5 --config=score-qnx-x86_64
-build:score-qnx-x86_64-sdp_8.0.5 --extra_toolchains=@score_qcc_x86_64_toolchain_805//:x86_64-qnx-sdp_8.0.0
-build:score-qnx-x86_64-sdp_8.0.5 --extra_toolchains=@score_qnx_x86_64_ifs_toolchain_805//:ifs-x86_64-qnx-sdp_8.0.0
 build:score-qnx-aarch64-sdp_8.0.5 --config=score-qnx-aarch64
-build:score-qnx-aarch64-sdp_8.0.5 --extra_toolchains=@score_qcc_aarch64_toolchain_805//:aarch64-qnx-sdp_8.0.0
-build:score-qnx-aarch64-sdp_8.0.5 --extra_toolchains=@score_qnx_aarch64_ifs_toolchain_805//:ifs-aarch64-qnx-sdp_8.0.0
 
 # Deprecated aliases for the previous config names.
 # `test` inherits `build:` entries, so the aliased config's `test:` entries are pulled in too.

@@ -10,7 +10,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-#include "flatbuffers/array.h"
+#include <flatbuffers/array.h>
 
 #include <cstdint>
 #include <cstring>
