@@ -5,6 +5,7 @@
     - [Bazel target](#bazel-target)
     - [Loading a JSON document from a file](#loading-a-json-document-from-a-file)
     - [Maximum nesting depth](#maximum-nesting-depth)
+    - [Maximum number of values](#maximum-number-of-values)
     - [Accessing elements from a JSON object](#accessing-elements-from-a-json-object)
     - [Accessing elements from a JSON list](#accessing-elements-from-a-json-list)
     - [Accessing numbers from a JSON document](#accessing-numbers-from-a-json-document)
@@ -76,6 +77,21 @@ The `_json` literal uses the same limit and terminates on excessive depth, like 
 The limit is a conservative policy value, not a platform-qualified stack bound.
 Integrators must validate it against their thread stack, platform and toolchain, including partial-tree cleanup, destruction, cloning, comparison and serialization.
 This limit does not constrain manually constructed or later-mutated trees, document length, container width, key/string sizes, heap consumption or processing time.
+
+### Maximum number of values
+
+`JsonParser` limits a document to a fixed maximum of 1048576 values.
+The limit is not configurable.
+
+Every value counts, including the root, arrays, objects, strings, numbers, booleans and `null`; object member names do not count.
+The limit is inclusive; a document with 1048576 values is accepted and one with 1048577 values is rejected.
+`FromBuffer` and `FromFile` return `Error::kParsingError` when a value would exceed the limit.
+The `_json` literal uses the same limit and terminates on too many values, like any other parse error.
+
+The limit bounds the heap memory a parse call holds at any time to 256 bytes per value, plus 4 bytes per byte of input, plus 128 bytes per byte of the file path for `FromFile`, plus 128 KiB.
+This includes the returned tree and, for `FromFile`, the file content, but not the overhead of the heap allocator or the caller's buffer.
+For `FromFile`, the bound assumes that the file does not change while it is read.
+Integrators must provide this heap budget for each concurrent parse call; a parse call terminates the process if an allocation fails.
 
 ### Accessing elements from a JSON object
 

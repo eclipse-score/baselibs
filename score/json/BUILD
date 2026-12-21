@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-load("@rules_cc//cc:defs.bzl", "cc_library")
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
 load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
@@ -217,6 +217,21 @@ cc_gtest_unit_test(
     deps = [":json"],
 )
 
+# Parses worst-case document shapes from buffers and files, which exceeds the short timeout of unit tests under
+# emulation.
+cc_test(
+    name = "json_parser_heap_test",
+    size = "medium",
+    srcs = ["json_parser_heap_test.cpp"],
+    features = ["aborts_upon_exception"] + COMPILER_WARNING_FEATURES,
+    tags = ["unit"],
+    deps = [
+        ":json",
+        "@googletest//:gtest_main",
+        "@score_baselibs//score/language/safecpp/coverage_termination_handler",
+    ],
+)
+
 cc_gtest_unit_test(
     name = "json_literals_test",
     srcs = ["json_literals_test.cpp"],
@@ -224,6 +239,20 @@ cc_gtest_unit_test(
     deps = [
         ":json_literals",
         ":model",
+    ],
+)
+
+# Parses documents at the maximum number of values, which exceeds the short timeout of unit tests under emulation.
+cc_test(
+    name = "json_parser_value_count_test",
+    size = "medium",
+    srcs = ["json_parser_value_count_test.cpp"],
+    features = ["aborts_upon_exception"] + COMPILER_WARNING_FEATURES,
+    tags = ["unit"],
+    deps = [
+        ":json",
+        "@googletest//:gtest_main",
+        "@score_baselibs//score/language/safecpp/coverage_termination_handler",
     ],
 )
 

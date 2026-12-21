@@ -122,7 +122,7 @@ Security Impact
 ===============
 
 The parser processes data that may come from an untrusted source.
-It rejects malformed JSON, files that are not regular files and files larger than 64 MiB.
+It rejects malformed JSON, files that are not regular files, files larger than 64 MiB and JSON data with more than 1048576 values.
 The integrity and the access control of the JSON data are Assumptions of Use:
 
 * :need:`aou_req__json__data_integrity`

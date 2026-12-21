@@ -34,6 +34,10 @@ namespace
 /// @details This is a policy value, not a platform-qualified stack bound.
 constexpr std::size_t kMaxNestingDepth{64U};
 
+/// @brief Maximum number of values in a document, including the root and all containers, excluding member names.
+/// @details Bounds the heap memory of the parsed tree.
+constexpr std::size_t kMaxValueCount{std::size_t{1U} << 20U};
+
 /// @brief Builds the tree of data elements from the events reported by the vaJson parser.
 class AnyTreeBuilder final : private internal::parser::StructureParser
 {
@@ -48,6 +52,12 @@ class AnyTreeBuilder final : private internal::parser::StructureParser
     template <typename T>
     auto Store(T&& value) noexcept -> score::Result<score::json::Any*>
     {
+        if (value_count_ >= kMaxValueCount)
+        {
+            return MakeUnexpected(Error::kParsingError, "Maximum number of values exceeded.");
+        }
+        ++value_count_;
+
         if (hierarchy_.empty())
         {
             root_ = std::forward<T>(value);
@@ -145,6 +155,8 @@ class AnyTreeBuilder final : private internal::parser::StructureParser
     std::optional<std::string> last_key_{};
     /// @brief Tracks the hierarchy of containers currently being parsed.
     std::stack<Any*> hierarchy_{};
+    /// @brief Counts the values stored so far.
+    std::size_t value_count_{0U};
     /// @brief Stores the root of the parsed JSON tree.
     Any root_{};
 };
