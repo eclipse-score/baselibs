@@ -91,6 +91,7 @@ Potential security concerns and mitigations for VaJson:
   It rejects an excessive container before inserting it into the partial tree and returns the normal parsing error.
   The nesting limit requires stack-budget validation under :need:`aou_req__json__stack_budget`; it does not bound total CPU or heap usage.
   The tree builder also enforces :need:`comp_req__json__maximum_value_count` and rejects the excessive value before inserting it into the partial tree.
+  Together with the size of the JSON data, this bounds the heap consumption of a parse call as defined in :need:`comp_req__json__parse_heap_bound`, which the system integrator provides under :need:`aou_req__json__heap_budget`.
 
 - Schema Abuse
 

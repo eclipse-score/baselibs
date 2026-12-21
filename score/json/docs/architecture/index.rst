@@ -123,7 +123,7 @@ Dynamic Architecture
    :safety: ASIL_B
    :status: valid
    :version: 9
-   :fulfils: comp_req__json__deserialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__json__parsing_error_reason[version==1], comp_req__json__maximum_nesting_depth[version==1], comp_req__json__maximum_value_count[version==1]
+   :fulfils: comp_req__json__deserialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__json__parsing_error_reason[version==1], comp_req__json__maximum_nesting_depth[version==1], comp_req__json__maximum_value_count[version==1], comp_req__json__parse_heap_bound[version==1]
    :belongs_to: comp__baselibs_json[version==2]
 
    .. uml::

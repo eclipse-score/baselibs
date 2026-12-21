@@ -218,6 +218,13 @@ cc_gtest_unit_test(
 )
 
 cc_gtest_unit_test(
+    name = "json_parser_heap_test",
+    srcs = ["json_parser_heap_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
+    deps = [":json"],
+)
+
+cc_gtest_unit_test(
     name = "json_literals_test",
     srcs = ["json_literals_test.cpp"],
     features = COMPILER_WARNING_FEATURES,

@@ -166,8 +166,8 @@ Unintended impacts to function due to various failures.
     - Recursive traversal or a non-terminating operation may consume the caller's CPU time, :need:`comp_saf_dfa__json__execution`
   * - UI_01_11
     - Memory depletion
-    - no
-    - Not a specific json topic, therefore covered at platform DFA.
+    - yes
+    - The heap consumption of parsing depends on the JSON input, :need:`comp_saf_dfa__json__heap_consumption`
   * - UI_01_12
     - Other HW unavailability
     - no
@@ -247,3 +247,16 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    The limit is a policy value, not a platform-qualified stack bound.
    Therefore the system integrator validates stack consumption at this depth on the deployed platform and toolchain.
    The system integrator also bounds application-created or modified trees to the validated depth before recursive operations.
+
+.. comp_saf_dfa:: JSON heap consumption
+   :violates: comp_arc_sta__baselibs__json[version==7]
+   :id: comp_saf_dfa__json__heap_consumption
+   :failure_id: UI_01_11
+   :failure_effect: Parsing JSON data with many values or long strings depletes heap memory that other software elements rely on, or terminates the process when a heap allocation fails.
+   :mitigated_by: comp_req__json__maximum_value_count[version==1], comp_req__json__parse_heap_bound[version==1], aou_req__json__heap_budget[version==1]
+   :sufficient: yes
+   :status: draft
+   :version: 1
+
+   The JSON parser rejects JSON data with more than 1048576 values before storing the excessive value, and its heap consumption is bounded per value and per byte of JSON data.
+   The system integrator provides this heap budget for each concurrent parse call.

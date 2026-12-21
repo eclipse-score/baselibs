@@ -115,6 +115,24 @@ General Requirements
    Note: Every value counts as one, including the root value, arrays and objects; object member names do not count.
    The limit applies to JSON data parsed from files and from buffers.
 
+.. comp_req:: JSON parsing heap consumption
+   :id: comp_req__json__parse_heap_bound
+   :reqtype: Non-Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==2]
+   :covers: aou_req__json__heap_budget[version==1]
+
+   At any time during a parse call, the JSON parser shall hold at most 256 bytes of heap memory per value of the JSON data, plus 4 bytes per byte of JSON data, plus 128 KiB.
+
+   Note: The bound includes the returned data model and, for file input, the file content.
+   It excludes the bookkeeping overhead of the heap allocator and the memory of the caller's buffer.
+   For file input, the bound assumes that the file does not change while it is read.
+   With the maximum number of values defined in :need:`comp_req__json__maximum_value_count`, a parse call holds at most 256 MiB plus 128 KiB plus 4 bytes per byte of JSON data.
+
 .. comp_req:: JSON Serialization
    :id: comp_req__json__serialization
    :reqtype: Functional
@@ -350,6 +368,19 @@ AoU Requirements
    Note: The maximum nesting depth is not a platform-qualified stack bound.
    The system integrator shall bound manually constructed or subsequently modified trees to a depth validated for these operations.
    Document size, container width and heap consumption are outside this assumption.
+
+.. aou_req:: JSON heap budget
+   :id: aou_req__json__heap_budget
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+
+   The system integrator shall provide, for each concurrent parse call, the heap memory defined in :need:`comp_req__json__parse_heap_bound` plus the bookkeeping overhead of the heap allocator on the deployed platform.
+
+   Note: A parse call terminates the process if a heap allocation fails.
+   The system integrator can derive the budget from the maximum number of values and the size of the JSON data of the application, or from the limits defined in :need:`comp_req__json__maximum_value_count` and :need:`comp_req__json__max_file_size`.
 
 .. aou_req:: C numeric locale
    :id: aou_req__json__numeric_locale
