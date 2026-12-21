@@ -936,6 +936,18 @@
     "url": ""
   },
   {
+    "name": "TypeTraitsTest__IsSharedLockableCompileTimeChecks",
+    "file": "score/concurrency/type_traits_test.cpp",
+    "line": 283,
+    "need": "comp_req__concurrency__synchronized_shared",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "ThreadPool__ExecutesSubmittedCallables",
     "file": "score/concurrency/long_running_threads_container_test.cpp",
     "line": 41,
@@ -1646,7 +1658,7 @@
   {
     "name": "SynchronizedTest__TryLockSupportsMutableConstAndUnavailableLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 271,
+    "line": 286,
     "need": "comp_req__concurrency__synchronized_try_lock",
     "verify_type": "fully",
     "result": "passed",
@@ -1658,7 +1670,7 @@
   {
     "name": "SynchronizedTest__TryLockForSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 325,
+    "line": 340,
     "need": "comp_req__concurrency__synchronized_for",
     "verify_type": "fully",
     "result": "passed",
@@ -1670,9 +1682,21 @@
   {
     "name": "SynchronizedTest__TryLockUntilSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 383,
+    "line": 398,
     "need": "comp_req__concurrency__synchronized_until",
     "verify_type": "fully",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "SynchronizedTest__SharedLockProvidesConstAccessAndRequiresSharedMutexes",
+    "file": "score/concurrency/synchronized_test.cpp",
+    "line": 454,
+    "need": "comp_req__concurrency__synchronized_shared",
+    "verify_type": "partially",
     "result": "passed",
     "result_text": "",
     "repo_name": "score_baselibs",
@@ -47018,7 +47042,7 @@
   {
     "name": "OsErrorViaLogStreamFixture__CanStreamViaRValueStream",
     "file": "score/os/test/errno_test.cpp",
-    "line": 51,
+    "line": 47,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47030,7 +47054,7 @@
   {
     "name": "OsErrorViaLogStreamFixture__StreamIntoMwLogStream2",
     "file": "score/os/test/errno_test.cpp",
-    "line": 71,
+    "line": 67,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47042,7 +47066,7 @@
   {
     "name": "Error__CreationFromErrno",
     "file": "score/os/test/errno_test.cpp",
-    "line": 92,
+    "line": 88,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47054,7 +47078,7 @@
   {
     "name": "Error__EqualityCompare",
     "file": "score/os/test/errno_test.cpp",
-    "line": 103,
+    "line": 99,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47066,7 +47090,7 @@
   {
     "name": "Error__InequalityCompare",
     "file": "score/os/test/errno_test.cpp",
-    "line": 115,
+    "line": 111,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47078,7 +47102,7 @@
   {
     "name": "Error__InequalityCompareToErrorCode",
     "file": "score/os/test/errno_test.cpp",
-    "line": 128,
+    "line": 124,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47090,7 +47114,7 @@
   {
     "name": "Error__CreateUnspecifiedError",
     "file": "score/os/test/errno_test.cpp",
-    "line": 139,
+    "line": 135,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47102,7 +47126,7 @@
   {
     "name": "Error__StreamingOut",
     "file": "score/os/test/errno_test.cpp",
-    "line": 151,
+    "line": 147,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47114,7 +47138,7 @@
   {
     "name": "Error__SetErrno",
     "file": "score/os/test/errno_test.cpp",
-    "line": 163,
+    "line": 159,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -47126,7 +47150,7 @@
   {
     "name": "Error__ToString",
     "file": "score/os/test/errno_test.cpp",
-    "line": 174,
+    "line": 170,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47138,7 +47162,7 @@
   {
     "name": "Error__GetOsDependentErrorCode",
     "file": "score/os/test/errno_test.cpp",
-    "line": 185,
+    "line": 181,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47150,7 +47174,7 @@
   {
     "name": "Error__CreateFromGlobErrorNoSpace",
     "file": "score/os/test/errno_test.cpp",
-    "line": 196,
+    "line": 192,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47162,7 +47186,7 @@
   {
     "name": "Error__CreateFromGlobErrorNotImplemented",
     "file": "score/os/test/errno_test.cpp",
-    "line": 207,
+    "line": 203,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47172,9 +47196,9 @@
     "url": ""
   },
   {
-    "name": "Error__CreateFromNetdbErrorNoName",
+    "name": "Error__CreateFromDomainErrorKeepsCodes",
     "file": "score/os/test/errno_test.cpp",
-    "line": 219,
+    "line": 225,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47184,9 +47208,9 @@
     "url": ""
   },
   {
-    "name": "Error__CreateFromNetdbErrorMapsCodes",
+    "name": "Error__DomainErrorStringUsesErrorStringFunction",
     "file": "score/os/test/errno_test.cpp",
-    "line": 232,
+    "line": 238,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47196,33 +47220,9 @@
     "url": ""
   },
   {
-    "name": "Error__CreateFromNetdbErrorSystemUsesErrno",
+    "name": "Error__ErrorsFromDifferentDomainsCompareUnequal",
     "file": "score/os/test/errno_test.cpp",
-    "line": 266,
-    "need": "comp_req__osal__asil_b_error_reporting",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": ""
-  },
-  {
-    "name": "Error__NetdbErrorStringUsesNetdbFormatter",
-    "file": "score/os/test/errno_test.cpp",
-    "line": 282,
-    "need": "comp_req__osal__asil_b_error_reporting",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": ""
-  },
-  {
-    "name": "Error__ErrorsFromDifferentFormattersCompareUnequal",
-    "file": "score/os/test/errno_test.cpp",
-    "line": 298,
+    "line": 256,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47234,7 +47234,7 @@
   {
     "name": "Error__CreateFromErrnoFlockSpecificOperationNotSupported",
     "file": "score/os/test/errno_test.cpp",
-    "line": 310,
+    "line": 277,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -47246,7 +47246,7 @@
   {
     "name": "Error__ErrorCodeConversion",
     "file": "score/os/test/errno_test.cpp",
-    "line": 321,
+    "line": 288,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52706,7 +52706,7 @@
   {
     "name": "NetdbTestFixture__ShouldReturnHostnameAndService",
     "file": "score/os/test/netdb_test.cpp",
-    "line": 95,
+    "line": 100,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52718,7 +52718,7 @@
   {
     "name": "NetdbTestFixture__ShouldReturnNumbers",
     "file": "score/os/test/netdb_test.cpp",
-    "line": 139,
+    "line": 144,
     "need": "comp_req__osal__qm_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -52730,7 +52730,7 @@
   {
     "name": "NetdbTestFixture__ShouldFailOnInvalidArguments",
     "file": "score/os/test/netdb_test.cpp",
-    "line": 157,
+    "line": 162,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52742,7 +52742,7 @@
   {
     "name": "NetdbTestFixture__ShouldReportGetnameinfoErrorCode",
     "file": "score/os/test/netdb_test.cpp",
-    "line": 175,
+    "line": 180,
     "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -52754,8 +52754,68 @@
   {
     "name": "NetdbTestFixture__UdpResolveTest",
     "file": "score/os/test/netdb_test.cpp",
-    "line": 202,
+    "line": 298,
     "need": "comp_req__osal__qm_operation_delegation",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NetdbErrorTest__CreateErrorMapsNoName",
+    "file": "score/os/test/netdb_test.cpp",
+    "line": 207,
+    "need": "comp_req__osal__qm_error_reporting",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NetdbErrorTest__CreateErrorMapsCodes",
+    "file": "score/os/test/netdb_test.cpp",
+    "line": 220,
+    "need": "comp_req__osal__qm_error_reporting",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NetdbErrorTest__CreateErrorSystemUsesErrno",
+    "file": "score/os/test/netdb_test.cpp",
+    "line": 254,
+    "need": "comp_req__osal__qm_error_reporting",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NetdbErrorTest__ErrorStringUsesGaiStrerror",
+    "file": "score/os/test/netdb_test.cpp",
+    "line": 270,
+    "need": "comp_req__osal__qm_error_reporting",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NetdbErrorTest__NetdbAndErrnoErrorsWithEqualNumberCompareUnequal",
+    "file": "score/os/test/netdb_test.cpp",
+    "line": 286,
+    "need": "comp_req__osal__qm_error_reporting",
     "verify_type": "partially",
     "result": "passed",
     "result_text": "",
