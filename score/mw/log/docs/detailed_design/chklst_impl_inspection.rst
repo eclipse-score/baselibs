@@ -82,8 +82,8 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
        :need:`comp_req__log__compat_languages` is an interface requirement.
        The C++ API is verified by C++ unit tests linked via ``PartiallyVerifies``.
        The Rust API is verified by the following test suites:
-       ``//score/log_rust/score_log:score_log_test`` (core Rust API),
-       ``//score/log_rust/score_log_fmt:score_log_fmt_test`` (formatting),
+       ``//score/log_rust/score_log:tests`` (core Rust API),
+       ``//score/log_rust/score_log_fmt:tests`` (formatting),
        ``//score/log_rust/score_log_fmt_macro:tests`` (proc macros).
        The Rust-to-C++ bridge is tested in the logging repo via
        ``//score/mw/log/rust/score_log_bridge:tests``.
