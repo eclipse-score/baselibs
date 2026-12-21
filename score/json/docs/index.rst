@@ -104,6 +104,12 @@ This includes error handling, which shall follow one of the error handling conce
 * :need:`comp_req__json__lang_infra`
 * :need:`comp_req__json__type_compatibility`
 * :need:`comp_req__json__out_of_range_error`
+* :need:`comp_req__json__integral_number_conversion`
+* :need:`comp_req__json__fractional_number_error`
+* :need:`comp_req__json__inexact_integer_error`
+* :need:`comp_req__json__float_rounding`
+* :need:`comp_req__json__number_equality`
+* :need:`comp_req__json__number_storage`
 
 Full testability for the public API
 ----------------------------------------
