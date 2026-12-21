@@ -217,11 +217,19 @@ cc_gtest_unit_test(
     deps = [":json"],
 )
 
-cc_gtest_unit_test(
+# Parses worst-case document shapes from buffers and files, which exceeds the short timeout of unit tests under
+# emulation.
+cc_test(
     name = "json_parser_heap_test",
+    size = "medium",
     srcs = ["json_parser_heap_test.cpp"],
-    features = COMPILER_WARNING_FEATURES,
-    deps = [":json"],
+    features = ["aborts_upon_exception"] + COMPILER_WARNING_FEATURES,
+    tags = ["unit"],
+    deps = [
+        ":json",
+        "@googletest//:gtest_main",
+        "@score_baselibs//score/language/safecpp/coverage_termination_handler",
+    ],
 )
 
 cc_gtest_unit_test(
