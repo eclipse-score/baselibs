@@ -317634,7 +317634,7 @@
   {
     "name": "JsonTestSuiteCorpusTest__CorpusIsAvailable",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "121",
+    "line": "138",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317646,9 +317646,23 @@
     "FullyVerifies": null
   },
   {
+    "name": "JsonTestSuiteCorpusTest__RejectsStringsWithInvalidUtf8",
+    "file": "score/json/json_test_suite_test.cpp",
+    "line": "153",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__vajson__utf8_validation",
+    "FullyVerifies": null
+  },
+  {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberDoubleHugeNegExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317662,7 +317676,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberHugeExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317676,7 +317690,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberNegIntHugeExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317690,7 +317704,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberPosDoubleHugeExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317704,7 +317718,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberRealNegOverflow",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317718,7 +317732,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberRealPosOverflow",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317732,7 +317746,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberRealUnderflow",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317746,7 +317760,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberTooBigNegInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317760,7 +317774,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberTooBigPosInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317774,7 +317788,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/INumberVeryBigNegativeInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317788,7 +317802,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IObjectKeyLone2ndSurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317802,7 +317816,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IString1stSurrogateBut2ndMissing",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317816,7 +317830,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IString1stValidSurrogate2ndInvalid",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317830,7 +317844,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUTFMinus16LEWithBOM",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317844,7 +317858,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUTFMinus8InvalidSequence",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317858,7 +317872,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUTF8SurrogateUPlusD800",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317872,7 +317886,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringIncompleteSurrogateAndEscapeValid",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317886,7 +317900,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringIncompleteSurrogatePair",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317900,7 +317914,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringIncompleteSurrogatesEscapeValid",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317914,7 +317928,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringInvalidLonelySurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317928,7 +317942,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringInvalidSurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317942,7 +317956,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringInvalidUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317956,7 +317970,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringInvertedSurrogatesUPlus1D11E",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317970,7 +317984,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringIsoLatin1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317984,7 +317998,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringLoneSecondSurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317998,7 +318012,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringLoneUtf8ContinuationByte",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318012,7 +318026,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringNotInUnicodeRange",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318026,7 +318040,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringOverlongSequence2Bytes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318040,7 +318054,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringOverlongSequence6Bytes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318054,7 +318068,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringOverlongSequence6BytesNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318068,7 +318082,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringTruncatedMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318082,7 +318096,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUtf16BENoBOM",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318096,7 +318110,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStringUtf16LENoBOM",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318110,7 +318124,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStructure500NestedArrays",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318124,7 +318138,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/IStructureUTFMinus8BOMEmptyObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318138,7 +318152,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArray1TrueWithoutComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318152,7 +318166,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayAInvalidUtf8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318166,7 +318180,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayColonInsteadOfComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318180,7 +318194,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayCommaAfterClose",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318194,7 +318208,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayCommaAndNumber",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318208,7 +318222,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayDoubleComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318222,7 +318236,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayDoubleExtraComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318236,7 +318250,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayExtraClose",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318250,7 +318264,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayExtraComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318264,7 +318278,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayIncomplete",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318278,7 +318292,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayIncompleteInvalidValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318292,7 +318306,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayInnerArrayNoComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318306,7 +318320,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayInvalidUtf8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318320,7 +318334,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayItemsSeparatedBySemicolon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318334,7 +318348,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayJustComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318348,7 +318362,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayJustMinus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318362,7 +318376,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayMissingValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318376,7 +318390,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayNewlinesUnclosed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318390,7 +318404,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayNumberAndComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318404,7 +318418,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayNumberAndSeveralCommas",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318418,7 +318432,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArraySpacesVerticalTabFormfeed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318432,7 +318446,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayStarInside",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318446,7 +318460,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayUnclosed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318460,7 +318474,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayUnclosedTrailingComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318474,7 +318488,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayUnclosedWithNewLines",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318488,7 +318502,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NArrayUnclosedWithObjectInside",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318502,7 +318516,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NIncompleteFalse",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318516,7 +318530,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NIncompleteNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318530,7 +318544,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NIncompleteTrue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318544,7 +318558,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NMultidigitNumberThen00",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318558,7 +318572,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberPlusPlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318572,7 +318586,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberPlus1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318586,7 +318600,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberPlusInf",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318600,7 +318614,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinus01",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318614,7 +318628,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinus1Dot0Dot",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318628,7 +318642,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinus2Dot",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318642,7 +318656,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinusNaN",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318656,7 +318670,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberDotMinus1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318670,7 +318684,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberDot2eMinus3",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318684,7 +318698,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0Dot1Dot2",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318698,7 +318712,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0Dot3ePlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318712,7 +318726,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0Dot3e",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318726,7 +318740,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0DotE1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318740,7 +318754,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0CapitalEPlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318754,7 +318768,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0CapitalE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318768,7 +318782,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0ePlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318782,7 +318796,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber0e",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318796,7 +318810,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1Dot0ePlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318810,7 +318824,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1Dot0eMinus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318824,7 +318838,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1Dot0e",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318838,7 +318852,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1000",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318852,7 +318866,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber1eE2",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318866,7 +318880,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber2DotEPlus3",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318880,7 +318894,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber2DotEMinus3",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318894,7 +318908,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber2DotE3",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318908,7 +318922,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumber9DotEPlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318922,7 +318936,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInf",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318936,7 +318950,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberNaN",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318950,7 +318964,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberUPlusFF11FullwidthDigitOne",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318964,7 +318978,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberExpression",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318978,7 +318992,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberHex1Digit",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -318992,7 +319006,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberHex2Digits",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319006,7 +319020,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInfinity",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319020,7 +319034,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidPlusMinus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319034,7 +319048,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidMinusNegativeMinusReal",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319048,7 +319062,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidMinusUtfMinus8MinusInMinusBiggerMinusInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319062,7 +319076,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidMinusUtfMinus8MinusInMinusExponent",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319076,7 +319090,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberInvalidMinusUtfMinus8MinusInMinusInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319090,7 +319104,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinusInfinity",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319104,7 +319118,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinusSignWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319118,7 +319132,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberMinusSpace1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319132,7 +319146,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberNegIntStartingWithZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319146,7 +319160,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberNegRealWithoutIntPart",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319160,7 +319174,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberNegWithGarbageAtEnd",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319174,7 +319188,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberRealGarbageAfterE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319188,7 +319202,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberRealWithInvalidUtf8AfterE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319202,7 +319216,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberRealWithoutFractionalPart",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319216,7 +319230,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberStartingWithDot",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319230,7 +319244,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberWithAlpha",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319244,7 +319258,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberWithAlphaChar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319258,7 +319272,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NNumberWithLeadingZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319272,7 +319286,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectBadValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319286,7 +319300,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectBracketKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319300,7 +319314,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectCommaInsteadOfColon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319314,7 +319328,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectDoubleColon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319328,7 +319342,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectEmoji",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319342,7 +319356,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectGarbageAtEnd",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319356,7 +319370,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectKeyWithSingleQuotes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319370,7 +319384,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectLoneContinuationByteInKeyAndTrailingComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319384,7 +319398,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectMissingColon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319398,7 +319412,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectMissingKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319412,7 +319426,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectMissingSemicolon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319426,7 +319440,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectMissingValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319440,7 +319454,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectNoMinusColon",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319454,7 +319468,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectNonStringKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319468,7 +319482,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectNonStringKeyButHugeNumberInstead",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319482,7 +319496,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectRepeatedNullNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319496,7 +319510,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectSeveralTrailingCommas",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319510,7 +319524,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectSingleQuote",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319524,7 +319538,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319538,7 +319552,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingComment",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319552,7 +319566,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingCommentOpen",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319566,7 +319580,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingCommentSlashOpen",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319580,7 +319594,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTrailingCommentSlashOpenIncomplete",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319594,7 +319608,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectTwoCommasInARow",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319608,7 +319622,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectUnquotedKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319622,7 +319636,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectUnterminatedMinusValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319636,7 +319650,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectWithSingleString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319650,7 +319664,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NObjectWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319664,7 +319678,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NSingleSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319678,7 +319692,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NString1SurrogateThenEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319692,7 +319706,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NString1SurrogateThenEscapeU",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319706,7 +319720,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NString1SurrogateThenEscapeU1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319720,7 +319734,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NString1SurrogateThenEscapeU1x",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319734,7 +319748,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringAccentuatedCharNoQuotes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319748,7 +319762,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringBackslash00",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319762,7 +319776,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringEscapeX",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319776,7 +319790,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringEscapedBackslashBad",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319790,7 +319804,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringEscapedCtrlCharTab",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319804,7 +319818,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringEscapedEmoji",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319818,7 +319832,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringIncompleteEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319832,7 +319846,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringIncompleteEscapedCharacter",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319846,7 +319860,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringIncompleteSurrogate",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319860,7 +319874,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringIncompleteSurrogateEscapeInvalid",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319874,7 +319888,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringInvalidMinusUtfMinus8MinusInMinusEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319888,7 +319902,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringInvalidBackslashEsc",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319902,7 +319916,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringInvalidUnicodeEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319916,7 +319930,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringInvalidUtf8AfterEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319930,7 +319944,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringLeadingUescapedThinspace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319944,7 +319958,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringNoQuotesWithBadEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319958,7 +319972,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringSingleDoublequote",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319972,7 +319986,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringSingleQuote",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -319986,7 +320000,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringSingleStringNoDoubleQuotes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320000,7 +320014,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringStartEscapeUnclosed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320014,7 +320028,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringUnescapedCtrlChar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320028,7 +320042,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringUnescapedNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320042,7 +320056,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringUnescapedTab",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320056,7 +320070,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringUnicodeCapitalU",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320070,7 +320084,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStringWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320084,7 +320098,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructure100000OpeningArrays",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320098,7 +320112,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUPlus2060WordJoined",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320112,7 +320126,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUTF8BOMNoData",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320126,7 +320140,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureAngleBracketDot",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320140,7 +320154,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureAngleBracketNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320154,7 +320168,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureArrayTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320168,7 +320182,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureArrayWithExtraArrayClose",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320182,7 +320196,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureArrayWithUnclosedString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320196,7 +320210,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureAsciiMinusUnicodeMinusIdentifier",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320210,7 +320224,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureCapitalizedTrue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320224,7 +320238,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureCloseUnopenedArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320238,7 +320252,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureCommaInsteadOfClosingBrace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320252,7 +320266,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureDoubleArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320266,7 +320280,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureEndArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320280,7 +320294,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureIncompleteUTF8BOM",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320294,7 +320308,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureLoneMinusInvalidMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320308,7 +320322,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureLoneMinusOpenMinusBracket",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320322,7 +320336,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureNoData",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320336,7 +320350,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureNullMinusByteMinusOutsideMinusString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320350,7 +320364,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureNumberWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320364,7 +320378,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureObjectFollowedByClosingObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320378,7 +320392,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureObjectUnclosedNoValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320392,7 +320406,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureObjectWithComment",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320406,7 +320420,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureObjectWithTrailingGarbage",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320420,7 +320434,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayApostrophe",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320434,7 +320448,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320448,7 +320462,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320462,7 +320476,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayOpenObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320476,7 +320490,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayOpenString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320490,7 +320504,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenArrayString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320504,7 +320518,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320518,7 +320532,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectCloseArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320532,7 +320546,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectComma",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320546,7 +320560,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectOpenArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320560,7 +320574,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectOpenString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320574,7 +320588,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenObjectStringWithApostrophes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320588,7 +320602,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureOpenOpen",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320602,7 +320616,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureSingleEacute",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320616,7 +320630,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureSingleStar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320630,7 +320644,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureTrailingHash",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320644,7 +320658,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUescapedLFBeforeString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320658,7 +320672,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320672,7 +320686,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedArrayPartialNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320686,7 +320700,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedArrayUnfinishedFalse",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320700,7 +320714,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedArrayUnfinishedTrue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320714,7 +320728,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnclosedObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320728,7 +320742,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureUnicodeMinusIdentifier",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320742,7 +320756,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureWhitespaceUPlus2060WordJoiner",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320756,7 +320770,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/NStructureWhitespaceFormfeed",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320770,7 +320784,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayArraysWithSpaces",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320784,7 +320798,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayEmptyMinusString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320798,7 +320812,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayEmpty",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320812,7 +320826,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayEndingWithNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320826,7 +320840,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayFalse",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320840,7 +320854,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayHeterogeneous",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320854,7 +320868,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320868,7 +320882,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayWith1AndNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320882,7 +320896,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayWithLeadingSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320896,7 +320910,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayWithSeveralNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320910,7 +320924,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YArrayWithTrailingSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320924,7 +320938,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumber",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320938,7 +320952,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumber0ePlus1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320952,7 +320966,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumber0e1",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320966,7 +320980,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberAfterSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320980,7 +320994,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberDoubleCloseToZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -320994,7 +321008,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberIntWithExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321008,7 +321022,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberMinusZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321022,7 +321036,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberNegativeInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321036,7 +321050,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberNegativeOne",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321050,7 +321064,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberNegativeZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321064,7 +321078,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealCapitalE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321078,7 +321092,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealCapitalENegExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321092,7 +321106,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealCapitalEPosExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321106,7 +321120,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealExponent",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321120,7 +321134,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealFractionExponent",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321134,7 +321148,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealNegExp",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321148,7 +321162,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberRealPosExponent",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321162,7 +321176,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberSimpleInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321176,7 +321190,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YNumberSimpleReal",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321190,7 +321204,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObject",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321204,7 +321218,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectBasic",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321218,7 +321232,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectDuplicatedKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321232,7 +321246,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectDuplicatedKeyAndValue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321246,7 +321260,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectEmpty",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321260,7 +321274,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectEmptyKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321274,7 +321288,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectEscapedNullInKey",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321288,7 +321302,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectExtremeNumbers",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321302,7 +321316,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectLongStrings",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321316,7 +321330,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectSimple",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321330,7 +321344,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectStringUnicode",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321344,7 +321358,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YObjectWithNewlines",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321358,7 +321372,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YString123BytesUTFMinus8Sequences",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321372,7 +321386,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringAcceptedSurrogatePair",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321386,7 +321400,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringAcceptedSurrogatePairs",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321400,7 +321414,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringAllowedEscapes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321414,7 +321428,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringBackslashAndUEscapedZero",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321428,7 +321442,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringBackslashDoublequotes",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321442,7 +321456,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringComments",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321456,7 +321470,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringDoubleEscapeA",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321470,7 +321484,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringDoubleEscapeN",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321484,7 +321498,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringEscapedControlCharacter",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321498,7 +321512,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringEscapedNoncharacter",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321512,7 +321526,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringInArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321526,7 +321540,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringInArrayWithLeadingSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321540,7 +321554,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringLastSurrogates1And2",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321554,7 +321568,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringNbspUescaped",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321568,7 +321582,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringNonCharacterInUTFMinus8UPlus10FFFF",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321582,7 +321596,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringNonCharacterInUTFMinus8UPlusFFFF",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321596,7 +321610,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringNullEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321610,7 +321624,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringOneMinusByteMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321624,7 +321638,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringPi",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321638,7 +321652,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringReservedCharacterInUTFMinus8UPlus1BFFF",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321652,7 +321666,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringSimpleAscii",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321666,7 +321680,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringSpace",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321680,7 +321694,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringSurrogatesUPlus1D11EMUSICALSYMBOLGCLEF",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321694,7 +321708,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringThreeMinusByteMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321708,7 +321722,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringTwoMinusByteMinusUtfMinus8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321722,7 +321736,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUPlus2028LineSep",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321736,7 +321750,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUPlus2029ParSep",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321750,7 +321764,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUEscape",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321764,7 +321778,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUescapedNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321778,7 +321792,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnescapedCharDelete",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321792,7 +321806,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicode",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321806,7 +321820,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeEscapedBackslash",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321820,7 +321834,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicode2",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321834,7 +321848,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlus10FFFENonchar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321848,7 +321862,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlus1FFFENonchar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321862,7 +321876,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlus200BZEROWIDTHSPACE",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321876,7 +321890,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlus2064InvisiblePlus",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321890,7 +321904,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlusFDD0Nonchar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321904,7 +321918,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeUPlusFFFENonchar",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321918,7 +321932,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUnicodeEscapedDoubleQuote",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321932,7 +321946,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringUtf8",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321946,7 +321960,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStringWithDelCharacter",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321960,7 +321974,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyFalse",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321974,7 +321988,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyInt",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -321988,7 +322002,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyNegativeReal",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -322002,7 +322016,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyNull",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -322016,7 +322030,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyString",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -322030,7 +322044,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureLonelyTrue",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -322044,7 +322058,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureStringEmpty",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -322058,7 +322072,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureTrailingNewline",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -322072,7 +322086,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureTrueInArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -322086,7 +322100,7 @@
   {
     "name": "Corpus/JsonTestSuiteTest__FromBufferMatchesExpectedOutcome/YStructureWhitespaceArray",
     "file": "score/json/json_test_suite_test.cpp",
-    "line": "136",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323596,37 +323610,9 @@
     "FullyVerifies": null
   },
   {
-    "name": "JsonParserDeathTest__JsonLiteralAbortsOnInvalidJson",
-    "file": "score/json/json_parser_test.cpp",
-    "line": "244",
-    "result": "passed",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "equivalence-classes",
-    "result_text": "",
-    "PartiallyVerifies": null,
-    "FullyVerifies": null
-  },
-  {
-    "name": "JsonParserDeathTest__JsonLiteralPrintsReasonBeforeAborting",
-    "file": "score/json/json_parser_test.cpp",
-    "line": "257",
-    "result": "passed",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "equivalence-classes",
-    "result_text": "",
-    "PartiallyVerifies": null,
-    "FullyVerifies": null
-  },
-  {
     "name": "JsonParserTest__FromBufferParsesObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "96",
+    "line": "94",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323640,7 +323626,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsInvalidArrayCommaPlacement",
     "file": "score/json/json_parser_test.cpp",
-    "line": "111",
+    "line": "109",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323654,7 +323640,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsInvalidObjectCommaPlacement",
     "file": "score/json/json_parser_test.cpp",
-    "line": "131",
+    "line": "129",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323668,7 +323654,7 @@
   {
     "name": "JsonParserTest__EnforcesMaximumNestingDepth",
     "file": "score/json/json_parser_test.cpp",
-    "line": "151",
+    "line": "149",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323682,7 +323668,7 @@
   {
     "name": "JsonParserTest__CountsOnlyOpenContainers",
     "file": "score/json/json_parser_test.cpp",
-    "line": "175",
+    "line": "173",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323696,7 +323682,7 @@
   {
     "name": "JsonParserTest__ReusesNestingBudgetAfterErrors",
     "file": "score/json/json_parser_test.cpp",
-    "line": "189",
+    "line": "187",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323710,7 +323696,7 @@
   {
     "name": "JsonParserTest__RejectsDeepInputWithoutRetainingState",
     "file": "score/json/json_parser_test.cpp",
-    "line": "211",
+    "line": "209",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323722,23 +323708,9 @@
     "FullyVerifies": null
   },
   {
-    "name": "JsonParserTest__JsonLiteralParsesObject",
-    "file": "score/json/json_parser_test.cpp",
-    "line": "230",
-    "result": "passed",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": "",
-    "TestType": "interface-test",
-    "DerivationTechnique": "equivalence-classes",
-    "result_text": "",
-    "PartiallyVerifies": null,
-    "FullyVerifies": null
-  },
-  {
     "name": "JsonParserTest__FromFileParsesObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "270",
+    "line": "228",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323752,7 +323724,7 @@
   {
     "name": "JsonParserTest__FromFileReturnsParsingErrorForInvalidJson",
     "file": "score/json/json_parser_test.cpp",
-    "line": "287",
+    "line": "245",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323766,7 +323738,7 @@
   {
     "name": "JsonParserTest__AppliesMaximumNestingDepthToFiles",
     "file": "score/json/json_parser_test.cpp",
-    "line": "344",
+    "line": "302",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323780,7 +323752,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesBoolMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "373",
+    "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323794,7 +323766,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesStringMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "390",
+    "line": "348",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323808,7 +323780,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesNullMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "407",
+    "line": "365",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323822,7 +323794,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint64Member",
     "file": "score/json/json_parser_test.cpp",
-    "line": "424",
+    "line": "382",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323836,7 +323808,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesFloatMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "441",
+    "line": "399",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323850,7 +323822,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesNestedObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "462",
+    "line": "420",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323864,7 +323836,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesListMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "479",
+    "line": "437",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323878,7 +323850,7 @@
   {
     "name": "JsonParserTest__IteratesOverAllMembersOfParsedObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "498",
+    "line": "456",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323892,7 +323864,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsObjectValueWithoutKey",
     "file": "score/json/json_parser_test.cpp",
-    "line": "547",
+    "line": "505",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323906,7 +323878,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsBinaryValue",
     "file": "score/json/json_parser_test.cpp",
-    "line": "567",
+    "line": "525",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323920,7 +323892,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsTooLargeNumber",
     "file": "score/json/json_parser_test.cpp",
-    "line": "599",
+    "line": "557",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323934,7 +323906,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsNumberOutsideTheGrammar",
     "file": "score/json/json_parser_test.cpp",
-    "line": "616",
+    "line": "574",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323948,7 +323920,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsHexadecimalNumberExceeding64Bits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "634",
+    "line": "592",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323962,7 +323934,7 @@
   {
     "name": "JsonParserTest__FromFileFailsForNonExistentFile",
     "file": "score/json/json_parser_test.cpp",
-    "line": "649",
+    "line": "607",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323976,7 +323948,7 @@
   {
     "name": "JsonParserTest__FromFileReportsIoErrorWhenFileCannotBeOpened",
     "file": "score/json/json_parser_test.cpp",
-    "line": "661",
+    "line": "619",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -323990,7 +323962,7 @@
   {
     "name": "JsonParserTest__FromFileRejectsDirectory",
     "file": "score/json/json_parser_test.cpp",
-    "line": "722",
+    "line": "680",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324004,7 +323976,7 @@
   {
     "name": "JsonParserTest__FromFileRejectsFifoWithoutBlocking",
     "file": "score/json/json_parser_test.cpp",
-    "line": "736",
+    "line": "694",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324018,7 +323990,7 @@
   {
     "name": "JsonParserTest__FromFileRejectsFileAboveMaxFileSize",
     "file": "score/json/json_parser_test.cpp",
-    "line": "754",
+    "line": "712",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324032,7 +324004,7 @@
   {
     "name": "JsonParserTest__FromFileParsesBoolMember",
     "file": "score/json/json_parser_test.cpp",
-    "line": "771",
+    "line": "729",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324046,7 +324018,7 @@
   {
     "name": "JsonParserTest__FromBufferRejectsDuplicateEscapedMemberName",
     "file": "score/json/json_parser_test.cpp",
-    "line": "842",
+    "line": "800",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324060,7 +324032,7 @@
   {
     "name": "JsonParserTest__FromBufferAcceptsSameMemberNameInDifferentObjects",
     "file": "score/json/json_parser_test.cpp",
-    "line": "857",
+    "line": "815",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324074,7 +324046,7 @@
   {
     "name": "JsonParserTest__FromBufferAcceptsEmptyMemberName",
     "file": "score/json/json_parser_test.cpp",
-    "line": "876",
+    "line": "834",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324088,7 +324060,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesHexadecimalNumbers",
     "file": "score/json/json_parser_test.cpp",
-    "line": "898",
+    "line": "856",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324102,7 +324074,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesTwoByteBuffer",
     "file": "score/json/json_parser_test.cpp",
-    "line": "947",
+    "line": "905",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324116,7 +324088,7 @@
   {
     "name": "JsonParserTest__FromBufferSkipsUtf8Bom",
     "file": "score/json/json_parser_test.cpp",
-    "line": "966",
+    "line": "924",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324130,7 +324102,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesBoolValues",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1038",
+    "line": "996",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324144,7 +324116,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint8Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1060",
+    "line": "1018",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324158,7 +324130,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint16Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1083",
+    "line": "1041",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324172,7 +324144,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint32Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1106",
+    "line": "1064",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324186,7 +324158,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesUint64Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1129",
+    "line": "1087",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324200,7 +324172,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesInt8Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1152",
+    "line": "1110",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324214,7 +324186,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesInt16Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1175",
+    "line": "1133",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324228,7 +324200,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesInt32Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1198",
+    "line": "1156",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324242,7 +324214,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesInt64Limits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1221",
+    "line": "1179",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324256,7 +324228,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesFloatLimits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1243",
+    "line": "1201",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324270,7 +324242,7 @@
   {
     "name": "JsonParserTest__FromBufferParsesDoubleLimits",
     "file": "score/json/json_parser_test.cpp",
-    "line": "1266",
+    "line": "1224",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324284,7 +324256,7 @@
   {
     "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/EmptyDocument",
     "file": "score/json/json_parser_test.cpp",
-    "line": "694",
+    "line": "652",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324298,7 +324270,7 @@
   {
     "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/MissingComma",
     "file": "score/json/json_parser_test.cpp",
-    "line": "694",
+    "line": "652",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324312,7 +324284,7 @@
   {
     "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/DuplicateMemberName",
     "file": "score/json/json_parser_test.cpp",
-    "line": "694",
+    "line": "652",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324326,7 +324298,7 @@
   {
     "name": "FromBuffer/JsonParserErrorReasonTest__ReportsReasonWithParsingError/NumberOutOfRange",
     "file": "score/json/json_parser_test.cpp",
-    "line": "694",
+    "line": "652",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324340,7 +324312,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Null",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324354,7 +324326,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Bool",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324368,7 +324340,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Number",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324382,7 +324354,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/String",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324396,7 +324368,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/Object",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324410,7 +324382,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/List",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324424,7 +324396,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ScalarThenObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324438,7 +324410,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ScalarThenList",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324452,7 +324424,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ObjectThenScalar",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324466,7 +324438,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/ListThenObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324480,7 +324452,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/NotAdjacent",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324494,7 +324466,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/EmptyName",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324508,7 +324480,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/InNestedObject",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -324522,7 +324494,7 @@
   {
     "name": "FromBuffer/JsonParserDuplicateMemberNameTest__FromBufferRejectsDuplicateMemberName/InObjectInList",
     "file": "score/json/json_parser_test.cpp",
-    "line": "807",
+    "line": "765",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -325894,7 +325866,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsEmptyDocument",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "46",
+    "line": "57",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -325908,7 +325880,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTrueWithTrailingLetter",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "53",
+    "line": "64",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -325922,7 +325894,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsFalseWithTrailingLetter",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "58",
+    "line": "69",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -325936,7 +325908,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsCapitalizedFalse",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "65",
+    "line": "76",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -325950,7 +325922,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsCapitalizedTrue",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "70",
+    "line": "81",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -325964,7 +325936,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsCapitalizedNull",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "75",
+    "line": "86",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -325978,7 +325950,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNullWithWrongLetters",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "82",
+    "line": "93",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -325992,7 +325964,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNullWithDigits",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "87",
+    "line": "98",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326006,7 +325978,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTrueWithWrongLetters",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "92",
+    "line": "103",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326020,7 +325992,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTrueWithDigits",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "97",
+    "line": "108",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326034,7 +326006,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsFalseWithWrongLetters",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "102",
+    "line": "113",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326048,7 +326020,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsFalseWithDigits",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "107",
+    "line": "118",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326062,7 +326034,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedInput",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "112",
+    "line": "123",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326076,7 +326048,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsKeyWithoutValue",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "130",
+    "line": "141",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326090,7 +326062,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsValueWithoutKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "135",
+    "line": "146",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326104,7 +326076,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsEndOfInputAfterKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "140",
+    "line": "151",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326118,7 +326090,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsObjectCloseInsteadOfValue",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "145",
+    "line": "156",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326132,7 +326104,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsObjectCloseInArray",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "150",
+    "line": "161",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326146,7 +326118,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsArrayOpenFollowedByObjectClose",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "155",
+    "line": "166",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326160,7 +326132,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsArrayCloseInObject",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "160",
+    "line": "171",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326174,7 +326146,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnterminatedString",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "165",
+    "line": "176",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326188,7 +326160,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsKeyWithMissingClosingQuote",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "170",
+    "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326202,7 +326174,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneMinusSign",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "175",
+    "line": "186",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326216,7 +326188,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNumberWithLeadingZeros",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "180",
+    "line": "191",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326230,7 +326202,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNumberFollowedByHexadecimalLetter",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "185",
+    "line": "196",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326244,7 +326216,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNumberFollowedByNonHexadecimalLetter",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "190",
+    "line": "201",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326258,7 +326230,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnclosedObject",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "195",
+    "line": "206",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326272,7 +326244,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnclosedArray",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "200",
+    "line": "211",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326286,7 +326258,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTopLevelKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "205",
+    "line": "216",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326300,7 +326272,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsCommaSeparatedTopLevelValues",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "210",
+    "line": "221",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326314,7 +326286,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsMultipleTopLevelObjects",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "215",
+    "line": "226",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326328,7 +326300,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsWhitespaceSeparatedTopLevelValues",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "220",
+    "line": "231",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326342,7 +326314,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "225",
+    "line": "236",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326356,7 +326328,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNonHexadecimalUnicodeEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "235",
+    "line": "246",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326370,7 +326342,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneHighSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "245",
+    "line": "256",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326384,7 +326356,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByNonSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "255",
+    "line": "266",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326398,7 +326370,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByOtherEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "265",
+    "line": "276",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326412,7 +326384,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneLowSurrogate",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "275",
+    "line": "286",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326426,7 +326398,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnknownEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "285",
+    "line": "296",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326440,7 +326412,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInString",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "290",
+    "line": "301",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326454,7 +326426,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "306",
+    "line": "317",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326466,9 +326438,37 @@
     "FullyVerifies": null
   },
   {
+    "name": "StructureParserInvalidTest__RejectsInvalidUtf8InString",
+    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "line": "327",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__vajson__utf8_validation",
+    "FullyVerifies": null
+  },
+  {
+    "name": "StructureParserInvalidTest__RejectsInvalidUtf8InKey",
+    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "line": "345",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__vajson__utf8_validation",
+    "FullyVerifies": null
+  },
+  {
     "name": "StructureParserInvalidTest__RejectsDocumentWithOnlyWhitespace",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "316",
+    "line": "359",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326482,7 +326482,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneArrayClose",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "321",
+    "line": "364",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326496,7 +326496,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsLoneObjectClose",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "326",
+    "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326510,7 +326510,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsOctalNumber",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "331",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326524,7 +326524,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNegativeOctalNumber",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "336",
+    "line": "379",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326538,7 +326538,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsObjectOpenInsteadOfKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "341",
+    "line": "384",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326552,7 +326552,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsArrayOpenInsteadOfKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "346",
+    "line": "389",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326566,7 +326566,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsKeyFollowedByCommaAndString",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "351",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326580,7 +326580,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsKeyFollowedByObjectClose",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "356",
+    "line": "399",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326594,7 +326594,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsNumberAsKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "361",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326608,7 +326608,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsMissingCommaInObject",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "366",
+    "line": "409",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326622,7 +326622,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsMissingCommaInArray",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "371",
+    "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326636,7 +326636,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnquotedKey",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "376",
+    "line": "419",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326650,7 +326650,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsCommaAfterTopLevelArray",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "381",
+    "line": "424",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326664,7 +326664,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsExtraArrayClose",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "386",
+    "line": "429",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326678,7 +326678,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsValueAfterTopLevelObject",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "391",
+    "line": "434",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326692,7 +326692,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsExpressionAsValue",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "396",
+    "line": "439",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326706,7 +326706,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsFunctionCallAsValue",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "401",
+    "line": "444",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326720,7 +326720,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsHexadecimalEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "406",
+    "line": "449",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326734,7 +326734,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsEscapeOutsideString",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "411",
+    "line": "454",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326748,7 +326748,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsOctalEscape",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "416",
+    "line": "459",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326762,7 +326762,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsMissingColon",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "421",
+    "line": "464",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326776,7 +326776,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsDoubleColon",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "426",
+    "line": "469",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326790,7 +326790,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsCommaInsteadOfColon",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "431",
+    "line": "474",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326804,7 +326804,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsColonInArray",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "436",
+    "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326818,7 +326818,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsUnknownLiteral",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "441",
+    "line": "484",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326832,7 +326832,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsSingleQuotedString",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "446",
+    "line": "489",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326846,7 +326846,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsBackslashFollowedBySpace",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "451",
+    "line": "494",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326860,7 +326860,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsBackslashFollowedByLineBreak",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "456",
+    "line": "499",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326874,7 +326874,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsCommaInsteadOfObjectClose",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "461",
+    "line": "504",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326888,7 +326888,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsMissingCommaBetweenObjectsInArray",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "466",
+    "line": "509",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326902,7 +326902,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsValueAfterTopLevelArray",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "471",
+    "line": "514",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -326916,7 +326916,7 @@
   {
     "name": "StructureParserInvalidTest__RejectsKeyAfterTopLevelArray",
     "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
-    "line": "476",
+    "line": "519",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -327219,6 +327219,20 @@
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
     "PartiallyVerifies": "comp_req__vajson__unicode",
+    "FullyVerifies": null
+  },
+  {
+    "name": "StructureParserStringTest__PassesValidUtf8Through",
+    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "line": "225",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__vajson__unicode, comp_req__vajson__utf8_validation",
     "FullyVerifies": null
   },
   {
@@ -328484,7 +328498,7 @@
   {
     "name": "SerializerTest__SerializesNestedAnyToCompactJson",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "29",
+    "line": "40",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328498,7 +328512,7 @@
   {
     "name": "SerializerTest__SerializesObjectKeysUsingStringComparisonAdaptor",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "54",
+    "line": "65",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328512,7 +328526,7 @@
   {
     "name": "SerializerTest__EscapesControlCharactersWithoutShortEscapeSequence",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "72",
+    "line": "83",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328526,7 +328540,7 @@
   {
     "name": "SerializerTest__EscapesNullCharacterInsideString",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "87",
+    "line": "98",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328540,7 +328554,7 @@
   {
     "name": "SerializerTest__EscapesControlCharactersInObjectKeys",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "101",
+    "line": "112",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328554,7 +328568,7 @@
   {
     "name": "SerializerTest__PrefersShortEscapeSequencesOverUnicodeEscapes",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "117",
+    "line": "128",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328568,7 +328582,7 @@
   {
     "name": "SerializerTest__EscapesEveryControlCharacterAndNothingElse",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "133",
+    "line": "144",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328582,7 +328596,7 @@
   {
     "name": "SerializerTest__PassesMultiByteUtf8CharactersThrough",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "163",
+    "line": "174",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328590,13 +328604,13 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_req__json__serialization",
     "FullyVerifies": null
   },
   {
     "name": "SerializerTest__SerializesFiniteDouble",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "177",
+    "line": "188",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328610,7 +328624,7 @@
   {
     "name": "SerializerTest__PreservesDoublePrecision",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "191",
+    "line": "202",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328624,7 +328638,7 @@
   {
     "name": "SerializerTest__SerializesNumbersInTheirStoredArithmeticType",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "208",
+    "line": "219",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328638,7 +328652,7 @@
   {
     "name": "SerializerTest__RejectsInfiniteDouble",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "234",
+    "line": "245",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328652,7 +328666,7 @@
   {
     "name": "SerializerTest__RejectsNegativeInfiniteFloat",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "249",
+    "line": "260",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328666,7 +328680,7 @@
   {
     "name": "SerializerTest__RejectsNotANumber",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "264",
+    "line": "275",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328680,7 +328694,7 @@
   {
     "name": "SerializerTest__RejectsNotANumberOnStream",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "278",
+    "line": "289",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328692,9 +328706,37 @@
     "FullyVerifies": null
   },
   {
+    "name": "SerializerTest__RejectsInvalidUtf8InString",
+    "file": "score/json/internal/writer/serializer_test.cpp",
+    "line": "308",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__json__serialization_utf8",
+    "FullyVerifies": null
+  },
+  {
+    "name": "SerializerTest__RejectsInvalidUtf8InObjectKey",
+    "file": "score/json/internal/writer/serializer_test.cpp",
+    "line": "330",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "equivalence-classes",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__json__serialization_utf8",
+    "FullyVerifies": null
+  },
+  {
     "name": "SerializerTest__SerializesBothBooleanValues",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "296",
+    "line": "349",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328708,7 +328750,7 @@
   {
     "name": "SerializerTest__SerializesTopLevelList",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "311",
+    "line": "364",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328722,7 +328764,7 @@
   {
     "name": "SerializerTest__PrettyPrintsNestedAny",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "326",
+    "line": "379",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328736,7 +328778,7 @@
   {
     "name": "SerializerTest__PrettyPrintsEmptyContainersOnOneLine",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "360",
+    "line": "413",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328750,7 +328792,7 @@
   {
     "name": "SerializerTest__PrettyPrintsTopLevelScalarWithoutWhitespace",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "389",
+    "line": "442",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328764,7 +328806,7 @@
   {
     "name": "SerializerTest__PrettyPrintsToStream",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "401",
+    "line": "454",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328778,7 +328820,7 @@
   {
     "name": "SerializerTest__SerializesEmptyContainersCompactly",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "417",
+    "line": "470",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328792,7 +328834,7 @@
   {
     "name": "SerializerTest__PrettyPrintsMixedNesting",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "454",
+    "line": "507",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328806,7 +328848,7 @@
   {
     "name": "SerializerTest__SerializesMixedNestingCompactly",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "484",
+    "line": "537",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328820,7 +328862,7 @@
   {
     "name": "SerializerTest__SerializesTopLevelScalars",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "498",
+    "line": "551",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328834,7 +328876,7 @@
   {
     "name": "SerializerTest__EscapesObjectKeysInNestedObjects",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "519",
+    "line": "572",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328848,7 +328890,7 @@
   {
     "name": "SerializerTest__RejectsNonFiniteNumberNestedDeepInsideContainers",
     "file": "score/json/internal/writer/serializer_test.cpp",
-    "line": "534",
+    "line": "587",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328857,6 +328899,34 @@
     "DerivationTechnique": "error-guessing",
     "result_text": "",
     "PartiallyVerifies": "comp_req__json__serialization",
+    "FullyVerifies": null
+  },
+  {
+    "name": "Utf8ValidationTest__AcceptsWellFormedSequencesAtTheirBoundaries",
+    "file": "score/json/internal/utf8/utf8_validation_test.cpp",
+    "line": "28",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__vajson__utf8_validation, comp_req__json__serialization_utf8",
+    "FullyVerifies": null
+  },
+  {
+    "name": "Utf8ValidationTest__RejectsIllFormedSequences",
+    "file": "score/json/internal/utf8/utf8_validation_test.cpp",
+    "line": "67",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__vajson__utf8_validation, comp_req__json__serialization_utf8",
     "FullyVerifies": null
   },
   {
