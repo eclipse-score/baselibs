@@ -26,6 +26,8 @@ int Add(const int lhs, const int rhs)
 TEST(CompilerWarningsDemo, SuppressesDeprecatedCallInExpectedScope)
 {
     DISABLE_WARNING_PUSH
+    // Treat deprecated calls as errors here so compilation fails if the suppression below stops working.
+    DO_PRAGMA(GCC diagnostic error "-Wdeprecated-declarations")
     DISABLE_WARNING_DEPRECATED
     const int result{Add(2, 3)};
     DISABLE_WARNING_POP
