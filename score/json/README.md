@@ -19,7 +19,6 @@
     - [Number grammar](#number-grammar)
   - [Requirements](#requirements)
   - [Assumptions of Use](#assumptions-of-use)
-  - [Deprecated `score::json::operator""_json`](#deprecated-scorejsonoperator_json)
 
 This JSON library is designed as an abstraction layer over the underlying JSON implementation. At the moment it
 uses vaJson from Vector for parsing, which is ASIL D certified. Serialization is built on the vaJson writer.
@@ -499,18 +498,3 @@ This library provides the functionality to read and write JSON files/data from a
 buffer used to initialize vaJson where safety requirements are assumed.
 - The user of MICROSAR Adaptive Safe shall ensure the integrity of the file when
 initializing vaJson from a path to the file where safety requirements are assumed.
-
-## Deprecated `score::json::operator""_json`
-
-The `_json` literal declared in `score/json/json_parser.h` is deprecated; each use emits a deprecation warning.
-Its replacement, `score::json::literals::operator""_json`, behaves the same and comes from the test-only target `//score/json:json_literals`.
-The deprecated literal will be deleted in the next breaking release.
-
-To migrate:
-
-1. Add `@score_baselibs//score/json:json_literals` to the `deps` of the test target.
-2. Include `score/json/json_literals.h`.
-3. Replace `using score::json::operator""_json;` with `using score::json::literals::operator""_json;`.
-
-Prefer this using-declaration over `using namespace score::json::literals;`.
-Inside `namespace score::json`, the using-directive makes the call ambiguous while the deprecated literal still exists.

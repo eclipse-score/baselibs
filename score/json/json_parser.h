@@ -44,13 +44,6 @@ class JsonParser : public IJsonParser
     score::Result<Any> FromBuffer(const std::string_view buffer) const noexcept override;
 };
 
-/// @brief Parses the underlying buffer and creates a tree of JSON data
-/// @return root to the tree of JSON data, on error will terminate
-[[deprecated(
-    "score::json::operator\"\"_json is deprecated, use score::json::literals::operator\"\"_json from "
-    "//score/json:json_literals instead")]]
-Any operator""_json(const char* const data, const size_t size);
-
 }  // namespace score::json
 
 #endif  // SCORE_JSON_JSON_PARSER_H

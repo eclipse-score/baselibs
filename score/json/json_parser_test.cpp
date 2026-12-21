@@ -12,8 +12,6 @@
  ********************************************************************************/
 #include "score/json/json_parser.h"
 
-#include "score/quality/compiler_warnings/warnings.h"
-
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
@@ -225,46 +223,6 @@ TEST_F(JsonParserTest, RejectsDeepInputWithoutRetainingState)
         EXPECT_EQ(result.error(), Error::kParsingError);
         EXPECT_TRUE(parser.FromBuffer("[]").has_value());
     }
-}
-
-TEST_F(JsonParserTest, JsonLiteralParsesObject)
-{
-    RecordProperty("Description", "Check that the deprecated _json literal parses a valid JSON object.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
-
-    // Same JSON as kJsonInput; the _json operator only accepts a string literal.
-    DISABLE_WARNING_PUSH
-    DISABLE_WARNING_DEPRECATED
-    auto parsed_json{R"({ "num": 1, "string": "foo" })"_json};
-    DISABLE_WARNING_POP
-    VerifyJson(parsed_json);
-}
-
-TEST(JsonParserDeathTest, JsonLiteralAbortsOnInvalidJson)
-{
-    RecordProperty("Description",
-                   "Check that the deprecated _json literal aborts on an object member without a value.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
-
-    DISABLE_WARNING_PUSH
-    DISABLE_WARNING_DEPRECATED
-    EXPECT_EXIT(R"({"something"})"_json, ::testing::KilledBySignal(SIGABRT), "");
-    DISABLE_WARNING_POP
-}
-
-TEST(JsonParserDeathTest, JsonLiteralPrintsReasonBeforeAborting)
-{
-    RecordProperty("Description",
-                   "Check that the deprecated _json literal prints the parsing error reason before aborting.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");
-
-    DISABLE_WARNING_PUSH
-    DISABLE_WARNING_DEPRECATED
-    EXPECT_EXIT(R"({"a": 1 "b": 2})"_json, ::testing::KilledBySignal(SIGABRT), "Missing comma");
-    DISABLE_WARNING_POP
 }
 
 TEST_F(JsonParserTest, FromFileParsesObject)
