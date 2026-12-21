@@ -291,6 +291,49 @@ TEST(NumberTest, ComparesIntegersByValue)
     EXPECT_FALSE(Number{std::numeric_limits<std::int64_t>::min()} == Number{std::uint64_t{1} << 63U});
 }
 
+TEST(NumberTest, ComparesFloatingPointNumbersByValue)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__number_equality");
+    RecordProperty("Description",
+                   "Check that floating-point numbers are equal only with the same value, without tolerance, that NaN "
+                   "is unequal to itself and that both zeros are equal.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    EXPECT_TRUE(Number{0.1} == Number{0.1});
+    EXPECT_TRUE(Number{0.1F} == Number{static_cast<double>(0.1F)});
+    EXPECT_FALSE(Number{0.1F} == Number{0.1});
+    EXPECT_FALSE(Number{1e-20} == Number{2e-20});
+    EXPECT_FALSE(Number{1.0} == Number{std::nextafter(1.0, 2.0)});
+    EXPECT_TRUE(Number{0.0} == Number{-0.0});
+    const Number nan{std::numeric_limits<double>::quiet_NaN()};
+    EXPECT_FALSE(nan == nan);
+}
+
+TEST(NumberTest, ComparesIntegerAndFloatingPointNumberByValue)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__number_equality");
+    RecordProperty("Description",
+                   "Check that an integer and a floating-point number are equal exactly if they have the same value, "
+                   "also beyond 2^53 and at the 64-bit limits.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    constexpr std::uint64_t kDoubleExactLimit{std::uint64_t{1} << 53U};
+
+    EXPECT_TRUE(Number{std::uint8_t{5}} == Number{5.0});
+    EXPECT_TRUE(Number{5.0F} == Number{std::int32_t{5}});
+    EXPECT_TRUE(Number{std::int64_t{-5}} == Number{-5.0});
+    EXPECT_TRUE(Number{std::uint64_t{0}} == Number{-0.0});
+    EXPECT_FALSE(Number{std::uint8_t{5}} == Number{5.5});
+    EXPECT_FALSE(Number{-5.5} == Number{std::int64_t{-5}});
+    EXPECT_TRUE(Number{std::uint64_t{1} << 60U} == Number{1152921504606846976.0});
+    EXPECT_FALSE(Number{kDoubleExactLimit + 1U} == Number{static_cast<double>(kDoubleExactLimit)});
+    EXPECT_FALSE(Number{std::numeric_limits<std::uint64_t>::max()} == Number{18446744073709551616.0});
+    EXPECT_TRUE(Number{std::numeric_limits<std::int64_t>::min()} == Number{-9223372036854775808.0});
+    EXPECT_FALSE(Number{std::uint64_t{0}} == Number{std::numeric_limits<double>::quiet_NaN()});
+}
+
 enum class StoredType : std::uint8_t
 {
     kUnsigned,

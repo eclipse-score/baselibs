@@ -11,10 +11,12 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 #include "gtest/gtest.h"
+#include "score/json/error.h"
 #include "score/json/json_parser.h"
 #include "score/json/json_writer.h"
 
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <string_view>
 
@@ -202,4 +204,36 @@ TEST(JsonTest, ReadsBackWrittenEscapedCharacters)
 
     ASSERT_TRUE(read_json.has_value());
     EXPECT_EQ(read_json.value(), expected);
+}
+
+TEST(JsonTest, ConvertsAndComparesParsedNumbersByValue)
+{
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__json__integral_number_conversion, comp_req__json__inexact_integer_error, "
+                   "comp_req__json__number_equality");
+    RecordProperty("Description",
+                   "Check that parsed integers convert to every type that holds their value exactly, that 16777217 "
+                   "is rejected as float while 16777217.0 is rounded, and that parsed numbers equal numbers "
+                   "constructed from other arithmetic types with the same value.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto read_json{score::json::JsonParser{}.FromBuffer("[5, 70000, 5000000000, -5, 5.0, 16777217, 16777217.0]")};
+    ASSERT_TRUE(read_json.has_value());
+    const auto list_result{read_json.value().As<score::json::List>()};
+    ASSERT_TRUE(list_result.has_value());
+    const auto& list{list_result.value().get()};
+    ASSERT_EQ(list.size(), 7U);
+
+    EXPECT_EQ(list[0].As<std::uint32_t>().value(), 5U);
+    EXPECT_EQ(list[1].As<float>().value(), 70000.0F);
+    EXPECT_EQ(list[2].As<double>().value(), 5000000000.0);
+    ASSERT_FALSE(list[5].As<float>().has_value());
+    EXPECT_EQ(list[5].As<float>().error(), score::json::Error::kWrongType);
+    EXPECT_EQ(list[6].As<float>().value(), 16777216.0F);
+    EXPECT_EQ(list[0], score::json::Any{std::int8_t{5}});
+    EXPECT_EQ(list[0], score::json::Any{5.0F});
+    EXPECT_EQ(list[3], score::json::Any{std::int64_t{-5}});
+    EXPECT_EQ(list[4], score::json::Any{std::uint16_t{5}});
+    EXPECT_EQ(list[5], list[6]);
 }

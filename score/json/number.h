@@ -88,6 +88,11 @@ class Number
         return std::visit(std::forward<Visitor>(visitor), value_);
     }
 
+    /// @brief Returns whether both numbers have the same mathematical value, regardless of whether they are stored as
+    /// an integer or as double.
+    /// @details Equal numbers can still convert differently: As() converts an integer to a floating-point type only
+    /// exactly, but rounds a floating-point value to float. For example, 16777217 and 16777217.0 are equal, but only
+    /// 16777217.0 can be read as float.
     friend bool operator==(const Number& lhs, const Number& rhs) noexcept;
 
   private:

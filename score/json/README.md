@@ -215,6 +215,13 @@ A number stores a non-negative integer as `std::uint64_t`, a negative integer as
 A number is an integer if it is created from an integer type, or parsed from a JSON number without fraction and exponent that fits into one of these integer types.
 `score::json::Number::Visit()` passes the stored value to a visitor that accepts these three types.
 A number created from `float` holds the equal `double` and is written with all digits of that `double`, for example `0.1F` as `0.10000000149011612`.
+A floating-point value without fractional part can be written as an integer, for example `16777217.0` as `16777217`, and is then parsed as an integer, which cannot be read as `float`.
+
+Two numbers are equal if they have the same mathematical value, regardless of their stored types.
+For example, `5`, `5U` and `5.0` are equal, but `1e-20` and `2e-20` are not.
+NaN is not equal to any number, including itself.
+Equality compares only the values.
+It does not mean that both numbers convert to the same result: `16777217` and `16777217.0` are equal, but only `16777217.0` can be read as `float`.
 
 `score::json::ArithmeticType` and the `score::json::Number` constructor taking it are deprecated.
 Construct a `score::json::Number` directly from the arithmetic value instead.

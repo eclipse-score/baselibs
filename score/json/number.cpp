@@ -18,7 +18,6 @@
 
 #include <score/assert.hpp>
 #include <score/math.hpp>
-#include <cmath>
 
 namespace score::json
 {
@@ -155,6 +154,13 @@ score::Result<Out> TryLosslessCast(const In value)
     return score::MakeUnexpected(Error::kWrongType);
 }
 
+// Returns whether integer and floating have the same mathematical value.
+template <typename Integer>
+bool IsEqualValue(const Integer integer, const double floating) noexcept
+{
+    return IsLosslessCast<Integer>(floating) && (static_cast<Integer>(floating) == integer);
+}
+
 }  // namespace
 
 // std::visit throws std::bad_variant_access if as-variant(value_i).valueless_by_exception() is true
@@ -175,24 +181,31 @@ Number::Number(const detail::LegacyArithmeticType& value)
 bool operator==(const Number& lhs, const Number& rhs) noexcept
 {
     SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD(!lhs.value_.valueless_by_exception());
+    SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD(!rhs.value_.valueless_by_exception());
     return std::visit(
-        [&rhs](const auto value) noexcept {
-            using ValueType = std::decay_t<decltype(value)>;
-            const auto* const other{std::get_if<ValueType>(&rhs.value_)};
-            if (other == nullptr)
+        [](const auto left, const auto right) noexcept {
+            using Left = std::decay_t<decltype(left)>;
+            using Right = std::decay_t<decltype(right)>;
+            if constexpr (std::is_same_v<Left, Right>)
             {
-                return false;  // The variants hold different types.
+                return score::cpp::equals_bitexact(left, right);
             }
-            if constexpr (std::is_floating_point_v<ValueType>)
+            else if constexpr (std::is_floating_point_v<Left>)
             {
-                return std::abs(value - *other) < std::numeric_limits<ValueType>::epsilon();
+                return IsEqualValue(right, left);
+            }
+            else if constexpr (std::is_floating_point_v<Right>)
+            {
+                return IsEqualValue(left, right);
             }
             else
             {
-                return value == *other;
+                // Only negative integers are stored as signed, so a signed and an unsigned integer always differ.
+                return false;
             }
         },
-        lhs.value_);
+        lhs.value_,
+        rhs.value_);
 }
 
 template <typename T, class>
