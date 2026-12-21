@@ -185,7 +185,7 @@ The following static views in "valid_inspected" state are in the scope of this i
    :filter: "log" in docname and "architecture" in docname and docname is not None and status == "valid"
    :style: table
    :types: comp_arc_sta
-   :tags: log
+   :tags: logging
    :columns: id;status;tags
    :colwidths: 25,25,25
    :sort: title
@@ -196,7 +196,7 @@ and the following dynamic views:
    :filter: "log" in docname and "architecture" in docname and docname is not None and status == "valid"
    :style: table
    :types: comp_arc_dyn
-   :tags: log
+   :tags: logging
    :columns: id;status;tags
    :colwidths: 25,25,25
    :sort: title
