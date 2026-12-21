@@ -1064,6 +1064,20 @@
     "FullyVerifies": null
   },
   {
+    "name": "TypeTraitsTest__IsSharedLockableCompileTimeChecks",
+    "file": "score/concurrency/type_traits_test.cpp",
+    "line": "283",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__concurrency__synchronized_shared",
+    "FullyVerifies": null
+  },
+  {
     "name": "LongRunningThreadsContainer__ConstructionAndDestructionOnStack",
     "file": "score/concurrency/long_running_threads_container_test.cpp",
     "line": "24",
@@ -3278,7 +3292,7 @@
   {
     "name": "SynchronizedTest__TestSynchronizedWrapperTemplate",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "216",
+    "line": "231",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3292,7 +3306,7 @@
   {
     "name": "SynchronizedTest__TestConcurrency",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "230",
+    "line": "245",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3306,7 +3320,7 @@
   {
     "name": "SynchronizedTest__LockMethodBasic",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "257",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3320,7 +3334,7 @@
   {
     "name": "SynchronizedTest__TryLockSupportsMutableConstAndUnavailableLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "271",
+    "line": "286",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3334,7 +3348,7 @@
   {
     "name": "SynchronizedTest__TryLockForSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "325",
+    "line": "340",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3348,7 +3362,7 @@
   {
     "name": "SynchronizedTest__TryLockUntilSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "383",
+    "line": "398",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3360,9 +3374,23 @@
     "FullyVerifies": "comp_req__concurrency__synchronized_until"
   },
   {
+    "name": "SynchronizedTest__SharedLockProvidesConstAccessAndRequiresSharedMutexes",
+    "file": "score/concurrency/synchronized_test.cpp",
+    "line": "454",
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__concurrency__synchronized_shared",
+    "FullyVerifies": null
+  },
+  {
     "name": "SynchronizedTest__TestStructLockReturnValue",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "439",
+    "line": "535",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3376,7 +3404,7 @@
   {
     "name": "SynchronizedTest__TestStructConstLockBehavior",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "456",
+    "line": "552",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3390,7 +3418,7 @@
   {
     "name": "SynchronizedTest__TestStructWithLockVariations",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "470",
+    "line": "566",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3404,7 +3432,7 @@
   {
     "name": "SynchronizedTest__TestStructMemberFunctionPointers",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "487",
+    "line": "583",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3418,7 +3446,7 @@
   {
     "name": "SynchronizedTest__TestStructFreeFunctionPointers",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "498",
+    "line": "594",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3432,7 +3460,7 @@
   {
     "name": "SynchronizedTest__TestStructLockNonConst",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "507",
+    "line": "603",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3446,7 +3474,7 @@
   {
     "name": "SynchronizedTest__TestStructLockConst",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "520",
+    "line": "616",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3460,7 +3488,7 @@
   {
     "name": "SynchronizedTest__TestStructLambdaCaptureModes",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "532",
+    "line": "628",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3474,7 +3502,7 @@
   {
     "name": "SynchronizedTest__TestStructVoidReturningLambdas",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "557",
+    "line": "653",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3488,7 +3516,7 @@
   {
     "name": "SynchronizedTest__TestStructCopyVsMoveSemantics",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "568",
+    "line": "664",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3502,7 +3530,7 @@
   {
     "name": "SynchronizedTest__TestMoveOnlyObject",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "584",
+    "line": "680",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3516,7 +3544,7 @@
   {
     "name": "SynchronizedTest__TestNoCopyNoMoveObject",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "593",
+    "line": "689",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3530,7 +3558,7 @@
   {
     "name": "SynchronizedTest__TestDefaultConstructedObject",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "602",
+    "line": "698",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3544,7 +3572,7 @@
   {
     "name": "SynchronizedTest__TestParameterizedConstruction",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "611",
+    "line": "707",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3558,7 +3586,7 @@
   {
     "name": "SynchronizedTest__TestCtadConstruction",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "625",
+    "line": "721",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3572,7 +3600,7 @@
   {
     "name": "SynchronizedTest__TestInitializerListConstruction",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "632",
+    "line": "728",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3586,7 +3614,7 @@
   {
     "name": "SynchronizedTest__TestPiecewiseConstruction",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "650",
+    "line": "746",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3600,7 +3628,7 @@
   {
     "name": "SynchronizedTest__TestConstOperations",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "662",
+    "line": "758",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3614,7 +3642,7 @@
   {
     "name": "SynchronizedTest__LockAndWithLock",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "673",
+    "line": "769",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3628,7 +3656,7 @@
   {
     "name": "SynchronizedTest__ConstNonConstCallableTest",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "708",
+    "line": "804",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3642,7 +3670,7 @@
   {
     "name": "SynchronizedTest__TestStructExceptionSafetyDetailed",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": "735",
+    "line": "831",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3810,7 +3838,7 @@
   {
     "name": "ThreadPool__ConstructionWithCustomName",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "36",
+    "line": "35",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3824,7 +3852,7 @@
   {
     "name": "ThreadPool__ConstructionAndDestructionOnHeap",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "52",
+    "line": "51",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3838,7 +3866,7 @@
   {
     "name": "ThreadPool__ConstructionAndDestructionOnHeapWithBasePointer",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "58",
+    "line": "57",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3852,7 +3880,7 @@
   {
     "name": "ThreadPool__executesSubmittedCallables",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "64",
+    "line": "63",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3866,7 +3894,7 @@
   {
     "name": "ThreadPool__executesQueuedTasksInSubmissionOrder",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "89",
+    "line": "88",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3880,7 +3908,7 @@
   {
     "name": "ThreadPool__correctMaxConcurrencyLevel",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "128",
+    "line": "127",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3894,7 +3922,7 @@
   {
     "name": "ThreadPool__stopRequestFunctional",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "144",
+    "line": "142",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3908,7 +3936,7 @@
   {
     "name": "ThreadPool__DestructionStopsAndJoinsThreads",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "186",
+    "line": "184",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3922,7 +3950,7 @@
   {
     "name": "ThreadPool__CanAbortThread",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "224",
+    "line": "222",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3936,7 +3964,7 @@
   {
     "name": "ThreadPool__PostTaskFromWithinAnotherTask",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "254",
+    "line": "252",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3950,7 +3978,7 @@
   {
     "name": "ThreadPool__SubmitTaskFromWithinAnotherTask",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "286",
+    "line": "284",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3964,7 +3992,7 @@
   {
     "name": "ThreadPool__PostTaskFromWithinAnotherTaskAfterShutdown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "313",
+    "line": "311",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3978,7 +4006,7 @@
   {
     "name": "ThreadPool__SubmitTaskFromWithinAnotherTaskAfterShutdown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "349",
+    "line": "347",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -3992,7 +4020,7 @@
   {
     "name": "ThreadPool__SubmitTaskWhileThreadPoolWasAlreadyRequestedToShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "378",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4006,7 +4034,7 @@
   {
     "name": "ThreadPool__PostTaskWhileThreadPoolWasAlreadyRequestedToShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "401",
+    "line": "399",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4020,7 +4048,7 @@
   {
     "name": "ThreadPool__SubmitTaskAndDestroyThreadPoolDirectlyAfterwards",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "424",
+    "line": "422",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4034,7 +4062,7 @@
   {
     "name": "ThreadPool__PostTaskAndDestroyThreadPoolDirectlyAfterwards",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "450",
+    "line": "448",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4048,7 +4076,7 @@
   {
     "name": "ThreadPool__SubmitTasksWhileThreadPoolGetsShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "475",
+    "line": "473",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4062,7 +4090,7 @@
   {
     "name": "ThreadPool__PostTasksWhileThreadPoolGetsShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "519",
+    "line": "517",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -4076,7 +4104,7 @@
   {
     "name": "ThreadPool__UsingCustomMemoryResource",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": "595",
+    "line": "593",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -8990,7 +9018,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/0__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "343",
+    "line": "342",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -9004,7 +9032,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/0__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "372",
+    "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -9018,7 +9046,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/0__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "390",
+    "line": "387",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -9354,7 +9382,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/1__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "343",
+    "line": "342",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -9368,7 +9396,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/1__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "372",
+    "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -9382,7 +9410,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/1__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "390",
+    "line": "387",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -9718,7 +9746,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/2__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "343",
+    "line": "342",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -9732,7 +9760,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/2__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "372",
+    "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -9746,7 +9774,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/2__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "390",
+    "line": "387",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10082,7 +10110,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/3__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "343",
+    "line": "342",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10096,7 +10124,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/3__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "372",
+    "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10110,7 +10138,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/3__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "390",
+    "line": "387",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10446,7 +10474,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/4__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "343",
+    "line": "342",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10460,7 +10488,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/4__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "372",
+    "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10474,7 +10502,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/4__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "390",
+    "line": "387",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10810,7 +10838,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/5__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "343",
+    "line": "342",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10824,7 +10852,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/5__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "372",
+    "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -10838,7 +10866,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/5__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "390",
+    "line": "387",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -11174,7 +11202,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/6__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "343",
+    "line": "342",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -11188,7 +11216,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/6__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "372",
+    "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -11202,7 +11230,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/6__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": "390",
+    "line": "387",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -13526,7 +13554,7 @@
   {
     "name": "InterruptiblePromiseTest/0__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "476",
+    "line": "475",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -13540,7 +13568,7 @@
   {
     "name": "InterruptiblePromiseTest/0__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "503",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -13904,7 +13932,7 @@
   {
     "name": "InterruptiblePromiseTest/1__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "476",
+    "line": "475",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -13918,7 +13946,7 @@
   {
     "name": "InterruptiblePromiseTest/1__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "503",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -14282,7 +14310,7 @@
   {
     "name": "InterruptiblePromiseTest/2__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "476",
+    "line": "475",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -14296,7 +14324,7 @@
   {
     "name": "InterruptiblePromiseTest/2__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "503",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -14660,7 +14688,7 @@
   {
     "name": "InterruptiblePromiseTest/3__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "476",
+    "line": "475",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -14674,7 +14702,7 @@
   {
     "name": "InterruptiblePromiseTest/3__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "503",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -15038,7 +15066,7 @@
   {
     "name": "InterruptiblePromiseTest/4__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "476",
+    "line": "475",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -15052,7 +15080,7 @@
   {
     "name": "InterruptiblePromiseTest/4__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "503",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -15416,7 +15444,7 @@
   {
     "name": "InterruptiblePromiseTest/5__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "476",
+    "line": "475",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -15430,7 +15458,7 @@
   {
     "name": "InterruptiblePromiseTest/5__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "503",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -15794,7 +15822,7 @@
   {
     "name": "InterruptiblePromiseTest/6__RetrievedSharedFuturesSharesStateWithPromiseInDifferentThreads",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "476",
+    "line": "475",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -15808,7 +15836,7 @@
   {
     "name": "InterruptiblePromiseTest/6__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": "503",
+    "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16088,7 +16116,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "273",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16102,7 +16130,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16116,7 +16144,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "311",
+    "line": "310",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16130,7 +16158,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsValueWhenStopRequestedButPromiseReady",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "333",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16144,7 +16172,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "342",
+    "line": "341",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16158,7 +16186,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__MultipleSharedFuturesCanGetValue",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "361",
+    "line": "360",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16172,7 +16200,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "375",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16186,7 +16214,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "395",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16424,7 +16452,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "273",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16438,7 +16466,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16452,7 +16480,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "311",
+    "line": "310",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16466,7 +16494,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsValueWhenStopRequestedButPromiseReady",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "333",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16480,7 +16508,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "342",
+    "line": "341",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16494,7 +16522,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__MultipleSharedFuturesCanGetValue",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "361",
+    "line": "360",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16508,7 +16536,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "375",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16522,7 +16550,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "395",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16760,7 +16788,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "273",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16774,7 +16802,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16788,7 +16816,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "311",
+    "line": "310",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16802,7 +16830,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsValueWhenStopRequestedButPromiseReady",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "333",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16816,7 +16844,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "342",
+    "line": "341",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16830,7 +16858,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__MultipleSharedFuturesCanGetValue",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "361",
+    "line": "360",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16844,7 +16872,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "375",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -16858,7 +16886,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "395",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17096,7 +17124,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "273",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17110,7 +17138,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17124,7 +17152,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "311",
+    "line": "310",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17138,7 +17166,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsValueWhenStopRequestedButPromiseReady",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "333",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17152,7 +17180,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "342",
+    "line": "341",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17166,7 +17194,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__MultipleSharedFuturesCanGetValue",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "361",
+    "line": "360",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17180,7 +17208,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "375",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17194,7 +17222,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "395",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17432,7 +17460,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "273",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17446,7 +17474,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17460,7 +17488,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "311",
+    "line": "310",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17474,7 +17502,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsValueWhenStopRequestedButPromiseReady",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "333",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17488,7 +17516,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "342",
+    "line": "341",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17502,7 +17530,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__MultipleSharedFuturesCanGetValue",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "361",
+    "line": "360",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17516,7 +17544,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "375",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17530,7 +17558,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "395",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17768,7 +17796,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "273",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17782,7 +17810,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17796,7 +17824,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "311",
+    "line": "310",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17810,7 +17838,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsValueWhenStopRequestedButPromiseReady",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "333",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17824,7 +17852,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "342",
+    "line": "341",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17838,7 +17866,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__MultipleSharedFuturesCanGetValue",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "361",
+    "line": "360",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17852,7 +17880,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "375",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -17866,7 +17894,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "395",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18104,7 +18132,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "273",
+    "line": "272",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18118,7 +18146,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "294",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18132,7 +18160,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "311",
+    "line": "310",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18146,7 +18174,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsValueWhenStopRequestedButPromiseReady",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "333",
+    "line": "332",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18160,7 +18188,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "342",
+    "line": "341",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18174,7 +18202,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__MultipleSharedFuturesCanGetValue",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "361",
+    "line": "360",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18188,7 +18216,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "375",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -18202,7 +18230,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": "395",
+    "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -21086,7 +21114,7 @@
   {
     "name": "SocketBaseTest__SetOptionWriteSyncFalse",
     "file": "score/network/sock_async/socket_test.cpp",
-    "line": "120",
+    "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -21100,7 +21128,7 @@
   {
     "name": "SocketBaseTest__SetOptionWriteSyncTrue",
     "file": "score/network/sock_async/socket_test.cpp",
-    "line": "139",
+    "line": "138",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -21114,7 +21142,7 @@
   {
     "name": "SocketBaseTest__ReadSyncWithoutAddress",
     "file": "score/network/sock_async/socket_test.cpp",
-    "line": "157",
+    "line": "156",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -21128,7 +21156,7 @@
   {
     "name": "SocketBaseTest__ReadSyncWithoutAddressError",
     "file": "score/network/sock_async/socket_test.cpp",
-    "line": "179",
+    "line": "178",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -21142,7 +21170,7 @@
   {
     "name": "SocketBaseTest__ReadSyncWithAddress",
     "file": "score/network/sock_async/socket_test.cpp",
-    "line": "201",
+    "line": "200",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -21156,7 +21184,7 @@
   {
     "name": "SocketBaseTest__ReadSyncWithAddressError",
     "file": "score/network/sock_async/socket_test.cpp",
-    "line": "226",
+    "line": "225",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -21170,7 +21198,7 @@
   {
     "name": "SocketBaseTest__Bind",
     "file": "score/network/sock_async/socket_test.cpp",
-    "line": "250",
+    "line": "249",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -21184,7 +21212,7 @@
   {
     "name": "SocketBaseTest__BindFailed",
     "file": "score/network/sock_async/socket_test.cpp",
-    "line": "263",
+    "line": "262",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -277930,7 +277958,7 @@
   {
     "name": "NullTerminationCheckTest/0__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -277944,7 +277972,7 @@
   {
     "name": "NullTerminationCheckTest/0__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "392",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -277958,7 +277986,7 @@
   {
     "name": "NullTerminationCheckTest/0__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "405",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278056,7 +278084,7 @@
   {
     "name": "NullTerminationCheckTest/1__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278070,7 +278098,7 @@
   {
     "name": "NullTerminationCheckTest/1__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "392",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278084,7 +278112,7 @@
   {
     "name": "NullTerminationCheckTest/1__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "405",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278182,7 +278210,7 @@
   {
     "name": "NullTerminationCheckTest/2__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278196,7 +278224,7 @@
   {
     "name": "NullTerminationCheckTest/2__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "392",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278210,7 +278238,7 @@
   {
     "name": "NullTerminationCheckTest/2__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "405",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278308,7 +278336,7 @@
   {
     "name": "NullTerminationCheckTest/3__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278322,7 +278350,7 @@
   {
     "name": "NullTerminationCheckTest/3__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "392",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278336,7 +278364,7 @@
   {
     "name": "NullTerminationCheckTest/3__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "405",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278434,7 +278462,7 @@
   {
     "name": "NullTerminationCheckTest/4__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278448,7 +278476,7 @@
   {
     "name": "NullTerminationCheckTest/4__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "392",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278462,7 +278490,7 @@
   {
     "name": "NullTerminationCheckTest/4__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "405",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278560,7 +278588,7 @@
   {
     "name": "NullTerminationCheckTest/5__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278574,7 +278602,7 @@
   {
     "name": "NullTerminationCheckTest/5__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "392",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278588,7 +278616,7 @@
   {
     "name": "NullTerminationCheckTest/5__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "405",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278686,7 +278714,7 @@
   {
     "name": "NullTerminationCheckTest/6__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278700,7 +278728,7 @@
   {
     "name": "NullTerminationCheckTest/6__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "392",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278714,7 +278742,7 @@
   {
     "name": "NullTerminationCheckTest/6__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "405",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278812,7 +278840,7 @@
   {
     "name": "NullTerminationCheckTest/7__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278826,7 +278854,7 @@
   {
     "name": "NullTerminationCheckTest/7__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "392",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278840,7 +278868,7 @@
   {
     "name": "NullTerminationCheckTest/7__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": "405",
+    "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278882,7 +278910,7 @@
   {
     "name": "ZSpan__CanConstructConstexpr",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "124",
+    "line": "123",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278896,7 +278924,7 @@
   {
     "name": "ZSpan__CanConstructFromBuffer",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "157",
+    "line": "156",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278910,7 +278938,7 @@
   {
     "name": "ZSpan__CanConstructFromRange",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "219",
+    "line": "218",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278924,7 +278952,7 @@
   {
     "name": "ZSpan__CanConstructFromAmpString",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "263",
+    "line": "262",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278938,7 +278966,7 @@
   {
     "name": "ZSpan__CanConstructFromStdString",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "283",
+    "line": "282",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278952,7 +278980,7 @@
   {
     "name": "ZSpan__CanConstructFromZStringView",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "303",
+    "line": "302",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278966,7 +278994,7 @@
   {
     "name": "ZSpan__CanConstructFromOtherZSpan",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "322",
+    "line": "321",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278980,7 +279008,7 @@
   {
     "name": "ZSpan__CanDefaultConstruct",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "357",
+    "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -278994,7 +279022,7 @@
   {
     "name": "ZSpan__CanCopyConstruct",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "377",
+    "line": "376",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -279008,7 +279036,7 @@
   {
     "name": "ZSpan__CanMoveConstruct",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "401",
+    "line": "400",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -279022,7 +279050,7 @@
   {
     "name": "ZSpan__CanCopyAssign",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "425",
+    "line": "424",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -279036,7 +279064,7 @@
   {
     "name": "ZSpan__CanMoveAssign",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "450",
+    "line": "449",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -279050,7 +279078,7 @@
   {
     "name": "ZSpan__TypeTraits",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "475",
+    "line": "474",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -279064,7 +279092,7 @@
   {
     "name": "ZSpan__FrontInvokedWhileViolatingPrecondition",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "489",
+    "line": "488",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -279078,7 +279106,7 @@
   {
     "name": "ZSpan__BackInvokedWhileViolatingPrecondition",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "511",
+    "line": "510",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -279092,7 +279120,7 @@
   {
     "name": "ZSpan__AtInvokedWhileViolatingPrecondition",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "533",
+    "line": "532",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -279106,7 +279134,7 @@
   {
     "name": "ZSpan__SubscriptOperatorInvokedWhileViolatingPrecondition",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": "556",
+    "line": "555",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -299770,7 +299798,7 @@
   {
     "name": "MoveOnlyScopedFunctionMovabilityTest__DoesNotReallocateWhenCastingFromCopyableScopedFunctionToMoveOnlyScopedFunctionIfAllocatorEqual",
     "file": "score/language/safecpp/scoped_function/scoped_function_movability_test.cpp",
-    "line": "174",
+    "line": "173",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300638,7 +300666,7 @@
   {
     "name": "FunctionWrapperTest__CanMoveByCopyUsingAllocator",
     "file": "score/language/safecpp/scoped_function/details/function_wrapper_test.cpp",
-    "line": "93",
+    "line": "92",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300652,7 +300680,7 @@
   {
     "name": "FunctionWrapperTest__CanMoveUsingAllocator",
     "file": "score/language/safecpp/scoped_function/details/function_wrapper_test.cpp",
-    "line": "126",
+    "line": "125",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300680,7 +300708,7 @@
   {
     "name": "ScopedFunctionInvokerTest/0__CanNotCallCallableIfScopeEmpty",
     "file": "score/language/safecpp/scoped_function/details/scoped_function_invoker_test.cpp",
-    "line": "74",
+    "line": "73",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300694,7 +300722,7 @@
   {
     "name": "ScopedFunctionInvokerTest/0__CanNotCallCallableIfCallableEmpty",
     "file": "score/language/safecpp/scoped_function/details/scoped_function_invoker_test.cpp",
-    "line": "96",
+    "line": "94",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300708,7 +300736,7 @@
   {
     "name": "ScopedFunctionInvokerTest/0__CanNotCallCallableIfCallableAndScopeEmpty",
     "file": "score/language/safecpp/scoped_function/details/scoped_function_invoker_test.cpp",
-    "line": "121",
+    "line": "118",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300722,7 +300750,7 @@
   {
     "name": "ScopedFunctionInvokerTest/0__ReturnTypeIsSameAsInvokerTypeNoExcept",
     "file": "score/language/safecpp/scoped_function/details/scoped_function_invoker_test.cpp",
-    "line": "146",
+    "line": "142",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300750,7 +300778,7 @@
   {
     "name": "ScopedFunctionInvokerTest/1__CanNotCallCallableIfScopeEmpty",
     "file": "score/language/safecpp/scoped_function/details/scoped_function_invoker_test.cpp",
-    "line": "74",
+    "line": "73",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300764,7 +300792,7 @@
   {
     "name": "ScopedFunctionInvokerTest/1__CanNotCallCallableIfCallableEmpty",
     "file": "score/language/safecpp/scoped_function/details/scoped_function_invoker_test.cpp",
-    "line": "96",
+    "line": "94",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300778,7 +300806,7 @@
   {
     "name": "ScopedFunctionInvokerTest/1__CanNotCallCallableIfCallableAndScopeEmpty",
     "file": "score/language/safecpp/scoped_function/details/scoped_function_invoker_test.cpp",
-    "line": "121",
+    "line": "118",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -300792,7 +300820,7 @@
   {
     "name": "ScopedFunctionInvokerTest/1__ReturnTypeIsSameAsInvokerTypeNoExcept",
     "file": "score/language/safecpp/scoped_function/details/scoped_function_invoker_test.cpp",
-    "line": "146",
+    "line": "142",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -301016,7 +301044,7 @@
   {
     "name": "TypeErasurePointerTest__CannotCopyConstruct",
     "file": "score/language/safecpp/scoped_function/details/type_erasure_pointer_test.cpp",
-    "line": "45",
+    "line": "44",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -301030,7 +301058,7 @@
   {
     "name": "TypeErasurePointerTest__CannotCopyAssign",
     "file": "score/language/safecpp/scoped_function/details/type_erasure_pointer_test.cpp",
-    "line": "50",
+    "line": "49",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -301044,7 +301072,7 @@
   {
     "name": "TypeErasurePointerTest__CanMoveConstructWithoutReallocation",
     "file": "score/language/safecpp/scoped_function/details/type_erasure_pointer_test.cpp",
-    "line": "55",
+    "line": "54",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -301058,7 +301086,7 @@
   {
     "name": "TypeErasurePointerTest__CanMoveAssignWithoutReallocation",
     "file": "score/language/safecpp/scoped_function/details/type_erasure_pointer_test.cpp",
-    "line": "68",
+    "line": "66",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -301072,7 +301100,7 @@
   {
     "name": "TypeErasurePointerTest__MoveAssignmentDoesNotAdoptMemoryResource",
     "file": "score/language/safecpp/scoped_function/details/type_erasure_pointer_test.cpp",
-    "line": "82",
+    "line": "79",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -307750,7 +307778,7 @@
   {
     "name": "logging_serializer_test__serialize_int_data_with_big_miss_match_size",
     "file": "score/static_reflection_with_serialization/serialization/test/ut/test_serializer_visitor.cpp",
-    "line": "901",
+    "line": "900",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -307764,7 +307792,7 @@
   {
     "name": "logging_serializer_test__deserialize_int_data_with_big_miss_match_size",
     "file": "score/static_reflection_with_serialization/serialization/test/ut/test_serializer_visitor.cpp",
-    "line": "918",
+    "line": "917",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -307778,7 +307806,7 @@
   {
     "name": "logging_serializer_test__deserialize_byte_data_with_miss_match_size",
     "file": "score/static_reflection_with_serialization/serialization/test/ut/test_serializer_visitor.cpp",
-    "line": "941",
+    "line": "940",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -307792,7 +307820,7 @@
   {
     "name": "clear_functionality_test__test_that_clear_function_can_clear_vector_of_int32",
     "file": "score/static_reflection_with_serialization/serialization/test/ut/test_serializer_visitor.cpp",
-    "line": "972",
+    "line": "971",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -308324,7 +308352,7 @@
   {
     "name": "TypeTraitsTests__IsResultVIsTrueIfIsTemplatedResult",
     "file": "score/result/result_test.cpp",
-    "line": "178",
+    "line": "177",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -308338,7 +308366,7 @@
   {
     "name": "TypeTraitsTests__IsResultVIsTrueIfIsResultBlank",
     "file": "score/result/result_test.cpp",
-    "line": "188",
+    "line": "187",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -308352,7 +308380,7 @@
   {
     "name": "TypeTraitsTests__IsResultVIsFalseIfIsNoResult",
     "file": "score/result/result_test.cpp",
-    "line": "197",
+    "line": "196",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314792,7 +314820,7 @@
   {
     "name": "DynamicArrayTestFixture/0__BracketOperatorAllowsSettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "583",
+    "line": "582",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314806,7 +314834,7 @@
   {
     "name": "DynamicArrayTestFixture/0__BracketOperatorAllowsGettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "602",
+    "line": "601",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314820,7 +314848,7 @@
   {
     "name": "DynamicArrayTestFixture/0__ConstBracketOperatorAllowsGettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "621",
+    "line": "620",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314834,7 +314862,7 @@
   {
     "name": "DynamicArrayTestFixture/0__DataShouldReturnPointerToFirstElement",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "643",
+    "line": "642",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314848,7 +314876,7 @@
   {
     "name": "DynamicArrayTestFixture/0__ConstDataShouldReturnPointerToFirstElement",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "654",
+    "line": "653",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314862,7 +314890,7 @@
   {
     "name": "DynamicArrayTestFixture/0__BeginIsEqualToEndWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "665",
+    "line": "664",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314876,7 +314904,7 @@
   {
     "name": "DynamicArrayTestFixture/0__CBeginIsEqualToCEndWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "682",
+    "line": "681",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314890,7 +314918,7 @@
   {
     "name": "DynamicArrayTestFixture/0__DataReturnsNullptrWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "699",
+    "line": "698",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314904,7 +314932,7 @@
   {
     "name": "DynamicArrayTestFixture/0__SizeReturnsZeroWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "716",
+    "line": "715",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314918,7 +314946,7 @@
   {
     "name": "DynamicArrayTestFixture/0__SizeReturnsZeroWhenArrayIsEmptyWithValue",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "733",
+    "line": "732",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314932,7 +314960,7 @@
   {
     "name": "DynamicArrayTestFixture/0__AccessingElementWithAtWhenArrayIsEmptyTerminates",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "754",
+    "line": "753",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314946,7 +314974,7 @@
   {
     "name": "DynamicArrayTestFixture/0__AccessingElementWithIndexOperatorWhenArrayIsEmptyTerminates",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "771",
+    "line": "770",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -314960,7 +314988,7 @@
   {
     "name": "DynamicArrayTestFixture/0__IteratingOverEmptyArrayIteratesZeroTimes",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "788",
+    "line": "787",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315268,7 +315296,7 @@
   {
     "name": "DynamicArrayTestFixture/1__BracketOperatorAllowsSettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "583",
+    "line": "582",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315282,7 +315310,7 @@
   {
     "name": "DynamicArrayTestFixture/1__BracketOperatorAllowsGettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "602",
+    "line": "601",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315296,7 +315324,7 @@
   {
     "name": "DynamicArrayTestFixture/1__ConstBracketOperatorAllowsGettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "621",
+    "line": "620",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315310,7 +315338,7 @@
   {
     "name": "DynamicArrayTestFixture/1__DataShouldReturnPointerToFirstElement",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "643",
+    "line": "642",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315324,7 +315352,7 @@
   {
     "name": "DynamicArrayTestFixture/1__ConstDataShouldReturnPointerToFirstElement",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "654",
+    "line": "653",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315338,7 +315366,7 @@
   {
     "name": "DynamicArrayTestFixture/1__BeginIsEqualToEndWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "665",
+    "line": "664",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315352,7 +315380,7 @@
   {
     "name": "DynamicArrayTestFixture/1__CBeginIsEqualToCEndWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "682",
+    "line": "681",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315366,7 +315394,7 @@
   {
     "name": "DynamicArrayTestFixture/1__DataReturnsNullptrWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "699",
+    "line": "698",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315380,7 +315408,7 @@
   {
     "name": "DynamicArrayTestFixture/1__SizeReturnsZeroWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "716",
+    "line": "715",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315394,7 +315422,7 @@
   {
     "name": "DynamicArrayTestFixture/1__SizeReturnsZeroWhenArrayIsEmptyWithValue",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "733",
+    "line": "732",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315408,7 +315436,7 @@
   {
     "name": "DynamicArrayTestFixture/1__AccessingElementWithAtWhenArrayIsEmptyTerminates",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "754",
+    "line": "753",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315422,7 +315450,7 @@
   {
     "name": "DynamicArrayTestFixture/1__AccessingElementWithIndexOperatorWhenArrayIsEmptyTerminates",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "771",
+    "line": "770",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315436,7 +315464,7 @@
   {
     "name": "DynamicArrayTestFixture/1__IteratingOverEmptyArrayIteratesZeroTimes",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "788",
+    "line": "787",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315450,7 +315478,7 @@
   {
     "name": "EmptyDynamicArrayOfNonTrivialElementTypeMemoryTest__TestNeverFailsButMemcheckDoesIfEmptyArrayIsNotCleanedUpCorrectly",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "809",
+    "line": "808",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315464,7 +315492,7 @@
   {
     "name": "EmptyDynamicArrayOfTrivialElementTypeMemoryTest__TestNeverFailsButMemcheckDoesIfEmptyArrayIsNotCleanedUpCorrectly",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "825",
+    "line": "824",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315478,7 +315506,7 @@
   {
     "name": "DynamicArrayCopyConstructorMemoryTest__CopyConstructorWithZeroSizeArrayDoesNotLeakMemory",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "843",
+    "line": "842",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315492,7 +315520,7 @@
   {
     "name": "DynamicArrayCopyConstructorMemoryTest__CopyConstructorWithNonTrivialZeroSizeArrayDoesNotLeakMemory",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": "869",
+    "line": "868",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315982,7 +316010,7 @@
   {
     "name": "IntrusiveList__TwoElementsInsertRemoveChecks",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "454",
+    "line": "453",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -315996,7 +316024,7 @@
   {
     "name": "IntrusiveList__SixElementsInsertRemoveChecks",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "527",
+    "line": "526",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316010,7 +316038,7 @@
   {
     "name": "IntrusiveList__MoveAssignmentTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "609",
+    "line": "608",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316024,7 +316052,7 @@
   {
     "name": "IntrusiveList__EraseTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "661",
+    "line": "660",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316038,7 +316066,7 @@
   {
     "name": "IntrusiveList__SwapTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "696",
+    "line": "695",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316052,7 +316080,7 @@
   {
     "name": "IntrusiveList__DisposeTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "756",
+    "line": "755",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316066,7 +316094,7 @@
   {
     "name": "IntrusiveList__MultiTagTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": "823",
+    "line": "822",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316318,7 +316346,7 @@
   {
     "name": "ScopeExitFixture__DestroyingAfterCallingReleaseDoesNotCallDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": "125",
+    "line": "124",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316332,7 +316360,7 @@
   {
     "name": "ScopeExitFixture__MoveConstructingGuardDoesNotCallDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": "144",
+    "line": "143",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316346,7 +316374,7 @@
   {
     "name": "ScopeExitFixture__DestroyingMoveConstructedMovedFromGuardDoesNotCallDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": "161",
+    "line": "160",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316360,7 +316388,7 @@
   {
     "name": "ScopeExitFixture__DestroyingMoveConstructedMovedToGuardCallsDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": "180",
+    "line": "179",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316374,7 +316402,7 @@
   {
     "name": "ScopeExitFixture__MoveAssigningGuardCallsDestructionHandlerOnMovedToGuard",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": "199",
+    "line": "198",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316388,7 +316416,7 @@
   {
     "name": "ScopeExitFixture__DestroyingMoveAssignedMovedFromGuardDoesNotCallDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": "217",
+    "line": "216",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -316402,7 +316430,7 @@
   {
     "name": "ScopeExitFixture__DestroyingMoveAssignedMovedToGuardCallsDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": "236",
+    "line": "235",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345074,7 +345102,7 @@
   {
     "name": "GlobImplTest__MoveAssignmentToNewInstance",
     "file": "score/os/test/glob_impl_test.cpp",
-    "line": "168",
+    "line": "167",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345088,7 +345116,7 @@
   {
     "name": "GlobImplTest__MoveConstructor",
     "file": "score/os/test/glob_impl_test.cpp",
-    "line": "201",
+    "line": "200",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -345102,7 +345130,7 @@
   {
     "name": "GlobImplTest__DefaultWithMemoryResource",
     "file": "score/os/test/glob_impl_test.cpp",
-    "line": "242",
+    "line": "240",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349554,7 +349582,7 @@
   {
     "name": "AclFixture__FindUserIdsWithPermission_UserFoundWithRequestedPermission",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "418",
+    "line": "417",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349568,7 +349596,7 @@
   {
     "name": "AclFixture__ErrorWhileCreatingACLEntry",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "560",
+    "line": "558",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349582,7 +349610,7 @@
   {
     "name": "AclFixture__ErrorWhileSettingTagForEntry",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "573",
+    "line": "571",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349596,7 +349624,7 @@
   {
     "name": "AclFixture__ErrorWhileSettingUserIdForEntry",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "587",
+    "line": "585",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349610,7 +349638,7 @@
   {
     "name": "AclFixture__ErrorWhileAddingPermissionsForACLEntry",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "602",
+    "line": "600",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349624,7 +349652,7 @@
   {
     "name": "AclFixture__ErrorWhileCalculatingMaskForACLEntry",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "618",
+    "line": "616",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349638,7 +349666,7 @@
   {
     "name": "AclFixture__ErrorWhileValidatingForACL",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "635",
+    "line": "633",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349652,7 +349680,7 @@
   {
     "name": "AclFixture__ErrorWhileSettingTheACL",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "653",
+    "line": "651",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349666,7 +349694,7 @@
   {
     "name": "AclFixture__NoErrorWhileAllowingNewUser",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "672",
+    "line": "670",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349680,7 +349708,7 @@
   {
     "name": "AclFixture__AddMultiplePermissionsPerUser",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "692",
+    "line": "690",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349694,7 +349722,7 @@
   {
     "name": "AclFixture__ErrorWhenFailingToRetrieveQualifier",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "722",
+    "line": "720",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349708,7 +349736,7 @@
   {
     "name": "AclFixture__ErrorWhenFailingToRetrieveTag",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "733",
+    "line": "731",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349722,7 +349750,7 @@
   {
     "name": "AclTest__AddRwPermissionForUser",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "743",
+    "line": "741",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349736,7 +349764,7 @@
   {
     "name": "AclTest__AddRwPermissionForUserFilePath",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "828",
+    "line": "826",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349848,7 +349876,7 @@
   {
     "name": "FindUserPermissionWithAcl/FindUsersWithPermissionParam__FindUserIdsWithPermissionTest/0",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "450",
+    "line": "448",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349862,7 +349890,7 @@
   {
     "name": "FindUserPermissionWithAcl/FindUsersWithPermissionParam__FindUserIdsWithPermissionTest/1",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "450",
+    "line": "448",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349876,7 +349904,7 @@
   {
     "name": "FindUserPermissionWithAcl/FindUsersWithPermissionParam__FindUserIdsWithPermissionTest/2",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "450",
+    "line": "448",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349890,7 +349918,7 @@
   {
     "name": "FindUserPermissionWithAcl/FindUsersWithPermissionParam__FindUserIdsWithPermissionTest/3",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "450",
+    "line": "448",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349904,7 +349932,7 @@
   {
     "name": "FindUserPermissionWithAcl/FindUsersWithPermissionParam__FindUserIdsWithPermissionTest/4",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "450",
+    "line": "448",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349918,7 +349946,7 @@
   {
     "name": "FindUserPermissionWithAclFilePath/FindUsersWithPermissionParamFilePath__FindUserIdsWithPermissionTestFilePath/0",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "532",
+    "line": "530",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349932,7 +349960,7 @@
   {
     "name": "FindUserPermissionWithAclFilePath/FindUsersWithPermissionParamFilePath__FindUserIdsWithPermissionTestFilePath/1",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "532",
+    "line": "530",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349946,7 +349974,7 @@
   {
     "name": "FindUserPermissionWithAclFilePath/FindUsersWithPermissionParamFilePath__FindUserIdsWithPermissionTestFilePath/2",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "532",
+    "line": "530",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349960,7 +349988,7 @@
   {
     "name": "FindUserPermissionWithAclFilePath/FindUsersWithPermissionParamFilePath__FindUserIdsWithPermissionTestFilePath/3",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "532",
+    "line": "530",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -349974,7 +350002,7 @@
   {
     "name": "FindUserPermissionWithAclFilePath/FindUsersWithPermissionParamFilePath__FindUserIdsWithPermissionTestFilePath/4",
     "file": "score/os/utils/acl/access_control_list_test.cpp",
-    "line": "532",
+    "line": "530",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351262,7 +351290,7 @@
   {
     "name": "MQueueFixture__shouldConfigureBlock",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "54",
+    "line": "53",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351276,7 +351304,7 @@
   {
     "name": "MQueueFixture__shouldUnlinkDefinedQueue",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "68",
+    "line": "66",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351290,7 +351318,7 @@
   {
     "name": "MQueueFixture__shouldUnlinkUndefinedQueue",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "83",
+    "line": "81",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351304,7 +351332,7 @@
   {
     "name": "MQueueFixture__shouldFaileToUnlink",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "103",
+    "line": "101",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351318,7 +351346,7 @@
   {
     "name": "MQueueFixture__shouldFailToReceive",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "137",
+    "line": "135",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351332,7 +351360,7 @@
   {
     "name": "MQueueFixture__shouldFailToReceiveTwice",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "154",
+    "line": "152",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351346,7 +351374,7 @@
   {
     "name": "MQueueFixture__shouldFailToSend",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "172",
+    "line": "170",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351360,7 +351388,7 @@
   {
     "name": "MQueueFixture__shouldFailToSendDueInteruptSignal",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "190",
+    "line": "188",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351374,7 +351402,7 @@
   {
     "name": "MQueueFixture__shouldConfigurekExistUseOthCreate",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "209",
+    "line": "207",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351388,7 +351416,7 @@
   {
     "name": "MQueueFixture__shouldCallSend",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "224",
+    "line": "221",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351402,7 +351430,7 @@
   {
     "name": "MQueueFixture__shouldCallReceive",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "242",
+    "line": "238",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351416,7 +351444,7 @@
   {
     "name": "MQueueFixture__shouldReturnErrorWhenOpenFailed",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "260",
+    "line": "255",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351430,7 +351458,7 @@
   {
     "name": "MQueueFixture__shouldReturnErrorWhenSetPermissionsFailed",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "275",
+    "line": "269",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351444,7 +351472,7 @@
   {
     "name": "MQueueFixture__failOnGetQueuePermissions",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "293",
+    "line": "286",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351458,7 +351486,7 @@
   {
     "name": "MQueue__PMRDefaultShallReturnImplInstance",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "123",
+    "line": "121",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351472,7 +351500,7 @@
   {
     "name": "Mqueue__shouldOpenReadAndWrite",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "314",
+    "line": "306",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -351486,7 +351514,7 @@
   {
     "name": "Mqueue__failOnGetQueueAttributes",
     "file": "score/os/utils/test/mqunit_test.cpp",
-    "line": "330",
+    "line": "322",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",

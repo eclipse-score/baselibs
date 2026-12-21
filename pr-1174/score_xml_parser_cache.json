@@ -936,6 +936,18 @@
     "url": ""
   },
   {
+    "name": "TypeTraitsTest__IsSharedLockableCompileTimeChecks",
+    "file": "score/concurrency/type_traits_test.cpp",
+    "line": 283,
+    "need": "comp_req__concurrency__synchronized_shared",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "ThreadPool__ExecutesSubmittedCallables",
     "file": "score/concurrency/long_running_threads_container_test.cpp",
     "line": 41,
@@ -1646,7 +1658,7 @@
   {
     "name": "SynchronizedTest__TryLockSupportsMutableConstAndUnavailableLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 271,
+    "line": 286,
     "need": "comp_req__concurrency__synchronized_try_lock",
     "verify_type": "fully",
     "result": "passed",
@@ -1658,7 +1670,7 @@
   {
     "name": "SynchronizedTest__TryLockForSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 325,
+    "line": 340,
     "need": "comp_req__concurrency__synchronized_for",
     "verify_type": "fully",
     "result": "passed",
@@ -1670,9 +1682,21 @@
   {
     "name": "SynchronizedTest__TryLockUntilSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 383,
+    "line": 398,
     "need": "comp_req__concurrency__synchronized_until",
     "verify_type": "fully",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "SynchronizedTest__SharedLockProvidesConstAccessAndRequiresSharedMutexes",
+    "file": "score/concurrency/synchronized_test.cpp",
+    "line": 454,
+    "need": "comp_req__concurrency__synchronized_shared",
+    "verify_type": "partially",
     "result": "passed",
     "result_text": "",
     "repo_name": "score_baselibs",
@@ -1730,7 +1754,7 @@
   {
     "name": "ThreadPool__executesSubmittedCallables",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 64,
+    "line": 63,
     "need": "comp_req__concurrency__task_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1742,7 +1766,7 @@
   {
     "name": "ThreadPool__executesQueuedTasksInSubmissionOrder",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 89,
+    "line": 88,
     "need": "comp_req__concurrency__thread_pool",
     "verify_type": "partially",
     "result": "passed",
@@ -1754,7 +1778,7 @@
   {
     "name": "ThreadPool__correctMaxConcurrencyLevel",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 128,
+    "line": 127,
     "need": "comp_req__concurrency__thread_count_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -1766,7 +1790,7 @@
   {
     "name": "ThreadPool__stopRequestFunctional",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 144,
+    "line": 142,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1778,7 +1802,7 @@
   {
     "name": "ThreadPool__DestructionStopsAndJoinsThreads",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 186,
+    "line": 184,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1790,7 +1814,7 @@
   {
     "name": "ThreadPool__CanAbortThread",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 224,
+    "line": 222,
     "need": "comp_req__concurrency__task_cancellation",
     "verify_type": "partially",
     "result": "passed",
@@ -1802,7 +1826,7 @@
   {
     "name": "ThreadPool__PostTaskFromWithinAnotherTask",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 254,
+    "line": 252,
     "need": "comp_req__concurrency__task_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1814,7 +1838,7 @@
   {
     "name": "ThreadPool__SubmitTaskFromWithinAnotherTask",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 286,
+    "line": 284,
     "need": "comp_req__concurrency__task_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1826,7 +1850,7 @@
   {
     "name": "ThreadPool__PostTaskFromWithinAnotherTaskAfterShutdown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 313,
+    "line": 311,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1838,7 +1862,7 @@
   {
     "name": "ThreadPool__SubmitTaskFromWithinAnotherTaskAfterShutdown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 349,
+    "line": 347,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1850,7 +1874,7 @@
   {
     "name": "ThreadPool__SubmitTaskWhileThreadPoolWasAlreadyRequestedToShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 378,
+    "line": 376,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1862,7 +1886,7 @@
   {
     "name": "ThreadPool__PostTaskWhileThreadPoolWasAlreadyRequestedToShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 401,
+    "line": 399,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1874,7 +1898,7 @@
   {
     "name": "ThreadPool__SubmitTaskAndDestroyThreadPoolDirectlyAfterwards",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 424,
+    "line": 422,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1886,7 +1910,7 @@
   {
     "name": "ThreadPool__PostTaskAndDestroyThreadPoolDirectlyAfterwards",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 450,
+    "line": 448,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1898,7 +1922,7 @@
   {
     "name": "ThreadPool__SubmitTasksWhileThreadPoolGetsShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 475,
+    "line": 473,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -1910,7 +1934,7 @@
   {
     "name": "ThreadPool__PostTasksWhileThreadPoolGetsShutDown",
     "file": "score/concurrency/thread_pool_test.cpp",
-    "line": 519,
+    "line": 517,
     "need": "comp_req__concurrency__executor_interface",
     "verify_type": "partially",
     "result": "passed",
@@ -3254,7 +3278,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/0__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 372,
+    "line": 369,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3266,7 +3290,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/0__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 390,
+    "line": 387,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3326,7 +3350,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/1__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 372,
+    "line": 369,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3338,7 +3362,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/1__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 390,
+    "line": 387,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3398,7 +3422,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/2__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 372,
+    "line": 369,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3410,7 +3434,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/2__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 390,
+    "line": 387,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3470,7 +3494,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/3__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 372,
+    "line": 369,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3482,7 +3506,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/3__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 390,
+    "line": 387,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3542,7 +3566,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/4__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 372,
+    "line": 369,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3554,7 +3578,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/4__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 390,
+    "line": 387,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3614,7 +3638,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/5__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 372,
+    "line": 369,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3626,7 +3650,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/5__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 390,
+    "line": 387,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3686,7 +3710,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/6__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 372,
+    "line": 369,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3698,7 +3722,7 @@
   {
     "name": "BaseInterruptiblePromiseTest/6__AbortionCallbackNotStoredOnInvalidPromise",
     "file": "score/concurrency/future/base_interruptible_promise_test.cpp",
-    "line": 390,
+    "line": 387,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -3986,7 +4010,7 @@
   {
     "name": "InterruptiblePromiseTest/0__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": 503,
+    "line": 500,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4106,7 +4130,7 @@
   {
     "name": "InterruptiblePromiseTest/1__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": 503,
+    "line": 500,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4226,7 +4250,7 @@
   {
     "name": "InterruptiblePromiseTest/2__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": 503,
+    "line": 500,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4346,7 +4370,7 @@
   {
     "name": "InterruptiblePromiseTest/3__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": 503,
+    "line": 500,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4466,7 +4490,7 @@
   {
     "name": "InterruptiblePromiseTest/4__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": 503,
+    "line": 500,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4586,7 +4610,7 @@
   {
     "name": "InterruptiblePromiseTest/5__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": 503,
+    "line": 500,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4706,7 +4730,7 @@
   {
     "name": "InterruptiblePromiseTest/6__RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError",
     "file": "score/concurrency/future/interruptible_promise_test.cpp",
-    "line": 503,
+    "line": 500,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4730,7 +4754,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 273,
+    "line": 272,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4742,7 +4766,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__operation_timeout",
     "verify_type": "partially",
     "result": "passed",
@@ -4754,7 +4778,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4766,7 +4790,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 311,
+    "line": 310,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4778,7 +4802,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 342,
+    "line": 341,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -4790,7 +4814,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 375,
+    "line": 374,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -4802,7 +4826,7 @@
   {
     "name": "InterruptibleSharedFutureTest/0__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 395,
+    "line": 394,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4826,7 +4850,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 273,
+    "line": 272,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4838,7 +4862,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__operation_timeout",
     "verify_type": "partially",
     "result": "passed",
@@ -4850,7 +4874,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4862,7 +4886,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 311,
+    "line": 310,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4874,7 +4898,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 342,
+    "line": 341,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -4886,7 +4910,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 375,
+    "line": 374,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -4898,7 +4922,7 @@
   {
     "name": "InterruptibleSharedFutureTest/1__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 395,
+    "line": 394,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4922,7 +4946,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 273,
+    "line": 272,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4934,7 +4958,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__operation_timeout",
     "verify_type": "partially",
     "result": "passed",
@@ -4946,7 +4970,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4958,7 +4982,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 311,
+    "line": 310,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -4970,7 +4994,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 342,
+    "line": 341,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -4982,7 +5006,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 375,
+    "line": 374,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -4994,7 +5018,7 @@
   {
     "name": "InterruptibleSharedFutureTest/2__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 395,
+    "line": 394,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5018,7 +5042,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 273,
+    "line": 272,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5030,7 +5054,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__operation_timeout",
     "verify_type": "partially",
     "result": "passed",
@@ -5042,7 +5066,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5054,7 +5078,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 311,
+    "line": 310,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5066,7 +5090,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 342,
+    "line": 341,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -5078,7 +5102,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 375,
+    "line": 374,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -5090,7 +5114,7 @@
   {
     "name": "InterruptibleSharedFutureTest/3__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 395,
+    "line": 394,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5114,7 +5138,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 273,
+    "line": 272,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5126,7 +5150,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__operation_timeout",
     "verify_type": "partially",
     "result": "passed",
@@ -5138,7 +5162,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5150,7 +5174,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 311,
+    "line": 310,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5162,7 +5186,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 342,
+    "line": 341,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -5174,7 +5198,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 375,
+    "line": 374,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -5186,7 +5210,7 @@
   {
     "name": "InterruptibleSharedFutureTest/4__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 395,
+    "line": 394,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5210,7 +5234,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 273,
+    "line": 272,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5222,7 +5246,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__operation_timeout",
     "verify_type": "partially",
     "result": "passed",
@@ -5234,7 +5258,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5246,7 +5270,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 311,
+    "line": 310,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5258,7 +5282,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 342,
+    "line": 341,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -5270,7 +5294,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 375,
+    "line": 374,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -5282,7 +5306,7 @@
   {
     "name": "InterruptibleSharedFutureTest/5__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 395,
+    "line": 394,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5306,7 +5330,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsBrokenPromiseErrorForInterruptibleSharedFutureWithBrokenPromise",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 273,
+    "line": 272,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5318,7 +5342,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__operation_timeout",
     "verify_type": "partially",
     "result": "passed",
@@ -5330,7 +5354,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsStopRequestedErrorWhenStopRequestedAndNotReadyOrBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 294,
+    "line": 293,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5342,7 +5366,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsPromiseBrokenErrorWhenStopRequestedButPromiseBroken",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 311,
+    "line": 310,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -5354,7 +5378,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsValueMultipleTimes",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 342,
+    "line": 341,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -5366,7 +5390,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsOnlyAfterValueWasSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 375,
+    "line": 374,
     "need": "comp_req__concurrency__task_result",
     "verify_type": "partially",
     "result": "passed",
@@ -5378,7 +5402,7 @@
   {
     "name": "InterruptibleSharedFutureTest/6__GetReturnsErrorWhenSet",
     "file": "score/concurrency/future/interruptible_shared_future_test.cpp",
-    "line": 395,
+    "line": 394,
     "need": "comp_req__concurrency__error_handling",
     "verify_type": "partially",
     "result": "passed",
@@ -6458,7 +6482,7 @@
   {
     "name": "NullTerminationCheckTest/0__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6470,7 +6494,7 @@
   {
     "name": "NullTerminationCheckTest/0__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 392,
+    "line": 391,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6482,7 +6506,7 @@
   {
     "name": "NullTerminationCheckTest/0__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 405,
+    "line": 404,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6566,7 +6590,7 @@
   {
     "name": "NullTerminationCheckTest/1__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6578,7 +6602,7 @@
   {
     "name": "NullTerminationCheckTest/1__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 392,
+    "line": 391,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6590,7 +6614,7 @@
   {
     "name": "NullTerminationCheckTest/1__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 405,
+    "line": 404,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6674,7 +6698,7 @@
   {
     "name": "NullTerminationCheckTest/2__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6686,7 +6710,7 @@
   {
     "name": "NullTerminationCheckTest/2__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 392,
+    "line": 391,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6698,7 +6722,7 @@
   {
     "name": "NullTerminationCheckTest/2__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 405,
+    "line": 404,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6782,7 +6806,7 @@
   {
     "name": "NullTerminationCheckTest/3__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6794,7 +6818,7 @@
   {
     "name": "NullTerminationCheckTest/3__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 392,
+    "line": 391,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6806,7 +6830,7 @@
   {
     "name": "NullTerminationCheckTest/3__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 405,
+    "line": 404,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6890,7 +6914,7 @@
   {
     "name": "NullTerminationCheckTest/4__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6902,7 +6926,7 @@
   {
     "name": "NullTerminationCheckTest/4__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 392,
+    "line": 391,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6914,7 +6938,7 @@
   {
     "name": "NullTerminationCheckTest/4__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 405,
+    "line": 404,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -6998,7 +7022,7 @@
   {
     "name": "NullTerminationCheckTest/5__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7010,7 +7034,7 @@
   {
     "name": "NullTerminationCheckTest/5__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 392,
+    "line": 391,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7022,7 +7046,7 @@
   {
     "name": "NullTerminationCheckTest/5__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 405,
+    "line": 404,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7106,7 +7130,7 @@
   {
     "name": "NullTerminationCheckTest/6__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7118,7 +7142,7 @@
   {
     "name": "NullTerminationCheckTest/6__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 392,
+    "line": 391,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7130,7 +7154,7 @@
   {
     "name": "NullTerminationCheckTest/6__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 405,
+    "line": 404,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7214,7 +7238,7 @@
   {
     "name": "NullTerminationCheckTest/7__NullTerminatedUnderlyingBufferButStringViewSmallerThanBuffer",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7226,7 +7250,7 @@
   {
     "name": "NullTerminationCheckTest/7__NullTerminationEmbeddedInUnderlyingBufferAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 392,
+    "line": 391,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7238,7 +7262,7 @@
   {
     "name": "NullTerminationCheckTest/7__NullTerminationEmbeddedInUnderlyingBufferButNotAtLastViewElement",
     "file": "score/language/safecpp/string_view/null_termination_check_test.cpp",
-    "line": 405,
+    "line": 404,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7274,7 +7298,7 @@
   {
     "name": "ZSpan__CanConstructConstexpr",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 124,
+    "line": 123,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7286,7 +7310,7 @@
   {
     "name": "ZSpan__CanConstructFromBuffer",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 157,
+    "line": 156,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7298,7 +7322,7 @@
   {
     "name": "ZSpan__CanConstructFromRange",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 219,
+    "line": 218,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7310,7 +7334,7 @@
   {
     "name": "ZSpan__CanConstructFromAmpString",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 263,
+    "line": 262,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7322,7 +7346,7 @@
   {
     "name": "ZSpan__CanConstructFromStdString",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 283,
+    "line": 282,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7334,7 +7358,7 @@
   {
     "name": "ZSpan__CanConstructFromZStringView",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 303,
+    "line": 302,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7346,7 +7370,7 @@
   {
     "name": "ZSpan__CanConstructFromOtherZSpan",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 322,
+    "line": 321,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7358,7 +7382,7 @@
   {
     "name": "ZSpan__CanDefaultConstruct",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 357,
+    "line": 356,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7370,7 +7394,7 @@
   {
     "name": "ZSpan__CanCopyConstruct",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 377,
+    "line": 376,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7382,7 +7406,7 @@
   {
     "name": "ZSpan__CanMoveConstruct",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 401,
+    "line": 400,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7394,7 +7418,7 @@
   {
     "name": "ZSpan__CanCopyAssign",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 425,
+    "line": 424,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7406,7 +7430,7 @@
   {
     "name": "ZSpan__CanMoveAssign",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 450,
+    "line": 449,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7418,7 +7442,7 @@
   {
     "name": "ZSpan__TypeTraits",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 475,
+    "line": 474,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7430,7 +7454,7 @@
   {
     "name": "ZSpan__FrontInvokedWhileViolatingPrecondition",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 489,
+    "line": 488,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7442,7 +7466,7 @@
   {
     "name": "ZSpan__BackInvokedWhileViolatingPrecondition",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 511,
+    "line": 510,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7454,7 +7478,7 @@
   {
     "name": "ZSpan__AtInvokedWhileViolatingPrecondition",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 533,
+    "line": 532,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -7466,7 +7490,7 @@
   {
     "name": "ZSpan__SubscriptOperatorInvokedWhileViolatingPrecondition",
     "file": "score/language/safecpp/string_view/details/zspan_test.cpp",
-    "line": 556,
+    "line": 555,
     "need": "comp_req__safecpp__nullstring",
     "verify_type": "partially",
     "result": "passed",
@@ -28190,7 +28214,7 @@
   {
     "name": "logging_serializer_test__serialize_int_data_with_big_miss_match_size",
     "file": "score/static_reflection_with_serialization/serialization/test/ut/test_serializer_visitor.cpp",
-    "line": 901,
+    "line": 900,
     "need": "comp_req__static_reflect_serial__reflect",
     "verify_type": "partially",
     "result": "passed",
@@ -28202,7 +28226,7 @@
   {
     "name": "logging_serializer_test__deserialize_int_data_with_big_miss_match_size",
     "file": "score/static_reflection_with_serialization/serialization/test/ut/test_serializer_visitor.cpp",
-    "line": 918,
+    "line": 917,
     "need": "comp_req__static_reflect_serial__reflect",
     "verify_type": "partially",
     "result": "passed",
@@ -28214,7 +28238,7 @@
   {
     "name": "logging_serializer_test__deserialize_byte_data_with_miss_match_size",
     "file": "score/static_reflection_with_serialization/serialization/test/ut/test_serializer_visitor.cpp",
-    "line": 941,
+    "line": 940,
     "need": "comp_req__static_reflect_serial__reflect",
     "verify_type": "partially",
     "result": "passed",
@@ -28226,7 +28250,7 @@
   {
     "name": "clear_functionality_test__test_that_clear_function_can_clear_vector_of_int32",
     "file": "score/static_reflection_with_serialization/serialization/test/ut/test_serializer_visitor.cpp",
-    "line": 972,
+    "line": 971,
     "need": "comp_req__static_reflect_serial__container",
     "verify_type": "partially",
     "result": "passed",
@@ -28682,7 +28706,7 @@
   {
     "name": "TypeTraitsTests__IsResultVIsTrueIfIsTemplatedResult",
     "file": "score/result/result_test.cpp",
-    "line": 178,
+    "line": 177,
     "need": "comp_req__result__type_safety",
     "verify_type": "partially",
     "result": "passed",
@@ -28694,7 +28718,7 @@
   {
     "name": "TypeTraitsTests__IsResultVIsTrueIfIsResultBlank",
     "file": "score/result/result_test.cpp",
-    "line": 188,
+    "line": 187,
     "need": "comp_req__result__type_safety",
     "verify_type": "partially",
     "result": "passed",
@@ -28706,7 +28730,7 @@
   {
     "name": "TypeTraitsTests__IsResultVIsFalseIfIsNoResult",
     "file": "score/result/result_test.cpp",
-    "line": 197,
+    "line": 196,
     "need": "comp_req__result__type_safety",
     "verify_type": "partially",
     "result": "passed",
@@ -34118,7 +34142,7 @@
   {
     "name": "DynamicArrayTestFixture/0__BracketOperatorAllowsSettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 583,
+    "line": 582,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34130,7 +34154,7 @@
   {
     "name": "DynamicArrayTestFixture/0__BracketOperatorAllowsGettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 602,
+    "line": 601,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34142,7 +34166,7 @@
   {
     "name": "DynamicArrayTestFixture/0__ConstBracketOperatorAllowsGettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 621,
+    "line": 620,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34154,7 +34178,7 @@
   {
     "name": "DynamicArrayTestFixture/0__DataShouldReturnPointerToFirstElement",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 643,
+    "line": 642,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34166,7 +34190,7 @@
   {
     "name": "DynamicArrayTestFixture/0__ConstDataShouldReturnPointerToFirstElement",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 654,
+    "line": 653,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34178,7 +34202,7 @@
   {
     "name": "DynamicArrayTestFixture/0__BeginIsEqualToEndWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 665,
+    "line": 664,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34190,7 +34214,7 @@
   {
     "name": "DynamicArrayTestFixture/0__CBeginIsEqualToCEndWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 682,
+    "line": 681,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34202,7 +34226,7 @@
   {
     "name": "DynamicArrayTestFixture/0__DataReturnsNullptrWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 699,
+    "line": 698,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34214,7 +34238,7 @@
   {
     "name": "DynamicArrayTestFixture/0__SizeReturnsZeroWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 716,
+    "line": 715,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34226,7 +34250,7 @@
   {
     "name": "DynamicArrayTestFixture/0__SizeReturnsZeroWhenArrayIsEmptyWithValue",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 733,
+    "line": 732,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34238,7 +34262,7 @@
   {
     "name": "DynamicArrayTestFixture/0__AccessingElementWithAtWhenArrayIsEmptyTerminates",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 754,
+    "line": 753,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34250,7 +34274,7 @@
   {
     "name": "DynamicArrayTestFixture/0__AccessingElementWithIndexOperatorWhenArrayIsEmptyTerminates",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 771,
+    "line": 770,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34262,7 +34286,7 @@
   {
     "name": "DynamicArrayTestFixture/0__IteratingOverEmptyArrayIteratesZeroTimes",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 788,
+    "line": 787,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34526,7 +34550,7 @@
   {
     "name": "DynamicArrayTestFixture/1__BracketOperatorAllowsSettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 583,
+    "line": 582,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34538,7 +34562,7 @@
   {
     "name": "DynamicArrayTestFixture/1__BracketOperatorAllowsGettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 602,
+    "line": 601,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34550,7 +34574,7 @@
   {
     "name": "DynamicArrayTestFixture/1__ConstBracketOperatorAllowsGettingDataAtIndex",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 621,
+    "line": 620,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34562,7 +34586,7 @@
   {
     "name": "DynamicArrayTestFixture/1__DataShouldReturnPointerToFirstElement",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 643,
+    "line": 642,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34574,7 +34598,7 @@
   {
     "name": "DynamicArrayTestFixture/1__ConstDataShouldReturnPointerToFirstElement",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 654,
+    "line": 653,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34586,7 +34610,7 @@
   {
     "name": "DynamicArrayTestFixture/1__BeginIsEqualToEndWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 665,
+    "line": 664,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34598,7 +34622,7 @@
   {
     "name": "DynamicArrayTestFixture/1__CBeginIsEqualToCEndWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 682,
+    "line": 681,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34610,7 +34634,7 @@
   {
     "name": "DynamicArrayTestFixture/1__DataReturnsNullptrWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 699,
+    "line": 698,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34622,7 +34646,7 @@
   {
     "name": "DynamicArrayTestFixture/1__SizeReturnsZeroWhenArrayIsEmpty",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 716,
+    "line": 715,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34634,7 +34658,7 @@
   {
     "name": "DynamicArrayTestFixture/1__SizeReturnsZeroWhenArrayIsEmptyWithValue",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 733,
+    "line": 732,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34646,7 +34670,7 @@
   {
     "name": "DynamicArrayTestFixture/1__AccessingElementWithAtWhenArrayIsEmptyTerminates",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 754,
+    "line": 753,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34658,7 +34682,7 @@
   {
     "name": "DynamicArrayTestFixture/1__AccessingElementWithIndexOperatorWhenArrayIsEmptyTerminates",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 771,
+    "line": 770,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34670,7 +34694,7 @@
   {
     "name": "DynamicArrayTestFixture/1__IteratingOverEmptyArrayIteratesZeroTimes",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 788,
+    "line": 787,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34682,7 +34706,7 @@
   {
     "name": "EmptyDynamicArrayOfNonTrivialElementTypeMemoryTest__TestNeverFailsButMemcheckDoesIfEmptyArrayIsNotCleanedUpCorrectly",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 809,
+    "line": 808,
     "need": "comp_req__containers__deterministic_behavior",
     "verify_type": "partially",
     "result": "passed",
@@ -34694,7 +34718,7 @@
   {
     "name": "EmptyDynamicArrayOfTrivialElementTypeMemoryTest__TestNeverFailsButMemcheckDoesIfEmptyArrayIsNotCleanedUpCorrectly",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 825,
+    "line": 824,
     "need": "comp_req__containers__deterministic_behavior",
     "verify_type": "partially",
     "result": "passed",
@@ -34706,7 +34730,7 @@
   {
     "name": "DynamicArrayCopyConstructorMemoryTest__CopyConstructorWithZeroSizeArrayDoesNotLeakMemory",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 843,
+    "line": 842,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -34718,7 +34742,7 @@
   {
     "name": "DynamicArrayCopyConstructorMemoryTest__CopyConstructorWithNonTrivialZeroSizeArrayDoesNotLeakMemory",
     "file": "score/containers/dynamic_array_test.cpp",
-    "line": 869,
+    "line": 868,
     "need": "comp_req__containers__dynamic_array",
     "verify_type": "partially",
     "result": "passed",
@@ -35138,7 +35162,7 @@
   {
     "name": "IntrusiveList__TwoElementsInsertRemoveChecks",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 454,
+    "line": 453,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35150,7 +35174,7 @@
   {
     "name": "IntrusiveList__SixElementsInsertRemoveChecks",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 527,
+    "line": 526,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35162,7 +35186,7 @@
   {
     "name": "IntrusiveList__MoveAssignmentTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 609,
+    "line": 608,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35174,7 +35198,7 @@
   {
     "name": "IntrusiveList__EraseTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 661,
+    "line": 660,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35186,7 +35210,7 @@
   {
     "name": "IntrusiveList__SwapTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 696,
+    "line": 695,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35198,7 +35222,7 @@
   {
     "name": "IntrusiveList__DisposeTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 756,
+    "line": 755,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35210,7 +35234,7 @@
   {
     "name": "IntrusiveList__MultiTagTest",
     "file": "score/containers/intrusive_list_test.cpp",
-    "line": 823,
+    "line": 822,
     "need": "comp_req__containers__intrusive_list",
     "verify_type": "partially",
     "result": "passed",
@@ -35258,7 +35282,7 @@
   {
     "name": "ScopeExitFixture__DestroyingAfterCallingReleaseDoesNotCallDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": 125,
+    "line": 124,
     "need": "comp_req__scope_exit__release",
     "verify_type": "partially",
     "result": "passed",
@@ -35270,7 +35294,7 @@
   {
     "name": "ScopeExitFixture__MoveConstructingGuardDoesNotCallDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": 144,
+    "line": 143,
     "need": "comp_req__scope_exit__move_transfer",
     "verify_type": "partially",
     "result": "passed",
@@ -35282,7 +35306,7 @@
   {
     "name": "ScopeExitFixture__DestroyingMoveConstructedMovedFromGuardDoesNotCallDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": 161,
+    "line": 160,
     "need": "comp_req__scope_exit__move_transfer",
     "verify_type": "partially",
     "result": "passed",
@@ -35294,7 +35318,7 @@
   {
     "name": "ScopeExitFixture__DestroyingMoveConstructedMovedToGuardCallsDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": 180,
+    "line": 179,
     "need": "comp_req__scope_exit__move_transfer",
     "verify_type": "partially",
     "result": "passed",
@@ -35306,7 +35330,7 @@
   {
     "name": "ScopeExitFixture__MoveAssigningGuardCallsDestructionHandlerOnMovedToGuard",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": 199,
+    "line": 198,
     "need": "comp_req__scope_exit__replace_on_assignment",
     "verify_type": "partially",
     "result": "passed",
@@ -35318,7 +35342,7 @@
   {
     "name": "ScopeExitFixture__DestroyingMoveAssignedMovedFromGuardDoesNotCallDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": 217,
+    "line": 216,
     "need": "comp_req__scope_exit__move_transfer",
     "verify_type": "partially",
     "result": "passed",
@@ -35330,7 +35354,7 @@
   {
     "name": "ScopeExitFixture__DestroyingMoveAssignedMovedToGuardCallsDestructionHandler",
     "file": "score/scope_exit/scope_exit_test.cpp",
-    "line": 236,
+    "line": 235,
     "need": "comp_req__scope_exit__move_transfer",
     "verify_type": "partially",
     "result": "passed",
@@ -49670,7 +49694,7 @@
   {
     "name": "GlobImplTest__MoveAssignmentToNewInstance",
     "file": "score/os/test/glob_impl_test.cpp",
-    "line": 168,
+    "line": 167,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -49682,7 +49706,7 @@
   {
     "name": "GlobImplTest__MoveConstructor",
     "file": "score/os/test/glob_impl_test.cpp",
-    "line": 201,
+    "line": 200,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -49694,7 +49718,7 @@
   {
     "name": "GlobImplTest__DefaultWithMemoryResource",
     "file": "score/os/test/glob_impl_test.cpp",
-    "line": 242,
+    "line": 240,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
