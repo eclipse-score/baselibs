@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -58,8 +57,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'baselibs/components/json/vajson/detailed_design/logical/Logical';</script>
     <script>
@@ -73,7 +70,7 @@
     <link rel="index" title="Index" href="../../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../../search.html" />
     <link rel="next" title="Reader" href="Reader.html" />
-    <link rel="prev" title="Reader" href="../functional/Reader.html" />
+    <link rel="prev" title="Writer" href="../functional/Writer.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -531,14 +528,17 @@
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Reader.html">Reader</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Reader.html#parser">Parser</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Reader.html#util">Util</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Reader.html#diagrams">Diagrams</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="Reader.html#structureparser">StructureParser</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Reader.html#jsondata">JsonData</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Reader.html#util">Util</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Reader.html#id1">Util</a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="Writer.html">Writer</a></li>
 </ul>
 </div>
 </section>
@@ -554,12 +554,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../functional/Reader.html"
+       href="../functional/Writer.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Reader</p>
+        <p class="prev-next-title">Writer</p>
       </div>
     </a>
     <a class="right-next"
