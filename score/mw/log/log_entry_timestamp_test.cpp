@@ -97,16 +97,17 @@ TEST_F(LogEntryTimestampTest, LogStreamTimestampShallReflectCreationTime)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
-    const auto before = static_cast<std::uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(score::os::HighResolutionSteadyClock::now().time_since_epoch())
-            .count());
+    const auto before = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                                       score::os::HighResolutionSteadyClock::now().time_since_epoch())
+                                                       .count());
 
     std::uint64_t timestamp_at_creation{};
     {
         auto stream{detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX")};
-        const auto after_creation{static_cast<std::uint64_t>(
-            std::chrono::duration_cast<std::chrono::nanoseconds>(score::os::HighResolutionSteadyClock::now().time_since_epoch())
-                .count())};
+        const auto after_creation{
+            static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                           score::os::HighResolutionSteadyClock::now().time_since_epoch())
+                                           .count())};
         timestamp_at_creation = log_record_.GetLogEntry().timestamp_steady_nsec;
         EXPECT_GE(timestamp_at_creation, before)
             << "Steady timestamp shall not precede the time before LogStream creation.";
