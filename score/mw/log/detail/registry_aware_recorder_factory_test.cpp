@@ -268,18 +268,6 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConfigurationErrorShallFallbac
     }
 }
 
-TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallReturnEmptyRecorder)
-{
-    RecordProperty("Description", "RecorderFactory can return empty recorder if no recorder is configured.");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
-
-    SetConfigurationWithLogMode({});
-
-    auto recorder = CreateFromConfiguration();
-    EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
-}
-
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConsoleConfiguredShallReturnConsoleRecorder)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__console_backend");
@@ -302,28 +290,64 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, ConsoleConfiguredShallReturnCo
     }
 }
 
-TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallReturnEmptyRecorder)
+TEST_F(RegistryAwareRecorderFactoryConfigFixture, NoRecorderConfiguredShallFallBackToConsole)
 {
-    RecordProperty("Description", "RecorderFactory will create EmptyRecorder in case of invalid log mode.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("Description", "RecorderFactory falls back to console logging if no log mode is configured.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    SetConfigurationWithLogMode({});
+
+    auto recorder = CreateFromConfiguration();
+    if (IsBackendAvailable(LogMode::kConsole))
+    {
+        EXPECT_TRUE(IsRecorderOfType<TextRecorder>(recorder));
+    }
+    else
+    {
+        EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    }
+}
+
+TEST_F(RegistryAwareRecorderFactoryConfigFixture, InvalidLogModeShallFallBackToConsole)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("Description", "RecorderFactory falls back to console logging in case of invalid log mode.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SetConfigurationWithLogMode({LogMode::kInvalid});
     auto recorder = CreateFromConfiguration();
-    EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    if (IsBackendAvailable(LogMode::kConsole))
+    {
+        EXPECT_TRUE(IsRecorderOfType<TextRecorder>(recorder));
+    }
+    else
+    {
+        EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    }
 }
 
-TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallReturnEmptyRecorder)
+TEST_F(RegistryAwareRecorderFactoryConfigFixture, OutOfRangeLogModeShallFallBackToConsole)
 {
-    RecordProperty("Description", "RecorderFactory will create EmptyRecorder in case of out of range log mode.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("Description", "RecorderFactory falls back to console logging in case of out of range log mode.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const LogMode out_of_range_log_mode = static_cast<LogMode>(240);
 
     SetConfigurationWithLogMode({out_of_range_log_mode});
     auto recorder = CreateFromConfiguration();
-    EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    if (IsBackendAvailable(LogMode::kConsole))
+    {
+        EXPECT_TRUE(IsRecorderOfType<TextRecorder>(recorder));
+    }
+    else
+    {
+        EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    }
 }
 
 TEST_F(RegistryAwareRecorderFactoryConfigFixture, MultipleLogModesShallReturnCompositeRecorder)
@@ -416,6 +440,32 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture,
     else
     {
         EXPECT_TRUE(IsRecorderOfType<EmptyRecorder>(recorder));
+    }
+}
+
+TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationShallCreateConsoleRecorderOnlyOnce)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("Description",
+                   "CreateFromConfiguration shall not create a second console recorder when the console fallback for "
+                   "an unavailable log mode was already added.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    if (!IsBackendAvailable(LogMode::kConsole))
+    {
+        GTEST_SKIP() << "Console backend is unavailable in this build configuration.";
+    }
+    gBackendCreators[ModeToSlotIndex(LogMode::kRemote)] = nullptr;
+
+    for (const auto* log_modes : {R"({"logMode": "kRemote|kConsole"})", R"({"logMode": "kConsole|kRemote"})"})
+    {
+        SetupTempConfigFile(log_modes);
+
+        RegistryAwareRecorderFactory factory;
+        auto recorder = factory.CreateFromConfiguration(score::cpp::pmr::get_default_resource());
+
+        EXPECT_TRUE(IsRecorderOfType<TextRecorder>(recorder)) << log_modes;
     }
 }
 

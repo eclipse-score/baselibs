@@ -58,6 +58,15 @@ class RegistryAwareRecorderFactory final : public IRecorderFactory
         const LogMode& log_mode,
         const Configuration& config,
         score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource()) const noexcept;
+
+  private:
+    /// \brief Creates the recorders for the log modes of a configuration read result.
+    ///
+    /// \details Shared by both CreateFromConfiguration() overloads. Unavailable log modes fall back to the console
+    /// recorder, which is created at most once.
+    std::unique_ptr<Recorder> CreateFromConfigurationResult(
+        const score::Result<Configuration>& result,
+        score::cpp::pmr::memory_resource* memory_resource) const noexcept;
 };
 
 }  // namespace score::mw::log::detail
