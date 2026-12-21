@@ -26,7 +26,7 @@
       },
       "lines": {
         "percent": 99,
-        "total": 1956
+        "total": 1959
       },
       "primary_need_id": "comp__baselibs_concurrency"
     },
@@ -81,12 +81,12 @@
         "total": 368
       },
       "files": {
-        "measured": 25,
-        "total": 30
+        "measured": 24,
+        "total": 31
       },
       "lines": {
         "percent": 89,
-        "total": 1434
+        "total": 1427
       },
       "primary_need_id": "comp__baselibs_flatbuffers"
     },
@@ -108,7 +108,7 @@
     {
       "branches": {
         "percent": 93,
-        "total": 164
+        "total": 162
       },
       "files": {
         "measured": 15,
@@ -116,7 +116,7 @@
       },
       "lines": {
         "percent": 98,
-        "total": 699
+        "total": 689
       },
       "primary_need_id": "comp__baselibs_json"
     },
