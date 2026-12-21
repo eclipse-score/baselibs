@@ -58,7 +58,8 @@ test:score-linux-x86_64 --config=_score_common
 test:score-linux-aarch64 --config=_score_common
 test:score-linux-aarch64 --test_timeout=300
 test:score-linux-aarch64 --run_under=//tools/qemu_emulator_wrapper:qemu_aarch64
-test:score-linux-aarch64 --test_tag_filters=-no_rust_doc_test
+# Exclude host-side wrapper/validation tests that cannot run directly under QEMU.
+test:score-linux-aarch64 --test_tag_filters=-no_rust_doc_test,-rules_score
 
 # Target configuration for CPU:x86-64|OS:QNX build (do not use it in case of system toolchains!)
 test:score-qnx-x86_64 --config=_score_common
