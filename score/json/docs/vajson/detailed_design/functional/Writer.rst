@@ -16,7 +16,7 @@ Writer
 ======
 
 JSON writing is implemented jointly by the JSON-Wrapper and vaJson.
-The JSON-Wrapper traverses the data model, formats numbers and reports file, stream and invalid-number errors.
+The JSON-Wrapper traverses the data model, formats numbers and reports file, stream, invalid-number and invalid-string errors.
 vaJson provides the output layout and string escaping described below.
 
 Layout
@@ -35,6 +35,8 @@ The vaJson writer writes strings and object member names as JSON string literals
 It escapes the quotation mark, the reverse solidus and the control characters U+0000 to U+001F.
 Control characters without a two-character escape sequence are written as ``\uXXXX`` escape sequences.
 All other characters are written unchanged, so that UTF-8 encoded strings stay UTF-8 encoded.
+A string or object member name that is not well-formed UTF-8 according to RFC 3629 has no representation in RFC 8259.
+The JSON-Wrapper does not write such a string and reports it as an error.
 
 Numbers
 -------
@@ -48,4 +50,4 @@ Error reporting
 ---------------
 
 The JSON-Wrapper reports a failure of the output stream as an error.
-It reports a number that has no JSON representation as an error of a different kind.
+It reports a number or a string that has no JSON representation as an error of a different kind.

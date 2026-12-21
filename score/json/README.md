@@ -335,7 +335,7 @@ Where available, the user message of the error names the reason.
 | `kWrongType`    | A value is requested as a type it does not have or cannot be converted to, e.g. a fractional number as an integer type. |
 | `kOutOfRange`   | A number is requested as a type whose range does not include it. |
 | `kKeyNotFound`  | An object has no member with the requested name. |
-| `kInvalidValue` | A value has the expected type, but its content is not accepted, e.g. NaN or infinity cannot be written as JSON. |
+| `kInvalidValue` | A value has the expected type, but its content is not accepted, e.g. NaN, infinity or a string that is not valid UTF-8 cannot be written as JSON. |
 
 `kInvalidFilePath` and `kUnknownError` are not reported by this library.
 
@@ -445,6 +445,7 @@ since they would require high amount of work. Please be aware and note:
 - No support for duplicate member names in an object (parsing fails)
 - No support for online schema validation (we expect that this is done offline)
 - Only support for JSON Standard [RFC-8259](https://datatracker.ietf.org/doc/html/rfc8259), plus the number extension described in [Number grammar](#number-grammar)
+- Strings and object member names must be well-formed UTF-8 according to [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629); parsing and writing fail for other bytes, e.g. Latin-1 text or binary data
 
 ### Number grammar
 

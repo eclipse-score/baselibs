@@ -112,6 +112,20 @@ General Requirements
 
    The JSON-Library shall provide a service to serialize user format into JSON data according to RFC8259.
 
+.. comp_req:: UTF-8 validation of serialized strings
+   :id: comp_req__json__serialization_utf8
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==2]
+
+   The JSON-Library shall reject serializing a string or an object member name that is not well-formed UTF-8 with an invalid value error.
+
+   Note: Well-formed UTF-8 is defined by RFC 3629.
+
 .. comp_req:: Return data in user format
    :id: comp_req__json__user_format
    :reqtype: Functional
