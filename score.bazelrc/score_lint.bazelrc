@@ -37,6 +37,7 @@ build:ruff --@aspect_rules_lint//lint:fail_on_violation=true
 # IWYU analysis is opt-in and does not participate in the default lint config.
 build:iwyu --aspects=@bazel_iwyu//:iwyu.bzl%iwyu_aspect
 build:iwyu --output_groups=report
+build:iwyu --@bazel_iwyu//:iwyu_mappings=//tools/iwyu:mappings
 # IWYU is Clang-based. On x86_64 Linux, this LLVM toolchain supplies
 # Clang-compatible compile flags. Other Linux platforms keep their configured
 # toolchain; the local bazel_iwyu patch passes the target triple and GCC include paths to IWYU.

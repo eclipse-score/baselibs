@@ -96,6 +96,14 @@ Reports contain suggested include additions or removals and the resulting includ
 Treat suggestions as review input rather than applying them mechanically.
 Check that each include is directly needed and preserve intentional public-header exports such as `IWYU pragma: export`.
 Make source changes separately and validate the affected targets with the normal build and test configurations.
+IWYU warnings are collected under `iwyu.execution.error`; read the message text to distinguish warnings from frontend errors.
+
+## Private-header mappings
+
+`tools/iwyu/mappings/baselibs.imp` maps `score/language/futurecpp` private implementation headers to their public facades.
+The mappings tell IWYU which public header to suggest instead of a private header.
+`score.bazelrc/score_lint.bazelrc` selects this file through bazel_iwyu's `iwyu_mappings` label flag and keeps the upstream `gtest.imp` mappings.
+The regex patterns cover both workspace-relative include spellings and Bazel virtual include paths.
 
 ## Platform and result limits
 

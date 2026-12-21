@@ -12,6 +12,14 @@
 load("@rules_python//python:defs.bzl", "py_binary")
 
 filegroup(
+    name = "mappings",
+    srcs = [
+        "mappings/baselibs.imp",
+        "@bazel_iwyu//:iwyu_mappings_default",
+    ],
+)
+
+filegroup(
     name = "testdata",
     srcs = glob(["testdata/*"]),
     visibility = ["//tools/iwyu/tests:__pkg__"],
