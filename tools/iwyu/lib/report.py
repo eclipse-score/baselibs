@@ -33,7 +33,7 @@ REMOVE_FORWARD_DECL_PATTERN = re.compile(
 ERROR_PATTERN = re.compile(
     r"(?:^|:\d+(?::\d+)?:?\s*)(?:fatal\s+)?error:\s*.+", re.IGNORECASE
 )
-WARNING_PATTERN = re.compile(r"^Warning:\s+.+$")
+WARNING_PATTERN = re.compile(r"^Warning:\s+.+$", re.IGNORECASE)
 COMPILER_DIAGNOSTIC_PATTERN = re.compile(
     r"^(?P<path>.+?):(?P<line>\d+)(?::(?P<column>\d+))?:\s*(?P<severity>fatal error|error|warning):\s*(?P<message>.+)$",
     re.IGNORECASE,
@@ -86,7 +86,14 @@ class IwyuReportParser:
         if match is None:
             return None
         source = self.diagnostic_source(match.group("path"), current_source)
-        result = self.execution_error_result(line.strip(), original_path, source)
+        severity = match.group("severity").lower()
+        rule_id = (
+            "iwyu.compiler.warning" if severity == "warning" else "iwyu.compiler.error"
+        )
+        level = "warning" if severity == "warning" else "error"
+        result = self.diagnostic_result(
+            rule_id, level, line.strip(), original_path, source
+        )
         if source is not None:
             locations = result.get("locations")
             assert isinstance(locations, list)
@@ -107,12 +114,16 @@ class IwyuReportParser:
             return current_source
 
     @staticmethod
-    def execution_error_result(
-        message: str, original_path: str, source: str | None
+    def diagnostic_result(
+        rule_id: str,
+        level: str,
+        message: str,
+        original_path: str,
+        source: str | None,
     ) -> dict[str, object]:
         result: dict[str, object] = {
-            "ruleId": "iwyu.execution.error",
-            "level": "error",
+            "ruleId": rule_id,
+            "level": level,
             "message": {"text": message},
             "properties": {"originalReportPath": original_path},
         }
@@ -121,6 +132,14 @@ class IwyuReportParser:
                 {"physicalLocation": {"artifactLocation": {"uri": sarif_uri(source)}}}
             ]
         return result
+
+    @classmethod
+    def execution_error_result(
+        cls, message: str, original_path: str, source: str | None
+    ) -> dict[str, object]:
+        return cls.diagnostic_result(
+            "iwyu.execution.error", "error", message, original_path, source
+        )
 
     @staticmethod
     def suggestion_result(
@@ -183,10 +202,15 @@ class IwyuReportParser:
         return True
 
     def _handle_error_or_warning(self, line: str, state: ReportParseState) -> bool:
-        if not (ERROR_PATTERN.search(line) or WARNING_PATTERN.match(line)):
+        is_warning = WARNING_PATTERN.match(line) is not None
+        if not (ERROR_PATTERN.search(line) or is_warning):
             return False
+        rule_id = "iwyu.tool.warning" if is_warning else "iwyu.compiler.error"
+        level = "warning" if is_warning else "error"
         state.results.append(
-            self.execution_error_result(line.strip(), state.original_path, state.source)
+            self.diagnostic_result(
+                rule_id, level, line.strip(), state.original_path, state.source
+            )
         )
         self._clear_section_after_error(line, state)
         return True
@@ -268,6 +292,18 @@ def compiler_diagnostic_result(
 ) -> dict[str, object] | None:
     parser = _parser_for_workspace(workspace_root)
     return parser.compiler_diagnostic_result(line, original_path, current_source)
+
+
+def diagnostic_result(
+    rule_id: str,
+    level: str,
+    message: str,
+    original_path: str,
+    source: str | None,
+) -> dict[str, object]:
+    return IwyuReportParser.diagnostic_result(
+        rule_id, level, message, original_path, source
+    )
 
 
 def diagnostic_source(

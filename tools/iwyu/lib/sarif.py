@@ -34,6 +34,30 @@ class SarifBuilder:
             "defaultConfiguration": {"level": "warning"},
         },
         {
+            "id": "iwyu.compiler.error",
+            "name": "Compiler error during IWYU analysis",
+            "shortDescription": {
+                "text": "The compiler frontend reported an error while IWYU analyzed a source file."
+            },
+            "defaultConfiguration": {"level": "error"},
+        },
+        {
+            "id": "iwyu.compiler.warning",
+            "name": "Compiler warning during IWYU analysis",
+            "shortDescription": {
+                "text": "The compiler frontend reported a warning while IWYU analyzed a source file."
+            },
+            "defaultConfiguration": {"level": "warning"},
+        },
+        {
+            "id": "iwyu.tool.warning",
+            "name": "IWYU tool warning",
+            "shortDescription": {
+                "text": "IWYU reported a non-diagnostic warning while collecting include information."
+            },
+            "defaultConfiguration": {"level": "warning"},
+        },
+        {
             "id": "iwyu.execution.error",
             "name": "IWYU execution error",
             "shortDescription": {"text": "IWYU could not complete include analysis."},

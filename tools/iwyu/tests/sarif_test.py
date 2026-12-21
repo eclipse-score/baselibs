@@ -35,7 +35,14 @@ class SarifTest(unittest.TestCase):
         self.assertEqual(sarif_doc["version"], "2.1.0")
         self.assertEqual(
             [rule["id"] for rule in run["tool"]["driver"]["rules"]],
-            ["iwyu.include.add", "iwyu.include.remove", "iwyu.execution.error"],
+            [
+                "iwyu.include.add",
+                "iwyu.include.remove",
+                "iwyu.compiler.error",
+                "iwyu.compiler.warning",
+                "iwyu.tool.warning",
+                "iwyu.execution.error",
+            ],
         )
         self.assertEqual(run["properties"]["totalSuggestionOccurrences"], 0)
         self.assertEqual(run["properties"]["uniqueSuggestionCount"], 0)
@@ -64,6 +71,9 @@ class SarifTest(unittest.TestCase):
             [
                 ("iwyu.include.add", "warning"),
                 ("iwyu.include.remove", "warning"),
+                ("iwyu.compiler.error", "error"),
+                ("iwyu.compiler.warning", "warning"),
+                ("iwyu.tool.warning", "warning"),
                 ("iwyu.execution.error", "error"),
             ],
         )

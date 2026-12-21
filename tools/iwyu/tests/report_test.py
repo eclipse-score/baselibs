@@ -63,7 +63,8 @@ class ReportTest(unittest.TestCase):
             "Warning: No public header found to replace private.hpp\n", encoding="utf-8"
         )
         results = report.parse_report(path, "warning.iwyu.txt", self.tmp.workspace)
-        self.assertEqual(results[0]["ruleId"], "iwyu.execution.error")
+        self.assertEqual(results[0]["ruleId"], "iwyu.tool.warning")
+        self.assertEqual(results[0]["level"], "warning")
 
     def test_compiler_diagnostic_source_context(self) -> None:
         path = self.tmp.workspace / "compiler-error.txt"
@@ -76,7 +77,8 @@ class ReportTest(unittest.TestCase):
         results = report.parse_report(
             path, "compiler-error.iwyu.txt", self.tmp.workspace
         )
-        self.assertEqual(results[0]["ruleId"], "iwyu.execution.error")
+        self.assertEqual(results[0]["ruleId"], "iwyu.compiler.error")
+        self.assertEqual(results[0]["level"], "error")
         loc = results[0]["locations"][0]["physicalLocation"]
         self.assertEqual(loc["artifactLocation"]["uri"], "score/os/example.cpp")
         self.assertEqual(loc["region"]["startLine"], 15)
@@ -91,7 +93,8 @@ class ReportTest(unittest.TestCase):
         results = report.parse_report(
             path, "compiler-warning.iwyu.txt", self.tmp.workspace
         )
-        self.assertEqual(results[0]["ruleId"], "iwyu.execution.error")
+        self.assertEqual(results[0]["ruleId"], "iwyu.compiler.warning")
+        self.assertEqual(results[0]["level"], "warning")
         self.assertEqual(
             results[0]["locations"][0]["physicalLocation"]["region"]["startColumn"], 47
         )
@@ -103,7 +106,7 @@ class ReportTest(unittest.TestCase):
             encoding="utf-8",
         )
         results = report.parse_report(path, "absolute.iwyu.txt", self.tmp.workspace)
-        self.assertEqual(results[0]["ruleId"], "iwyu.execution.error")
+        self.assertEqual(results[0]["ruleId"], "iwyu.compiler.error")
         self.assertNotIn("locations", results[0])
 
     def test_compiler_note_diagnostic_context(self) -> None:
@@ -129,7 +132,7 @@ class ReportTest(unittest.TestCase):
             report.parse_report(path, "forward.iwyu.txt", self.tmp.workspace), []
         )
 
-    def test_execution_error_and_malformed_report(self) -> None:
+    def test_compiler_error_and_malformed_report(self) -> None:
         path = self.tmp.workspace / "error.txt"
         path.write_text(
             "score/os/example.cpp should add these lines:\n"
@@ -137,7 +140,7 @@ class ReportTest(unittest.TestCase):
             encoding="utf-8",
         )
         results = report.parse_report(path, "error.iwyu.txt", self.tmp.workspace)
-        self.assertEqual(results[0]["ruleId"], "iwyu.execution.error")
+        self.assertEqual(results[0]["ruleId"], "iwyu.compiler.error")
         self.assertIn("locations", results[0])
 
         path.write_text("unexpected text\n", encoding="utf-8")
@@ -184,6 +187,24 @@ class ReportTest(unittest.TestCase):
             ],
             "iwyu.execution.error",
         )
+
+    def test_execution_error_result_helper(self) -> None:
+        result = report.execution_error_result(
+            "collection failed", "collection.iwyu.txt", None
+        )
+        self.assertEqual(result["ruleId"], "iwyu.execution.error")
+        self.assertEqual(result["level"], "error")
+
+    def test_diagnostic_result_helper(self) -> None:
+        result = report.diagnostic_result(
+            "iwyu.tool.warning",
+            "warning",
+            "Warning: No public header found",
+            "warning.iwyu.txt",
+            None,
+        )
+        self.assertEqual(result["ruleId"], "iwyu.tool.warning")
+        self.assertEqual(result["level"], "warning")
 
 
 if __name__ == "__main__":

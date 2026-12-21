@@ -96,7 +96,9 @@ Reports contain suggested include additions or removals and the resulting includ
 Treat suggestions as review input rather than applying them mechanically.
 Check that each include is directly needed and preserve intentional public-header exports such as `IWYU pragma: export`.
 Make source changes separately and validate the affected targets with the normal build and test configurations.
-IWYU warnings are collected under `iwyu.execution.error`; read the message text to distinguish warnings from frontend errors.
+Compiler errors, compiler warnings, and IWYU tool warnings use separate SARIF rules so their severity is visible without reading the message text.
+Use `iwyu.compiler.error`, `iwyu.compiler.warning`, and `iwyu.tool.warning` to filter these results.
+`iwyu.execution.error` is reserved for report collection failures.
 
 ## Private-header mappings
 
