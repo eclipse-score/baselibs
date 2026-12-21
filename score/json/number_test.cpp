@@ -12,6 +12,8 @@
  ********************************************************************************/
 #include "score/json/number.h"
 
+#include "score/quality/compiler_warnings/warnings.h"
+
 #include "gtest/gtest.h"
 
 #include <cmath>
@@ -271,97 +273,94 @@ TEST(NumberTest, RoundsFloatingPointNumbersToFloat)
     ExpectValue(Number{0.1}.As<double>(), 0.1);
 }
 
-template <typename T1, typename T2>
-void TestEqualOperator(T1 lhs, T2 rhs, bool result)
+TEST(NumberTest, ComparesIntegersByValue)
 {
-    EXPECT_EQ(Number(lhs) == Number(rhs), result);
+    RecordProperty("PartiallyVerifies", "comp_req__json__number_equality");
+    RecordProperty("Description",
+                   "Check that integers with the same value are equal regardless of signedness and construction type, "
+                   "and integers with different values are not.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    EXPECT_TRUE(Number{std::uint8_t{5}} == Number{std::int64_t{5}});
+    EXPECT_TRUE(Number{std::int32_t{5}} == Number{std::uint64_t{5}});
+    EXPECT_TRUE(Number{std::int8_t{-5}} == Number{std::int64_t{-5}});
+    EXPECT_TRUE(Number{std::int16_t{0}} == Number{std::uint32_t{0}});
+    EXPECT_FALSE(Number{std::uint8_t{5}} == Number{std::uint8_t{6}});
+    EXPECT_FALSE(Number{std::int8_t{-5}} == Number{std::uint8_t{5}});
+    EXPECT_FALSE(Number{std::numeric_limits<std::int64_t>::min()} == Number{std::uint64_t{1} << 63U});
 }
 
-TEST(NumberTest, EqualityComparesTypeAndValue)
+enum class StoredType : std::uint8_t
 {
-    RecordProperty("Verifies", "::score::json::Number::operator==");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Tests the equal comparator of Number.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // boundary values
-    RecordProperty("Priority", "3");
-    {
-        uint64_t content = 42;
-        uint64_t wrong_content = 43;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<uint32_t>(content), false);
-    }
-    {
-        uint32_t content = 42;
-        uint32_t wrong_content = 43;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<uint16_t>(content), false);
-    }
-    {
-        uint16_t content = 42;
-        uint16_t wrong_content = 43;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<uint8_t>(content), false);
-    }
-    {
-        uint8_t content = 42;
-        uint8_t wrong_content = 43;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<int8_t>(content), false);
-    }
+    kUnsigned,
+    kSigned,
+    kDouble,
+};
 
-    {
-        int64_t content = -42;
-        int64_t wrong_content = -43;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<int32_t>(content), false);
-    }
-    {
-        int32_t content = -42;
-        int32_t wrong_content = -43;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<int16_t>(content), false);
-    }
+StoredType GetStoredType(const Number& number)
+{
+    return number.Visit([](const auto value) noexcept {
+        using Stored = std::decay_t<decltype(value)>;
+        static_assert(std::is_same_v<Stored, std::uint64_t> || std::is_same_v<Stored, std::int64_t> ||
+                      std::is_same_v<Stored, double>);
+        if constexpr (std::is_same_v<Stored, std::uint64_t>)
+        {
+            return StoredType::kUnsigned;
+        }
+        else if constexpr (std::is_same_v<Stored, std::int64_t>)
+        {
+            return StoredType::kSigned;
+        }
+        else
+        {
+            return StoredType::kDouble;
+        }
+    });
+}
 
-    {
-        int16_t content = -42;
-        int16_t wrong_content = -43;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<int8_t>(content), false);
-    }
+TEST(NumberTest, StoresNonNegativeIntegersUnsignedNegativeIntegersSignedAndOtherValuesAsDouble)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__number_storage");
+    RecordProperty("Description",
+                   "Check that Visit passes non-negative integers as std::uint64_t, negative integers as std::int64_t "
+                   "and float and double values as double, regardless of the construction type.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
-    {
-        int8_t content = -42;
-        int8_t wrong_content = -43;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<int64_t>(content), false);
-    }
+    EXPECT_EQ(GetStoredType(Number{std::int8_t{0}}), StoredType::kUnsigned);
+    EXPECT_EQ(GetStoredType(Number{std::int32_t{5}}), StoredType::kUnsigned);
+    EXPECT_EQ(GetStoredType(Number{std::numeric_limits<std::uint64_t>::max()}), StoredType::kUnsigned);
+    EXPECT_EQ(GetStoredType(Number{std::int16_t{-1}}), StoredType::kSigned);
+    EXPECT_EQ(GetStoredType(Number{std::numeric_limits<std::int64_t>::min()}), StoredType::kSigned);
+    EXPECT_EQ(GetStoredType(Number{5.0}), StoredType::kDouble);
+    EXPECT_EQ(GetStoredType(Number{0.1F}), StoredType::kDouble);
 
-    {
-        float content = 42.0;
-        float wrong_content = 43.0;
-        ;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<double>(content), false);
-    }
+    // A float value is stored as the equal double.
+    ExpectValue(Number{0.1F}.As<double>(), static_cast<double>(0.1F));
+}
 
-    {
-        double content = -42.0;
-        double wrong_content = -43.0;
-        ;
-        TestEqualOperator(content, content, true);
-        TestEqualOperator(content, wrong_content, false);
-        TestEqualOperator(content, static_cast<float>(content), false);
-    }
+TEST(NumberTest, DeprecatedArithmeticTypeConstructsEqualNumber)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__number_storage, comp_req__json__number_equality");
+    RecordProperty("Description",
+                   "Check that numbers constructed through the deprecated ArithmeticType constructor are stored and "
+                   "compare like numbers constructed from the arithmetic value.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
+    const Number negative{ArithmeticType{std::int16_t{-5}}};
+    const Number non_negative{ArithmeticType{std::int8_t{5}}};
+    const Number floating{ArithmeticType{0.1F}};
+    DISABLE_WARNING_POP
+
+    EXPECT_EQ(GetStoredType(negative), StoredType::kSigned);
+    EXPECT_TRUE(negative == Number{-5});
+    EXPECT_EQ(GetStoredType(non_negative), StoredType::kUnsigned);
+    EXPECT_TRUE(non_negative == Number{5});
+    EXPECT_TRUE(floating == Number{0.1F});
 }
 
 }  // namespace

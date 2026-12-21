@@ -18,6 +18,7 @@
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <stack>
 #include <string>
@@ -188,12 +189,9 @@ auto AnyTreeBuilder::OnBool(bool value) noexcept -> internal::parser::ParserResu
 
 auto AnyTreeBuilder::OnNumber(internal::parser::JsonNumber value) noexcept -> internal::parser::ParserResult
 {
-    // The parser shall try first the unsigned types from smallest to largest.
-    // Then it shall try the signed types from smallest to largest.
-    // Finally it will try double.
-    // This way the model can assume that the number type is the "smallest possible type" except from floating-point
-    // numbers, they shall be always presented as a 'double'
-    return OnNumber<uint8_t, uint16_t, uint32_t, uint64_t, int8_t, int16_t, int32_t, int64_t, double>(value);
+    // A number without fraction and exponent is stored as an integer if it fits into a 64-bit integer type, every
+    // other number as double.
+    return OnNumber<std::uint64_t, std::int64_t, double>(value);
 }
 
 auto AnyTreeBuilder::OnString(internal::parser::CStringView value) noexcept -> internal::parser::ParserResult

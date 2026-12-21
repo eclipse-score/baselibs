@@ -173,15 +173,13 @@ score::json::Object --> score::json::Any : use
 class score::json::Null
 
 
-class score::json::ArithmeticType <<typedef>>
-
-
 class score::json::Number {
-  +Number(value: ArithmeticType)
+  +<T: typename>Number(value: T)
   +<T: typename>As(): score::Result<T>
+  +<Visitor: typename>Visit(visitor: Visitor)
+  -value_: std::variant<std::uint64_t, std::int64_t, double>
 }
 
-score::json::Number *-- score::json::ArithmeticType
 score::json::Number --> score::Result : use
 
 

@@ -157,7 +157,17 @@ score::Result<Out> TryLosslessCast(const In value)
 
 }  // namespace
 
-Number::Number(const ArithmeticType& value) : value_{value} {}
+// std::visit throws std::bad_variant_access if as-variant(value_i).valueless_by_exception() is true
+// this case cannot occur, because every alternative is trivially copyable
+// coverity[autosar_cpp14_a15_5_3_violation]
+Number::Number(const detail::LegacyArithmeticType& value)
+    : value_{std::visit(
+          [](const auto legacy_value) noexcept {
+              return ToStorage(legacy_value);
+          },
+          value)}
+{
+}
 
 // std::visit throws std::bad_variant_access if as-variant(value_i).valueless_by_exception() is true
 // this case is already handled inside an assertion

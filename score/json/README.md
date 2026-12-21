@@ -211,6 +211,14 @@ if (integer.has_value())
 }
 ```
 
+A number stores a non-negative integer as `std::uint64_t`, a negative integer as `std::int64_t` and any other value as `double`.
+A number is an integer if it is created from an integer type, or parsed from a JSON number without fraction and exponent that fits into one of these integer types.
+`score::json::Number::Visit()` passes the stored value to a visitor that accepts these three types.
+A number created from `float` holds the equal `double` and is written with all digits of that `double`, for example `0.1F` as `0.10000000149011612`.
+
+`score::json::ArithmeticType` and the `score::json::Number` constructor taking it are deprecated.
+Construct a `score::json::Number` directly from the arithmetic value instead.
+
 Please see tests and design for more detailed usage.
 
 ### Accessing strings from a JSON document
