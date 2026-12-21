@@ -96,9 +96,20 @@ Reports contain suggested include additions or removals and the resulting includ
 Treat suggestions as review input rather than applying them mechanically.
 Check that each include is directly needed and preserve intentional public-header exports such as `IWYU pragma: export`.
 Make source changes separately and validate the affected targets with the normal build and test configurations.
-Compiler errors, compiler warnings, and IWYU tool warnings use separate SARIF rules so their severity is visible without reading the message text.
-Use `iwyu.compiler.error`, `iwyu.compiler.warning`, and `iwyu.tool.warning` to filter these results.
-`iwyu.execution.error` is reserved for report collection failures.
+The SARIF `ruleId` identifies the kind of result.
+Compiler errors, compiler warnings, and IWYU tool warnings use separate rules so their severity is visible without reading the message text.
+
+| Rule ID | Level | Meaning |
+| --- | --- | --- |
+| `iwyu.include.add` | warning | IWYU recommends adding an include. |
+| `iwyu.include.remove` | warning | IWYU recommends removing an include. |
+| `iwyu.compiler.error` | error | The compiler frontend reported a C++ compilation error during IWYU analysis. |
+| `iwyu.compiler.warning` | warning | The compiler frontend reported a warning during IWYU analysis. |
+| `iwyu.tool.warning` | warning | IWYU reported a warning that is not a compiler diagnostic. |
+| `iwyu.execution.error` | error | A collection or tooling failure occurred while running IWYU or processing its reports. |
+
+`iwyu.execution.error` is not used for ordinary compiler warnings or compilation errors.
+Current report parsing failures stop SARIF generation instead of producing an `iwyu.execution.error` result.
 
 ## Private-header mappings
 
