@@ -122,8 +122,8 @@ Dynamic Architecture
    :security: YES
    :safety: ASIL_B
    :status: valid
-   :version: 8
-   :fulfils: comp_req__json__deserialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__json__parsing_error_reason[version==1], comp_req__json__maximum_nesting_depth[version==1]
+   :version: 9
+   :fulfils: comp_req__json__deserialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__json__parsing_error_reason[version==1], comp_req__json__maximum_nesting_depth[version==1], comp_req__json__maximum_value_count[version==1]
    :belongs_to: comp__baselibs_json[version==2]
 
    .. uml::
@@ -143,7 +143,7 @@ Dynamic Architecture
           VaJson --> Wrapper : parsing error
         else well-formed
           VaJson -> Wrapper : event (value, key, start/end of object or list)
-          alt duplicate member name, maximum nesting depth exceeded or number outside the supported range
+          alt duplicate member name, maximum nesting depth or number of values exceeded, or number outside the supported range
             Wrapper --> VaJson : parsing error
           else valid
             Wrapper -> Wrapper : add element to the data model

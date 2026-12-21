@@ -100,6 +100,21 @@ General Requirements
 
    The JSON parser shall not let rejected input affect the nesting depth budget of subsequent parse calls.
 
+.. comp_req:: JSON maximum number of values
+   :id: comp_req__json__maximum_value_count
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==2]
+
+   The JSON parser shall return a parsing error for JSON data that contains more than 1048576 values.
+
+   Note: Every value counts as one, including the root value, arrays and objects; object member names do not count.
+   The limit applies to JSON data parsed from files and from buffers.
+
 .. comp_req:: JSON Serialization
    :id: comp_req__json__serialization
    :reqtype: Functional
