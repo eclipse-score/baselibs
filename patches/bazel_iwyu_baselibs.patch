@@ -9,10 +9,21 @@ diff --git a/bazel/iwyu/iwyu.bzl b/bazel/iwyu/iwyu.bzl
  _CUDA_EXTENSIONS = ["cu", "cuh"]
 
  def _is_cpp_target(srcs):
-@@ -51,8 +52,9 @@
+@@ -49,10 +50,19 @@
 
+     return False
+
++def _target_compilation_context(ctx, target):
++    compilation_contexts = [target[CcInfo].compilation_context]
++    if hasattr(ctx.rule.attr, "implementation_deps"):
++        for dep in ctx.rule.attr.implementation_deps:
++            if CcInfo in dep:
++                compilation_contexts.append(dep[CcInfo].compilation_context)
++    return cc_common.merge_compilation_contexts(compilation_contexts = compilation_contexts)
++
  def _run_iwyu(ctx, iwyu_executable, iwyu_runfiles, iwyu_mappings, iwyu_options, flags, target, infile, cc_toolchain):
-     compilation_context = target[CcInfo].compilation_context
+-    compilation_context = target[CcInfo].compilation_context
++    compilation_context = _target_compilation_context(ctx, target)
 +    source_path = infile.short_path.replace("%", "%25").replace("/", "%2F")
      outfile = ctx.actions.declare_file(
 -        "{}.{}.iwyu.txt".format(target.label.name, infile.basename),
@@ -20,7 +31,7 @@ diff --git a/bazel/iwyu/iwyu.bzl b/bazel/iwyu/iwyu.bzl
      )
 
      # add args specified by iwyu_options, the toolchain, on the command line and rule copts
-@@ -160,16 +162,67 @@
+@@ -160,16 +170,67 @@
      unsupported_flags = [
          "-fno-canonical-system-headers",
          "-fstack-usage",
@@ -89,7 +100,7 @@ diff --git a/bazel/iwyu/iwyu.bzl b/bazel/iwyu/iwyu.bzl
      if len(srcs) == 0:
          return []
 
-@@ -195,7 +248,17 @@
+@@ -195,7 +256,17 @@
      if hasattr(ctx.rule.attr, "copts"):
          rule_flags.extend(ctx.rule.attr.copts)
 

@@ -116,6 +116,7 @@ The patch keeps IWYU reports usable and target-correct:
 - It encodes each source path into the report filename so same-named sources do not overwrite reports.
 - It restricts IWYU to C and C++ source and header extensions.
 - It removes `-z noexecstack`, a linker-only flag, from the compiler flags passed to IWYU's Clang frontend.
+- It merges `implementation_deps` compilation contexts so IWYU sees implementation-only include paths and headers.
 - It derives the target triple from the selected toolchain CPU and adds `--target` when the toolchain does not already provide one.
 - For GCC Linux toolchains, it passes the toolchain sysroot and libstdc++ include directories to IWYU.
 
