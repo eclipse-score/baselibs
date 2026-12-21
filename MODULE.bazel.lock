@@ -3266,7 +3266,7 @@
     "@@score_bazel_cpp_toolchains+//extensions:gcc.bzl%gcc": {
       "general": {
         "bzlTransitiveDigest": "Fjw5WFQzq85PzM/WTqjX0X/FFCRC6zuCa19nJxUv2dE=",
-        "usagesDigest": "jxRvGLd8K+jjqObadGthePzDr6X/TDpuS4yw0xmIf9M=",
+        "usagesDigest": "TuEHHCs8BX50Xs/an/uNhz2ZWrYvdj5nGDmItT1sDn4=",
         "recordedInputs": [
           "REPO_MAPPING:,score_cpp_policies score_cpp_policies+",
           "REPO_MAPPING:bazel_tools,rules_cc rules_cc+",
@@ -3343,24 +3343,6 @@
               "patches": [],
               "sha256": "ff9fe6caed22f15a1dd87a93bff5cfa1536b5dddcff3364827f97ebc01a494a1",
               "strip_prefix": "aarch64-unknown-linux-gnu",
-              "type": ""
-            }
-          },
-          "qnx_sdp_8_0_4_pkg": {
-            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
-            "attributes": {
-              "urls": [
-                "https://www.qnx.com/download/download/88447/installation_qnx_804_260520.tar.xz"
-              ],
-              "build_file": "@@score_bazel_cpp_toolchains+//packages/qnx/sdp/8.0:sdp.BUILD",
-              "files": {},
-              "patch_args": [],
-              "patch_cmds": [],
-              "patch_strip": 0,
-              "patch_tool": "",
-              "patches": [],
-              "sha256": "146312c0bf22aab66e8294a06403f2ec6cfeeb074d8fa11549faffd84b7fe778",
-              "strip_prefix": "",
               "type": ""
             }
           },
@@ -3555,82 +3537,6 @@
               "license_info_value": "",
               "license_path": "/opt/score_qnx/license/licenses",
               "sdk_version": "",
-              "sdp_version": "8.0.4",
-              "tc_compiler_library_search_paths": [],
-              "tc_cpu": "x86_64",
-              "tc_identifier": "sdp_8.0.0",
-              "tc_os": "qnx",
-              "tc_pkg_repo": "qnx_sdp_8_0_4_pkg",
-              "tc_tool_suffix": "_x86_64",
-              "tc_system_toolchain": false,
-              "tc_runtime_ecosystem": "",
-              "gcc_version": "12.2.0",
-              "cc_toolchain_config": "@@score_bazel_cpp_toolchains+//templates:cc_toolchain_config.bzl.template",
-              "use_base_constraints_only": false
-            }
-          },
-          "score_qcc_aarch64_toolchain": {
-            "repoRuleId": "@@score_bazel_cpp_toolchains+//rules:gcc.bzl%gcc_toolchain",
-            "attributes": {
-              "extra_compile_flags": [],
-              "extra_c_compile_flags": [],
-              "extra_cxx_compile_flags": [],
-              "extra_known_features": [
-                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
-                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
-                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
-                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors",
-                "@@score_cpp_policies+//sanitizers/features:asan",
-                "@@score_cpp_policies+//sanitizers/features:debug_symbols",
-                "@@score_cpp_policies+//sanitizers/features:lsan",
-                "@@score_cpp_policies+//sanitizers/features:tsan",
-                "@@score_cpp_policies+//sanitizers/features:ubsan_base",
-                "@@score_cpp_policies+//sanitizers/features:ubsan_gcc"
-              ],
-              "extra_enabled_features": [],
-              "extra_link_flags": [],
-              "license_info_variable": "",
-              "license_info_value": "",
-              "license_path": "/opt/score_qnx/license/licenses",
-              "sdk_version": "",
-              "sdp_version": "8.0.4",
-              "tc_compiler_library_search_paths": [],
-              "tc_cpu": "aarch64",
-              "tc_identifier": "sdp_8.0.0",
-              "tc_os": "qnx",
-              "tc_pkg_repo": "qnx_sdp_8_0_4_pkg",
-              "tc_tool_suffix": "_aarch64",
-              "tc_system_toolchain": false,
-              "tc_runtime_ecosystem": "",
-              "gcc_version": "12.2.0",
-              "cc_toolchain_config": "@@score_bazel_cpp_toolchains+//templates:cc_toolchain_config.bzl.template",
-              "use_base_constraints_only": false
-            }
-          },
-          "score_qcc_x86_64_toolchain_805": {
-            "repoRuleId": "@@score_bazel_cpp_toolchains+//rules:gcc.bzl%gcc_toolchain",
-            "attributes": {
-              "extra_compile_flags": [],
-              "extra_c_compile_flags": [],
-              "extra_cxx_compile_flags": [],
-              "extra_known_features": [
-                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
-                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
-                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
-                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors",
-                "@@score_cpp_policies+//sanitizers/features:asan",
-                "@@score_cpp_policies+//sanitizers/features:debug_symbols",
-                "@@score_cpp_policies+//sanitizers/features:lsan",
-                "@@score_cpp_policies+//sanitizers/features:tsan",
-                "@@score_cpp_policies+//sanitizers/features:ubsan_base",
-                "@@score_cpp_policies+//sanitizers/features:ubsan_gcc"
-              ],
-              "extra_enabled_features": [],
-              "extra_link_flags": [],
-              "license_info_variable": "",
-              "license_info_value": "",
-              "license_path": "/opt/score_qnx/license/licenses",
-              "sdk_version": "",
               "sdp_version": "8.0.5",
               "tc_compiler_library_search_paths": [],
               "tc_cpu": "x86_64",
@@ -3645,7 +3551,7 @@
               "use_base_constraints_only": false
             }
           },
-          "score_qcc_aarch64_toolchain_805": {
+          "score_qcc_aarch64_toolchain": {
             "repoRuleId": "@@score_bazel_cpp_toolchains+//rules:gcc.bzl%gcc_toolchain",
             "attributes": {
               "extra_compile_flags": [],
@@ -3689,9 +3595,8 @@
     "@@score_rules_imagefs+//extensions:imagefs.bzl%imagefs": {
       "general": {
         "bzlTransitiveDigest": "A5F1SgEOtwMEtVk9nUgxRL9UaOVohmIJQm335x2k47I=",
-        "usagesDigest": "N90CFrye6JOnF9m8Wgi5i/TzQRXIkOGAVsaAbOAKDUM=",
+        "usagesDigest": "YZR4C15WqCfrNAgg8rBrekQ8m6Et0Io+eTm9yqCIYDY=",
         "recordedInputs": [
-          "REPO_MAPPING:,qnx_sdp_8_0_4_pkg score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_4_pkg",
           "REPO_MAPPING:,qnx_sdp_8_0_5_pkg score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg",
           "REPO_MAPPING:bazel_lib+,bazel_tools bazel_tools",
           "REPO_MAPPING:score_rules_imagefs+,bazel_lib bazel_lib+",
@@ -3704,32 +3609,12 @@
             "attributes": {
               "tc_cpu": "x86_64",
               "tc_os": "qnx",
-              "tc_pkg_repo": "'@@score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_4_pkg'",
-              "sdp_version": "8.0.0",
-              "tc_type": "ifs"
-            }
-          },
-          "score_qnx_aarch64_ifs_toolchain": {
-            "repoRuleId": "@@score_rules_imagefs+//rules:imagefs_toolchain.bzl%imagefs_toolchain",
-            "attributes": {
-              "tc_cpu": "aarch64",
-              "tc_os": "qnx",
-              "tc_pkg_repo": "'@@score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_4_pkg'",
-              "sdp_version": "8.0.0",
-              "tc_type": "ifs"
-            }
-          },
-          "score_qnx_x86_64_ifs_toolchain_805": {
-            "repoRuleId": "@@score_rules_imagefs+//rules:imagefs_toolchain.bzl%imagefs_toolchain",
-            "attributes": {
-              "tc_cpu": "x86_64",
-              "tc_os": "qnx",
               "tc_pkg_repo": "'@@score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg'",
               "sdp_version": "8.0.0",
               "tc_type": "ifs"
             }
           },
-          "score_qnx_aarch64_ifs_toolchain_805": {
+          "score_qnx_aarch64_ifs_toolchain": {
             "repoRuleId": "@@score_rules_imagefs+//rules:imagefs_toolchain.bzl%imagefs_toolchain",
             "attributes": {
               "tc_cpu": "aarch64",

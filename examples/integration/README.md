@@ -18,10 +18,9 @@ bazel build //...
 
 ### QNX Configurations
 
-The `x86_64-qnx` and `aarch64-qnx` configs use QNX SDP 8.0.4 for local builds and tests.
-CI uses the parallel `x86_64-qnx-sdp_8.0.5` and `aarch64-qnx-sdp_8.0.5` configs, which select both compiler and IFS toolchains from SDP 8.0.5.
-Fetching SDP 8.0.5 requires a GitHub token with read access to `eclipse-score/qnx_sdp_pkg` (`GH_TOKEN` or `~/.netrc`).
-The parallel configs are temporary and will be collapsed when SDP 8.0.5 becomes the default.
+The `x86_64-qnx` and `aarch64-qnx` configs use QNX SDP 8.0.5 for both compiler and IFS toolchains.
+Fetching the prebuilt SDP requires a GitHub token with read access to `eclipse-score/qnx_sdp_pkg` (`GH_TOKEN` or `~/.netrc`).
+If you do not have access to that repository, see [Building with a Local QNX SDP 8.0.5](../../README.md#building-with-a-local-qnx-sdp-805).
 
 ### Rust Toolchain
 

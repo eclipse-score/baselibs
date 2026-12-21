@@ -40,7 +40,7 @@ To set up your development environment, follow the official [S-CORE Development 
 
 - **Operating System**: Linux host or a [DevContainer](https://containers.dev/) setup (see below).
 - **Build System**: Bazel 8+ (managed via [Bazelisk](https://bazel.build/install/bazelisk)).
-- **QNX 8.0 SDP**: For QNX builds, follow the setup instructions in [Bazel toolchains for QNX](https://github.com/eclipse-score/toolchains_qnx/tree/main?tab=readme-ov-file#where-to-obtain-the-qnx-80-sdp).
+- **QNX 8.0 SDP**: For QNX builds, see the [QNX toolchain setup guide](https://github.com/eclipse-score/bazel_cpp_toolchains/blob/main/docs/integration.md#configure-qnx-toolchains) and [Building with a Local QNX SDP 8.0.5](#building-with-a-local-qnx-sdp-805).
 
 ### DevContainer Setup (Optional)
 
@@ -107,6 +107,39 @@ bazel test --config=score-qnx-x86_64 //...
 #### Building for AArch64 QNX 8.0 SDP
 
 Use the same command as for x86_64 QNX, but replace `--config=score-qnx-x86_64` with `--config=score-qnx-aarch64`.
+
+#### Building with a Local QNX SDP 8.0.5
+
+The prebuilt QNX SDP 8.0.5 archive is stored in the private [`eclipse-score/qnx_sdp_pkg`](https://github.com/eclipse-score/qnx_sdp_pkg) repository.
+If you do not have read access to that repository, build the SDP locally with [`eclipse-score/qnx_sdp`](https://github.com/eclipse-score/qnx_sdp) and redirect Bazel with `--override_repository`.
+
+Before you begin, set up your myQNX credentials and activate a QNX license by following the [`score_qnx_sdp` configuration guide](https://github.com/eclipse-score/qnx_sdp/blob/main/docs/configure.md).
+Make sure the activated license file is available at `/opt/score_qnx/license/licenses` (copy or symlink it from `~/.qnx/license/licenses` if QNX Software Center stored it there).
+
+To build and configure a local QNX SDP 8.0.5:
+
+1. Clone [`eclipse-score/qnx_sdp`](https://github.com/eclipse-score/qnx_sdp) and build and copy the SDP to a directory outside that workspace:
+
+   ```bash
+   git clone https://github.com/eclipse-score/qnx_sdp.git
+   cd qnx_sdp
+   bazel run //:copy_qnx_sdp_805 -- SDP_DIRECTORY
+   ```
+
+   Replace `SDP_DIRECTORY` with an absolute path to a new or empty directory, for example `/opt/qnx_sdp_805` or `$HOME/qnx_sdp_805`.
+   Pass `--force` before `SDP_DIRECTORY` to overwrite an existing directory.
+   If you are behind an HTTP/HTTPS proxy, see [Build behind an HTTP/HTTPS proxy](https://github.com/eclipse-score/qnx_sdp/blob/main/docs/build.md#build-behind-an-httphttps-proxy).
+
+2. Add the override to `user.bazelrc` in the root of your `baselibs` checkout (or to `~/.bazelrc` to apply it across repositories):
+
+   ```text
+   common --override_repository=score_bazel_cpp_toolchains++gcc+qnx_sdp_8_0_5_pkg=SDP_DIRECTORY
+   ```
+
+   Replace `SDP_DIRECTORY` with the absolute path from step 1.
+   This override applies to both x86_64 and AArch64 QNX builds and tests.
+
+For more details on local SDP overrides, see [Use a locally built SDP](https://github.com/eclipse-score/bazel_cpp_toolchains/blob/main/docs/integration.md#use-a-locally-built-sdp).
 
 ### Sanitizers
 
