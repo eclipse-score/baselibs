@@ -88,7 +88,7 @@ The limit is inclusive; a document with 1048576 values is accepted and one with 
 `FromBuffer` and `FromFile` return `Error::kParsingError` when a value would exceed the limit.
 The `_json` literal uses the same limit and terminates on too many values, like any other parse error.
 
-The limit bounds the heap memory a parse call holds at any time to 256 bytes per value, plus 4 bytes per byte of input, plus 128 KiB.
+The limit bounds the heap memory a parse call holds at any time to 256 bytes per value, plus 4 bytes per byte of input, plus 128 bytes per byte of the file path for `FromFile`, plus 128 KiB.
 This includes the returned tree and, for `FromFile`, the file content, but not the overhead of the heap allocator or the caller's buffer.
 For `FromFile`, the bound assumes that the file does not change while it is read.
 Integrators must provide this heap budget for each concurrent parse call; a parse call terminates the process if an allocation fails.

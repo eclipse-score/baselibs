@@ -67,7 +67,7 @@ TEST(JsonParserValueCountTest, EnforcesMaximumValueCount)
 TEST(JsonParserValueCountTest, AppliesMaximumValueCountToFiles)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__maximum_value_count");
-    RecordProperty("Description", "Check that files and buffers share the inclusive value count limit.");
+    RecordProperty("Description", "Check that the inclusive value count limit applies to JSON data parsed from files.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
 

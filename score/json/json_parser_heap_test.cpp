@@ -180,11 +180,14 @@ constexpr std::size_t kHeapStringSize{24U};
 /// @brief Heap bound of a parse call, see comp_req__json__parse_heap_bound.
 constexpr std::size_t kHeapBytesPerValue{256U};
 constexpr std::size_t kHeapBytesPerInputByte{4U};
+constexpr std::size_t kHeapBytesPerPathByte{128U};
 constexpr std::size_t kHeapFixedBytes{std::size_t{128U} * 1024U};
 
-auto HeapBound(const std::size_t value_count, const std::size_t input_size) -> std::size_t
+auto HeapBound(const std::size_t value_count, const std::size_t input_size, const std::size_t path_size = 0U)
+    -> std::size_t
 {
-    return (kHeapBytesPerValue * value_count) + (kHeapBytesPerInputByte * input_size) + kHeapFixedBytes;
+    return (kHeapBytesPerValue * value_count) + (kHeapBytesPerInputByte * input_size) +
+           (kHeapBytesPerPathByte * path_size) + kHeapFixedBytes;
 }
 
 /// @brief Returns an array with kElementCount elements, each produced by make_element.
@@ -264,6 +267,9 @@ class JsonParserHeapTest : public testing::Test
         const auto single_value_array{[](std::size_t) {
             return std::string{"[0]"};
         }};
+        const auto floating_point{[](std::size_t) {
+            return std::string{"-1.25e-3"};
+        }};
 
         // The root and one value per element, or two values for single value arrays.
         constexpr std::size_t kValueCount{1U + kElementCount};
@@ -280,6 +286,8 @@ class JsonParserHeapTest : public testing::Test
             {"long plain string", 2U, "[\"" + std::string(kLongStringSize, 'a') + "\"]"},
             {"long escaped string", 2U, "[\"" + std::string(kLongStringSize, 'a') + "\\n\"]"},
             {"long escaped key", 2U, "{\"" + std::string(kLongStringSize, 'a') + "\\n\":0}"},
+            {"floating-point numbers in array", kValueCount, MakeArray(floating_point)},
+            {"long mantissa", 2U, "[1." + std::string(kLongStringSize, '3') + "]"},
         };
     }
 };
@@ -314,8 +322,32 @@ TEST_F(JsonParserHeapTest, FromFileStaysWithinHeapBound)
             parsed = parser.FromFile(file_path).has_value();
         })};
         EXPECT_TRUE(parsed) << shape.name;
-        EXPECT_LE(peak, HeapBound(shape.value_count, shape.input.size())) << shape.name;
+        EXPECT_LE(peak, HeapBound(shape.value_count, shape.input.size(), file_path.size())) << shape.name;
     }
+}
+
+TEST_F(JsonParserHeapTest, FromFileWithLongPathStaysWithinHeapBound)
+{
+    const auto directory{testing::TempDir()};
+    {
+        std::ofstream file{directory + "long_path.json"};
+        file << "[]";
+    }
+    // Each "./" component allocates heap memory while the path is parsed, independent of the JSON data.
+    constexpr std::size_t kComponentCount{1500U};
+    std::string file_path{directory};
+    for (std::size_t index{0U}; index < kComponentCount; ++index)
+    {
+        file_path += "./";
+    }
+    file_path += "long_path.json";
+
+    bool parsed{false};
+    const auto peak{MeasurePeak([&file_path, &parsed]() {
+        parsed = JsonParser{}.FromFile(file_path).has_value();
+    })};
+    EXPECT_TRUE(parsed);
+    EXPECT_LE(peak, HeapBound(1U, 2U, file_path.size()));
 }
 
 }  // namespace
