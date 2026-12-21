@@ -22,7 +22,7 @@ namespace
 class FlatbuffersErrorDomain final : public score::result::ErrorDomain
 {
   public:
-    std::string_view MessageFor(const score::result::ErrorCode& code) const noexcept override
+    [[nodiscard]] std::string_view MessageFor(const score::result::ErrorCode& code) const noexcept override
     {
         switch (code)
         {

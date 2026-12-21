@@ -10,7 +10,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-#include "flatbuffers/allocator.h"
+#include <flatbuffers/allocator.h>
 
 #include <cstdint>
 #include <cstring>

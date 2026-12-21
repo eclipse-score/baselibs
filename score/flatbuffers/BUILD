@@ -16,11 +16,10 @@ load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 load("//score/flatbuffers/bazel:codegen.bzl", "generate_cpp")
 
+exports_files([".clang-tidy"])
+
 cc_library(
-    name = "flatbufferscpp",
-    srcs = [
-        "details/idl_parser.cpp",
-    ],
+    name = "flatbufferscpp_headers",
     hdrs = [
         "@flatbuffers//:include/flatbuffers/allocator.h",
         "@flatbuffers//:include/flatbuffers/array.h",
@@ -41,11 +40,28 @@ cc_library(
     ],
     features = COMPILER_WARNING_FEATURES,
     strip_include_prefix = "/include",
-    # This target's headers are all vendored from the upstream @flatbuffers repo, so linting
-    # them here would flag issues we cannot fix locally. This also skips linting the single
-    # first-party source `details/idl_parser.cpp`; there is no more surgical exclusion available.
+    # These headers are all vendored from the upstream @flatbuffers repo, so linting them here
+    # would flag issues we cannot fix locally.
     tags = ["no-lint"],
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "idl_parser",
+    srcs = ["details/idl_parser.cpp"],
+    hdrs = ["details/idl_parser_base.hpp"],
+    features = COMPILER_WARNING_FEATURES,
+    visibility = ["//visibility:private"],
+    deps = [":flatbufferscpp_headers"],
+)
+
+cc_library(
+    name = "flatbufferscpp",
     visibility = ["//visibility:public"],
+    deps = [
+        ":flatbufferscpp_headers",
+        ":idl_parser",
+    ],
 )
 
 cc_library(
@@ -66,12 +82,6 @@ cc_library(
         "version_reader.hpp",
     ],
     features = COMPILER_WARNING_FEATURES,
-    # version_reader.cpp transitively includes vendored @flatbuffers headers and flatc-generated
-    # headers (see the buffer_version_envelope/buffer_version_generated_bare deps below). Since the
-    # clang-tidy aspect's header filter is derived from this target's own header directory, it also
-    # matches those vendored/generated files even though their owning targets are tagged "no-lint".
-    # There is no more surgical exclusion available, so this whole target is excluded from lint.
-    tags = ["no-lint"],
     visibility = ["//visibility:public"],
     deps = [
         "//score/flatbuffers:flatbufferscpp",

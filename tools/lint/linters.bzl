@@ -55,6 +55,7 @@ clang_tidy_aspect = make_clang_tidy_aspect(
     local_configs = [
         Label("//:.clang-tidy"),
         Label("//score/language/futurecpp:.clang-tidy"),
+        Label("//score/flatbuffers:.clang-tidy"),
     ],
 )
 

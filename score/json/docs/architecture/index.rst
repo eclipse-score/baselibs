@@ -191,8 +191,8 @@ Dynamic Architecture
    :security: YES
    :safety: ASIL_B
    :status: valid
-   :version: 1
-   :fulfils: comp_req__json__serialization[version==1], comp_req__json__io_error[version==1]
+   :version: 2
+   :fulfils: comp_req__json__serialization[version==1], comp_req__json__io_error[version==1], comp_req__json__serialization_utf8[version==1]
    :belongs_to: comp__baselibs_json[version==2]
 
    .. uml::
@@ -216,7 +216,7 @@ Dynamic Architecture
       end
       alt stream failure
         Wrapper --> User : I/O error
-      else number without JSON representation
+      else number or string without JSON representation
         Wrapper --> User : invalid value error
       else success
         Wrapper --> User : success / JSON string

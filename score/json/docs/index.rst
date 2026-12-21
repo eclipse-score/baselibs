@@ -79,6 +79,7 @@ The JSON-Library should provide parsing, writing and data conversion capabilitie
 
 * :need:`comp_req__json__deserialization`
 * :need:`comp_req__json__serialization`
+* :need:`comp_req__json__serialization_utf8`
 * :need:`comp_req__json__user_format`
 * :need:`comp_req__json__duplicate_member_names`
 * :need:`comp_req__json__parsing_error_reason`

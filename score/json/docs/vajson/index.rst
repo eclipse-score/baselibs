@@ -70,6 +70,7 @@ In addition, VaJson satisfies the extended requirements defined in :need:`doc__v
 * :need:`comp_req__vajson__hex_integers`
 * :need:`comp_req__vajson__number_grammar`
 * :need:`comp_req__vajson__unicode`
+* :need:`comp_req__vajson__utf8_validation`
 
 Backward Compatibility
 ======================

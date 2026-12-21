@@ -18,7 +18,6 @@
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
 #include <cstddef>
-#include <iostream>
 #include <optional>
 #include <stack>
 #include <string>
@@ -280,22 +279,6 @@ auto JsonParser::FromBuffer(const std::string_view buffer) const noexcept -> sco
 {
     internal::parser::JsonData json_data{buffer};
     return AnyTreeBuilder{json_data}.GetData();
-}
-
-// False positive, user defined literal operator is used to perform conversion.
-// coverity[autosar_cpp14_a13_1_3_violation : FALSE]
-auto operator""_json(const char* const data, const size_t size) -> Any
-{
-    const JsonParser json_parser_obj;
-    auto result{json_parser_obj.FromBuffer(std::string_view{data, size})};
-    if (!result.has_value())
-    {
-        // False positive, no function call.
-        //  coverity[autosar_cpp14_m8_4_4_violation : FALSE]
-        std::cerr << "JSON could not be parsed: " << result.error() << '\n';
-        std::terminate();
-    }
-    return std::move(result).value();
 }
 
 }  // namespace score::json

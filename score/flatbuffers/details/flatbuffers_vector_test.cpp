@@ -17,7 +17,7 @@
 // see https://github.com/google/flatbuffers/issues/9551.
 DISABLE_WARNING_PUSH
 DISABLE_WARNING_SIGN_CONVERSION
-#include "flatbuffers/vector.h"
+#include <flatbuffers/vector.h>
 DISABLE_WARNING_POP
 
 #include <cstdint>
@@ -26,9 +26,9 @@ DISABLE_WARNING_POP
 #include <utility>
 #include <vector>
 
-#include "flatbuffers/flatbuffer_builder.h"
 #include "gtest/gtest.h"
 #include "score/flatbuffers/details/vector_lookup_fixture_generated.h"
+#include <flatbuffers/flatbuffer_builder.h>
 
 namespace score::flatbuffers::test
 {
