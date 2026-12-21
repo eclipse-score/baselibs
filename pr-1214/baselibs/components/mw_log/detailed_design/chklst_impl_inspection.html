@@ -515,7 +515,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-eebf4b22">
+  <div class="need_container docutils container" id="SNCB-6f1337de">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__log_impl_inspection">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -626,9 +626,9 @@ and detailed design also matches architecture description.</p>
 <p><a class="reference internal" href="../requirements/index.html#comp_req__log__compat_languages" title="comp_req__log__compat_languages"><em class="xref need">Compatibility Supported Pro... (comp_req__log__compat_languages)</em></a> is an interface requirement.
 The C++ API is verified by C++ unit tests linked via <code class="docutils literal notranslate"><span class="pre">PartiallyVerifies</span></code>.
 The Rust API is verified by the following test suites:
-<code class="docutils literal notranslate"><span class="pre">//score/log_rust/score_log:score_log_test</span></code> (core Rust API),
-<code class="docutils literal notranslate"><span class="pre">//score/log_rust/score_log_fmt:score_log_fmt_test</span></code> (formatting),
-<code class="docutils literal notranslate"><span class="pre">//score/log_rust/score_log_fmt_macro:tests</span></code> (proc macros).
+<code class="docutils literal notranslate"><span class="pre">//score/log_rust/score_log:tests</span></code> (core Rust API),</p>
+<p><code class="docutils literal notranslate"><span class="pre">//score/log_rust/score_log_fmt:tests</span></code> (formatting),</p>
+<p><code class="docutils literal notranslate"><span class="pre">//score/log_rust/score_log_fmt_macro:tests</span></code> (proc macros).
 The Rust-to-C++ bridge is tested in the logging repo via
 <code class="docutils literal notranslate"><span class="pre">//score/mw/log/rust/score_log_bridge:tests</span></code>.
 Rust tests cannot carry <code class="docutils literal notranslate"><span class="pre">RecordProperty</span></code> links due to a tooling
