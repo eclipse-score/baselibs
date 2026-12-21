@@ -88,31 +88,13 @@ gcc.toolchain(
 gcc.toolchain(
     name = "score_qcc_x86_64_toolchain",
     extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
-    sdp_version = "8.0.4",
-    target_cpu = "x86_64",
-    target_os = "qnx",
-    use_default_package = True,
-    version = "12.2.0",
-)
-gcc.toolchain(
-    name = "score_qcc_aarch64_toolchain",
-    extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
-    sdp_version = "8.0.4",
-    target_cpu = "aarch64",
-    target_os = "qnx",
-    use_default_package = True,
-    version = "12.2.0",
-)
-gcc.toolchain(
-    name = "score_qcc_x86_64_toolchain_805",
-    extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
     sdp_version = "8.0.5",
     target_cpu = "x86_64",
     target_os = "qnx",
     use_default_package = True,
 )
 gcc.toolchain(
-    name = "score_qcc_aarch64_toolchain_805",
+    name = "score_qcc_aarch64_toolchain",
     extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
     sdp_version = "8.0.5",
     target_cpu = "aarch64",
@@ -121,38 +103,19 @@ gcc.toolchain(
 )
 use_repo(
     gcc,
-    "qnx_sdp_8_0_4_pkg",
     "qnx_sdp_8_0_5_pkg",
     "score_gcc_aarch64_toolchain",
     "score_gcc_aarch64_toolchain_gcc15",
     "score_gcc_x86_64_toolchain",
     "score_gcc_x86_64_toolchain_gcc15",
     "score_qcc_aarch64_toolchain",
-    "score_qcc_aarch64_toolchain_805",
     "score_qcc_x86_64_toolchain",
-    "score_qcc_x86_64_toolchain_805",
 )
 
 # QNX image toolchains.
 imagefs = use_extension("@score_rules_imagefs//extensions:imagefs.bzl", "imagefs", dev_dependency = True)
 imagefs.toolchain(
     name = "score_qnx_x86_64_ifs_toolchain",
-    sdp_to_import = "@qnx_sdp_8_0_4_pkg",
-    sdp_version = "8.0.0",
-    target_cpu = "x86_64",
-    target_os = "qnx",
-    type = "ifs",
-)
-imagefs.toolchain(
-    name = "score_qnx_aarch64_ifs_toolchain",
-    sdp_to_import = "@qnx_sdp_8_0_4_pkg",
-    sdp_version = "8.0.0",
-    target_cpu = "aarch64",
-    target_os = "qnx",
-    type = "ifs",
-)
-imagefs.toolchain(
-    name = "score_qnx_x86_64_ifs_toolchain_805",
     sdp_to_import = "@qnx_sdp_8_0_5_pkg",
     sdp_version = "8.0.0",
     target_cpu = "x86_64",
@@ -160,7 +123,7 @@ imagefs.toolchain(
     type = "ifs",
 )
 imagefs.toolchain(
-    name = "score_qnx_aarch64_ifs_toolchain_805",
+    name = "score_qnx_aarch64_ifs_toolchain",
     sdp_to_import = "@qnx_sdp_8_0_5_pkg",
     sdp_version = "8.0.0",
     target_cpu = "aarch64",
@@ -170,9 +133,7 @@ imagefs.toolchain(
 use_repo(
     imagefs,
     "score_qnx_aarch64_ifs_toolchain",
-    "score_qnx_aarch64_ifs_toolchain_805",
     "score_qnx_x86_64_ifs_toolchain",
-    "score_qnx_x86_64_ifs_toolchain_805",
 )
 
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2")

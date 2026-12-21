@@ -53,7 +53,8 @@ Encoding
 JSON syntax is ASCII-based, but JSON strings can contain UTF-8 encoded characters.
 The score::json::internal::parser::StructureParser decodes JSON string escapes, including the two-character escapes and the ``\uXXXX`` escapes, before reporting strings and keys to the event handler.
 An escaped code point is reported UTF-8 encoded, and a UTF-16 surrogate pair is combined into the single code point it denotes.
-UTF-8 bytes present directly in the input are passed through without transcoding, so the user must provide input in the expected encoding and handle any application-specific encoding needs.
+Bytes present directly in a string or key must form well-formed UTF-8 according to RFC 3629, otherwise the parser reports a parsing error.
+Well-formed UTF-8 is passed through without transcoding.
 
 
 Data Items

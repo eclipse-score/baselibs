@@ -33,6 +33,7 @@
 #include "score/json/internal/parser/vajson/parser_state.h"
 #include "score/json/internal/parser/vajson/structure_validator.h"
 #include "score/json/internal/parser/vajson/types.h"
+#include "score/json/internal/utf8/utf8_validation.h"
 
 namespace score::json::internal::parser
 {
@@ -325,7 +326,8 @@ auto StructureParser::ParseUnescapedString(CStringView string) noexcept -> Parse
 
 /// @internal
 /// - Read the string until either an escape sequence or a string termination occurs.
-///   Return an error if the read characters contain an unescaped control character, or if the document has ended.
+///   Return an error if the read characters contain an unescaped control character, if they are not valid UTF-8, or
+///   if the document has ended.
 /// - While all operations are successful & an escape sequence is encountered
 ///  - Unescape the character sequence
 ///  - And read the string until either an escape sequence or a string termination occurs.
@@ -337,13 +339,20 @@ auto StructureParser::ReadJsonString() noexcept -> Result<CStringView>
     String& buffer{this->GetJsonDocument().GetClearedStringBuffer()};
 
     const auto reader{[this, &buffer]() noexcept {
-        const auto unescaped_begin{static_cast<String::difference_type>(buffer.size())};
+        const std::size_t unescaped_begin{buffer.size()};
         const std::optional<char> delimiter{this->json_ops_.ReadUntil(R"("\)"sv, buffer)};
+        // A run ends before an ASCII delimiter, which cannot continue a UTF-8 sequence, so runs are validated alone.
+        StringView unescaped{buffer};
+        unescaped.remove_prefix(unescaped_begin);
         Result<char> result{score::MakeUnexpected(Error::kParsingError, "ReadJsonString: Runaway string.")};
-        if (std::any_of(std::next(buffer.cbegin(), unescaped_begin), buffer.cend(), IsControlCharacter))
+        if (std::any_of(unescaped.cbegin(), unescaped.cend(), IsControlCharacter))
         {
             result =
                 score::MakeUnexpected(Error::kParsingError, "ReadJsonString: Unescaped control character in string!");
+        }
+        else if (!IsValidUtf8(unescaped))
+        {
+            result = score::MakeUnexpected(Error::kParsingError, "ReadJsonString: Invalid UTF-8 in string!");
         }
         else if (delimiter.has_value())
         {

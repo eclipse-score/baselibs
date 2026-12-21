@@ -19,7 +19,7 @@ cc_library(
     hdrs = ["mqueue.h"],
     features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
-    visibility = ["@score_baselibs//score/os/utils/mocklib:__subpackages__"],
+    visibility = ["//visibility:public"],
     deps = [
         "@score_baselibs//score/language/futurecpp",
         "@score_baselibs//score/os:errno",

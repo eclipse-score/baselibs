@@ -214,10 +214,7 @@ cc_gtest_unit_test(
     name = "json_parser_test",
     srcs = ["json_parser_test.cpp"],
     features = COMPILER_WARNING_FEATURES,
-    deps = [
-        ":json",
-        "@score_baselibs//score/quality/compiler_warnings",
-    ],
+    deps = [":json"],
 )
 
 cc_gtest_unit_test(
