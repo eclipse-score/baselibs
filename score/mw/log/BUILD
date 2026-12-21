@@ -451,6 +451,7 @@ cc_test(
         "@googletest//:gtest_main",
         "@score_baselibs//score/mw/log/detail:backend_mock",
         "@score_baselibs//score/mw/log/detail/text_recorder",
+        "@score_baselibs//score/os/utils:high_resolution_steady_clock",
     ],
 )
 

@@ -15,6 +15,7 @@
 #include "score/mw/log/detail/backend_mock.h"
 #include "score/mw/log/log_stream_factory.h"
 #include "score/mw/log/runtime.h"
+#include "score/os/utils/high_resolution_steady_clock.h"
 
 #include "gtest/gtest.h"
 
@@ -97,14 +98,14 @@ TEST_F(LogEntryTimestampTest, LogStreamTimestampShallReflectCreationTime)
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto before = static_cast<std::uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+        std::chrono::duration_cast<std::chrono::nanoseconds>(score::os::HighResolutionSteadyClock::now().time_since_epoch())
             .count());
 
     std::uint64_t timestamp_at_creation{};
     {
         auto stream{detail::LogStreamFactory::GetStream(LogLevel::kError, "CTX")};
         const auto after_creation{static_cast<std::uint64_t>(
-            std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            std::chrono::duration_cast<std::chrono::nanoseconds>(score::os::HighResolutionSteadyClock::now().time_since_epoch())
                 .count())};
         timestamp_at_creation = log_record_.GetLogEntry().timestamp_steady_nsec;
         EXPECT_GE(timestamp_at_creation, before)
