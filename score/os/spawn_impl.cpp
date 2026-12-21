@@ -14,9 +14,7 @@
 #include "score/os/spawn_impl.h"
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<std::int32_t, Error> SpawnImpl::posix_spawnattr_init(posix_spawnattr_t* const attrp) const noexcept
@@ -594,5 +592,4 @@ score::cpp::expected<pid_t, Error> SpawnImpl::spawnp(
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #endif  //__QNX__
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

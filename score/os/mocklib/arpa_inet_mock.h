@@ -20,9 +20,7 @@
 #include <gmock/gmock.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class ArpaInetMock : public ArpaInet
@@ -33,7 +31,6 @@ class ArpaInetMock : public ArpaInet
     MOCK_METHOD((score::cpp::expected<InAddr, Error::Code>), InetPton, (const std::string&), (const, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_ARPA_INET_MOCK_H

@@ -14,11 +14,7 @@
 #include "gtest/gtest.h"
 #include "score/os/version.h"
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 // Mock Object for Testing
 class MockObject
@@ -46,12 +42,6 @@ class TestableBase : public ObjectSeam<Object>
 
 TEST(ObjectSeamTest, CopyConstructor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "ObjectSeamTest Copy Constructor");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     MockObject mock("Testing Copy");
     TestableBase<MockObject> b1;
     TestableBase<MockObject> b2 = b1;  // Copy constructor
@@ -63,12 +53,6 @@ TEST(ObjectSeamTest, CopyConstructor)
 
 TEST(ObjectSeamTest, MoveConstructor)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "ObjectSeamTest Move Constructor");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     MockObject mock("Testing Move");
     TestableBase<MockObject> b1;
     TestableBase<MockObject> b2 = std::move(b1);  // Move constructor
@@ -81,12 +65,6 @@ TEST(ObjectSeamTest, MoveConstructor)
 #ifdef SPP_OS_QNX8
 TEST(ObjectSeamTest, CopyAssignment)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "ObjectSeamTest Copy Assignment");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     MockObject mock("Testing Copy Assignment");
     TestableBase<MockObject> b1;
     TestableBase<MockObject> b2;
@@ -99,12 +77,6 @@ TEST(ObjectSeamTest, CopyAssignment)
 
 TEST(ObjectSeamTest, MoveAssignment)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "ObjectSeamTest Move Assignment");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     MockObject mock("Testing Move Assignment");
     TestableBase<MockObject> b1;
     TestableBase<MockObject> b2;
@@ -116,6 +88,4 @@ TEST(ObjectSeamTest, MoveAssignment)
 }
 #endif  // SPP_OS_QNX8
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

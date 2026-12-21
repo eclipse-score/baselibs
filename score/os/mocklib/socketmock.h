@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SocketMock : public Socket
@@ -91,7 +89,6 @@ class SocketMock : public Socket
                 (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_SOCKETMOCK_H

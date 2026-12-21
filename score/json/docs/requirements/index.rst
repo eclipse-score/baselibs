@@ -18,7 +18,7 @@ Requirements
 .. document:: JSON Requirements
    :id: doc__json_requirements
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: YES
    :realizes: wp__requirements_comp[version==1]
@@ -39,8 +39,8 @@ General Requirements
    The JSON-Library shall provide a service to deserialize JSON data according to RFC8259, i.e.
    parse and check for well-formedness.
 
-.. comp_req:: JSON nesting depth
-   :id: comp_req__json__nesting_depth
+.. comp_req:: JSON maximum nesting depth
+   :id: comp_req__json__maximum_nesting_depth
    :reqtype: Functional
    :security: YES
    :safety: ASIL_B
@@ -74,7 +74,7 @@ General Requirements
    :version: 1
    :satisfied_by: comp__baselibs_json[version==2]
 
-   The JSON parser shall accept JSON data whose nesting depth equals 64.
+   The JSON parser shall accept JSON data whose nesting depth is lower than or equal to 64.
 
 .. comp_req:: JSON nesting depth file parsing
    :id: comp_req__json__nesting_depth_file
@@ -86,7 +86,7 @@ General Requirements
    :version: 1
    :satisfied_by: comp__baselibs_json[version==2]
 
-   The JSON parser shall apply the maximum nesting depth to JSON data parsed from files in the same way as to JSON data parsed from buffers.
+   The JSON parser shall apply the maximum nesting depth defined in :need:`comp_req__json__maximum_nesting_depth` to JSON data parsed from files in the same way as to JSON data parsed from buffers.
 
 .. comp_req:: JSON nesting depth independence
    :id: comp_req__json__nesting_depth_independence
@@ -99,18 +99,6 @@ General Requirements
    :satisfied_by: comp__baselibs_json[version==2]
 
    The JSON parser shall not let rejected input affect the nesting depth budget of subsequent parse calls.
-
-.. comp_req:: JSON literal nesting depth
-   :id: comp_req__json__nesting_depth_literal
-   :reqtype: Functional
-   :security: YES
-   :safety: ASIL_B
-   :derived_from: feat_req__baselibs__json_library[version==2]
-   :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
-
-   The JSON literal shall apply the maximum nesting depth and terminate on a parsing error like any other parsing failure.
 
 .. comp_req:: JSON Serialization
    :id: comp_req__json__serialization
@@ -152,6 +140,79 @@ General Requirements
    with a parsing error.
 
    Note: RFC 8259 recommends unique member names and leaves the handling of duplicates to the implementation.
+
+.. comp_req:: Parsing error reason
+   :id: comp_req__json__parsing_error_reason
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   The JSON-Library shall report the reason of a parsing error together with the parsing error.
+
+.. comp_req:: I/O error
+   :id: comp_req__json__io_error
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   The JSON-Library shall report a failure to read or write a JSON file as an I/O error.
+
+.. comp_req:: Regular files only
+   :id: comp_req__json__regular_file
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   The JSON-Library shall report reading JSON data from a path that does not refer to a regular file as an I/O error.
+
+.. comp_req:: Failing field of a deserialization error
+   :id: comp_req__json__deserialization_error_field
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When converting JSON data into a user type fails, the JSON-Library shall report the name of the innermost field
+   that failed together with the error.
+
+.. comp_req:: Null into an empty optional value
+   :id: comp_req__json__null_to_empty_optional
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When converting a JSON null value into an optional value, the JSON-Library shall return an empty optional value.
+
+.. comp_req:: Maximum file size
+   :id: comp_req__json__max_file_size
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   The JSON-Library shall report reading JSON data from a file larger than 64 MiB as an I/O error.
 
 User friendly API for information exchange
 ==========================================
@@ -198,6 +259,19 @@ User friendly API for information exchange
 
    Note: This includes checking if the stored value exceeds the range of the expected type.
 
+.. comp_req:: Out-of-range error
+   :id: comp_req__json__out_of_range_error
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When a user requests a number as a type whose range does not include the number, the public API shall report an
+   out-of-range error.
+
 Full testability for the user facing API
 ========================================
 
@@ -230,6 +304,8 @@ Safety Impact
 
    The JSON library shall be ASIL-B compliant.
 
+.. _json_aou_requirements:
+
 AoU Requirements
 =================
 .. aou_req:: JSON stack budget
@@ -240,12 +316,21 @@ AoU Requirements
    :status: valid
    :version: 2
 
-   The integrator shall validate the maximum nesting depth of 64 against the available thread stack for parsing cleanup, destruction, cloning, comparison and serialization on the deployed platform and toolchain.
-
-   The integrator shall not let the nesting depth of trees constructed or modified through the public API exceed the depth validated for the deployed platform and toolchain.
+   The system integrator shall validate the maximum nesting depth defined in :need:`comp_req__json__maximum_nesting_depth` against the available thread stack for parsing cleanup, destruction, cloning, comparison and serialization on the deployed platform and toolchain.
 
    Note: The maximum nesting depth is not a platform-qualified stack bound.
-   The parser limit does not constrain manually constructed or subsequently modified trees, document size, container width or heap consumption.
+   The system integrator shall bound manually constructed or subsequently modified trees to a depth validated for these operations.
+   Document size, container width and heap consumption are outside this assumption.
+
+.. aou_req:: C numeric locale
+   :id: aou_req__json__numeric_locale
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+
+   The integrator shall ensure that the process numeric locale is the C locale while parsing JSON floating-point numbers.
 
 .. aou_req:: JSON data integrity
    :id: aou_req__json__data_integrity
@@ -270,6 +355,17 @@ AoU Requirements
    The user shall ensure access control and manipulation prevention on the JSON files.
 
    Note: This can be done by the hosting process and system configuration (e.g. by using dm-verity).
+
+.. aou_req:: Safe external libraries
+   :id: aou_req__json__external_libraries
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+
+   The integrator shall provide every library that the JSON library uses and that is not part of score_baselibs,
+   including the C++ standard library, at least at the integrity level ASIL_B.
 
 .. needextend:: c.this_doc() and (type == "comp_req" or type == "aou_req")
    :+tags: baselibs

@@ -16,15 +16,12 @@
 #include <sys/sysinfo.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 // system information
 std::int32_t sysinfo(struct sysinfo* info);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_SYSINFO_H

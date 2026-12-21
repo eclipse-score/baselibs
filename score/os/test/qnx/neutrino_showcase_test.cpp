@@ -264,11 +264,13 @@ score::cpp::expected_blank<score::os::Error> NeutrinoTest::ReplyMessage(const st
 
 TEST_F(NeutrinoTest, TimerTimeoutCalledOnMessageSend)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Timeout Called On Message Send");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that TimerTimeout configures a send/reply timeout and MsgSendv returns kKernelTimeout when "
+                   "no server receives the message.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::mutex client_server_sync_mutex;
     std::condition_variable client_server_sync;
@@ -342,11 +344,13 @@ TEST_F(NeutrinoTest, TimerTimeoutCalledOnMessageSend)
 
 TEST_F(NeutrinoTest, TimerTimeoutCalledOnMessageSend_1)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Timeout Called On Message Send");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that after a client MsgSendv times out with kKernelTimeout and the late server MsgReplyv "
+                   "fails with kNoSuchProcess, a subsequent message exchange succeeds with the expected response.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::mutex client_server_sync_mutex;
     std::condition_variable client_server_sync;
@@ -489,11 +493,13 @@ TEST_F(NeutrinoTest, TimerTimeoutCalledOnMessageSend_1)
 
 TEST_F(NeutrinoTest, TimerTimeoutCalledOnMessageReply)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Timeout Called On Message Reply");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that MsgSendv configured with a reply timeout succeeds in delivering the message to the "
+                   "server and returns kKernelTimeout when the server does not reply.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::mutex client_server_sync_mutex;
     std::condition_variable client_server_sync;
@@ -575,11 +581,13 @@ TEST_F(NeutrinoTest, TimerTimeoutCalledOnMessageReply)
 
 TEST_F(NeutrinoTest, TimerTimeoutOnMessageReceive)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Timeout On Message Receive");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that TimerTimeout configures a receive timeout on a created server channel and MsgReceivev "
+                   "returns kKernelTimeout when no message arrives.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto create_server = CreateNamedServer();
     EXPECT_TRUE(create_server.has_value());
@@ -604,11 +612,12 @@ TEST_F(NeutrinoTest, TimerTimeoutOnMessageReceive)
 
 TEST_F(NeutrinoTest, TimerTimeoutNeverCalledWrongFlag)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Timeout Never Called Wrong Flag");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that a client using TimerTimeout with kReceive instead of kSend/kReply delivers its message "
+                   "and stays blocked when the server does not reply.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::mutex client_server_sync_mutex;
     std::condition_variable client_server_sync;
@@ -688,11 +697,12 @@ TEST_F(NeutrinoTest, TimerTimeoutNeverCalledWrongFlag)
 
 TEST_F(NeutrinoTest, TimerTimeoutNeverCalledChannelUnblockFlag)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Timer Timeout Never Called Channel Unblock Flag");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that on a server channel created with kUnblock, a client MsgSendv with a timeout waits past "
+                   "the timeout duration and succeeds once the server replies.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::mutex client_server_sync_mutex;
     std::condition_variable client_server_sync;
@@ -782,11 +792,12 @@ TEST_F(NeutrinoTest, TimerTimeoutNeverCalledChannelUnblockFlag)
 
 TEST_F(NeutrinoTest, TestServerPulseOnClientShutdown)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Test Server Pulse On Client Shutdown");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that a server channel created with kDisconnect completes a message exchange and receives a "
+                   "disconnect pulse when the client disconnects.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::mutex client_server_sync_mutex;
     std::condition_variable client_server_sync;
@@ -890,11 +901,13 @@ TEST_F(NeutrinoTest, TestServerPulseOnClientShutdown)
 
 TEST_F(NeutrinoTest, TestSendErrorOnServerDeath)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Test send Error On Server Death");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that a client connected to a named server unblocks before its timeout and receives "
+                   "kBadFileDescriptor from MsgSendv when the server is destroyed.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::mutex client_server_sync_mutex;
     std::condition_variable client_server_sync;
@@ -957,11 +970,12 @@ TEST_F(NeutrinoTest, TestSendErrorOnServerDeath)
 
 TEST_F(NeutrinoTest, TestClientPulseOnServerDeath)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Test Client Pulse On Server Death");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that an observer channel created with kConnectionIdDisconnect receives a COID death pulse "
+                   "matching the client connection ID when the target server is destroyed.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::mutex client_server_sync_mutex;
     std::condition_variable client_server_sync;

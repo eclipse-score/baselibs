@@ -20,9 +20,7 @@
 #include <cstdio>
 #include <thread>
 
-namespace score::os
-{
-namespace test
+namespace score::os::test
 {
 
 using namespace ::testing;
@@ -43,5 +41,4 @@ TEST(IfAddrsTest, InstanceShouldReturnSoleObject)
     EXPECT_EQ(&subject, subject_from_another_thread.load());
 }
 
-}  // namespace test
-}  // namespace score::os
+}  // namespace score::os::test

@@ -22,11 +22,7 @@
 #include <future>
 #include <optional>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 namespace
 {
@@ -202,22 +198,22 @@ TYPED_TEST(BaseInterruptibleFutureTest, CanDefaultConstructInterruptibleFuture)
 
 TYPED_TEST(BaseInterruptibleFutureTest, CanCopyConstructInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_copy_constructible<BaseInterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_copy_constructible_v<BaseInterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, CanCopyAssignInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_copy_assignable<BaseInterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_copy_assignable_v<BaseInterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, CanMoveConstructInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_move_constructible<BaseInterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_constructible_v<BaseInterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, CanMoveAssignInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_move_assignable<BaseInterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_assignable_v<BaseInterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, Destruction)
@@ -312,6 +308,11 @@ TYPED_TEST(BaseInterruptibleFutureTest, FutureIsValidWhenSharedStateExistsButPro
 
 TYPED_TEST(BaseInterruptibleFutureTest, WaitReturnsOnlyAfterValueWasSet)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description", "Check that Wait() reports success for a fulfilled promise.");
+
     score::cpp::stop_token stop_token{};
 
     auto async_future = std::async([this, &stop_token]() noexcept {
@@ -320,12 +321,17 @@ TYPED_TEST(BaseInterruptibleFutureTest, WaitReturnsOnlyAfterValueWasSet)
 
     BaseInterruptibleFutureTest<TypeParam>::SetPromise(this->promise_);
 
-    auto expected = std::move(async_future.get());
+    auto expected{async_future.get()};
     EXPECT_TRUE(expected.has_value());
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, WaitReturnsImmediatelyWhenNoState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description", "Check that Wait() on a future without state returns the kNoState error code.");
+
     score::cpp::stop_token stop_token{};
     BaseInterruptibleFuture<TypeParam> future{};
 
@@ -349,19 +355,33 @@ TYPED_TEST(BaseInterruptibleFutureTest, WaitReturnsImmediatelyWhenPromiseAlready
 
 TYPED_TEST(BaseInterruptibleFutureTest, WaitForReturnsTimeoutErrorWhenValueWasNotSet)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies",
+                         "comp_req__concurrency__operation_timeout, comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that WaitFor() returns the kTimeout error code if the value is not set within the "
+                         "timeout.");
+
     score::cpp::stop_token stop_token{};
 
     auto async_future = std::async([this, &stop_token]() noexcept {
         return this->future_->WaitFor(stop_token, TIMEOUT);
     });
 
-    auto expected = std::move(async_future.get());
+    auto expected{async_future.get()};
     ASSERT_FALSE(expected.has_value());
     EXPECT_EQ(expected.error(), Error::kTimeout);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, WaitForReturnsImmediatelyWhenNoState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that WaitFor() on a future without state returns the kNoState error code.");
+
     score::cpp::stop_token stop_token{};
     BaseInterruptibleFuture<TypeParam> future{};
 
@@ -385,6 +405,12 @@ TYPED_TEST(BaseInterruptibleFutureTest, WaitForReturnsImmediatelyWhenPromiseAlre
 
 TYPED_TEST(BaseInterruptibleFutureTest, WaitForReturnsWhenValueIsSet)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__task_result");
+    this->RecordProperty("Description",
+                         "Check that WaitFor() returns the result once the value is set within the timeout.");
+
     score::cpp::stop_token stop_token{};
 
     auto async_future = std::async([this, &stop_token]() noexcept {
@@ -392,25 +418,39 @@ TYPED_TEST(BaseInterruptibleFutureTest, WaitForReturnsWhenValueIsSet)
     });
     BaseInterruptibleFutureTest<TypeParam>::SetPromise(this->promise_);
 
-    auto expected = std::move(async_future.get());
+    auto expected{async_future.get()};
     EXPECT_TRUE(expected.has_value());
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, WaitUntilReturnsTimeoutErrorWhenValueWasNotSet)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies",
+                         "comp_req__concurrency__operation_timeout, comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that WaitUntil() returns the kTimeout error code if the value is not set before the "
+                         "time point.");
+
     score::cpp::stop_token stop_token{};
 
     auto async_future = std::async([this, &stop_token]() noexcept {
         return this->future_->WaitUntil(stop_token, std::chrono::steady_clock::now() + TIMEOUT);
     });
 
-    auto expected = std::move(async_future.get());
+    auto expected{async_future.get()};
     ASSERT_FALSE(expected.has_value());
     EXPECT_EQ(expected.error(), Error::kTimeout);
 }
 
 TYPED_TEST(BaseInterruptibleFutureTest, WaitUntilReturnsImmediatelyWhenNoState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that WaitUntil() on a future without state returns the kNoState error code.");
+
     score::cpp::stop_token stop_token{};
     BaseInterruptibleFuture<TypeParam> future{};
 
@@ -556,6 +596,13 @@ TYPED_TEST(BaseInterruptibleFutureTest, MultipleScopedContinuationsExecutedWhenS
 
 TYPED_TEST(BaseInterruptibleFutureTest, ScopedContinuationWithoutStateExecutesWithError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that Then() on a future without state returns the kNoState error code and invokes "
+                         "the continuation with the same error.");
+
     std::promise<void> promise{};
     BaseInterruptibleFuture<TypeParam> future_without_state{};
 
@@ -644,6 +691,4 @@ TYPED_TEST(BaseInterruptibleFutureTest, MoveAssignmentTransfersStateAndUnregiste
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail

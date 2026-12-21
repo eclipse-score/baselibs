@@ -25,9 +25,7 @@
 #include <unistd.h>
 #include <ctime>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Mqueue : public ObjectSeam<Mqueue>
@@ -165,8 +163,7 @@ class MqueueImpl final : public Mqueue
 static utils::StaticDestructionGuard<MqueueImpl> nifty_counter_mqueue;
 
 }  // namespace impl
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

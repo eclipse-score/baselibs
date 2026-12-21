@@ -24,9 +24,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 class DelayedTaskFactory;
 
@@ -277,7 +275,6 @@ class DelayedTaskFactory
     }
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_TIMED_EXECUTOR_DELAYED_TASK_H

@@ -12,15 +12,9 @@
  ********************************************************************************/
 #include "invconfig.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 INvConfig::~INvConfig() noexcept = default;
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

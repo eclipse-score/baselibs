@@ -26,9 +26,7 @@
 #include <sys/types.h>
 #endif
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /**
@@ -115,7 +113,6 @@ class Acl : public ObjectSeam<Acl>
     Acl() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_ACL_H

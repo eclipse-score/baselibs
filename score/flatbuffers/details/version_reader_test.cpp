@@ -28,13 +28,7 @@
 #include <string_view>
 #include <vector>
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace unit_test
+namespace score::flatbuffers::unit_test
 {
 
 // ─── Buffer builder helpers ────────────────────────────────────────────────────
@@ -400,7 +394,7 @@ INSTANTIATE_TEST_SUITE_P(
         VersionBufferParam{"\x01\x01\x01\x01", 0U,         0U,              "MinInvalidByteIdentifier"},
         VersionBufferParam{"\x1F\x1F\x1F\x1F", UINT16_MAX, UINT16_MAX,      "MaxInvalidByteIdentifier"}
     ),
-    [](const ::testing::TestParamInfo<VersionBufferParam>& info) { return info.param.name; }
+    [](const ::testing::TestParamInfo<VersionBufferParam>& param_info) { return param_info.param.name; }
 );
 // clang-format on
 
@@ -480,7 +474,7 @@ INSTANTIATE_TEST_SUITE_P(
         VersionBufferParam{"~~~~", UINT16_MAX,  UINT16_MAX,           "MaxMaxVersion"},
         VersionBufferParam{"\xFF\xFF\xFF\xFF", UINT16_MAX, UINT16_MAX,      "MaxByteIdentifier"}
     ),
-    [](const ::testing::TestParamInfo<VersionBufferParam>& info) { return info.param.name; }
+    [](const ::testing::TestParamInfo<VersionBufferParam>& param_info) { return param_info.param.name; }
 );
 // clang-format on
 
@@ -869,6 +863,4 @@ TEST_P(VersionBufferParamTest, VerifyVersionMinorMinimumFailsOnMajorMismatch)
     EXPECT_EQ(result_free_span.error(), MakeError(score::flatbuffers::ErrorCode::kVersionMismatch));
 }
 
-}  // namespace unit_test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::unit_test

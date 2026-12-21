@@ -14,13 +14,7 @@
 #include "score/mw/log/detail/error.h"
 #include "score/mw/log/detail/initialization_reporter.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 EmptyRecorderFactory::EmptyRecorderFactory(score::cpp::pmr::unique_ptr<score::os::Fcntl> fcntl_instance)
     : LogRecorderFactory<EmptyRecorderFactory>()
@@ -37,8 +31,4 @@ std::unique_ptr<Recorder> EmptyRecorderFactory::CreateConcreteLogRecorder(
     ReportInitializationError(Error::kRecorderFactoryUnsupportedLogMode);
     return std::make_unique<EmptyRecorder>();
 }
-}  // namespace detail
-
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

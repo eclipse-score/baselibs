@@ -28,13 +28,7 @@
 #include <string_view>
 #include <type_traits>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 using Byte = char;
@@ -199,18 +193,18 @@ void PutFormattedNumber(PT& payload, const T data) noexcept
 template <typename T>
 using IsFormattingSupported = std::is_unsigned<T>;
 
-template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value == false, bool> = true>
 // PutBinaryFormattedNumber is not static storage. function is used to log different types
 // coverity[autosar_cpp14_a2_10_4_violation]
+template <typename T, typename PT, typename std::enable_if_t<!IsFormattingSupported<T>::value, bool> = true>
 void PutBinaryFormattedNumber(PT&, const T) noexcept
 {
     // empty function to satisfy compiler for unsupported types
     // no actions are expected here
 }
 
-template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value, bool> = true>
 // PutBinaryFormattedNumber is not static storage. function is used to log different types
 // coverity[autosar_cpp14_a2_10_4_violation]
+template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value, bool> = true>
 void PutBinaryFormattedNumber(PT& payload, const T data) noexcept
 {
     constexpr auto kCharactersUsed = kNumberOfBitsInByte * sizeof(T) + kReserveSpaceForSpace;
@@ -273,35 +267,35 @@ void PutBinaryFormattedNumber(PT& payload, const T data) noexcept
         kCharactersUsed);
 }
 
-template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value == false, bool> = true>
 // PutOctalFormattedNumber is not static storage. function is used to split supported/unsupported types
 // coverity[autosar_cpp14_a2_10_4_violation]
+template <typename T, typename PT, typename std::enable_if_t<!IsFormattingSupported<T>::value, bool> = true>
 void PutOctalFormattedNumber(PT&, const T) noexcept
 {
     // empty function to satisfy compiler for unsupported types
     // no actions are expected here
 }
 
-template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value, bool> = true>
 // PutOctalFormattedNumber is not static storage. function is used to split supported/unsupported types
 // coverity[autosar_cpp14_a2_10_4_violation]
+template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value, bool> = true>
 void PutOctalFormattedNumber(PT& payload, const T data) noexcept
 {
     PutFormattedNumber<IntegerRepresentation::kOctal>(payload, data);
 }
 
-template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value == false, bool> = true>
 // PutHexFormattedNumber is not static storage. function is used to split supported/unsupported types
 // coverity[autosar_cpp14_a2_10_4_violation]
+template <typename T, typename PT, typename std::enable_if_t<!IsFormattingSupported<T>::value, bool> = true>
 void PutHexFormattedNumber(PT&, const T) noexcept
 {
     // empty function to satisfy compiler for unsupported types
     // no actions are expected here
 }
 
-template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value, bool> = true>
 // PutHexFormattedNumber is not static storage. function is used to split supported/unsupported types
 // coverity[autosar_cpp14_a2_10_4_violation]
+template <typename T, typename PT, typename std::enable_if_t<IsFormattingSupported<T>::value, bool> = true>
 void PutHexFormattedNumber(PT& payload, const T data) noexcept
 {
     PutFormattedNumber<IntegerRepresentation::kHex>(payload, data);
@@ -541,9 +535,6 @@ class TextFormat
     static constexpr size_t kReserveSpaceForSpace = 1U;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_TEXT_RECORDER_TEXT_FORMAT_H

@@ -14,15 +14,19 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
 
 TEST(IFileFactory, InstanceResolution)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_io");
+    RecordProperty(
+        "Description",
+        "Check that the singleton file factory interface is available and returns an error for a missing file.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
     auto& factory = IFileFactory::instance();
     const auto file = factory.Open("/tmp/does_not_exist", std::ios_base::in | std::ios_base::out);
 
@@ -30,5 +34,4 @@ TEST(IFileFactory, InstanceResolution)
 }
 
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

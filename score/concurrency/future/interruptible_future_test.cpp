@@ -21,9 +21,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -140,22 +138,22 @@ TYPED_TEST(InterruptibleFutureTest, CanDefaultConstructInterruptibleFuture)
 
 TYPED_TEST(InterruptibleFutureTest, CanNotCopyConstructInterruptibleFuture)
 {
-    EXPECT_FALSE(std::is_copy_constructible<InterruptibleFuture<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_constructible_v<InterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanNotCopyAssignInterruptibleFuture)
 {
-    EXPECT_FALSE(std::is_copy_assignable<InterruptibleFuture<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_assignable_v<InterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanMoveConstructInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_move_constructible<InterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_constructible_v<InterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleFutureTest, CanMoveAssignInterruptibleFuture)
 {
-    EXPECT_TRUE(std::is_move_assignable<InterruptibleFuture<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_assignable_v<InterruptibleFuture<TypeParam>>);
 }
 
 TYPED_TEST(InterruptibleFutureTest, Destruction)
@@ -233,6 +231,14 @@ TYPED_TEST(InterruptibleFutureTest, CanShareFuture)
 
 TYPED_TEST(InterruptibleFutureTest, GetReturnsErrorWhenStopRequested)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies",
+                         "comp_req__concurrency__operation_timeout, comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that Get() on a not yet fulfilled future returns the kStopRequested error code if a "
+                         "stop was already requested.");
+
     score::cpp::stop_source stop_source{};
     auto stop_token = stop_source.get_token();
     stop_source.request_stop();
@@ -280,5 +286,4 @@ TYPED_TEST(InterruptibleFutureTest, NoDeadlockWhenTriggeringContinuationsWhenFul
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

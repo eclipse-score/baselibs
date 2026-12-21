@@ -18,11 +18,7 @@
 #include <cstdint>
 #include <cstring>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 LogStream::LogStream(Recorder& recorder,
@@ -457,6 +453,4 @@ ReturnValue LogStream::CallOnRecorder(ReturnValue (Recorder::*arbitrary_function
     }
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

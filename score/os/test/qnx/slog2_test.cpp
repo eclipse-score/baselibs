@@ -33,11 +33,11 @@ class Slog2ImplFixture : public ::testing::Test
 
 TEST_F(Slog2ImplFixture, slog2_registerReturnsErrorIfSetNumBuffersToZero)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Slog Register returns Error If Set Num Buffers To Zero");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that Slog2Impl::slog2_register returns a failure result when num_buffers is set to zero.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     slog2_buffer_set_config_t buffer_config{};
     slog2_buffer_t buffer_handle[2]{};
@@ -58,11 +58,11 @@ TEST_F(Slog2ImplFixture, slog2_registerReturnsErrorIfSetNumBuffersToZero)
 
 TEST_F(Slog2ImplFixture, slog2SetVerbosityFailsWhenInvalidVerbosity)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Slog Set Verbosity Fails When Invalid Verbosity");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Slog2Impl::slog2_set_verbosity propagates -1 when given an invalid verbosity level.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr uint8_t invalid_level = INT8_MAX;
     slog2_buffer_t buffer_handle{};
@@ -72,11 +72,12 @@ TEST_F(Slog2ImplFixture, slog2SetVerbosityFailsWhenInvalidVerbosity)
 
 TEST_F(Slog2ImplFixture, slog2cReturnsErrorIfNotRegisteredSlog2)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Slog C returns Error If Not Registered Slog");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that Slog2Impl::slog2c returns a failure result when called with an unregistered buffer "
+                   "handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     slog2_buffer_t buffer_handle[1]{};
     EXPECT_FALSE(unit_->slog2c(buffer_handle[0], 0, SLOG2_INFO, "fails to log"));
@@ -84,11 +85,12 @@ TEST_F(Slog2ImplFixture, slog2cReturnsErrorIfNotRegisteredSlog2)
 
 TEST_F(Slog2ImplFixture, slog2fReturnsErrorIfNotRegisteredSlog2)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Slog F returns Error If Not Registered Slog");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that Slog2Impl::slog2f returns a failure result when called with an unregistered buffer "
+                   "handle.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     slog2_buffer_t buffer_handle[1]{};
     EXPECT_FALSE(unit_->slog2f(buffer_handle[0], 0, SLOG2_INFO, "formmated: %s", "fails to log"));
@@ -96,11 +98,12 @@ TEST_F(Slog2ImplFixture, slog2fReturnsErrorIfNotRegisteredSlog2)
 
 TEST_F(Slog2ImplFixture, RegisterAndLogFlow)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Register And Log Flow");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that registering slog2 buffers, logging via slog2f and slog2c, updating verbosity, and "
+                   "resetting slog2 all succeed.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     /*
         This test registers to buffer within slog2. Afterwards trying to log with different severity level
@@ -148,12 +151,6 @@ TEST_F(Slog2ImplFixture, RegisterAndLogFlow)
 
 TEST(Slog2Test, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PMR Default Shall Return Impl Instance");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto instance = score::os::qnx::Slog2::Default(memory_resource);
     ASSERT_TRUE(instance != nullptr);

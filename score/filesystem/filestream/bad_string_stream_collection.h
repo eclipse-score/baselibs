@@ -15,9 +15,7 @@
 
 #include "score/filesystem/filestream/i_string_stream_collection.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class BadStringStreamCollection : public IStringStreamCollection
@@ -26,7 +24,6 @@ class BadStringStreamCollection : public IStringStreamCollection
     score::Result<std::reference_wrapper<std::stringstream>> OpenStringStream(const Path&) noexcept override;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILESTREAM_BAD_STRING_STREAM_COLLECTION_H

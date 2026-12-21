@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class AccessControlListMock final : public IAccessControlList
@@ -41,7 +39,6 @@ class AccessControlListMock final : public IAccessControlList
                 (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_ACL_ACCESS_CONTROL_LIST_MOCK_H

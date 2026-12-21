@@ -31,9 +31,7 @@
 // Remove after reproduction (Ticket-243648)
 #include <iostream>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 namespace
@@ -45,8 +43,8 @@ namespace
 // coverity[autosar_cpp14_a15_5_3_violation : FALSE]
 score::Result<void> CopyFileInternal(const Path& source, const Path& destination) noexcept
 {
-    auto source_file = IFileFactory::instance().Open(source, std::ios::binary | ::std::ios::in);
-    auto destination_file = IFileFactory::instance().Open(destination, std::ios::binary | ::std::ios::out);
+    auto source_file = IFileFactory::instance().OpenRegularFile(source, std::ios::binary | ::std::ios::in);
+    auto destination_file = IFileFactory::instance().OpenRegularFile(destination, std::ios::binary | ::std::ios::out);
 
     if (!source_file.has_value())
     {
@@ -779,5 +777,4 @@ Result<void> StandardFilesystem::CopySymlink(const Path& from, const Path& dest)
     return CreateSymlink(read_symlink_result.value(), dest);
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

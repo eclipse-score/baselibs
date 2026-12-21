@@ -56,11 +56,10 @@ class AclTestFixture : public ::testing::Test
 
 TEST_F(AclTestFixture, CanAddGroupEntries)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall offer adding group entries");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that adding a group ACL entry with rwx permissions updates the file ACL.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(unit_.acl_set_tag_type(entry_, ::score::os::Acl::Tag::kGroup).has_value());
 
@@ -116,11 +115,10 @@ TEST_F(AclTestFixture, CanAddGroupEntries)
 // Test to Set tag type to owning group
 TEST_F(AclTestFixture, SettingTagTokOwningGroup)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall offer adding tags to onwing group");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that setting an ACL entry tag type to kOwningGroup is read back unchanged.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(unit_.acl_set_tag_type(entry_, ::score::os::Acl::Tag::kOwningGroup).has_value());
     ASSERT_EQ(unit_.acl_get_tag_type(entry_).value(), ::score::os::Acl::Tag::kOwningGroup);
@@ -129,11 +127,10 @@ TEST_F(AclTestFixture, SettingTagTokOwningGroup)
 // Test to Set tag type to MaximumAllowedPermissions and return ACL_MASK
 TEST_F(AclTestFixture, SettingTagTokMaximumAllowedPermissions)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall offer setting of maximum permission");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that setting an ACL entry tag to kMaximumAllowedPermissions is read back.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(unit_.acl_set_tag_type(entry_, ::score::os::Acl::Tag::kMaximumAllowedPermissions).has_value());
     ASSERT_EQ(unit_.acl_get_tag_type(entry_).value(), ::score::os::Acl::Tag::kMaximumAllowedPermissions);
@@ -142,11 +139,10 @@ TEST_F(AclTestFixture, SettingTagTokMaximumAllowedPermissions)
 // Test to Set tag type to kOther
 TEST_F(AclTestFixture, SettingTagTokOther)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall offer set tag type to kOther");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that setting an ACL entry tag type to kOther is read back unchanged.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(unit_.acl_set_tag_type(entry_, ::score::os::Acl::Tag::kOther).has_value());
     ASSERT_EQ(unit_.acl_get_tag_type(entry_).value(), ::score::os::Acl::Tag::kOther);
@@ -155,11 +151,10 @@ TEST_F(AclTestFixture, SettingTagTokOther)
 // Test to Set tag type to kOwningUser and return ACL_USER_OBJ
 TEST_F(AclTestFixture, SettingTagTokOwningUser)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall offer set tag to kOwningUser");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that setting an ACL entry tag type to kOwningUser is read back unchanged.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(unit_.acl_set_tag_type(entry_, ::score::os::Acl::Tag::kOwningUser).has_value());
     ASSERT_EQ(unit_.acl_get_tag_type(entry_).value(), ::score::os::Acl::Tag::kOwningUser);
@@ -168,11 +163,10 @@ TEST_F(AclTestFixture, SettingTagTokOwningUser)
 // Test to Set tag type to kGroup and return ACL_GROUP
 TEST_F(AclTestFixture, GettingTagaclgroup)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall offer set tag to kGroup");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that setting an ACL entry tag type to kGroup is read back unchanged.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(unit_.acl_set_tag_type(entry_, ::score::os::Acl::Tag::kGroup).has_value());
     ASSERT_EQ(unit_.acl_get_tag_type(entry_).value(), ::score::os::Acl::Tag::kGroup);
@@ -181,11 +175,11 @@ TEST_F(AclTestFixture, GettingTagaclgroup)
 // Test to Get Qualifier to return error
 TEST_F(AclTestFixture, GetQualifierReturnErrorIfPassInvalidEntry)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return error to get qualifier with default value");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that getting the qualifier of an untagged ACL entry returns kInvalidArgument.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_.acl_get_qualifier(entry_);
     EXPECT_FALSE(val.has_value());
@@ -195,11 +189,10 @@ TEST_F(AclTestFixture, GetQualifierReturnErrorIfPassInvalidEntry)
 // Test to set qualifier to return error
 TEST_F(AclTestFixture, SetQualifierReturnErrorIfPassInvalidQualifier)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return error if pass invalid qualifier");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that setting a null qualifier on an ACL entry returns kInvalidArgument.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto val = unit_.acl_set_qualifier(entry_, nullptr);
     EXPECT_FALSE(val.has_value());
@@ -209,11 +202,10 @@ TEST_F(AclTestFixture, SetQualifierReturnErrorIfPassInvalidQualifier)
 // Test acl_valid to return error
 TEST_F(AclTestFixture, AclValidToReturnErrorIfPassInvalidAcl)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return error if pass invalid ACL");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that validating an incomplete ACL returns kInvalidArgument.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_.acl_valid(acl_);
     EXPECT_FALSE(val.has_value());
@@ -222,11 +214,10 @@ TEST_F(AclTestFixture, AclValidToReturnErrorIfPassInvalidAcl)
 
 TEST_F(AclTestFixture, AclToTextToReturnOkIfPassValidAcl)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return error if pass invalid ACL");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that converting a valid file ACL to text succeeds.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto* result = ::acl_get_file(file_name, ACL_TYPE_ACCESS);
     ssize_t len{0};
@@ -239,11 +230,10 @@ TEST_F(AclTestFixture, AclToTextToReturnOkIfPassValidAcl)
 
 TEST_F(AclTestFixture, AclToTextToReturnErrorIfPassInvalidAcl)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return error if pass invalid ACL");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that converting an invalid null ACL to text returns an error.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto* result = ::acl_get_file("", ACL_TYPE_ACCESS);
     ssize_t len{0};
@@ -256,11 +246,10 @@ TEST_F(AclTestFixture, AclToTextToReturnErrorIfPassInvalidAcl)
 // Test to set fd return error if invalid parameters are passed
 TEST_F(AclTestFixture, AclSetFdToReturnErrorIfPassInvalidParam)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return error if pass invalid param");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that applying an invalid ACL to a file descriptor returns kInvalidArgument.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto val = unit_.acl_set_fd(file_descriptor_, acl_);
     EXPECT_FALSE(val.has_value());
@@ -270,11 +259,11 @@ TEST_F(AclTestFixture, AclSetFdToReturnErrorIfPassInvalidParam)
 // Test to Get Entry to return Error if an Invalid Index is passed
 TEST_F(AclTestFixture, AclGetEntryToReturnErrorIfPassInvalidIndex)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return error if pass invalid index");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that getting an ACL entry with a negative index on QNX returns kInvalidArgument.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
 #if defined(__QNX__)
     score::os::Acl::EntryIndex invalid_index = -1;
@@ -286,12 +275,10 @@ TEST_F(AclTestFixture, AclGetEntryToReturnErrorIfPassInvalidIndex)
 
 TEST_F(AclTestFixture, AclGetPermissionTest)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description",
-                   "ACL shall true when the permission is present in the permissions set; false otherwise.");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that acl_get_perm reports true for added permissions and false otherwise.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(unit_.acl_set_tag_type(entry_, ::score::os::Acl::Tag::kGroup).has_value());
 
@@ -319,11 +306,10 @@ TEST_F(AclTestFixture, AclGetPermissionTest)
 
 TEST_F(AclTestFixture, AclGetFilePositiveTest)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return correct acl for given filename if the file exists.");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that retrieving the ACL of an existing file succeeds.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto acl_result = unit_.acl_get_file(file_name);
     ASSERT_TRUE(acl_result.has_value());
@@ -333,11 +319,10 @@ TEST_F(AclTestFixture, AclGetFilePositiveTest)
 
 TEST_F(AclTestFixture, AclGetFileNegativeTest)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "QM");
-    RecordProperty("Description", "ACL shall return error if provided path is empty.");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that retrieving the ACL for an empty path returns kNoSuchFileOrDirectory.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const std::string filepath{""};
     const auto acl_result = unit_.acl_get_file(filepath);

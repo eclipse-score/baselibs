@@ -24,9 +24,7 @@
 
 #include <utility>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace detail
 {
@@ -257,7 +255,6 @@ class SimpleTaskFactory final
     }
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_SIMPLE_TASK_H

@@ -13,13 +13,7 @@
 #ifndef SCORE_MW_LOG_DETAIL_THREAD_LOCAL_GUARD_H
 #define SCORE_MW_LOG_DETAIL_THREAD_LOCAL_GUARD_H
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 /// \brief RAII Pattern to manipulate thread-local variable, to indicate if we are within logging stack or not
@@ -48,9 +42,6 @@ class ThreadLocalGuard
     ThreadLocalGuard& operator=(ThreadLocalGuard&&) = delete;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_THREAD_LOCAL_GUARD_H

@@ -13,14 +13,12 @@
 
 #include "score/flatbuffers/buffer_version_info.hpp"
 
-namespace score
-{
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 std::string_view BufferVersionInfo::identifier() const noexcept
 {
-    return {identifier_, kIdentifierLength};
+    return {identifier_.data(), identifier_.size()};
 }
 
 bool BufferVersionInfo::operator==(const BufferVersionInfo& rhs) const noexcept
@@ -34,5 +32,4 @@ bool BufferVersionInfo::operator!=(const BufferVersionInfo& rhs) const noexcept
     return !(*this == rhs);
 }
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers

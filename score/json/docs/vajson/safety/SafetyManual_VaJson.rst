@@ -16,6 +16,14 @@
 Safety Manual VaJson
 ********************
 
+Vector created the safety manual below for the standalone VaJson product.
+It is retained as upstream evidence.
+The commented block is the upstream text and is not rendered.
+
+The assumptions that users of the JSON component must fulfill are the :ref:`Assumptions of Use of the JSON component <json_aou_requirements>`.
+
+The mapping of the upstream items to S-CORE needs is given in :doc:`SafetyAnalysis`.
+
 ..
     Assumed Safety Requirements
     ===========================
@@ -61,17 +69,6 @@ Safety Manual VaJson
     Additional Verification Measures
     ================================
 
-    .. SMI:: SMI-JSON-PRIVATE-InitializeJSONWithIoIntegrityStream
-
-       **The user of the embedded software shall ensure that IoIntegrityStream is used when initializing vaJson from an input stream where safety requirements are assumed.**
-
-       This SMI is stated as PRIVATE and thus it is applicable only to direct users of vaJson.
-
-       During initialization of vaJson, a user-initialized input filestream can be passed. The Technical Reference uses std::fstream::in as an example.
-       If safety requirements are to be assumed, the user shall verify that the integrirty of the provided filestream is ensured.
-
-       Verification can be performed e.g. by review.
-
     .. SMI:: SMI-JSON-InitializeJSONWithBuffer
 
        **The user of the embedded software shall ensure the integrity of the character buffer used to initialize vaJson where safety requirements are assumed.**
@@ -84,7 +81,7 @@ Safety Manual VaJson
 
     .. SMI:: SMI-JSON-InitializeJSONWithFilePath
 
-       **The user of the embedded software shall ensure the integrity of a file whose path is used to intialize vaJson where safety requirements are assumed.**
+       **The user of the embedded software shall ensure the integrity of a file whose path is used to initialize vaJson where safety requirements are assumed.**
 
        During initialization of vaJson, a file path can be passed. If safety requirements are to be assumed, the user shall verify the integrity of
        the file to which the path points. The file's integrity must be ensured for as long as the JsonData or ParserFile object exists.

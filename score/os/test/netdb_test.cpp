@@ -21,9 +21,7 @@
 #include <netdb.h>
 #include <thread>
 
-namespace score::os
-{
-namespace test
+namespace score::os::test
 {
 
 using namespace ::testing;
@@ -95,6 +93,13 @@ struct NetdbTestFixture : public Test
 
 TEST_F(NetdbTestFixture, ShouldReturnHostnameAndService)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that getnameinfo resolves the loopback IPv4 address and port 80 into expected host and "
+                   "service names across name flags.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     addr_.sin_family = AF_INET;
     addr_.sin_port = htons(80);                  // Port 80 (HTTP)
     addr_.sin_addr.s_addr = htonl(0x7f000001u);  // 127.0.0.1
@@ -132,6 +137,13 @@ TEST_F(NetdbTestFixture, ShouldReturnHostnameAndService)
 
 TEST_F(NetdbTestFixture, ShouldReturnNumbers)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that getnameinfo with numeric host and service flags returns the numeric IPv4 address "
+                   "and port string.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     addr_.sin_family = AF_INET;
     addr_.sin_port = htons(80);                  // Port 80 (HTTP)
     addr_.sin_addr.s_addr = htonl(0x7f000001u);  // 127.0.0.1
@@ -143,6 +155,13 @@ TEST_F(NetdbTestFixture, ShouldReturnNumbers)
 
 TEST_F(NetdbTestFixture, ShouldFailOnInvalidArguments)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that getnameinfo returns a failure result for an invalid address family, zero length, "
+                   "and null buffers.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     addr_.sin_family = 223;                      // Invalid family
     addr_.sin_port = htons(80);                  // Port 80 (HTTP)
     addr_.sin_addr.s_addr = htonl(0x0a000001u);  // 10.0.0.1
@@ -154,6 +173,13 @@ TEST_F(NetdbTestFixture, ShouldFailOnInvalidArguments)
 
 TEST_F(NetdbTestFixture, UdpResolveTest)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that getnameinfo with kDatagramService resolves UDP port 53 and returns numeric port 80 "
+                   "for a TCP-only service.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     addr_.sin_family = AF_INET;
     addr_.sin_port = htons(53);                  // Port 53 (DNS)
     addr_.sin_addr.s_addr = htonl(0x7f000001u);  // 127.0.0.1
@@ -183,5 +209,4 @@ TEST_F(NetdbTestFixture, UdpResolveTest)
     EXPECT_EQ(service_, "80");  // http is based on TCP
 }
 
-}  // namespace test
-}  // namespace score::os
+}  // namespace score::os::test

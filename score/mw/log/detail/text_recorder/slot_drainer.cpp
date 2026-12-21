@@ -14,13 +14,7 @@
 
 #include <algorithm>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 SlotDrainer::SlotDrainer(std::unique_ptr<IMessageBuilder> message_builder,
@@ -39,12 +33,12 @@ bool SlotDrainer::MoreSpansAvailableAndLoaded() noexcept
 {
     //  remaining span flushed, try next span:
     const auto span = message_builder_->GetNextSpan();
-    if (span.has_value())
+    const bool has_span{span.has_value()};
+    if (has_span)
     {
         non_blocking_writer_.SetSpan(span.value());
-        return true;
     }
-    return false;
+    return has_span;
 }
 
 score::cpp::expected<SlotDrainer::FlushResult, score::mw::log::detail::Error> SlotDrainer::TryFlushSpans() noexcept
@@ -133,7 +127,4 @@ SlotDrainer::~SlotDrainer()
     Flush();
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

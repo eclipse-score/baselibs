@@ -10,7 +10,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-#include "flatbuffers/allocator.h"
+#include <flatbuffers/allocator.h>
 
 #include <cstdint>
 #include <cstring>
@@ -21,13 +21,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-
-namespace flatbuffers
-{
-
-namespace test
+namespace score::flatbuffers::test
 {
 
 // Magic-number sentinels used across tests.
@@ -409,6 +403,4 @@ TEST(AllocatorReallocateDownwardTest, AssertsWhenNewSizeSmallerThanOldSize)
         "");
 }
 
-}  // namespace test
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers::test

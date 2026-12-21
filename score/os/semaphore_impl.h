@@ -15,9 +15,7 @@
 
 #include "score/os/semaphore.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SemaphoreImpl final : public Semaphore
@@ -57,7 +55,6 @@ class SemaphoreImpl final : public Semaphore
     std::int32_t modeflag_to_nativeflag(const Semaphore::ModeFlag flags) const noexcept;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SEMAPHORE_IMPL

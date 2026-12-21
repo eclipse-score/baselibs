@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class StdlibMock : public Stdlib
@@ -38,7 +36,6 @@ class StdlibMock : public Stdlib
     MOCK_METHOD(Result<int>, mkstemps, (char*, int), (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_STDLIB_MOCK_H

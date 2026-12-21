@@ -14,12 +14,13 @@
 // Copy from google/flatbuffers, src/idl_parser.cpp (commit 57fdd4f9951b16411bdd823eff08f5d8dea34fde)
 // Licensed under the Apache License, Version 2.0.
 // Copyright 2014 Google Inc.
-// Modifications: Only retain the FLATBUFFERS_VERSION
+// Modifications: Only retain the FLATBUFFERS_VERSION; include flatbuffers/base.h via idl_parser_base.hpp
+// so this target has a first-party header to scope clang-tidy's header filter to.
 
 // below is a copy of the implementation of the FlatBuffer function, which is only declared in the library header.
 // clang-format off
 
-#include "flatbuffers/base.h"
+#include "idl_parser_base.hpp"
 
 namespace flatbuffers {
 

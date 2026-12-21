@@ -14,9 +14,7 @@
 
 #include "mntent_mock.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -54,5 +52,4 @@ int endMntent(FILE* stream)
     return endMntent_callback(stream);
 }
 
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os

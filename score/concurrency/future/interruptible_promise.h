@@ -18,9 +18,7 @@
 
 #include "score/expected.hpp"
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /**
@@ -135,7 +133,6 @@ class InterruptiblePromise<void> final : public detail::BaseInterruptiblePromise
     score::cpp::expected_blank<Error> SetValue() noexcept;
 };
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_INTERRUPTIBLE_PROMISE_H

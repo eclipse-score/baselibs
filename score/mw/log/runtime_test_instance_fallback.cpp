@@ -22,13 +22,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
@@ -36,7 +30,7 @@ namespace
 template <typename ConcreteRecorder>
 bool IsRecorderOfType(const Recorder& recorder) noexcept
 {
-    static_assert(std::is_base_of<Recorder, ConcreteRecorder>::value,
+    static_assert(std::is_base_of_v<Recorder, ConcreteRecorder>,
                   "Concrete recorder shall be derived from Recorder base class");
 
     return dynamic_cast<const ConcreteRecorder*>(&recorder) != nullptr;
@@ -44,7 +38,6 @@ bool IsRecorderOfType(const Recorder& recorder) noexcept
 
 TEST(RuntimeTest, RuntimeInitializationWithoutPointer)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "This suite only exists to test the first branch of the runtime initialization. Since this is "
                    "static state we need a separate binary for this.");
@@ -68,7 +61,4 @@ TEST(RuntimeTest, RuntimeInitializationWithoutPointer)
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

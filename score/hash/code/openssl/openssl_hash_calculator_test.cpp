@@ -24,9 +24,7 @@
 #include <sstream>
 #include <vector>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 namespace
 {
@@ -435,5 +433,4 @@ TEST(HashCalculatorSHATest, HashAlgorithmsSimpleTestSha256)
 }
 
 }  // namespace
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

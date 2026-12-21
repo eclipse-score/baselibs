@@ -13,9 +13,7 @@
 #include "score/os/glob.h"
 #include "score/os/glob_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 std::unique_ptr<Glob> Glob::Default() noexcept
@@ -81,5 +79,4 @@ Glob::FlagType internal::glob_helper::FlagToInteger(const Glob::Flag flags) noex
     return combined_flag;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

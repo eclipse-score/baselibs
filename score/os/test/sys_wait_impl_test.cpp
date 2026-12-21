@@ -28,11 +28,7 @@ constexpr int SLEEP_DURATION = 5;
 
 using namespace std::chrono;
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 pid_t spawnProcess()
@@ -66,11 +62,11 @@ const auto* const kStrayChildReaper = ::testing::AddGlobalTestEnvironment(new St
 
 TEST(SysWaitImplTest, Wait)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SysWaitImplTest Wait");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that wait blocks until a spawned child exits and returns its PID and exit status.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::os::SysWaitImpl syswait;
     pid_t cpid = 0;
@@ -87,11 +83,10 @@ TEST(SysWaitImplTest, Wait)
 
 TEST(SysWaitImplTest, WaitFail)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SysWaitImplTest Wait Fail");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that calling wait with no child processes returns ECHILD.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::os::SysWait& syswait = score::os::SysWait::instance();
     int status;
@@ -101,11 +96,11 @@ TEST(SysWaitImplTest, WaitFail)
 
 TEST(SysWaitImplTest, Waitpid)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SysWaitImplTest Waitpid");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that waitpid waits for a specific spawned child and returns its PID and exit status.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::os::SysWait& syswait = score::os::SysWait::instance();
     pid_t cpid = 0;
@@ -122,11 +117,10 @@ TEST(SysWaitImplTest, Waitpid)
 
 TEST(SysWaitImplTest, WaitpidFail)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SysWaitImplTest Waitpid Fail");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that calling waitpid with invalid option flags returns EINVAL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::os::SysWaitImpl syswait;
     pid_t cpid = 0;
@@ -138,6 +132,4 @@ TEST(SysWaitImplTest, WaitpidFail)
     EXPECT_EQ(::kill(cpid, SIGKILL), 0);
     EXPECT_EQ(::waitpid(cpid, nullptr, 0), cpid);
 }
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

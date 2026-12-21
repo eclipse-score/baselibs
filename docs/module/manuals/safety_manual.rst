@@ -38,9 +38,9 @@ Assumed Platform Safety Requirements
 
 For the Baselibs module the following safety related stakeholder requirements are assumed to define the top level functionality (purpose) of the module. I.e. from these all the feature and component requirements implemented are derived.
 
-- :need:`stkh_req__functional_req__base_libraries` - is QM, but some of the libraries combine this with the next requirement
-- :need:`stkh_req__dependability__automotive_safety`
-- :need:`stkh_req__dev_experience__prog_languages` - is QM, but some of the libraries combine this with the previous requirement
+- :need:`stkh_req__common__base_libraries` - is QM, but some of the libraries combine this with the next requirement
+- :need:`stkh_req__safety__asil_b_support`
+- :need:`stkh_req__dev__programming_languages` - is QM, but some of the libraries combine this with the previous requirement
 
 This means that not all baselibs libraries and language API are provided in ASIL B.
 So for Baselibs the definition of the assumed safety requirement(s) of each of the ASIL B libraries are defined in the following feature requirements:

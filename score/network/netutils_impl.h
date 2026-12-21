@@ -15,9 +15,7 @@
 
 #include "score/network/netutils.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class NetutilsImpl final : public Netutils
@@ -43,7 +41,6 @@ class NetutilsImpl final : public Netutils
         const Ipv4Address& ip_addr) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_NETUTILS_IMPL_H

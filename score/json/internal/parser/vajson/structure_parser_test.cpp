@@ -16,27 +16,20 @@
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
 #include "gtest/gtest.h"
+#include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
-#include <utility>
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 namespace
 {
 
 /// @brief Parser that accepts the first num_accepted events and fails on the next one.
-class FailingParser final : public internal::StructureParser
+class FailingParser final : public StructureParser
 {
   public:
     explicit FailingParser(JsonData& doc, std::size_t num_accepted) noexcept
-        : internal::StructureParser(doc), num_accepted_{num_accepted}
+        : StructureParser(doc), num_accepted_{num_accepted}
     {
     }
 
@@ -76,7 +69,7 @@ class FailingParser final : public internal::StructureParser
         return this->OnEvent();
     }
 
-    auto OnEndObject(std::size_t) noexcept -> ParserResult override
+    auto OnEndObject() noexcept -> ParserResult override
     {
         return this->OnEvent();
     }
@@ -86,7 +79,7 @@ class FailingParser final : public internal::StructureParser
         return this->OnEvent();
     }
 
-    auto OnEndArray(std::size_t) noexcept -> ParserResult override
+    auto OnEndArray() noexcept -> ParserResult override
     {
         return this->OnEvent();
     }
@@ -96,7 +89,7 @@ class FailingParser final : public internal::StructureParser
         if (this->count_ >= this->num_accepted_)
         {
             ++this->count_;
-            return score::MakeUnexpected(JsonErrc::kInvalidJson, "Callback failed.");
+            return score::MakeUnexpected(Error::kParsingError, "Callback failed.");
         }
         ++this->count_;
         return ParserResult{ParserState::kRunning};
@@ -109,8 +102,8 @@ class FailingParser final : public internal::StructureParser
 }  // namespace
 
 /// Test that an error returned by any callback aborts parsing with that error.
-/// @trace           score::json::vajson::internal::StructureParser
-TEST(UT__Parser, Static__CallbackError)
+/// @trace           score::json::internal::parser::StructureParser
+TEST(StructureParserTest, PropagatesErrorOfAnyCallback)
 {
     constexpr std::string_view doc{R"({"key": [123, "string", null, true]})"};
     const std::size_t num_events{9};
@@ -118,28 +111,21 @@ TEST(UT__Parser, Static__CallbackError)
     for (std::size_t idx{0}; idx < num_events; ++idx)
     {
         SCOPED_TRACE(idx);
-        auto result{JsonData::FromBuffer(doc)};
-        ASSERT_TRUE(result.has_value());
-        JsonData data{std::move(result).value()};
+        JsonData data{doc};
 
         FailingParser parser{data, idx};
         const auto parse_result{parser.Parse()};
         ASSERT_FALSE(parse_result.has_value());
-        ASSERT_EQ(parse_result.error(), JsonErrc::kInvalidJson);
+        ASSERT_EQ(parse_result.error(), Error::kParsingError);
         ASSERT_EQ(parse_result.error().UserMessage(), std::string_view{"Callback failed."});
         EXPECT_EQ(parser.GetCount(), idx + 1U);
     }
 
-    auto result{JsonData::FromBuffer(doc)};
-    ASSERT_TRUE(result.has_value());
-    JsonData data{std::move(result).value()};
+    JsonData data{doc};
 
     FailingParser parser{data, num_events};
     ASSERT_TRUE(parser.Parse().has_value());
     EXPECT_EQ(parser.GetCount(), num_events);
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

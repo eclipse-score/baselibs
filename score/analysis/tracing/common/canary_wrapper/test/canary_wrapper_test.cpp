@@ -15,11 +15,7 @@
 #include <cstring>
 #include <string>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 // Test with uint64_t canaries (default)
@@ -404,6 +400,4 @@ TEST(CanaryWrapperTest, BothCanariesValidReturnsData)
     EXPECT_EQ(data.value().get(), 42);
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

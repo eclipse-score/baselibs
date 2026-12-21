@@ -15,13 +15,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 /// \brief The output representation when formatting the number to a string on the receiver side, e.g. in DltViewer.
@@ -34,9 +28,6 @@ enum class IntegerRepresentation : std::uint8_t
     kBinary = 0x03
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_INTEGER_REPRESENTATION_H

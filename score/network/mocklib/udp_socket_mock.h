@@ -17,9 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class UdpSocketMock : public UdpSocket
@@ -62,7 +60,6 @@ class UdpSocketMock : public UdpSocket
                 (noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_NETWORK_MOCKLIB_UDP_SOCKET_MOCK_H

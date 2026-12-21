@@ -29,7 +29,7 @@ jobs:
       matrix:
         include:
           - name: score-qnx-x86_64
-            bazel-config: score-qnx-x86_64-sdp_8.0.5
+            bazel-config: score-qnx-x86_64
             working-directory: "."
             bazel-target: "//score/..."
             bazel-disk-cache: score-qnx-x86_64
@@ -39,7 +39,7 @@ jobs:
               -//score/os/test:asil_qm_test
               -//score/os/test:grp_test
           - name: score-qnx-aarch64
-            bazel-config: score-qnx-aarch64-sdp_8.0.5
+            bazel-config: score-qnx-aarch64
             working-directory: "."
             bazel-target: "//score/..."
             bazel-disk-cache: score-qnx-aarch64
@@ -49,13 +49,13 @@ jobs:
               -//score/os/utils/inotify:unit_test
             extra-bazel-test-flags: "--test_timeout=120,600,1800,7200" # Increase test timeout due to QEMU emulation
           - name: x86_64-qnx (examples/integration)
-            bazel-config: x86_64-qnx-sdp_8.0.5
+            bazel-config: x86_64-qnx
             working-directory: "examples/integration"
             bazel-target: "//..."
             bazel-disk-cache: x86_64-qnx-integration
             bazel-test-target: "//..."
           - name: aarch64-qnx (examples/integration)
-            bazel-config: aarch64-qnx-sdp_8.0.5
+            bazel-config: aarch64-qnx
             working-directory: "examples/integration"
             bazel-target: "//..."
             bazel-disk-cache: aarch64-qnx-integration

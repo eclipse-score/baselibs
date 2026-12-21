@@ -16,14 +16,11 @@
 #include <sys/statfs.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 std::int32_t statfs(const char* file, struct statfs* buf);
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_STATFS_H

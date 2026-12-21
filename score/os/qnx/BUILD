@@ -145,10 +145,7 @@ cc_library(
     ],
     features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
-    visibility = [
-        "//tools/coverage:__pkg__",  # coverage scope (QNX)
-        "@score_baselibs//score/os:__subpackages__",
-    ],
+    visibility = ["//visibility:public"],
     deps = [
         "//third_party/libpcap",
         "@score_baselibs//score/os:errno",
@@ -230,12 +227,7 @@ cc_library(
     ],
     features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
-    visibility = [
-        "//tools/coverage:__pkg__",  # coverage scope (QNX)
-        "@score_baselibs//score/analysis/tracing/daemon:__subpackages__",
-        "@score_baselibs//score/os/mocklib/qnx:__subpackages__",
-        "@score_baselibs//score/os/test/qnx:__subpackages__",
-    ],
+    visibility = ["//visibility:public"],
     deps = [
         "//third_party/libpci",
         "@score_baselibs//score/os:errno",
@@ -470,10 +462,7 @@ cc_library(
     ],
     features = COMPILER_WARNING_FEATURES,
     target_compatible_with = ["@platforms//os:qnx"],
-    visibility = [
-        "//tools/coverage:__pkg__",  # coverage scope (QNX)
-        "@score_baselibs//score/os:__subpackages__",
-    ],
+    visibility = ["//visibility:public"],
     deps = [
         "//third_party/fscrypto",
         "@score_baselibs//score/os:errno",
@@ -498,11 +487,7 @@ cc_library(
     features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     target_compatible_with = ["@platforms//os:qnx"],
-    visibility = [
-        "//tools/coverage:__pkg__",  # coverage scope (QNX)
-        "@score_baselibs//score/analysis/tracing:__subpackages__",
-        "@score_baselibs//score/os:__subpackages__",
-    ],
+    visibility = ["//visibility:public"],
     deps = [
         "@score_baselibs//score/os:sigevent",
     ],

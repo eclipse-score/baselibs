@@ -17,20 +17,16 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 TEST(mmap, MapAndUnmap)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Map And Unmap");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that mmap maps file contents with multiple protection flags and munmap unmaps the region.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto filename{"mmap_file"};
     constexpr auto offset{0};
@@ -59,11 +55,10 @@ TEST(mmap, MapAndUnmap)
 
 TEST(mmap, MapFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Map Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that mmap with zero length and an invalid file descriptor returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr auto offset{0};
     constexpr auto size{0};
@@ -81,11 +76,10 @@ TEST(mmap, MapFailure)
 
 TEST(mmap, UnmapFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Unmap Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that munmap with an unaligned address and zero length fails with EINVAL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     void* invalid_address = reinterpret_cast<void*>(0xDEADBEEF);
     std::size_t size{0};
@@ -96,11 +90,10 @@ TEST(mmap, UnmapFailure)
 
 TEST(mmap, OpenAndCloseSharedMemory)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Open And Close Shared Memory");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that shm_open creates a shared memory object and shm_unlink removes it.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* name = "/test_mmap";
     Fcntl::Open oflag = Fcntl::Open::kCreate | Fcntl::Open::kReadWrite;
@@ -115,11 +108,10 @@ TEST(mmap, OpenAndCloseSharedMemory)
 
 TEST(mmap, ShmOpenNonExistingFile)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Shm Open Non Existing File");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that shm_open with an empty name returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const char* name = "";
     Fcntl::Open oflag = Fcntl::Open::kCreate | Fcntl::Open::kReadOnly | Fcntl::Open::kExclusive;
@@ -131,11 +123,10 @@ TEST(mmap, ShmOpenNonExistingFile)
 
 TEST(mmap, UnlinkNonExistentSharedMemory)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Unlink Non Existent Shared Memory");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that shm_unlink with an empty name fails with ENOENT.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     auto result = score::os::Mman::instance().shm_unlink("");
     EXPECT_FALSE(result.has_value());
@@ -145,11 +136,11 @@ TEST(mmap, UnlinkNonExistentSharedMemory)
 #if defined(__EXT_POSIX1_200112)
 TEST(mmap, OpenInvalidTypedMemory)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Open Invalid Typed Memory");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_typed_mem_open with an empty name fails across all typed memory flags.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const char* name = "";
     Fcntl::Open oflag = Fcntl::Open::kReadWrite;
@@ -164,11 +155,11 @@ TEST(mmap, OpenInvalidTypedMemory)
 
 TEST(mmap, GetInfoInvalidFD)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Get Info Invalid FD");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that posix_typed_mem_get_info with an invalid file descriptor fails with EBADF.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::int32_t invalid_fd = -1;
     struct posix_typed_mem_info info;
@@ -181,11 +172,11 @@ TEST(mmap, GetInfoInvalidFD)
 
 TEST(mmap, OpenTypedMemory)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Open Typed Memory");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that posix_typed_mem_open opens a valid typed memory object and yields a usable descriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* name = "/memory";
     Fcntl::Open oflag = Fcntl::Open::kReadOnly;
@@ -205,11 +196,12 @@ TEST(mmap, OpenTypedMemory)
 
 TEST(mmap, InfoTypedMemory)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Info Typed Memory");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that posix_typed_mem_get_info retrieves positive memory length for a valid typed memory descriptor.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const char* name = "/memory";
 
@@ -229,12 +221,6 @@ TEST(mmap, InfoTypedMemory)
 
 TEST(mmap, DefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "mmap Default Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     const auto default_instance = score::os::Mman::Default();
     ASSERT_TRUE(default_instance != nullptr);
     EXPECT_NO_THROW(std::ignore = dynamic_cast<score::os::internal::MmanImpl*>(default_instance.get()));
@@ -242,18 +228,10 @@ TEST(mmap, DefaultShallReturnImplInstance)
 
 TEST(MmanTest, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MmanTest PMRDefault Shall Return Impl Instance");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto instance = score::os::Mman::Default(memory_resource);
     ASSERT_TRUE(instance != nullptr);
     EXPECT_NO_THROW(std::ignore = dynamic_cast<score::os::internal::MmanImpl*>(instance.get()));
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

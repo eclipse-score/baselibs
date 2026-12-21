@@ -18,9 +18,7 @@
 
 #include "score/mw/log/logging.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 HashCalculatorFactory::HashCalculatorFactory(
@@ -73,5 +71,4 @@ Result<std::unique_ptr<IHashCalculator>> HashCalculatorFactory::CreateHashCalcul
     return result;
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

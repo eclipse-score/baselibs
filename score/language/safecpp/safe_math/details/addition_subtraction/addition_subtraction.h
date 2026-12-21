@@ -43,21 +43,21 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class UnsignedRHS,
           class R = prefer_first_type_t<TempR, bigger_type_t<UnsignedLHS, UnsignedRHS>>,
           typename std::enable_if_t<is_unsigned_integral<UnsignedLHS>::value &&
-                                        is_unsigned_integral<UnsignedRHS>::value && std::is_integral<R>::value,
+                                        is_unsigned_integral<UnsignedRHS>::value && std::is_integral_v<R>,
                                     bool> = true>
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter types.
 auto Add(UnsignedLHS lhs_unsigned, UnsignedRHS rhs_unsigned) noexcept -> ModeBasedReturnType<R, return_mode>;
 
 // coverity[autosar_cpp14_m3_2_3_violation : FALSE]
-template <ReturnMode return_mode = kDefaultReturnMode,
-          class TempR = void,
-          class LHS,
-          class SignedRHS,
-          class R = prefer_first_type_t<TempR, LHS>,
-          typename std::enable_if_t<std::is_integral<LHS>::value && is_signed_integral<SignedRHS>::value &&
-                                        std::is_integral<R>::value,
-                                    bool> = true>
+template <
+    ReturnMode return_mode = kDefaultReturnMode,
+    class TempR = void,
+    class LHS,
+    class SignedRHS,
+    class R = prefer_first_type_t<TempR, LHS>,
+    typename std::enable_if_t<std::is_integral_v<LHS> && is_signed_integral<SignedRHS>::value && std::is_integral_v<R>,
+                              bool> = true>
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter types.
 auto Add(LHS lhs, SignedRHS rhs_signed) noexcept -> ModeBasedReturnType<R, return_mode>;
@@ -69,7 +69,7 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class UnsignedRHS,
           class R = prefer_first_type_t<TempR, SignedLHS>,
           typename std::enable_if_t<is_signed_integral<SignedLHS>::value && is_unsigned_integral<UnsignedRHS>::value &&
-                                        std::is_integral<R>::value,
+                                        std::is_integral_v<R>,
                                     bool> = true>
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter types.
@@ -81,8 +81,8 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class FloatingLHS,
           class FloatingRHS,
           class R = prefer_first_type_t<TempR, bigger_type_t<FloatingLHS, FloatingRHS>>,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 auto Add(FloatingLHS lhs_floating, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>;
 
@@ -92,8 +92,8 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class FloatingLHS,
           class IntegralRHS,
           class R = prefer_first_type_t<TempR, FloatingLHS>,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_integral<IntegralRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_integral_v<IntegralRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 auto Add(FloatingLHS lhs_floating, IntegralRHS rhs_integral) noexcept -> ModeBasedReturnType<R, return_mode>;
 
@@ -103,22 +103,22 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class IntegralLHS,
           class FloatingRHS,
           class R = prefer_first_type_t<TempR, FloatingRHS>,
-          typename std::enable_if_t<std::is_integral<IntegralLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_integral_v<IntegralLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter types.
 auto Add(IntegralLHS lhs_integral, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>;
 
 // coverity[autosar_cpp14_m3_2_3_violation : FALSE]
-template <ReturnMode return_mode = kDefaultReturnMode,
-          class TempR = void,
-          class LHS,
-          class SignedRHS,
-          class R = prefer_first_type_t<TempR, LHS>,
-          typename std::enable_if_t<std::is_integral<LHS>::value && is_signed_integral<SignedRHS>::value &&
-                                        std::is_integral<R>::value,
-                                    bool> = true>
+template <
+    ReturnMode return_mode = kDefaultReturnMode,
+    class TempR = void,
+    class LHS,
+    class SignedRHS,
+    class R = prefer_first_type_t<TempR, LHS>,
+    typename std::enable_if_t<std::is_integral_v<LHS> && is_signed_integral<SignedRHS>::value && std::is_integral_v<R>,
+                              bool> = true>
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter types.
 auto Subtract(LHS lhs, SignedRHS rhs_signed) noexcept -> ModeBasedReturnType<R, return_mode>;
@@ -130,7 +130,7 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class UnsignedRHS,
           class R = prefer_first_type_t<TempR, SignedLHS>,
           typename std::enable_if_t<is_signed_integral<SignedLHS>::value && is_unsigned_integral<UnsignedRHS>::value &&
-                                        std::is_integral<R>::value,
+                                        std::is_integral_v<R>,
                                     bool> = true>
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter types.
@@ -143,7 +143,7 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class UnsignedRHS,
           class R = prefer_first_type_t<TempR, UnsignedLHS>,
           typename std::enable_if_t<is_unsigned_integral<UnsignedLHS>::value &&
-                                        is_unsigned_integral<UnsignedRHS>::value && std::is_integral<R>::value,
+                                        is_unsigned_integral<UnsignedRHS>::value && std::is_integral_v<R>,
                                     bool> = true>
 // We use this template trick to make an intelligent default choice for the return type while allowing a user to
 // specify the return type without having to specify the parameter types.
@@ -155,8 +155,8 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class FloatingLHS,
           class FloatingRHS,
           class R = prefer_first_type_t<TempR, bigger_type_t<FloatingLHS, FloatingRHS>>,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 auto Subtract(FloatingLHS lhs_floating, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>;
 
@@ -166,8 +166,8 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class FloatingLHS,
           class IntegralRHS,
           class R = prefer_first_type_t<TempR, FloatingLHS>,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_integral<IntegralRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_integral_v<IntegralRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 auto Subtract(FloatingLHS lhs_floating, IntegralRHS rhs_integral) noexcept -> ModeBasedReturnType<R, return_mode>;
 
@@ -177,8 +177,8 @@ template <ReturnMode return_mode = kDefaultReturnMode,
           class IntegralLHS,
           class FloatingRHS,
           class R = prefer_first_type_t<TempR, FloatingRHS>,
-          typename std::enable_if_t<std::is_integral<IntegralLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_integral_v<IntegralLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool> = true>
 auto Subtract(IntegralLHS lhs_integral, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>;
 
@@ -189,7 +189,7 @@ template <ReturnMode return_mode,
           class UnsignedRHS,
           class R,
           typename std::enable_if_t<is_unsigned_integral<UnsignedLHS>::value &&
-                                        is_unsigned_integral<UnsignedRHS>::value && std::is_integral<R>::value,
+                                        is_unsigned_integral<UnsignedRHS>::value && std::is_integral_v<R>,
                                     bool>>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
@@ -236,14 +236,14 @@ auto Add(UnsignedLHS lhs_unsigned, UnsignedRHS rhs_unsigned) noexcept -> ModeBas
 }
 
 // coverity[autosar_cpp14_m3_2_3_violation : FALSE]
-template <ReturnMode return_mode,
-          class TempR,
-          class LHS,
-          class SignedRHS,
-          class R,
-          typename std::enable_if_t<std::is_integral<LHS>::value && is_signed_integral<SignedRHS>::value &&
-                                        std::is_integral<R>::value,
-                                    bool>>
+template <
+    ReturnMode return_mode,
+    class TempR,
+    class LHS,
+    class SignedRHS,
+    class R,
+    typename std::enable_if_t<std::is_integral_v<LHS> && is_signed_integral<SignedRHS>::value && std::is_integral_v<R>,
+                              bool>>
 auto Add(LHS lhs, SignedRHS rhs_signed) noexcept -> ModeBasedReturnType<R, return_mode>
 {
     if (CmpLess(rhs_signed, 0))
@@ -266,7 +266,7 @@ template <ReturnMode return_mode,
           class UnsignedRHS,
           class R,
           typename std::enable_if_t<is_signed_integral<SignedLHS>::value && is_unsigned_integral<UnsignedRHS>::value &&
-                                        std::is_integral<R>::value,
+                                        std::is_integral_v<R>,
                                     bool>>
 auto Add(SignedLHS lhs_signed, UnsignedRHS rhs_unsigned) noexcept -> ModeBasedReturnType<R, return_mode>
 {
@@ -279,8 +279,8 @@ template <ReturnMode return_mode,
           class FloatingLHS,
           class FloatingRHS,
           class R,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool>>
 auto Add(FloatingLHS lhs_floating, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>
 {
@@ -303,8 +303,8 @@ template <ReturnMode return_mode,
           class FloatingLHS,
           class IntegralRHS,
           class R,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_integral<IntegralRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_integral_v<IntegralRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool>>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
@@ -331,8 +331,8 @@ template <ReturnMode return_mode,
           class IntegralLHS,
           class FloatingRHS,
           class R,
-          typename std::enable_if_t<std::is_integral<IntegralLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_integral_v<IntegralLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool>>
 auto Add(IntegralLHS lhs_integral, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>
 {
@@ -340,14 +340,14 @@ auto Add(IntegralLHS lhs_integral, FloatingRHS rhs_floating) noexcept -> ModeBas
 }
 
 // coverity[autosar_cpp14_m3_2_3_violation : FALSE]
-template <ReturnMode return_mode,
-          class TempR,
-          class LHS,
-          class SignedRHS,
-          class R,
-          typename std::enable_if_t<std::is_integral<LHS>::value && is_signed_integral<SignedRHS>::value &&
-                                        std::is_integral<R>::value,
-                                    bool>>
+template <
+    ReturnMode return_mode,
+    class TempR,
+    class LHS,
+    class SignedRHS,
+    class R,
+    typename std::enable_if_t<std::is_integral_v<LHS> && is_signed_integral<SignedRHS>::value && std::is_integral_v<R>,
+                              bool>>
 auto Subtract(LHS lhs, SignedRHS rhs_signed) noexcept -> ModeBasedReturnType<R, return_mode>
 {
     if (CmpLess(rhs_signed, 0U))
@@ -370,7 +370,7 @@ template <ReturnMode return_mode,
           class UnsignedRHS,
           class R,
           typename std::enable_if_t<is_signed_integral<SignedLHS>::value && is_unsigned_integral<UnsignedRHS>::value &&
-                                        std::is_integral<R>::value,
+                                        std::is_integral_v<R>,
                                     bool>>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
@@ -422,7 +422,7 @@ template <ReturnMode return_mode,
           class UnsignedRHS,
           class R,
           typename std::enable_if_t<is_unsigned_integral<UnsignedLHS>::value &&
-                                        is_unsigned_integral<UnsignedRHS>::value && std::is_integral<R>::value,
+                                        is_unsigned_integral<UnsignedRHS>::value && std::is_integral_v<R>,
                                     bool>>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
@@ -458,8 +458,8 @@ template <ReturnMode return_mode,
           class FloatingLHS,
           class FloatingRHS,
           class R,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool>>
 auto Subtract(FloatingLHS lhs_floating, FloatingRHS rhs_floating) noexcept -> ModeBasedReturnType<R, return_mode>
 {
@@ -479,8 +479,8 @@ template <ReturnMode return_mode,
           class FloatingLHS,
           class IntegralRHS,
           class R,
-          typename std::enable_if_t<std::is_floating_point<FloatingLHS>::value &&
-                                        std::is_integral<IntegralRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_floating_point_v<FloatingLHS> && std::is_integral_v<IntegralRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool>>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".
@@ -507,8 +507,8 @@ template <ReturnMode return_mode,
           class IntegralLHS,
           class FloatingRHS,
           class R,
-          typename std::enable_if_t<std::is_integral<IntegralLHS>::value &&
-                                        std::is_floating_point<FloatingRHS>::value && std::is_floating_point<R>::value,
+          typename std::enable_if_t<std::is_integral_v<IntegralLHS> && std::is_floating_point_v<FloatingRHS> &&
+                                        std::is_floating_point_v<R>,
                                     bool>>
 // Suppress "UNCAUGHT_EXCEPT" rule findings. This rule states: "Called function throws an exception of type
 // std::bad_variant_access".

@@ -25,9 +25,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Fcntl : public ObjectSeam<Fcntl>
@@ -103,23 +101,17 @@ class Fcntl : public ObjectSeam<Fcntl>
     Fcntl() = default;
 };
 
-namespace internal
-{
-
-namespace fcntl_helper
+namespace internal::fcntl_helper
 {
 score::cpp::expected<std::int32_t, Error> CommandToInteger(const Fcntl::Command command) noexcept;
 
 Fcntl::Open IntegerToOpenFlag(const std::int32_t flags) noexcept;
 std::int32_t OpenFlagToInteger(const Fcntl::Open flags) noexcept;
 std::int32_t OperationFlagToInteger(const Fcntl::Operation op) noexcept;
-}  // namespace fcntl_helper
+}  // namespace internal::fcntl_helper
 
-}  // namespace internal
-
-}  // namespace os
+}  // namespace score::os
    //
-}  // namespace score
 
 namespace score
 {

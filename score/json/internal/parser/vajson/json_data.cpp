@@ -15,121 +15,122 @@
 
 #include "score/json/internal/parser/vajson/json_data.h"
 #include <array>
+#include <cstddef>
+#include <ios>
 #include <istream>
-#include <memory>
-#include <sstream>
+#include <iterator>
+#include <string>
 #include <utility>
+#include <vector>
 
+#include "score/filesystem/error.h"
 #include "score/filesystem/filestream/file_factory.h"
 #include "score/filesystem/filestream/file_stream.h"
 #include "score/filesystem/path.h"
+#include "score/json/error.h"
 
 #include "score/json/internal/parser/vajson/json_ops.h"
-namespace score
+namespace score::json::internal::parser
 {
-namespace json
+namespace
 {
-namespace vajson
-{
+constexpr std::size_t kReadChunkSize{std::size_t{64U} * 1024U};
+/// @brief           Initial capacity of the string buffer
+constexpr std::size_t kStringBufferSize{1024U};
+}  // namespace
+
 /// @internal
-/// - Initialize the stream buffer from the given input stream.
+/// - Initialize the unread input with the whole document.
 /// - Set the capacity for the string buffer to the value defined in the static configuration.
 /// - Parse the BOM.
 /// @endinternal
-JsonData::JsonData(std::istream& input_stream) noexcept : stream_{input_stream}
+JsonData::JsonData(const StringView document) noexcept : input_{document}
 {
-    this->current_buffer_.reserve(internal::config::kStringBufferSize);
+    this->current_buffer_.reserve(kStringBufferSize);
     this->ParseBom();
 }
 
 /// @internal
-/// - Initialize the stream buffer from the given input stream.
-/// - Store the given input stream.
+/// - Store the document and initialize the unread input with it.
+/// - Set the capacity for the string buffer to the value defined in the static configuration.
+/// - Parse the BOM.
 /// @endinternal
-
-JsonData::JsonData(std::unique_ptr<std::istream> input_stream) noexcept : JsonData(*input_stream)
+JsonData::JsonData(std::vector<char> document) noexcept
+    : owned_document_{std::move(document)}, input_{owned_document_.data(), owned_document_.size()}
 {
-
-    this->owned_stream_ = std::move(input_stream);
+    this->current_buffer_.reserve(kStringBufferSize);
+    this->ParseBom();
 }
 
 /// @internal
-/// - Create the input stream from the file.
-/// - If the file has been opened successfully.
-///   - Then create & return the JsonData object.
-/// - Else return a JsonErrc containing the original error message.
+/// - Open the file, returning an I/O error if it is not a regular file.
+/// - If the file has been opened successfully:
+///   - Return an I/O error if the reported file size exceeds max_size.
+///   - Read the file in chunks into memory, returning an I/O error once it exceeds max_size.
+///   - If the file has been read successfully, then create & return the JsonData object owning the content.
+/// - Otherwise return an I/O error containing the error message.
 /// @endinternal
-auto JsonData::FromFile(const std::string_view path) noexcept -> Result<JsonData>
+auto JsonData::FromFile(const std::string_view path, const std::size_t max_size) noexcept -> Result<JsonData>
 {
     // Open file using score filesystem
     score::filesystem::FileFactory factory{};
-    score::filesystem::Path file_path{std::string(path.data(), path.size())};
+    const score::filesystem::Path file_path{std::string(path.data(), path.size())};
 
-    auto file_result{factory.Open(file_path, std::ios::in | std::ios::binary)};
-    Result<JsonData> result{score::MakeUnexpected(JsonErrc::kStreamFailure, "Could not open file")};
+    auto file_result{factory.OpenRegularFile(file_path, std::ios::in | std::ios::binary)};
+    if ((!file_result.has_value()) && (file_result.error() == score::filesystem::ErrorCode::kNotARegularFile))
+    {
+        return score::MakeUnexpected(Error::kIoError, "Not a regular file");
+    }
+    Result<JsonData> result{score::MakeUnexpected(Error::kIoError, "Could not open file")};
     if (file_result.has_value())
     {
-        // Read the whole file into an owned buffer once, then parse it through the same in-memory istringstream
-        // fast path used for FromBuffer. Parsing directly off the file stream is slow because the reader issues
-        // seekg calls, which are expensive on a filebuf but O(1) on an in-memory stringbuf.
         std::istream& file{*file_result.value()};
         file.seekg(0, std::ios::end);
-        const std::streamoff size{file.tellg()};
+        const std::streamoff reported_size{file.tellg()};
         file.seekg(0, std::ios::beg);
-        if (file.fail() || (size < 0))
+        if (file.fail() || (reported_size < 0))
         {
-            return score::MakeUnexpected(JsonErrc::kStreamFailure, "Could not read file");
+            return score::MakeUnexpected(Error::kIoError, "Could not read file");
         }
-        std::string content(static_cast<std::size_t>(size), '\0');
-        // Read through the unformatted input layer so an I/O error sets badbit and a short read is detectable
-        static_cast<void>(file.read(content.data(), size));
-        if (file.bad() || (file.gcount() != size))
+        if (static_cast<std::size_t>(reported_size) > max_size)
         {
-            return score::MakeUnexpected(JsonErrc::kStreamFailure, "Could not read file");
+            return score::MakeUnexpected(Error::kIoError, "File too large");
         }
-        std::unique_ptr<std::istream> stream{std::make_unique<std::istringstream>(std::move(content))};
-        result.emplace(JsonData{std::move(stream)});
+        std::vector<char> content{};
+        content.reserve(static_cast<std::size_t>(reported_size));
+        std::vector<char> chunk(kReadChunkSize);
+        while (file.good())
+        {
+            static_cast<void>(file.read(chunk.data(), static_cast<std::streamsize>(chunk.size())));
+            const auto count{static_cast<std::size_t>(file.gcount())};
+            // The reported size can be wrong, e.g. for a file that grows, so the limit also applies to the bytes read.
+            if (count > (max_size - content.size()))
+            {
+                return score::MakeUnexpected(Error::kIoError, "File too large");
+            }
+            static_cast<void>(content.insert(
+                content.end(), chunk.cbegin(), std::next(chunk.cbegin(), static_cast<std::ptrdiff_t>(count))));
+        }
+        if (file.bad())
+        {
+            return score::MakeUnexpected(Error::kIoError, "Could not read file");
+        }
+        result.emplace(JsonData{std::move(content)});
     }
 
     return result;
 }
 
 /// @internal
-/// - Create the input stream from a buffer.
-/// - Create & return the JsonData object.
-/// @endinternal
-auto JsonData::FromBuffer(const std::string_view buffer) noexcept -> Result<JsonData>
-{
-    std::unique_ptr<std::istream> iss{std::make_unique<std::istringstream>(std::string{buffer})};
-    return Result<JsonData>{JsonData{std::move(iss)}};
-}
-
-/// @internal
-/// - If the first three bytes of the document are the UTF-8 BOM:
-///   - Move the stream buffer past the BOM.
-/// - If the stream is too short for a BOM check:
-///   - Ensure the stream state is cleared and position is restored.
+/// - If the document starts with the UTF-8 BOM:
+///   - Skip the BOM.
 /// @endinternal
 void JsonData::ParseBom() noexcept
 {
     constexpr std::array<const char, 3> kUtf8Bom{'\xEF', '\xBB', '\xBF'};
-    const std::string_view view{kUtf8Bom.data(), kUtf8Bom.size()};
 
-    internal::JsonOps ops{*this};
-
-    // ReadString consumes the BOM if present and rewinds otherwise.
-    const Result<bool> result{ops.ReadString(view)};
-
-    if (!result.has_value())
-    {
-        // ReadString failed (e.g., stream shorter than BOM).
-        // Ensure stream is in a usable state for subsequent parsing.
-        auto& stream{this->stream_.get()};
-        stream.clear(stream.rdstate() & ~(std::ios::failbit | std::ios::eofbit));
-        stream.seekg(0, std::ios::beg);
-    }
+    JsonOps ops{*this};
+    static_cast<void>(ops.ReadString(StringView{kUtf8Bom.data(), kUtf8Bom.size()}));
 }
 
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser

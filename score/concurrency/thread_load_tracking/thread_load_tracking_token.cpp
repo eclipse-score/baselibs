@@ -13,11 +13,13 @@
 #include "score/concurrency/thread_load_tracking/thread_load_tracking_token.h"
 
 #include "score/concurrency/thread_load_tracking/thread_load_tracking.h"
+#include "score/quality/compiler_warnings/warnings.h"
 
-namespace score
+namespace score::concurrency
 {
-namespace concurrency
-{
+
+DISABLE_WARNING_PUSH
+DISABLE_WARNING_DEPRECATED
 
 ThreadLoadTrackingToken::ThreadLoadTrackingToken(ThreadLoadTracking& tracking,
                                                  const ThreadLoadTrackingState& state) noexcept
@@ -44,5 +46,6 @@ ThreadLoadTrackingToken::~ThreadLoadTrackingToken() noexcept
     End();
 }
 
-}  // namespace concurrency
-}  // namespace score
+DISABLE_WARNING_POP
+
+}  // namespace score::concurrency

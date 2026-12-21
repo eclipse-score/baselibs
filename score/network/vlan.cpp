@@ -15,9 +15,7 @@
 #include "score/os/socket.h"
 #include "score/os/version.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -51,5 +49,4 @@ Vlan& Vlan::instance() noexcept
     return select_instance(instance);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

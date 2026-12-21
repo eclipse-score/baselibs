@@ -20,14 +20,12 @@
  * ODR Rule : A type, object or function that is used in multiple translation units shall be declared in one and only
  * one file.
  */
-namespace score
-{
-namespace os
+
+namespace score::os
 {
 // Forward declaration of Error class is used to avoid circular dependency issue
 class Error;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_ERRNO_DECL_H

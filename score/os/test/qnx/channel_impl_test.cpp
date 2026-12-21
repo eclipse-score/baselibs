@@ -79,11 +79,10 @@ class ChannelImplFixture : public ::testing::Test
 
 TEST_F(ChannelImplFixture, MsgReceiveReturnsErrorIfInvalidChId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message receive returns Error If Invalid Ch Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgReceive returns an error when given an invalid channel ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = unit_->MsgReceive(kInvalidId, kNoMsg, kNoBytes, kNoInfo);
     EXPECT_FALSE(result.has_value());
@@ -91,11 +90,10 @@ TEST_F(ChannelImplFixture, MsgReceiveReturnsErrorIfInvalidChId)
 
 TEST_F(ChannelImplFixture, MsgReceivevReturnsErrorIfInvalidChId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message receivev returns Error If Invalid Ch Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgReceivev returns an error when given an invalid channel ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto riov_size = 8;
     iov_t riov[riov_size]{};
@@ -107,11 +105,10 @@ TEST_F(ChannelImplFixture, MsgReceivevReturnsErrorIfInvalidChId)
 
 TEST_F(ChannelImplFixture, MsgReceivePulseReturnsErrorIfInvalidChId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message receive Pulse returns Error If Invalid Ch Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgReceivePulse returns an error when given an invalid channel ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = unit_->MsgReceivePulse(kInvalidId, kNoMsg, kNoBytes, kNoInfo);
     EXPECT_FALSE(result.has_value());
@@ -119,11 +116,10 @@ TEST_F(ChannelImplFixture, MsgReceivePulseReturnsErrorIfInvalidChId)
 
 TEST_F(ChannelImplFixture, MsgReplyReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message reply returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgReply returns an error when given an invalid receive ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto buff_size = 255;
     char buff[buff_size];
@@ -135,11 +131,10 @@ TEST_F(ChannelImplFixture, MsgReplyReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, MsgReplyvReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message reply returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgReplyv returns an error when given an invalid receive ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto riov_size = 8;
     iov_t riov[riov_size]{};
@@ -151,11 +146,10 @@ TEST_F(ChannelImplFixture, MsgReplyvReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, MsgErrorReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message Error returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgError returns an error when given an invalid receive ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr std::int32_t error = EOK;
     const auto result = unit_->MsgError(kInvalidId, error);
@@ -164,11 +158,10 @@ TEST_F(ChannelImplFixture, MsgErrorReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, MsgSendReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message send returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgSend returns an error when given an invalid connection ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     MessageData data{};
     const auto result = unit_->MsgSend(kInvalidId, &data, sizeof(data), kNoReply, kNoBytes);
@@ -177,11 +170,10 @@ TEST_F(ChannelImplFixture, MsgSendReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, MsgSendvReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message Sendv returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgSendv returns an error when given an invalid connection ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr auto iov_size = 8;
     iov_t siov[iov_size]{};
@@ -194,11 +186,11 @@ TEST_F(ChannelImplFixture, MsgSendvReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, SetIovFillsPredefinedMsgData)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Set Iov Fills Predefined Msg Data");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that SetIov initializes an iov_t structure with the given mutable data pointer and length.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     iov_t msg{};
     MessageData data{};
@@ -212,11 +204,12 @@ TEST_F(ChannelImplFixture, SetIovFillsPredefinedMsgData)
 
 TEST_F(ChannelImplFixture, SetIovConstFillsPredefinedMsgData)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Set Iov Const Fills Predefined Msg Data");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that SetIovConst initializes an iov_t structure with the given const data pointer and length.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     iov_t msg{};
     MessageData data{};
@@ -230,11 +223,10 @@ TEST_F(ChannelImplFixture, SetIovConstFillsPredefinedMsgData)
 
 TEST_F(ChannelImplFixture, MsgSendPulseReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message send Pulse returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgSendPulse returns an error when given an invalid connection ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr std::int32_t calling_thread_priority{-1};
     constexpr std::int32_t code{0};
@@ -247,11 +239,10 @@ TEST_F(ChannelImplFixture, MsgSendPulseReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, MsgSendPulsePtrReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message send Pulse Ptr returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgSendPulsePtr returns an error when given an invalid connection ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr std::int32_t calling_thread_priority{-1};
     constexpr std::int32_t code{0};
@@ -264,11 +255,10 @@ TEST_F(ChannelImplFixture, MsgSendPulsePtrReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, MsgDeliverEventReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message Deliver Event returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgDeliverEvent returns an error when given an invalid receive ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr sigevent* no_event{nullptr};
     const auto result = unit_->MsgDeliverEvent(kInvalidId, no_event);
@@ -277,11 +267,11 @@ TEST_F(ChannelImplFixture, MsgDeliverEventReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, ConnectClientInfoReturnsErrorIfNonExistingCoid)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Connect Client Info returns Error If Non Existing Coid");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ConnectClientInfo returns an error when given a non-existing connection ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr int32_t non_existing_coid{std::numeric_limits<int32_t>::min()};
     constexpr _client_info* no_client_info{nullptr};
@@ -294,11 +284,11 @@ TEST_F(ChannelImplFixture, ConnectClientInfoReturnsErrorIfNonExistingCoid)
 
 TEST_F(ChannelImplFixture, ConnectServerInfoReturnsErrorIfNonExistingPid)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Connect Client Info returns Error If Non Existing Coid");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that ConnectServerInfo returns an error when given an invalid process ID and connection ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr int32_t invalid_pid{-1};  // kInvalidPid value 0 means current process here
     constexpr int32_t non_existing_scoid{std::numeric_limits<int32_t>::min()};
@@ -311,11 +301,10 @@ TEST_F(ChannelImplFixture, ConnectServerInfoReturnsErrorIfNonExistingPid)
 
 TEST_F(ChannelImplFixture, ConnectAttachReturnsErrorIfInvalidInput)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Connect Attach returns Error If Invalid Input");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that ConnectAttach returns an error when given an invalid channel ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = unit_->ConnectAttach(kAttachId, kInvalidPid, kInvalidId, kAttachIndex, kAttachFlags);
     EXPECT_FALSE(result.has_value());
@@ -323,11 +312,10 @@ TEST_F(ChannelImplFixture, ConnectAttachReturnsErrorIfInvalidInput)
 
 TEST_F(ChannelImplFixture, ConnectDetachReturnsErrorIfInvalidRcvId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Connect Detach returns Error If Invalid Rcv Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that ConnectDetach returns an error when given an invalid connection ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto result = unit_->ConnectDetach(kInvalidId);
     EXPECT_FALSE(result.has_value());
@@ -335,11 +323,11 @@ TEST_F(ChannelImplFixture, ConnectDetachReturnsErrorIfInvalidRcvId)
 
 TEST_F(ChannelImplFixture, ConnectAttachAndDetatchFlow)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Connect Attach And Detatch Flow");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that ConnectAttach attaches to a created channel and ConnectDetach detaches the connection.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto chid = ChannelCreate(kOpenFlags);
     const auto coid = this->unit_->ConnectAttach(kAttachId, kAttachId, chid, kAttachIndex, kAttachFlags);
@@ -350,11 +338,12 @@ TEST_F(ChannelImplFixture, ConnectAttachAndDetatchFlow)
 
 TEST_F(ChannelImplFixture, ConnectAttachAndMsgRegisterUnregisterEventFlow)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Connect Attach And Msg Register Event Flow");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty(
+        "Description",
+        "Check that MsgRegisterEvent and MsgUnregisterEvent succeed for a signal event on a valid connection.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto chid = ChannelCreate(kOpenFlags);
     const auto coid = this->unit_->ConnectAttach(kAttachId, kAttachId, chid, kAttachIndex, kAttachFlags);
@@ -371,11 +360,12 @@ TEST_F(ChannelImplFixture, ConnectAttachAndMsgRegisterUnregisterEventFlow)
 
 TEST_F(ChannelImplFixture, MsgRegisterEventReturnsError)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MsgRegisterEvent returns error if called with invalid connection id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that MsgRegisterEvent returns an error when given a null event pointer and invalid connection ID.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     constexpr sigevent* no_event{nullptr};
     const auto result = this->unit_->MsgRegisterEvent(no_event, kInvalidId);
@@ -384,11 +374,10 @@ TEST_F(ChannelImplFixture, MsgRegisterEventReturnsError)
 
 TEST_F(ChannelImplFixture, MsgUnregisterEventReturnsError)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "MsgRegisterEvent returns error if called with invalid connection id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that MsgUnregisterEvent returns an error for an unregistered signal event.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct sigevent event{};
     SIGEV_SIGNAL_INIT(&event, SIGUSR2);
@@ -398,11 +387,12 @@ TEST_F(ChannelImplFixture, MsgUnregisterEventReturnsError)
 
 TEST_F(ChannelImplFixture, MsgDeliverEventFlow)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message Deliver Event Flow");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that registering, sending, delivering, receiving, and unregistering a pulse event succeeds "
+                   "across client and server threads.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // This test sends MsgDeliverEvent from main thread to client.
     // Sequence call:
@@ -500,11 +490,11 @@ TEST_F(ChannelImplFixture, MsgDeliverEventFlow)
 
 TEST_F(ChannelImplFixture, MessageFlow_SendReceiveReply)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Message Flow: Send receive Reply");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that MsgSendv, MsgReceivev, and MsgReplyv exchange a vectorized message between threads.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     /*
         MsgSendv is called from main thread and gets blocked until client reads the message by MsgReceivev and reply

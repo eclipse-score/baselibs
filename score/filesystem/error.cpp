@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/filesystem/error.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 namespace
@@ -131,6 +129,9 @@ class FilesystemErrorDomain final : public score::result::ErrorDomain
             case static_cast<score::result::ErrorCode>(ErrorCode::kCloseFailed):
                 return "Close failed";
             // coverity[autosar_cpp14_m6_4_5_violation]
+            case static_cast<score::result::ErrorCode>(ErrorCode::kNotARegularFile):
+                return "Not a regular file";
+            // coverity[autosar_cpp14_m6_4_5_violation]
             default:
                 return "Unknown Error!";
         }
@@ -145,5 +146,4 @@ score::result::Error MakeError(const ErrorCode code, const std::string_view user
     return {static_cast<score::result::ErrorCode>(code), filesystem_error_domain, user_message};
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

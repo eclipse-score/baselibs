@@ -20,6 +20,6 @@
     "logFilePath": "/tmp",
     "numberOfSlots": 8,
     "slotSizeBytes": 1500,
-    "datarouterUid": 1038,
+    "datarouterUid": 1039,
     "dynamicDatarouterIdentifiers" : true
 }

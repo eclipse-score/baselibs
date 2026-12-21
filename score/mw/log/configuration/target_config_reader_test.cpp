@@ -18,13 +18,7 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
@@ -57,7 +51,7 @@ const ContextLogLevelMap kContextConfigLogLevel{{LoggingIdentifier{"vcip"}, LogL
                                                 {LoggingIdentifier{"vcom"}, LogLevel::kOff}};
 const std::size_t kNumberOfSlots{8};
 const std::size_t kSlotSizeBytes{1500};
-const std::size_t kDatarouterUid{1038};
+const std::size_t kDatarouterUid{1039};
 const bool kDynamicDatarouterIdentifiers{true};
 class TargetConfigReaderFixture : public ::testing::Test
 {
@@ -150,10 +144,8 @@ class TargetConfigReaderFixture : public ::testing::Test
 
 TEST_F(TargetConfigReaderFixture, NoConfigFilesShallFail)
 {
-    RecordProperty("Requirement", "SCR-7263537, SCR-7263552");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "TargetConfigReader shall return an error if no configuration files are found");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // For the case that no configuration files exist.
@@ -165,11 +157,10 @@ TEST_F(TargetConfigReaderFixture, NoConfigFilesShallFail)
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseEcuIdFromEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316, SCR-1634075");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config, comp_req__log__cfg_log_ecu_id");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the DLT ECU ID from the configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetEcuId(), kEcuConfigEcuId);
@@ -177,11 +168,11 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseEcuIdFromEcuConfig)
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppIdFromAppConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__log__cfg_file, comp_req__log__cfg_precedence, comp_req__log__cfg_log_app_id");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the DLT Application ID from the configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetAppId(), kAppConfigAppId);
@@ -189,12 +180,11 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppIdFromAppConfig)
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelFromAppConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
         "TargetConfigReader shall parse the DLT Application log level from the configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetDefaultLogLevel(), kAppConfigLogLevel);
@@ -202,11 +192,10 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelFromAppConfig)
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogModeFromAppConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the logging mode from the configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetLogMode(), kAppConfigLogMode);
@@ -214,11 +203,10 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogModeFromAppConfig)
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppDescriptionFromAppConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_file");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the application description from the configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetAppDescription(), kAppDescription);
@@ -226,12 +214,10 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseAppDescriptionFromAppCon
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseBufferOverwriteOnFullStatusFromAppConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "TargetConfigReader shall parse the overwrite ring buffer option from the configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_TRUE(GetReader().ReadConfig()->GetRingBufferOverwriteOnFull());
@@ -239,12 +225,11 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseBufferOverwriteOnFullSta
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseStackBufferSizeFromEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
         "TargetConfigReader shall parse the stack buffer size in shared memory from the configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetStackBufferSize(), kEcuConfigStackBufferSize);
@@ -252,12 +237,11 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseStackBufferSizeFromEcuCo
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseRingBufferSizeFromEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316, SCR-1634075");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
         "TargetConfigReader shall parse the ring buffer size in shared memory from the configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetRingBufferSize(), kEcuConfigRingBufferSize);
@@ -265,12 +249,11 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseRingBufferSizeFromEcuCon
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelConsoleFromEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316, SCR-1634075");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the default log level threshold for console logging from the "
                    "configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetDefaultConsoleLogLevel(), kEcuConfigLogLevelConsole);
@@ -278,12 +261,11 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogLevelConsoleFromEcuCo
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogFilePathFromAppConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_sink_device");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse the default log file path for console logging from the "
                    "configuration file correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetLogFilePath(), kAppConfigLogFilePath);
@@ -291,12 +273,11 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseLogFilePathFromAppConfig
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseContextLogLevelFromEcuAndAppConfig)
 {
-    RecordProperty("Requirement", "SCR-1633316, SCR-1634075");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_precedence");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader shall parse and combine the context log levels from the "
                    "configuration files correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetContextLogLevel(), kCombinedContextLogLevel);
@@ -304,10 +285,9 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseContextLogLevelFromEcuAn
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseNumberOfSlots)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "TargetConfigReader shall parse the number of slots for preallocation correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetNumberOfSlots(), kNumberOfSlots);
@@ -315,10 +295,9 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseNumberOfSlots)
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseSlotSizeBytes)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "TargetConfigReader shall parse the size of the slots for preallocation correctly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetSlotSizeInBytes(), kSlotSizeBytes);
@@ -326,11 +305,10 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseSlotSizeBytes)
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseDynamicDatarouterIdentifiers)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
     RecordProperty("Description",
                    "TargetConfigReader shall parse if datarouter dyanmic identifiers flag is enabled or not.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetDynamicDatarouterIdentifiers(), kDynamicDatarouterIdentifiers);
@@ -338,10 +316,9 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseDynamicDatarouterIdentif
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseDataRouterUid)
 {
-    RecordProperty("Requirement", "SCR-1633316");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__global_config");
     RecordProperty("Description", "TargetConfigReader shall parse datarouter user ID.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     EXPECT_EQ(GetReader().ReadConfig()->GetDataRouterUid(), kDatarouterUid);
@@ -349,12 +326,11 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseDataRouterUid)
 
 TEST_F(TargetConfigReaderFixture, AppConfigSyntaxErrorShallFallbackToEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-7263547");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_syntax_err");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty(
         "Description",
         "TargetConfigReader fall back to the ECU config file if the application config files contains syntax errors.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config contains a syntax error.
@@ -366,12 +342,11 @@ TEST_F(TargetConfigReaderFixture, AppConfigSyntaxErrorShallFallbackToEcuConfig)
 
 TEST_F(TargetConfigReaderFixture, WrongStructureConfigFileShallCauseDefaultAppId)
 {
-    RecordProperty("Requirement", "SCR-7263547");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default application id if the configuration file "
                    "does not contain a valid JSON structure");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config has wrong structure.
@@ -383,12 +358,11 @@ TEST_F(TargetConfigReaderFixture, WrongStructureConfigFileShallCauseDefaultAppId
 
 TEST_F(TargetConfigReaderFixture, WrongLogLevelValueShallFallbackToEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-7263547");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the ECU config file if the if the logLevelThresholdConsole "
                    "has wrong value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config has wrong structure.
@@ -400,12 +374,11 @@ TEST_F(TargetConfigReaderFixture, WrongLogLevelValueShallFallbackToEcuConfig)
 
 TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogLevelFallbackToEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-7263548");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
                    "config file contains an invalid log level.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config contains invalid default log level.
@@ -417,12 +390,11 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogLevelFallbackToEcuConfig)
 
 TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogModeFallbackToEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-7263548");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
                    "config file contains an invalid log mode.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config contains invalid log mode.
@@ -434,12 +406,11 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogModeFallbackToEcuConfig)
 
 TEST_F(TargetConfigReaderFixture, AppConfigInvalidContextConfigFallbackToEcuConfig)
 {
-    RecordProperty("Requirement", "SCR-7263548");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the valid value from the ECU configuration file if the application "
                    "config file contains an invalid log level for a context.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config contains invalid context log level entries.
@@ -451,11 +422,10 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidContextConfigFallbackToEcuConf
 
 TEST_F(TargetConfigReaderFixture, WrongEntriesToContextConfigslShallReturnEmptyContextLogLevel)
 {
-    RecordProperty("Requirement", "SCR-7263548");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
     RecordProperty("Description",
                    "TargetConfigReader shall return empty context config log level when providing wrong entries.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config contains invalid context config entries.
@@ -467,12 +437,11 @@ TEST_F(TargetConfigReaderFixture, WrongEntriesToContextConfigslShallReturnEmptyC
 
 TEST_F(TargetConfigReaderFixture, WhenInvalidFilePathReaderShallReturnDefaultAppId)
 {
-    RecordProperty("Requirement", "SCR-7263537, SCR-7263552");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default application id if the configuration file "
                    "does not exist");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config does not exist
@@ -484,12 +453,11 @@ TEST_F(TargetConfigReaderFixture, WhenInvalidFilePathReaderShallReturnDefaultApp
 
 TEST_F(TargetConfigReaderFixture, EmptyConfigFileShallCauseDefaultAppId)
 {
-    RecordProperty("Requirement", "SCR-7263552");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default application id if the configuration file "
                    "does not contain any value");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // The application config does not exist
@@ -501,12 +469,11 @@ TEST_F(TargetConfigReaderFixture, EmptyConfigFileShallCauseDefaultAppId)
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallFallBackToContextLogLevelDefaultWhenNoValidValueInConfigurationFiles)
 {
-    RecordProperty("Requirement", "SCR-7263548, SCR-7263552");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_defaults");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description",
                    "TargetConfigReader fall back to the hard-coded default context log level values if there is no "
                    "valid value in the configuration files");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     SetConfigurationFiles({KCtxLevelBrokenConfigFile()});
@@ -515,7 +482,4 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallFallBackToContextLogLevelDefa
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

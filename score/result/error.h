@@ -19,9 +19,7 @@
 #include <ostream>
 #include <string_view>
 
-namespace score
-{
-namespace result
+namespace score::result
 {
 
 namespace details
@@ -131,7 +129,6 @@ bool operator!=(const score::result::Error& lhs, const score::result::Error& rhs
 /// to human readable representation)
 std::ostream& operator<<(std::ostream& out, const score::result::Error& value) noexcept;
 
-}  // namespace result
-}  // namespace score
+}  // namespace score::result
 
 #endif  // SCORE_LIB_RESULT_ERROR_H

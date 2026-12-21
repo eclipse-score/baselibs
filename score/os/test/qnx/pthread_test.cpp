@@ -19,12 +19,12 @@ namespace
 
 TEST(PthreadNameTest, GetNameFailsWhenBufferSizeTooBig)
 {
-
-    RecordProperty("ParentRequirement", "SCR-4977102");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Get Name Fails When Buffer Size Too Big");
-    RecordProperty("TestingTechnique", "T-REQ");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty(
+        "Description",
+        "Check that QnxPthread::getname_np returns a failure result when the buffer size exceeds INT32_MAX.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const std::size_t size_too_big = static_cast<std::size_t>(std::numeric_limits<std::int32_t>::max()) + 1;
     char buffer[4096];  // fails to allocate buffer with `size_too_big` amount on stack. Follow up operation which
@@ -38,12 +38,6 @@ TEST(PthreadNameTest, GetNameFailsWhenBufferSizeTooBig)
 
 TEST(QnxPthreadTest, PMRDefaultShallReturnImplInstance)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "PMR Default Shall Return Impl Instance");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
     const auto instance = score::os::Pthread::Default(memory_resource);
     ASSERT_TRUE(instance != nullptr);

@@ -25,6 +25,13 @@ namespace
 
 TEST(PathmgrTest, PathmgrUnlinkReturnsErrorForMissingLink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pathmgr::pathmgr_unlink returns a failure result with ENOENT or ENOSYS when unlinking "
+                   "a non-existent path.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     const auto result = Pathmgr::instance().pathmgr_unlink("/tmp/non_existing_procmgr_link_for_test");
     ASSERT_FALSE(result.has_value());
 
@@ -35,6 +42,13 @@ TEST(PathmgrTest, PathmgrUnlinkReturnsErrorForMissingLink)
 
 TEST(PathmgrTest, PathmgrSymlinkAndUnlink)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that Pathmgr::pathmgr_symlink creates a symbolic link and Pathmgr::pathmgr_unlink removes "
+                   "it successfully.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     constexpr auto kTarget = "/dev/shmem";
     constexpr auto kLink = "/tmp/pathmgr_symlink_test";
 
@@ -50,6 +64,13 @@ TEST(PathmgrTest, PathmgrSymlinkAndUnlink)
 
 TEST(PathmgrTest, PathmgrSymlinkReturnsEbusyWhenAlreadyExists)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pathmgr::pathmgr_symlink returns kDeviceOrResourceBusy when creating a symbolic link "
+                   "that already exists.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     constexpr auto kTarget = "/dev/shmem";
     constexpr auto kLink = "/tmp/pathmgr_symlink_ebusy_test";
 
@@ -71,6 +92,13 @@ TEST(PathmgrTest, PathmgrSymlinkReturnsEbusyWhenAlreadyExists)
 
 TEST(PathmgrTest, PathmgrSymlinkReturnsErrorForInvalidPath)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that Pathmgr::pathmgr_symlink returns kInvalidArgument on QNX 8 when given an empty target "
+                   "path.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     // On QNX8, an empty path string causes ::pathmgr_symlink to fail with EINVAL.
     // On QNX7, it may succeed (different validation behavior).
     const auto result = Pathmgr::instance().pathmgr_symlink("", "/tmp/pathmgr_error_test");

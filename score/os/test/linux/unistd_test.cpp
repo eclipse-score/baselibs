@@ -11,6 +11,7 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 #include "score/os/linux/unistd.h"
+#include "score/quality/compiler_warnings/warnings.h"
 
 #include "gtest/gtest.h"
 
@@ -19,6 +20,13 @@ namespace
 
 TEST(Daemon, RunDaemonInChildProcess_NoError)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that daemon succeeds in a forked child process with nochdir=0 and noclose=1 so the "
+                   "child exits with status zero.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     const auto pid = ::fork();
     if (pid == -1)
     {
@@ -50,10 +58,23 @@ TEST(Daemon, RunDaemonInChildProcess_NoError)
 
 TEST(Pipe2, PassInvalidFlagGetFailure)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that pipe2 delegates an invalid flags argument to the OS and propagates the -1 return "
+                   "value.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
     constexpr int invalid_flag{-1};
     int32_t fds[2] = {};
 
+    // The deprecated function is called on purpose, to test it until it is removed.
+    // clang-format off
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     const int val = score::os::pipe2(fds, invalid_flag);
+    DISABLE_WARNING_POP
+    // clang-format on
 
     ASSERT_EQ(val, -1);
 }

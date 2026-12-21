@@ -34,6 +34,11 @@ TYPED_TEST_SUITE_P(DivisionMultipleTypesTest);
 
 TYPED_TEST_P(DivisionMultipleTypesTest, DivisionWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that exact integral division returns the quotient.");
+
     using TPair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -47,6 +52,11 @@ TYPED_TEST_P(DivisionMultipleTypesTest, DivisionWorks)
 
 TYPED_TEST_P(DivisionMultipleTypesTest, DivisionWithRoundingReturnsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that an integral division with a remainder reports implicit rounding.");
+
     using TPair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -62,6 +72,11 @@ TYPED_TEST_P(DivisionMultipleTypesTest, DivisionWithRoundingReturnsError)
 
 TYPED_TEST_P(DivisionMultipleTypesTest, DivisionByZeroReturnsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that division by an integral zero divisor reports an error.");
+
     using TPair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -106,6 +121,12 @@ TYPED_TEST_SUITE_P(DivisionUnsignedSignedTest);
 
 TYPED_TEST_P(DivisionUnsignedSignedTest, DivisionWithPositiveSignWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that dividing an unsigned value by a positive signed value returns the quotient.");
+
     using TPair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -118,6 +139,12 @@ TYPED_TEST_P(DivisionUnsignedSignedTest, DivisionWithPositiveSignWorks)
 
 TYPED_TEST_P(DivisionUnsignedSignedTest, DivisionWithNegativeSignWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description", "Check that dividing an unsigned value by a negative signed value returns the signed quotient.");
+
     using TPair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -144,6 +171,12 @@ TYPED_TEST_SUITE_P(DivisionSignedUnsignedTest);
 
 TYPED_TEST_P(DivisionSignedUnsignedTest, DivisionWithPositiveSignWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that dividing a signed value by an unsigned value returns the quotient.");
+
     using TPair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -156,6 +189,13 @@ TYPED_TEST_P(DivisionSignedUnsignedTest, DivisionWithPositiveSignWorks)
 
 TYPED_TEST_P(DivisionSignedUnsignedTest, DivisionWithNegativeSignWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that dividing a negative signed value by a positive unsigned value returns the signed quotient.");
+
     using TPair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -185,6 +225,11 @@ TYPED_TEST_SUITE(DivisionFloatingPointsTest, ReturnModes, /* unused */);
 
 TYPED_TEST(DivisionFloatingPointsTest, CanDivideTwoFloats)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that dividing two floating-point values returns the quotient.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -196,6 +241,11 @@ TYPED_TEST(DivisionFloatingPointsTest, CanDivideTwoFloats)
 
 TYPED_TEST(DivisionFloatingPointsTest, DivisionByZeroReturnsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that a floating-point zero divisor reports an error.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -210,6 +260,12 @@ TYPED_TEST(DivisionFloatingPointsTest, DivisionByZeroReturnsError)
 
 TYPED_TEST(DivisionFloatingPointsTest, CanDivideFloatWithInteger)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that dividing a floating-point value by an integer returns the quotient.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -221,6 +277,13 @@ TYPED_TEST(DivisionFloatingPointsTest, CanDivideFloatWithInteger)
 
 TYPED_TEST(DivisionFloatingPointsTest, DivisionFailsIfRhsIntegerCanNotBeRepresentedInFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that division reports implicit rounding when the integer operand cannot be "
+                         "represented in the floating-point type.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -235,6 +298,12 @@ TYPED_TEST(DivisionFloatingPointsTest, DivisionFailsIfRhsIntegerCanNotBeRepresen
 
 TYPED_TEST(DivisionFloatingPointsTest, CanDivideIntegerWithFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that dividing an integer by a floating-point value returns the quotient.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -246,6 +315,13 @@ TYPED_TEST(DivisionFloatingPointsTest, CanDivideIntegerWithFloat)
 
 TYPED_TEST(DivisionFloatingPointsTest, CanDivideIntegerWithVerySmallFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that division by a very small nonzero floating-point value returns the representable quotient.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -257,6 +333,13 @@ TYPED_TEST(DivisionFloatingPointsTest, CanDivideIntegerWithVerySmallFloat)
 
 TYPED_TEST(DivisionFloatingPointsTest, DivisionFailsIfLhsIntegerCanNotBeRepresentedInFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that division reports implicit rounding when the integer left operand cannot be "
+                         "represented in the floating-point type.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -271,6 +354,12 @@ TYPED_TEST(DivisionFloatingPointsTest, DivisionFailsIfLhsIntegerCanNotBeRepresen
 
 TEST(DivideTypefirstConvenienceOverloadTest, DivideWithExplicitReturnTypeUsesDefaultReturnMode)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "interface-test");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that the explicit-result-type division overload returns the requested result type.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::int32_t lhs{6};
@@ -281,6 +370,13 @@ TEST(DivideTypefirstConvenienceOverloadTest, DivideWithExplicitReturnTypeUsesDef
 
 TEST(DivideTypefirstConvenienceOverloadTest, DivideWithRoundingWithExplicitReturnTypeReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty(
+        "Description",
+        "Check that the explicit-result-type division overload reports rounding when the quotient is non-integral.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::int32_t lhs{7};

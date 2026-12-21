@@ -11,6 +11,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
+"""Macros for defining C++ unit tests and test suites for host and QNX."""
+
 load("@rules_cc//cc:defs.bzl", "cc_test")
 
 def cc_unit_test_suites_for_host_and_qnx(name, cc_unit_tests = None, visibility = None, test_suites_from_sub_packages = None):

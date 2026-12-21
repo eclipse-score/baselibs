@@ -16,13 +16,11 @@
 #include "gtest/gtest.h"
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+#include <array>
+#include <chrono>
+#include <ctime>
+
+namespace score::mw::log::detail
 {
 namespace
 {
@@ -64,10 +62,8 @@ class TextMessageBuilderFixture : public ::testing::TestWithParam<LogLevel>
 
 TEST_F(TextMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "TextMessageBuilder shall deplete after getting header and payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -81,12 +77,10 @@ TEST_F(TextMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
 
 TEST_F(TextMessageBuilderFixture, HeaderShallHaveSpecificElements)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Header of TextMessageBuilder shall have specific elements like context id, application id, ecu id, "
                    "and number of args.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -103,12 +97,50 @@ TEST_F(TextMessageBuilderFixture, HeaderShallHaveSpecificElements)
     EXPECT_THAT(string_content, HasSubstr(" warn "));
 }
 
+TEST_F(TextMessageBuilderFixture, HeaderShallContainLocalTimestamp)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
+    RecordProperty("Description", "Header of TextMessageBuilder shall contain a timestamp.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    const auto before = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+    unit_.SetNextMessage(log_record_);
+    const auto after = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+
+    const auto header_span = unit_.GetNextSpan();
+    ASSERT_TRUE(header_span.has_value());
+    const std::string header(reinterpret_cast<const char*>(header_span->data()), header_span->size());
+    ASSERT_GE(header.size(), 20U);
+    EXPECT_EQ(header[19], '.');
+
+    std::tm before_local{};
+    std::tm after_local{};
+    ASSERT_NE(localtime_r(&before, &before_local), nullptr);
+    ASSERT_NE(localtime_r(&after, &after_local), nullptr);
+    std::array<char, 20> before_text{};
+    std::array<char, 20> after_text{};
+    ASSERT_EQ(std::strftime(before_text.data(), before_text.size(), "%Y/%m/%d %H:%M:%S", &before_local), 19U);
+    ASSERT_EQ(std::strftime(after_text.data(), after_text.size(), "%Y/%m/%d %H:%M:%S", &after_local), 19U);
+
+    const std::string timestamp = header.substr(0, 19);
+    const std::string before_timestamp{before_text.data()};
+    const std::string after_timestamp{after_text.data()};
+    if (before_timestamp <= after_timestamp)
+    {
+        EXPECT_GE(timestamp, before_timestamp);
+        EXPECT_LE(timestamp, after_timestamp);
+    }
+    else
+    {
+        EXPECT_TRUE(timestamp >= before_timestamp || timestamp <= after_timestamp);
+    }
+}
+
 TEST_F(TextMessageBuilderFixture, PayloadShouldHaveSetText)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Payload of TextMessageBuilder shall have the set text.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     unit_.SetNextMessage(log_record_);
@@ -132,10 +164,8 @@ INSTANTIATE_TEST_SUITE_P(TestLevels,
 
 TEST_P(TextMessageBuilderFixture, HeaderShallHaveLevelPrintedForAllParams)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Header of TextMessageBuilder shall have printed level for all parameters.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto& log_entry = log_record_.GetLogEntry();
@@ -151,16 +181,14 @@ TEST_P(TextMessageBuilderFixture, HeaderShallHaveLevelPrintedForAllParams)
 
 TEST_F(TextMessageBuilderFixture, LogLevelToStringShouldReturnUndefinedForInvalidLogLevel)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "LogLevelToString should return 'undefined' for an invalid log level.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto& log_entry = log_record_.GetLogEntry();
 
     // Create an invalid log level by casting back to LogLevel
-    log_entry.log_level = static_cast<LogLevel>(static_cast<std::underlying_type<LogLevel>::type>(999));
+    log_entry.log_level = static_cast<LogLevel>(static_cast<std::underlying_type_t<LogLevel>>(999));
 
     const std::string k_level_string_undefined = "undefined";
     unit_.SetNextMessage(log_record_);
@@ -173,7 +201,4 @@ TEST_F(TextMessageBuilderFixture, LogLevelToStringShouldReturnUndefinedForInvali
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

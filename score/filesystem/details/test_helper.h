@@ -18,11 +18,7 @@
 
 #include <string>
 
-namespace score
-{
-namespace filesystem
-{
-namespace test
+namespace score::filesystem::test
 {
 
 union DirentWithCorrectSize
@@ -39,8 +35,6 @@ union DirentWithCorrectSize
 
 Path InitTempDirectoryFor(const std::string& test_name);
 
-}  // namespace test
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem::test
 
 #endif  // SCORE_LIB_FILESYSTEM_DETAILS_TEST_HELPER_H

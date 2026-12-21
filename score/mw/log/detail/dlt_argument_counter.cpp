@@ -15,20 +15,14 @@
 
 #include <limits>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 DltArgumentCounter::DltArgumentCounter(std::uint8_t& counter) noexcept : counter_(counter) {}
 
 AddArgumentResult DltArgumentCounter::TryAddArgument(AddArgumentCallback callback) noexcept
 {
-    constexpr uint8_t kMaxCounter = std::numeric_limits<std::remove_reference<decltype(counter_)>::type>::max();
+    constexpr uint8_t kMaxCounter = std::numeric_limits<std::remove_reference_t<decltype(counter_)>>::max();
     if (counter_ == kMaxCounter)
     {
         return AddArgumentResult::kNotAdded;
@@ -43,7 +37,4 @@ AddArgumentResult DltArgumentCounter::TryAddArgument(AddArgumentCallback callbac
     return result;
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

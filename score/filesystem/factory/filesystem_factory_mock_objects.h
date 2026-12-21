@@ -21,9 +21,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class FilesystemFactoryMockObjects : public FilesystemFactoryMock
@@ -43,7 +41,6 @@ class FilesystemFactoryMockObjects : public FilesystemFactoryMock
     std::shared_ptr<FileFactoryMock> streams_{std::make_shared<FileFactoryMock>()};
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FACTORY_FILESYSTEM_FACTORY_MOCK_OBJECTS_H

@@ -60,6 +60,7 @@ The Filesystem Library should provide robust and safe APIs for filesystem operat
 * :need:`comp_req__filesystem__path_utilities`
 * :need:`comp_req__filesystem__directory_iterators`
 * :need:`comp_req__filesystem__file_io`
+* :need:`comp_req__filesystem__atomic_file_update`
 * :need:`comp_req__filesystem__full_testability`
 * :need:`comp_req__filesystem__file_utils`
 * :need:`comp_req__filesystem__mock_fake`

@@ -23,9 +23,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace score
-{
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 /// @brief Abstract interface for reading and verifying the version information
@@ -49,6 +47,11 @@ class IVersionReader
 {
   public:
     virtual ~IVersionReader() = default;
+
+    IVersionReader(const IVersionReader&) = delete;
+    IVersionReader(const IVersionReader&&) noexcept = delete;
+    IVersionReader& operator=(const IVersionReader&) = delete;
+    IVersionReader& operator=(const IVersionReader&&) noexcept = delete;
 
     /// @brief Reads the 4-char file_identifier and the `BufferVersion`
     ///        values from a raw FlatBuffer.
@@ -102,7 +105,6 @@ class IVersionReader
     IVersionReader() = default;
 };
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers
 
 #endif  // SCORE_LIB_FLATBUFFERS_I_VERSION_READER_HPP

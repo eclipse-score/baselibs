@@ -17,13 +17,7 @@
 #include "score/mw/log/detail/log_entry.h"
 #include "score/mw/log/detail/verbose_payload.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 class LogRecord
@@ -50,9 +44,6 @@ class LogRecord
     detail::VerbosePayload verbose_payload_;
 };
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
 
 #endif  // SCORE_MW_LOG_DETAIL_LOG_RECORD_H

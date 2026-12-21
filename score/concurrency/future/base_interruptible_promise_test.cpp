@@ -13,6 +13,7 @@
 #include "score/concurrency/future/base_interruptible_promise.h"
 #include "score/concurrency/future/interruptible_future.h"
 #include "score/concurrency/future/test_types.h"
+#include "score/quality/compiler_warnings/warnings.h"
 
 #include "score/expected.hpp"
 #include "score/stop_token.hpp"
@@ -21,11 +22,7 @@
 
 #include <future>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 namespace
 {
@@ -62,22 +59,22 @@ TYPED_TEST(BaseInterruptiblePromiseTest, CanDefaultConstruct)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanNotCopyConstruct)
 {
-    EXPECT_FALSE(std::is_copy_constructible<BaseInterruptiblePromise<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_constructible_v<BaseInterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanNotCopyAssign)
 {
-    EXPECT_FALSE(std::is_copy_assignable<BaseInterruptiblePromise<TypeParam>>::value);
+    EXPECT_FALSE(std::is_copy_assignable_v<BaseInterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanMoveConstruct)
 {
-    EXPECT_TRUE(std::is_move_constructible<BaseInterruptiblePromise<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_constructible_v<BaseInterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanMoveAssign)
 {
-    EXPECT_TRUE(std::is_move_assignable<BaseInterruptiblePromise<TypeParam>>::value);
+    EXPECT_TRUE(std::is_move_assignable_v<BaseInterruptiblePromise<TypeParam>>);
 }
 
 TYPED_TEST(BaseInterruptiblePromiseTest, Destruction)
@@ -179,7 +176,10 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentAlsoMovesFutureRetrievalS
 TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentToSelf)
 {
     BaseInterruptiblePromise<TypeParam> moved_to_promise{};
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_SELF_MOVE
     moved_to_promise = std::move(moved_to_promise);
+    DISABLE_WARNING_POP
     ASSERT_TRUE(moved_to_promise.GetInterruptibleFuture().has_value());
 }
 
@@ -211,6 +211,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, MoveAssignmentWhenStateIsInvalid)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, DestructionBreaksPromise)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that Get() on a future whose promise was destroyed unfulfilled returns the "
+                         "kPromiseBroken error code.");
+
     InterruptibleFuture<TypeParam> future{};
     {
         BaseInterruptiblePromise<TypeParam> promise{};
@@ -242,6 +249,12 @@ TYPED_TEST(BaseInterruptiblePromiseTest, CanSwap)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, CanSetError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that an error code set on a promise is returned by Get() on its future.");
+
     auto return_code = this->promise_.SetError(Error::kFutureAlreadyRetrieved);
     ASSERT_TRUE(return_code.has_value());
 
@@ -253,6 +266,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, CanSetError)
 
 TYPED_TEST(BaseInterruptiblePromiseTest, SettingErrorTwiceReturnsPromiseAlreadySatisfiedError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that setting an error on an already satisfied promise returns the "
+                         "kPromiseAlreadySatisfied error code.");
+
     this->promise_.SetError(Error::kFutureAlreadyRetrieved);
 
     auto return_code = this->promise_.SetError(Error::kFutureAlreadyRetrieved);
@@ -262,6 +282,12 @@ TYPED_TEST(BaseInterruptiblePromiseTest, SettingErrorTwiceReturnsPromiseAlreadyS
 
 TYPED_TEST(BaseInterruptiblePromiseTest, SettingErrorOnMovedFromPromiseFailesWithNoState)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that setting an error on a moved-from promise returns the kNoState error code.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     BaseInterruptiblePromise<TypeParam> moved_to_promise{std::move(moved_from_promise)};
 
@@ -342,6 +368,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, RetrievedSharedFuturesSharesStateWithPr
 
 TYPED_TEST(BaseInterruptiblePromiseTest, RetrievingFutureTwiceReturnsFutureAlreadyRetrievedError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that retrieving the future of a promise a second time returns the "
+                         "kFutureAlreadyRetrieved error code.");
+
     BaseInterruptiblePromise<TypeParam> promise{};
     auto expected_future = promise.GetInterruptibleFuture();
     ASSERT_TRUE(expected_future.has_value());
@@ -353,6 +386,13 @@ TYPED_TEST(BaseInterruptiblePromiseTest, RetrievingFutureTwiceReturnsFutureAlrea
 
 TYPED_TEST(BaseInterruptiblePromiseTest, AbortionCallbackNotStoredOnInvalidPromise)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "error-guessing");
+    this->RecordProperty("PartiallyVerifies", "comp_req__concurrency__error_handling");
+    this->RecordProperty("Description",
+                         "Check that registering an abort callback on a moved-from promise returns the kNoState "
+                         "error code.");
+
     BaseInterruptiblePromise<TypeParam> moved_from_promise{};
     BaseInterruptiblePromise<TypeParam> moved_to_promise{std::move(moved_from_promise)};
 
@@ -362,6 +402,4 @@ TYPED_TEST(BaseInterruptiblePromiseTest, AbortionCallbackNotStoredOnInvalidPromi
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail

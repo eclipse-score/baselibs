@@ -2,18 +2,10 @@
 hide empty members
 
 package "score" {
-  package stream {
-    class InputStream {}
-  }
 
   package "json" {
-  package "vajson" {
-    enum JsonErrc {
-      kInvalidJson,
-      kStreamFailure
-    }
-
-
+  package "internal" {
+  package "parser" {
     class NumberParser {}
 
     class JsonNumber {}
@@ -21,22 +13,17 @@ package "score" {
     package Reader {
     }
 
-    package Writer {
-    }
-
     class JsonData {}
 
-    class DepthCounter {}
-    class JsonErrorDomain {}
-    class JsonException {}
-
-    package "internal" {
-      class JsonOps {
-        + JsonOps(JsonData& json_data)
-      }
-      class Ref<JsonData> {}
-      class OptChar {}
+    class JsonOps {
+      + JsonOps(JsonData& json_data)
     }
+  }
+
+  package "writer" {
+    package Writer {
+    }
+  }
   }
   }
 }
@@ -44,19 +31,8 @@ package "score" {
 JsonNumber --> NumberParser
 
 Reader -down-> JsonNumber
-Reader -down-> JsonErrorDomain
-Reader -down-> JsonErrc
 Reader -down-> JsonData
 
-JsonOps --> Ref
-Ref --> JsonData
-JsonData --> Ref
 JsonOps --> JsonData
-JsonOps --> OptChar
-
-JsonData --> InputStream
-JsonData --> DepthCounter
-JsonData --> JsonErrorDomain
-JsonErrorDomain --> JsonException
 
 @enduml

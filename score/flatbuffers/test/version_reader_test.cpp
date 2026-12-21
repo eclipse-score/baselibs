@@ -378,7 +378,7 @@ INSTANTIATE_TEST_SUITE_P(
             "WrongFieldSimilarType"
         }
     ),
-    [](const ::testing::TestParamInfo<WrongFieldParam>& info) { return info.param.name; }
+    [](const ::testing::TestParamInfo<WrongFieldParam>& param_info) { return param_info.param.name; }
 );
 // clang-format on
 
@@ -457,7 +457,7 @@ INSTANTIATE_TEST_SUITE_P(
         VersionBufferParam{"score/flatbuffers/test/testdata/versioned_max_range_buffer.bin",    {"{|}~",  UINT16_MAX, 65534U}, "MaxRangeVersion"},
         VersionBufferParam{"score/flatbuffers/test/testdata/versioned_max_buffer.bin",          {"~~~~",  UINT16_MAX, UINT16_MAX}, "MaxVersion"}
     ),
-    [](const ::testing::TestParamInfo<VersionBufferParam>& info) { return info.param.name; }
+    [](const ::testing::TestParamInfo<VersionBufferParam>& param_info) { return param_info.param.name; }
 );
 // clang-format on
 

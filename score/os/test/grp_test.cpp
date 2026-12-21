@@ -14,20 +14,17 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
 
 TEST(GetGrNam, ReturnsCorrectBuffer)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetGrNam Returns Correct Buffer");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that getgrnam returns the group ID and name for the root group.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto group_name{"root"};
     const auto result = Grp::instance().getgrnam(group_name);
@@ -38,11 +35,11 @@ TEST(GetGrNam, ReturnsCorrectBuffer)
 
 TEST(GetGrNam, SecondCallDoesNotOverwriteBuffer)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetGrNam Second Call Does Not Overwrite Buffer");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that a second getgrnam call returns independent results without overwriting the first.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto group_name_root{"root"};
     const auto result_root = Grp::instance().getgrnam(group_name_root);
@@ -71,11 +68,10 @@ TEST(GetGrNam, SecondCallDoesNotOverwriteBuffer)
 
 TEST(GetGrNam, ReturnsErrorWhenGroupUnknown)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetGrNam Returns Error When Group Unknown");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that getgrnam returns ENOENT for an unknown group name.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto group_name{"invalid"};
     const auto result = Grp::instance().getgrnam(group_name);
@@ -85,11 +81,11 @@ TEST(GetGrNam, ReturnsErrorWhenGroupUnknown)
 
 TEST(GetGrNam, ReturnsErrorWhenGroupNameSizeBiggerThanSupported)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "GetGrNam Returns Error When Group Name Size Bigger Than Supported");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that getgrnam returns ENOMEM when the group name exceeds the supported length.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto group_name{"VeryVeryVeryVeryGroup"};
     const auto result = Grp::instance().getgrnam(group_name);
@@ -98,5 +94,4 @@ TEST(GetGrNam, ReturnsErrorWhenGroupNameSizeBiggerThanSupported)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

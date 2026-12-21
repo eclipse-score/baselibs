@@ -22,11 +22,10 @@
 #include <ftw.h>
 
 #include <cstdio>
+#include <fstream>
 #include <iostream>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 namespace
 {
@@ -79,6 +78,12 @@ class FileFactoryTestExtra : public ::testing::Test
 
 TEST_F(FileFactoryTestExtra, CreateFileStreamUnopenedFile)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__file_io");
+    RecordProperty(
+        "Description",
+        "Check that CreateFileStream returns an error when the created file buffer reports that it is not open.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "error-guessing");
     class MockStdioFileBuf : public details::StdioFileBuf
     {
       public:
@@ -94,6 +99,12 @@ TEST_F(FileFactoryTestExtra, CreateFileStreamUnopenedFile)
 
 TEST_F(FileFactoryTestExtra, AtomicUpdateCleansUpWhenCreateFileStreamFails)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__atomic_file_update");
+    RecordProperty("Description",
+                   "Check that AtomicUpdate returns kCouldNotOpenFileStream, closes the file descriptor and unlinks "
+                   "the temporary file when the file stream cannot be created.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "error-guessing");
     // In the STDIO_FILEBUF_BASE_TESTING environment, is_open() is a mock that
     // returns 0 (false) by default, causing CreateFileStream to fail.
 
@@ -120,6 +131,24 @@ TEST_F(FileFactoryTestExtra, AtomicUpdateCleansUpWhenCreateFileStreamFails)
     EXPECT_EQ(result.error(), filesystem::ErrorCode::kCouldNotOpenFileStream);
 }
 
+TEST_F(FileFactoryTestExtra, OpenRegularFileClosesFileWhenCreateFileStreamFails)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__filesystem__regular_file_open");
+    RecordProperty("Description", "Check that the file is closed and an error returned when the stream fails.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "error-guessing");
+    // In the STDIO_FILEBUF_BASE_TESTING environment, is_open() returns false by default.
+    const Path test_filename = test_tmpdir_ / "regular_file";
+    std::ofstream{test_filename.Native()} << "Foo";
+    os::MockGuard<os::UnistdMock> unistd;
+    EXPECT_CALL(*unistd, close(_)).WillOnce(Return(score::cpp::expected_blank<os::Error>{}));
+
+    const auto result = unit_.OpenRegularFile(test_filename, std::ios::in);
+    std::remove(test_filename.CStr());
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), filesystem::ErrorCode::kCouldNotOpenFileStream);
+}
+
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

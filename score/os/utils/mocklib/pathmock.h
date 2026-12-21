@@ -19,9 +19,7 @@
 #include <gmock/gmock.h>
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class PathMock : public Path
@@ -32,7 +30,6 @@ class PathMock : public Path
     MOCK_METHOD((score::cpp::expected<std::string, score::os::Error>), get_exec_path, (), (const, noexcept, override));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_MOCKLIB_PATHMOCK_H

@@ -24,9 +24,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Pthread : public ObjectSeam<Pthread>
@@ -147,7 +145,6 @@ class Pthread : public ObjectSeam<Pthread>
     Pthread() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_PTHREAD_H

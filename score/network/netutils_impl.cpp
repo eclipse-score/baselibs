@@ -29,9 +29,7 @@
 #include <netinet/in.h>
 #include <sys/ioctl.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -184,5 +182,4 @@ InterfaceAddressResult find_interface(const std::string& name, const sa_family_t
     return score::cpp::make_unexpected(Error::createFromErrno(0));
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

@@ -17,10 +17,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-
-namespace os
+namespace score::os
 {
 
 class ProcessCapabilitiesMock : public ProcessCapabilities
@@ -56,8 +53,6 @@ class ProcessCapabilitiesMock : public ProcessCapabilities
                 (noexcept, override));
 };
 
-}  // namespace os
-
-}  // namespace score
+}  // namespace score::os
 
 #endif

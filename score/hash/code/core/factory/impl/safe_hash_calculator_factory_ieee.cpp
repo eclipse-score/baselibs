@@ -18,9 +18,7 @@
 
 #include "score/mw/log/logging.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 Result<std::unique_ptr<IHashCalculator>> SafeHashCalculatorFactory::CreateHashCalculator(
@@ -52,5 +50,4 @@ Result<std::unique_ptr<IHashCalculator>> SafeHashCalculatorFactory::CreateHashCa
     return result;
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

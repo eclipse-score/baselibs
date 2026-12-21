@@ -18,13 +18,7 @@
 
 #include <thread>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
@@ -82,7 +76,4 @@ TEST(ThreadLocalGuardTest, DifferentThreadDifferentResult)
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

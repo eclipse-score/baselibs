@@ -16,14 +16,14 @@ module(name = "score_baselibs")
 ## Configure the C++ toolchain
 
 # Toolchain dependencies.
-bazel_dep(name = "score_bazel_cpp_toolchains", version = "1.1.0-rc2", dev_dependency = True)
+bazel_dep(name = "score_bazel_cpp_toolchains", version = "1.1.0", dev_dependency = True)
 
 bazel_dep(name = "score_bazel_platforms", version = "1.3.0")
 bazel_dep(name = "platforms", version = "1.1.0")
 
-bazel_dep(name = "score_toolchains_rust", version = "0.10.0", dev_dependency = True)
-bazel_dep(name = "score_rules_imagefs", version = "0.1.0", dev_dependency = True)
-bazel_dep(name = "score_cpp_policies", version = "0.1.2", dev_dependency = True)
+bazel_dep(name = "score_toolchains_rust", version = "0.10.1", dev_dependency = True)
+bazel_dep(name = "score_rules_imagefs", version = "0.2.1", dev_dependency = True)
+bazel_dep(name = "score_cpp_policies", version = "0.1.3", dev_dependency = True)
 
 # score_bazel_cpp_toolchains 1.0.0 removed its built-in warning features; inject them instead.
 WARNING_FEATURES = [
@@ -33,18 +33,21 @@ WARNING_FEATURES = [
     "@score_cpp_policies//warnings/gcc/features:warnings_as_errors",
 ]
 
-# Same for the sanitizer features. UBSan needs a compiler-specific variant on top of the base.
-SANITIZER_FEATURES = [
-    "@score_cpp_policies//sanitizers/features:debug_symbols",
+# S-CORE Sanitizer Features
+# These features are shared by GCC and Clang. The toolchain adds its own
+# UBSan variant, which implies the base feature and supplies the correct link flags.
+_SANITIZER_FEATURES = [
     "@score_cpp_policies//sanitizers/features:asan",
-    "@score_cpp_policies//sanitizers/features:ubsan_base",
+    "@score_cpp_policies//sanitizers/features:debug_symbols",
     "@score_cpp_policies//sanitizers/features:lsan",
     "@score_cpp_policies//sanitizers/features:tsan",
+    "@score_cpp_policies//sanitizers/features:ubsan_base",
 ]
+# end S-CORE Sanitizer Features
 
-GCC_SANITIZER_FEATURES = SANITIZER_FEATURES + ["@score_cpp_policies//sanitizers/features:ubsan_gcc"]
+GCC_SANITIZER_FEATURES = _SANITIZER_FEATURES + ["@score_cpp_policies//sanitizers/features:ubsan_gcc"]
 
-LLVM_SANITIZER_FEATURES = SANITIZER_FEATURES + ["@score_cpp_policies//sanitizers/features:ubsan_clang"]
+LLVM_SANITIZER_FEATURES = _SANITIZER_FEATURES + ["@score_cpp_policies//sanitizers/features:ubsan_clang"]
 
 # Linux C++ toolchains.
 gcc = use_extension("@score_bazel_cpp_toolchains//extensions:gcc.bzl", "gcc", dev_dependency = True)
@@ -64,28 +67,26 @@ gcc.toolchain(
     use_default_package = True,
     version = "12.2.0",
 )
+gcc.toolchain(
+    name = "score_gcc_x86_64_toolchain_gcc15",
+    extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
+    target_cpu = "x86_64",
+    target_os = "linux",
+    use_default_package = True,
+    version = "15.3.0",
+)
+gcc.toolchain(
+    name = "score_gcc_aarch64_toolchain_gcc15",
+    extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
+    target_cpu = "aarch64",
+    target_os = "linux",
+    use_default_package = True,
+    version = "15.3.0",
+)
 
 # QNX C++ toolchains.
 gcc.toolchain(
     name = "score_qcc_x86_64_toolchain",
-    extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
-    sdp_version = "8.0.4",
-    target_cpu = "x86_64",
-    target_os = "qnx",
-    use_default_package = True,
-    version = "12.2.0",
-)
-gcc.toolchain(
-    name = "score_qcc_aarch64_toolchain",
-    extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
-    sdp_version = "8.0.4",
-    target_cpu = "aarch64",
-    target_os = "qnx",
-    use_default_package = True,
-    version = "12.2.0",
-)
-gcc.toolchain(
-    name = "score_qcc_x86_64_toolchain_805",
     extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
     sdp_version = "8.0.5",
     target_cpu = "x86_64",
@@ -93,7 +94,7 @@ gcc.toolchain(
     use_default_package = True,
 )
 gcc.toolchain(
-    name = "score_qcc_aarch64_toolchain_805",
+    name = "score_qcc_aarch64_toolchain",
     extra_known_features = WARNING_FEATURES + GCC_SANITIZER_FEATURES,
     sdp_version = "8.0.5",
     target_cpu = "aarch64",
@@ -102,36 +103,19 @@ gcc.toolchain(
 )
 use_repo(
     gcc,
-    "qnx_sdp_8_0_4_pkg",
     "qnx_sdp_8_0_5_pkg",
     "score_gcc_aarch64_toolchain",
+    "score_gcc_aarch64_toolchain_gcc15",
     "score_gcc_x86_64_toolchain",
+    "score_gcc_x86_64_toolchain_gcc15",
     "score_qcc_aarch64_toolchain",
-    "score_qcc_aarch64_toolchain_805",
     "score_qcc_x86_64_toolchain",
-    "score_qcc_x86_64_toolchain_805",
 )
 
 # QNX image toolchains.
 imagefs = use_extension("@score_rules_imagefs//extensions:imagefs.bzl", "imagefs", dev_dependency = True)
 imagefs.toolchain(
     name = "score_qnx_x86_64_ifs_toolchain",
-    sdp_to_import = "@qnx_sdp_8_0_4_pkg",
-    sdp_version = "8.0.0",
-    target_cpu = "x86_64",
-    target_os = "qnx",
-    type = "ifs",
-)
-imagefs.toolchain(
-    name = "score_qnx_aarch64_ifs_toolchain",
-    sdp_to_import = "@qnx_sdp_8_0_4_pkg",
-    sdp_version = "8.0.0",
-    target_cpu = "aarch64",
-    target_os = "qnx",
-    type = "ifs",
-)
-imagefs.toolchain(
-    name = "score_qnx_x86_64_ifs_toolchain_805",
     sdp_to_import = "@qnx_sdp_8_0_5_pkg",
     sdp_version = "8.0.0",
     target_cpu = "x86_64",
@@ -139,7 +123,7 @@ imagefs.toolchain(
     type = "ifs",
 )
 imagefs.toolchain(
-    name = "score_qnx_aarch64_ifs_toolchain_805",
+    name = "score_qnx_aarch64_ifs_toolchain",
     sdp_to_import = "@qnx_sdp_8_0_5_pkg",
     sdp_version = "8.0.0",
     target_cpu = "aarch64",
@@ -149,9 +133,7 @@ imagefs.toolchain(
 use_repo(
     imagefs,
     "score_qnx_aarch64_ifs_toolchain",
-    "score_qnx_aarch64_ifs_toolchain_805",
     "score_qnx_x86_64_ifs_toolchain",
-    "score_qnx_x86_64_ifs_toolchain_805",
 )
 
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
@@ -169,10 +151,10 @@ bazel_dep(name = "cxx.rs", version = "1.0.186")
 
 ## Custom Module Loading
 
-bazel_dep(name = "score_docs_as_code", version = "8.6.0")
-bazel_dep(name = "score_process_description", version = "2.2.2")
+bazel_dep(name = "score_docs_as_code", version = "10.0.0")
+bazel_dep(name = "score_process_description", version = "2.3.2")
 
-bazel_dep(name = "score_tooling", version = "3.0.2", dev_dependency = True)
+bazel_dep(name = "score_tooling", version = "3.2.1", dev_dependency = True)
 
 # LLVM source-based coverage pipeline (successor of @score_tooling//coverage),
 # see tools/coverage/. 0.2.0 fixes eclipse-score/baselibs#558 and
@@ -180,7 +162,7 @@ bazel_dep(name = "score_tooling", version = "3.0.2", dev_dependency = True)
 # tested through futurecpp_internal, files without coverage data listed).
 bazel_dep(name = "score_coverage", version = "0.4.2", dev_dependency = True)
 
-bazel_dep(name = "score_platform", version = "0.7.4")
+bazel_dep(name = "score_platform", version = "0.8.0")
 
 ## Configure the python toolchain
 
@@ -196,10 +178,26 @@ python.toolchain(
 )
 
 bazel_dep(name = "aspect_rules_py", version = "1.6.3", dev_dependency = True)
-bazel_dep(name = "buildifier_prebuilt", version = "8.5.1", dev_dependency = True)
+bazel_dep(name = "buildifier_prebuilt", version = "10.2.0", dev_dependency = True)
 bazel_dep(name = "aspect_rules_lint", version = "2.5.0", dev_dependency = True)
 bazel_dep(name = "score_qnx_unit_tests", version = "0.3.0", dev_dependency = True)
 bazel_dep(name = "toolchains_llvm", version = "1.8.0", dev_dependency = True)
+
+# Hermetic QEMU user-mode emulation for cross-compiled Linux tests.
+bazel_dep(name = "rules_qemu", version = "0.4.0", dev_dependency = True)
+
+qemu = use_extension("@rules_qemu//qemu/extension:qemu.bzl", "qemu", dev_dependency = True)
+use_repo(
+    qemu,
+    "qemu_prebuilts",
+    "qemu_system_toolchains",
+    "qemu_user_toolchains",
+)
+
+register_toolchains(
+    "@qemu_user_toolchains//:all",
+    dev_dependency = True,
+)
 
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm", dev_dependency = True)
 llvm.toolchain(
@@ -265,6 +263,17 @@ deb(
     build = "//third_party/libcap2:libcap2.BUILD",
     urls = ["https://ports.ubuntu.com/ubuntu-ports/pool/main/libc/libcap2/libcap-dev_2.25-1.2_arm64.deb"],
     visibility = ["//visibility:public"],
+)
+
+download_archive = use_repo_rule("@download_utils//download/archive:defs.bzl", "download_archive")
+
+# Test corpus for score/json, pinned to the last upstream commit (2024-11-22).
+download_archive(
+    name = "json_test_suite",
+    build = "//third_party/json_test_suite:json_test_suite.BUILD",
+    integrity = "sha256-Mqsvs3zCZnnb2RZNu3BTvO8QE0ZD1TywzvRd52gNzcw=",
+    strip_prefix = "JSONTestSuite-1ef36fa01286573e846ac449e8683f8833c5b26a",
+    urls = ["https://github.com/nst/JSONTestSuite/archive/1ef36fa01286573e846ac449e8683f8833c5b26a.tar.gz"],
 )
 
 bazel_dep(name = "flatbuffers", version = "25.12.19.bcr.1")

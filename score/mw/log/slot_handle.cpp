@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "score/mw/log/slot_handle.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 namespace
@@ -111,10 +107,9 @@ bool SlotHandle::IsRecorderActive(const RecorderIdentifier recorder) const noexc
 
 bool operator==(const SlotHandle& l_value, const SlotHandle& r_value) noexcept
 {
-    return (((l_value.selected_recorder_ == r_value.selected_recorder_) &&
-             (std::equal(l_value.recorder_to_slot_.begin(),
-                         l_value.recorder_to_slot_.end(),
-                         r_value.recorder_to_slot_.begin()))) == true);
+    return (l_value.selected_recorder_ == r_value.selected_recorder_) &&
+           std::equal(
+               l_value.recorder_to_slot_.begin(), l_value.recorder_to_slot_.end(), r_value.recorder_to_slot_.begin());
 }
 
 bool operator!=(const SlotHandle& l_value, const SlotHandle& r_value) noexcept
@@ -127,6 +122,4 @@ bool operator==(const SlotHandle::RecorderIdentifier& l_value, const SlotHandle:
     return l_value.value == r_value.value;
 }
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

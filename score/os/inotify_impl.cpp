@@ -13,11 +13,11 @@
 #include "score/os/inotify_impl.h"
 
 #include <sys/inotify.h>
+
+#include <cerrno>
 #include <type_traits>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace internal
@@ -26,7 +26,7 @@ namespace internal
 std::uint32_t EventMaskToInteger(const Inotify::EventMask event_mask) noexcept
 {
     std::uint32_t native_event_masks{};
-    using utype_eventmask = std::underlying_type<Inotify::EventMask>::type;
+    using utype_eventmask = std::underlying_type_t<Inotify::EventMask>;
     if (static_cast<utype_eventmask>(event_mask & Inotify::EventMask::kAccess) != 0U)
     {
         native_event_masks |= static_cast<std::uint32_t>(IN_ACCESS);
@@ -50,11 +50,32 @@ std::uint32_t EventMaskToInteger(const Inotify::EventMask event_mask) noexcept
 
 score::cpp::expected<std::int32_t, Error> InotifyImpl::inotify_init() const noexcept
 {
+    return this->inotify_init1(InitFlag::kCloseOnExec);
+}
+
+score::cpp::expected<std::int32_t, Error> InotifyImpl::inotify_init1(const InitFlag flags) const noexcept
+{
+    // Unknown flags are rejected like the OS does, instead of being dropped.
+    constexpr InitFlag kSupportedFlags{InitFlag::kCloseOnExec | InitFlag::kNonBlocking};
+    if (static_cast<std::uint32_t>(flags & ~kSupportedFlags) != 0U)
+    {
+        return score::cpp::make_unexpected(Error::createFromErrno(EINVAL));
+    }
+    // The flags are applied by inotify_init1() atomically, so no concurrent fork() can leak the descriptor.
+    std::uint32_t native_flags{0U};
+    if (static_cast<std::uint32_t>(flags & InitFlag::kCloseOnExec) != 0U)
+    {
+        native_flags |= static_cast<std::uint32_t>(IN_CLOEXEC);
+    }
+    if (static_cast<std::uint32_t>(flags & InitFlag::kNonBlocking) != 0U)
+    {
+        native_flags |= static_cast<std::uint32_t>(IN_NONBLOCK);
+    }
     // Manual code analysis:
-    // inotify_init() fails when there is not enough memory, when the system/user has reached the maximum number of
+    // inotify_init1() fails when there is not enough memory, when the system/user has reached the maximum number of
     // inotify instances, or due to other kernel or file system limitations. There is no reliable way to simulate
     // above error cases within the scope of a unit test.
-    const std::int32_t ret{::inotify_init()};
+    const std::int32_t ret{::inotify_init1(static_cast<std::int32_t>(native_flags))};
     if (ret < 0)  // LCOV_EXCL_BR_LINE
     {
         return score::cpp::make_unexpected(Error::createFromErrno());  // LCOV_EXCL_LINE
@@ -86,5 +107,4 @@ score::cpp::expected<std::int32_t, Error> InotifyImpl::inotify_rm_watch(const st
     return ret;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

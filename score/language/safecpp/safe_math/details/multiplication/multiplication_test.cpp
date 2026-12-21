@@ -34,6 +34,12 @@ TYPED_TEST_SUITE(MultiplicationTest, WithBothModes<UnsignedTypes>::type, /* unus
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithUnsignedAndUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that multiplying two unsigned values returns their representable product.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -45,6 +51,12 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithUnsignedAndUnsignedWorks)
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithUnsignedAndUnsignedMaxWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that multiplying the maximum unsigned value by one preserves the value.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -56,6 +68,11 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithUnsignedAndUnsignedMaxWorks)
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithPositiveSignedAndPositiveSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that multiplying positive signed values returns their product.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -68,6 +85,12 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithPositiveSignedAndPositiveSigned
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndNegativeSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that multiplying two negative signed values returns a positive product.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -80,6 +103,13 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndNegativeSigned
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndNegativeSignedLowestWithoutOverflowWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that multiplying negative one by the representable value above the signed minimum succeeds.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -92,6 +122,12 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndNegativeSigned
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndNegativeSignedAndOverflowThrowsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that negating the signed minimum through multiplication reports overflow.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -107,6 +143,12 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndNegativeSigned
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndPositiveSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that multiplying a negative and positive signed value returns their product.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -119,6 +161,11 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndPositiveSigned
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithPositiveSignedAndLowestSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that multiplying the signed minimum by one preserves the value.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -131,6 +178,12 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithPositiveSignedAndLowestSignedWo
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndMaxSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description", "Check that multiplying the signed maximum by negative one returns its representable negative.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -143,6 +196,11 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndMaxSignedWorks
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndFirstUnsupportedNegativeSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that an out-of-range negative product reports overflow.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -158,6 +216,11 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndFirstUnsupport
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithPositiveSignedAndNegativeSignedAndUnderflowThrowsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that a negative product below the result range reports overflow.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -173,6 +236,13 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithPositiveSignedAndNegativeSigned
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndUnsignedExceedingLimitsThrowsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that multiplying a negative signed value by an oversized unsigned value reports overflow.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -189,6 +259,13 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndUnsignedExceed
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that multiplying a negative signed value by an unsigned value returns the representable product.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -202,6 +279,12 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithNegativeSignedAndUnsignedWorks)
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithPositiveSignedAndUnsignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that multiplying a positive signed value by an unsigned value returns the product.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -213,6 +296,12 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithPositiveSignedAndUnsignedWorks)
 
 TYPED_TEST(MultiplicationTest, MultiplicationWithUnsignedAndPositiveSignedWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that multiplying an unsigned value by a positive signed value returns the product.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -224,6 +313,11 @@ TYPED_TEST(MultiplicationTest, MultiplicationWithUnsignedAndPositiveSignedWorks)
 
 TYPED_TEST(MultiplicationTest, MultiplicationByZeroAsFirstArgumentReturnsZero)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that multiplying zero by one returns zero.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -235,6 +329,11 @@ TYPED_TEST(MultiplicationTest, MultiplicationByZeroAsFirstArgumentReturnsZero)
 
 TYPED_TEST(MultiplicationTest, MultiplicationByZeroAsSecondArgumentReturnsZero)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that multiplying one by zero returns zero.");
+
     using Type = typename TypeParam::Type;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -253,6 +352,12 @@ TYPED_TEST_SUITE_P(MultiplicationMultipleTypesTest);
 
 TYPED_TEST_P(MultiplicationMultipleTypesTest, MultiplicationWorks)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description", "Check that multiplication succeeds when the result is within the first operand's type range.");
+
     using TypePair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -266,6 +371,12 @@ TYPED_TEST_P(MultiplicationMultipleTypesTest, MultiplicationWorks)
 
 TYPED_TEST_P(MultiplicationMultipleTypesTest, MultiplicationExceedingLimitsReturnsError)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that a product exceeding the first operand's type range reports overflow.");
+
     using TypePair = typename TypeParam::TypePair;
     constexpr auto kMode = TypeParam::kMode;
     using Helper = ReturnModeTestHelper<kMode>;
@@ -313,6 +424,11 @@ TYPED_TEST_SUITE(MultiplicationFloatingPointsTest, ReturnModes, /* unused */);
 
 TYPED_TEST(MultiplicationFloatingPointsTest, CanMultiplyTwoFloats)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "requirements-analysis");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description", "Check that multiplying two floating-point values returns their product.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -324,6 +440,13 @@ TYPED_TEST(MultiplicationFloatingPointsTest, CanMultiplyTwoFloats)
 
 TYPED_TEST(MultiplicationFloatingPointsTest, CanMultiplyFloatWithInteger)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that multiplying a floating-point value by an integer returns the representable product.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -335,6 +458,13 @@ TYPED_TEST(MultiplicationFloatingPointsTest, CanMultiplyFloatWithInteger)
 
 TYPED_TEST(MultiplicationFloatingPointsTest, MultiplicationFailsIfIntegerCanNotBeRepresentedInFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "boundary-values");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty("Description",
+                         "Check that multiplication reports implicit rounding when the integer operand cannot be "
+                         "represented in the floating-point type.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -349,6 +479,13 @@ TYPED_TEST(MultiplicationFloatingPointsTest, MultiplicationFailsIfIntegerCanNotB
 
 TYPED_TEST(MultiplicationFloatingPointsTest, CanMultiplyIntegerWithFloat)
 {
+    this->RecordProperty("TestType", "requirements-based");
+    this->RecordProperty("DerivationTechnique", "equivalence-classes");
+    this->RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    this->RecordProperty(
+        "Description",
+        "Check that multiplying an integer by a floating-point value returns the representable product.");
+
     constexpr auto kMode = TypeParam::value;
     using Helper = ReturnModeTestHelper<kMode>;
 
@@ -360,6 +497,12 @@ TYPED_TEST(MultiplicationFloatingPointsTest, CanMultiplyIntegerWithFloat)
 
 TEST(MultiplyTypefirstConvenienceOverloadTest, MultiplyWithExplicitReturnTypeUsesDefaultReturnMode)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "interface-test");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description",
+                   "Check that the explicit-result-type multiplication overload returns the requested result type.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::int32_t lhs{3};
@@ -370,6 +513,11 @@ TEST(MultiplyTypefirstConvenienceOverloadTest, MultiplyWithExplicitReturnTypeUse
 
 TEST(MultiplyTypefirstConvenienceOverloadTest, MultiplyOverflowWithExplicitReturnTypeReturnsError)
 {
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("PartiallyVerifies", "comp_req__safecpp__safe_math");
+    RecordProperty("Description", "Check that the explicit-result-type multiplication overload reports overflow.");
+
     using Helper = ReturnModeTestHelper<ReturnMode::kReturnResultOnError>;
 
     const std::int32_t lhs{std::numeric_limits<std::int32_t>::max()};

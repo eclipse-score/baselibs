@@ -24,11 +24,7 @@
 
 #include <score/string.hpp>
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 namespace
 {
@@ -43,8 +39,6 @@ const SlotHandle kHandle{3};
 
 TEST(LogStream, CorrectlyHandleStartStop)
 {
-    RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability to start and stop stream.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -65,9 +59,8 @@ bool OtherFunctionThatLogs()
 
 TEST(LogStream, CanLogRecursive)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that logging recursively calls the normal recorder");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     RecorderMock recorder_mock{};
     detail::Runtime::SetRecorder(&recorder_mock);
@@ -115,8 +108,6 @@ TYPED_TEST_SUITE_P(DurationTest);
 
 TYPED_TEST_P(DurationTest, InsertionOperatorChronoDuration)
 {
-    this->RecordProperty("ParentRequirement", "SCR-1633893, SCR-1633236");
-    this->RecordProperty("ASIL", "B");
     this->RecordProperty("Description", "ara log shall be able to log chrono duration with unit suffix");
     this->RecordProperty("TestType", "requirements-based");                // requirements test
     this->RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -133,8 +124,6 @@ INSTANTIATE_TYPED_TEST_SUITE_P(BMW, DurationTest, DurationTypes, );
 
 TEST(LogStream, WhenTryToGetStreamWithEmptyStringViewShallReturnDfltStream)
 {
-    RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Getting stream with empty string view shall return the default context id.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -149,10 +138,8 @@ TEST(LogStream, WhenTryToGetStreamWithEmptyStringViewShallReturnDfltStream)
 
 TEST(LogStream, TypeSupport)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the support for logging various types.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto ensure_that_log_stream_reports_support_for = [](auto value) {
@@ -230,10 +217,8 @@ class LogStreamFixture : public ::testing::Test
 
 TEST_F(LogStreamFixture, CanLogBool)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging boolean value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = true;
@@ -247,10 +232,8 @@ TEST_F(LogStreamFixture, CanLogBool)
 
 TEST_F(LogStreamFixture, CanLogUint8)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int8 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = std::uint8_t{5};
@@ -264,10 +247,8 @@ TEST_F(LogStreamFixture, CanLogUint8)
 
 TEST_F(LogStreamFixture, CanLogInt8)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging int8 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = std::int8_t{5};
@@ -281,10 +262,8 @@ TEST_F(LogStreamFixture, CanLogInt8)
 
 TEST_F(LogStreamFixture, CanLogUint16)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int16 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = std::uint16_t{5};
@@ -303,10 +282,8 @@ MATCHER_P(LogStringEqual, expected, "matches LogString objects")
 
 TEST_F(LogStreamFixture, CanLogSlog2Message)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging int16 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto value = mw::log::LogSlog2Message{0U, std::string_view{"Any string"}};
@@ -324,10 +301,8 @@ TEST_F(LogStreamFixture, CanLogSlog2Message)
 
 TEST_F(LogStreamFixture, CanLogInt16)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging int16 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = std::int16_t{5};
@@ -341,10 +316,8 @@ TEST_F(LogStreamFixture, CanLogInt16)
 
 TEST_F(LogStreamFixture, CanLogUint32)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int32 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = std::uint32_t{5};
@@ -358,10 +331,8 @@ TEST_F(LogStreamFixture, CanLogUint32)
 
 TEST_F(LogStreamFixture, CanLogInt32)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging int32 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = std::int32_t{5};
@@ -375,10 +346,8 @@ TEST_F(LogStreamFixture, CanLogInt32)
 
 TEST_F(LogStreamFixture, CanLogUint64)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int64 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = std::uint64_t{5};
@@ -392,10 +361,8 @@ TEST_F(LogStreamFixture, CanLogUint64)
 
 TEST_F(LogStreamFixture, CanLogInt64)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging int64 value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = std::int64_t{5};
@@ -409,10 +376,8 @@ TEST_F(LogStreamFixture, CanLogInt64)
 
 TEST_F(LogStreamFixture, CanLogFloat)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging float value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = float{5.2F};
@@ -426,10 +391,8 @@ TEST_F(LogStreamFixture, CanLogFloat)
 
 TEST_F(LogStreamFixture, CanLogDouble)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging double value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto constexpr kValue = double{5.2};
@@ -443,10 +406,8 @@ TEST_F(LogStreamFixture, CanLogDouble)
 
 TEST_F(LogStreamFixture, CanLogAmpStringView)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging std::string_view value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto value = std::string_view{"Foo"};
@@ -460,10 +421,8 @@ TEST_F(LogStreamFixture, CanLogAmpStringView)
 
 TEST_F(LogStreamFixture, CanLogStdStringView)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging std::string_view value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto value = std::string_view{"Foo"};
@@ -477,10 +436,8 @@ TEST_F(LogStreamFixture, CanLogStdStringView)
 
 TEST_F(LogStreamFixture, WhenTryToLogEmptyAmpStringViewShallNotLog)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that in case of empty std::string_view we shall expect no logs.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto value = std::string_view{};
@@ -494,10 +451,8 @@ TEST_F(LogStreamFixture, WhenTryToLogEmptyAmpStringViewShallNotLog)
 
 TEST_F(LogStreamFixture, WhenTryToLogEmptyStdStringViewShallNotLog)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that in case of empty std::string_view we shall expect no logs.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     auto value = std::string_view{};
@@ -511,10 +466,8 @@ TEST_F(LogStreamFixture, WhenTryToLogEmptyStdStringViewShallNotLog)
 
 TEST_F(LogStreamFixture, CanLogConstStringReference)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging const string reference.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     const auto value = std::string{"Foo"};
@@ -528,10 +481,8 @@ TEST_F(LogStreamFixture, CanLogConstStringReference)
 
 TEST_F(LogStreamFixture, CanLogStdArrayOfChar)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging std::array<char> value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Expecting that the expected value will be transferred to the correct log call
@@ -545,10 +496,8 @@ TEST_F(LogStreamFixture, CanLogStdArrayOfChar)
 
 TEST_F(LogStreamFixture, CanLogCharArrayLiteral)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging char[] literal value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Expecting that the expected value will be transferred to the correct log call
@@ -560,10 +509,8 @@ TEST_F(LogStreamFixture, CanLogCharArrayLiteral)
 
 TEST_F(LogStreamFixture, CanLogPtrToNonConstChar)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging pointer to non-const char.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     std::array<char, 4> value{'F', 'o', 'o', '\0'};
@@ -577,10 +524,8 @@ TEST_F(LogStreamFixture, CanLogPtrToNonConstChar)
 
 TEST_F(LogStreamFixture, CanLogStringView)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging string View value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     LogString::CharPtr value = "Foo";
@@ -594,10 +539,8 @@ TEST_F(LogStreamFixture, CanLogStringView)
 
 TEST_F(LogStreamFixture, WhenTryToLogEmptyStringViewShallNotLog)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that in case of empty string View we shall expect no logs.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
     // Given a value we want to log
     LogString::CharPtr value = nullptr;
@@ -611,10 +554,8 @@ TEST_F(LogStreamFixture, WhenTryToLogEmptyStringViewShallNotLog)
 
 TEST_F(LogStreamFixture, LogStreamMoveConstructorShallDetachMovedFromInstance)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of log value using a moved LogStream instance.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // When logging the value
@@ -633,10 +574,8 @@ TEST_F(LogStreamFixture, LogStreamMoveConstructorShallDetachMovedFromInstance)
 
 TEST_F(LogStreamFixture, CanLogHex8)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int8 in hexdecimal representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -651,10 +590,8 @@ TEST_F(LogStreamFixture, CanLogHex8)
 
 TEST_F(LogStreamFixture, CanLogHex16)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int16 in hexdecimal representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -669,10 +606,8 @@ TEST_F(LogStreamFixture, CanLogHex16)
 
 TEST_F(LogStreamFixture, CanLogHex32)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int32 in hexdecimal representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -687,10 +622,8 @@ TEST_F(LogStreamFixture, CanLogHex32)
 
 TEST_F(LogStreamFixture, CanLogHex64)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int64 in hexdecimal representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -705,10 +638,8 @@ TEST_F(LogStreamFixture, CanLogHex64)
 
 TEST_F(LogStreamFixture, CanLogBin8)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int8 in binary representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -723,10 +654,8 @@ TEST_F(LogStreamFixture, CanLogBin8)
 
 TEST_F(LogStreamFixture, CanLogBin16)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int16 in binary representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -741,10 +670,8 @@ TEST_F(LogStreamFixture, CanLogBin16)
 
 TEST_F(LogStreamFixture, CanLogBin32)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int32 in binary representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -758,10 +685,8 @@ TEST_F(LogStreamFixture, CanLogBin32)
 
 TEST_F(LogStreamFixture, CanLogBin64)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging unsigned int64 in binary representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -775,10 +700,8 @@ TEST_F(LogStreamFixture, CanLogBin64)
 
 TEST_F(LogStreamFixture, CanLogRawBuffer)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of logging LogRawBuffer.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -794,8 +717,6 @@ TEST_F(LogStreamFixture, CanLogRawBuffer)
 
 TEST_F(LogStreamFixture, WhenTryToLogEmptyRawBufferShallNotLog)
 {
-    RecordProperty("ParentRequirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Logging empty LogRawBuffer shall not log.");
     RecordProperty("TestType", "requirements-based");                // requirements test
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -812,10 +733,9 @@ TEST_F(LogStreamFixture, WhenTryToLogEmptyRawBufferShallNotLog)
 
 TEST_F(LogStreamFixture, CanLogACustomType)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_custom_types");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "Verifies the ability of logging custom type (struct).");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     ::testing::InSequence in_sequence{};
@@ -841,12 +761,10 @@ TEST_F(LogStreamFixture, CanLogACustomType)
 TEST(LogStreamFlush, WhenFlushingLogStreamAfterLogUint8ShallBeAbleToLogBoolAgain)
 {
     testing::InSequence seq;
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies teh ability of flushing LogStream used to log unsigned int8 and then use it again to log "
                    "boolean value.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -878,10 +796,8 @@ TEST(LogStreamFlush, WhenFlushingLogStreamAfterLogUint8ShallBeAbleToLogBoolAgain
 TEST(LogStreamFlush, AvoidFormattingCallsWhenSlotIsNotAvailable)
 {
     testing::InSequence seq;
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the inability of logging formatting functions if no slots are reserved.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -915,10 +831,8 @@ TEST(LogStreamFlush, AvoidFormattingCallsWhenSlotIsNotAvailable)
 TEST(LogStreamFlush, WhenEmptyAppIdStringProvidedExpectDefaultOneReturned)
 {
     testing::InSequence seq;
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "When empty app id is provided the default context id shall be returned.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     // Given a value we want to log
@@ -954,9 +868,9 @@ enum class IColor : std::uint16_t
 
 TEST_F(LogStreamFixture, CanLogAnEnumClassWithUnderlyingType)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging an enum class with underlying type (uint).");
-    RecordProperty("TestingTechnique", "Internal-implementation-based test");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
 
     UColor value{UColor::kGreen};
 
@@ -968,10 +882,10 @@ TEST_F(LogStreamFixture, CanLogAnEnumClassWithUnderlyingType)
 
 TEST_F(LogStreamFixture, CanLogAnEnumClassWithoutUnderlyingType)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify the ability of logging an enum class without underlying type (directly using int).");
-    RecordProperty("TestingTechnique", "Internal-implementation-based test");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
 
     IColor value{IColor::kGreen};
 
@@ -983,9 +897,8 @@ TEST_F(LogStreamFixture, CanLogAnEnumClassWithoutUnderlyingType)
 
 TEST_F(LogStreamFixture, UsesFallbackRecorderWithinOtherRecorder)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that the fallback recorder is used, if another recorder also uses logging");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
     auto local_stream = Unit();
@@ -1004,6 +917,4 @@ TEST_F(LogStreamFixture, UsesFallbackRecorderWithinOtherRecorder)
 }
 
 }  // namespace
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log

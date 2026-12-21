@@ -20,9 +20,7 @@
 
 #include "score/stop_token.hpp"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 /**
@@ -53,7 +51,6 @@ using InterprocessNotification = score::concurrency::NotificationBasic<
     InterprocessMutex,
     score::concurrency::InterruptibleConditionalVariableBasic<InterprocessMutex, InterprocessConditionalVariable>>;
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_INTERPROCESSNOTIFICATION_H

@@ -20,9 +20,7 @@
 #include <optional>
 #include <stack>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 /// @brief RecursiveDirectoryIterator is a LegacyInputIterator that iterates over the DirectoryEntry elements of a
@@ -103,7 +101,6 @@ RecursiveDirectoryIterator end(const RecursiveDirectoryIterator&) noexcept;
 bool operator==(const RecursiveDirectoryIterator& l, const RecursiveDirectoryIterator& r) noexcept;
 bool operator!=(const RecursiveDirectoryIterator& l, const RecursiveDirectoryIterator& r) noexcept;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_ITERATOR_RECURSIVE_DIRECTORY_ITERATOR_H

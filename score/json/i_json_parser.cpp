@@ -13,12 +13,9 @@
 
 #include "score/json/i_json_parser.h"
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 IJsonParser::~IJsonParser() = default;
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

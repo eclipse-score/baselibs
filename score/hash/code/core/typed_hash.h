@@ -16,9 +16,7 @@
 
 #include "score/hash/code/core/hash.h"
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 
 /// @brief TypedHash is a Hash-like object with a specific algorithm.
@@ -98,7 +96,7 @@ score::Result<TypedHash<Algorithm>> TypedHash<Algorithm>::FromAny(score::json::A
     {
         return FromString(hash_string.value());
     }
-    return score::MakeUnexpected(score::json::Error::kParsingError, "Expected hex string");
+    return score::MakeUnexpected(score::json::Error::kWrongType, "Expected hex string");
 }
 
 template <HashAlgorithm Algorithm>
@@ -142,7 +140,6 @@ bool operator!=(const TypedHash<Alg>& lhs, const TypedHash<Alg>& rhs) noexcept
     return !(lhs == rhs);
 }
 
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash
 
 #endif  // SCORE_LIB_TYPED_HASH_H

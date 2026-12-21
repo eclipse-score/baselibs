@@ -15,11 +15,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 /// @brief TracePointType enumerator
@@ -72,8 +68,6 @@ enum class TracePointType : std::uint8_t
     kTracePointUndefined = 255
 };
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
 
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_INTERFACE_TYPES_TRACE_POINT_TYPE_H

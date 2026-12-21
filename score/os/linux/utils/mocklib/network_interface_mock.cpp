@@ -17,9 +17,7 @@
 #include <string>
 #include <vector>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -44,5 +42,4 @@ LinuxNetworkInterfaceMock::LinuxNetworkInterfaceMock()
         return this->bIsInterfaceBridge(n);
     };
 };
-} /* namespace os */
-} /* namespace score */
+}  // namespace score::os

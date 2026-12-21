@@ -21,9 +21,7 @@
 
 #include <sstream>
 
-namespace score
-{
-namespace hash
+namespace score::hash
 {
 namespace
 {
@@ -367,5 +365,4 @@ TEST(SafeHashCalculatorFactory, TryToInstantiateNonexistentHash)
 }
 
 }  // namespace
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash

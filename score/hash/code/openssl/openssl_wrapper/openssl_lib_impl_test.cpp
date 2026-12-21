@@ -16,11 +16,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace hash
-{
-namespace openssl
+namespace score::hash::openssl
 {
 namespace
 {
@@ -145,6 +141,4 @@ TEST_F(OpensslLibTest, DigestFinalExTest)
 }
 
 }  // namespace
-}  // namespace openssl
-}  // namespace hash
-}  // namespace score
+}  // namespace score::hash::openssl

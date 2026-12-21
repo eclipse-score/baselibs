@@ -20,9 +20,7 @@
 #include "score/os/ifaddrs.h"
 #include "score/os/ifaddrs_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 Ifaddrs& Ifaddrs::instance() noexcept
@@ -31,6 +29,4 @@ Ifaddrs& Ifaddrs::instance() noexcept
     return select_instance(instance);
 }
 
-}  // namespace os
-
-}  // namespace score
+}  // namespace score::os

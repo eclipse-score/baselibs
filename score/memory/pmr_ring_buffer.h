@@ -179,7 +179,7 @@ class PmrRingBuffer
     // NOLINTEND(cppcoreguidelines-pro-type-reinterpret-cast): see above
 
     /// \brief Internal data array
-    score::cpp::pmr::vector<typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type> array_;
+    score::cpp::pmr::vector<std::aligned_storage_t<sizeof(T), std::alignment_of_v<T>>> array_;
 
     /// \brief Index of the last valid data in the circular buffer.
     size_type tail_;

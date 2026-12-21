@@ -17,13 +17,7 @@
 #include <algorithm>
 #include <string_view>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 
 namespace
@@ -94,7 +88,7 @@ score::cpp::optional<std::string> ConfigurationFileDiscoverer::FindLocalConfigFi
         {GetConfigFileByExecutableLocation(), kLocalEtcConfigPath, kCwdConfigPath}};
 
     const auto result = std::find_if(candidates.cbegin(), candidates.cend(), [this](const auto& candidate) {
-        return (candidate.has_value() == true) && (FileExists(candidate.value()) == true);
+        return candidate.has_value() && FileExists(candidate.value());
     });
 
     if (result != candidates.cend())
@@ -110,7 +104,7 @@ score::cpp::optional<std::string> ConfigurationFileDiscoverer::FindEnvironmentCo
     auto* const environmental_config_path = stdlib_->getenv(kEnvironmentVariableConfig.data());
     if (environmental_config_path != nullptr)
     {
-        if (FileExists(std::string{environmental_config_path}) == true)
+        if (FileExists(std::string{environmental_config_path}))
         {
             return environmental_config_path;
         }
@@ -133,7 +127,4 @@ score::cpp::optional<std::string> ConfigurationFileDiscoverer::GetConfigFileByEx
     return {};
 }
 
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

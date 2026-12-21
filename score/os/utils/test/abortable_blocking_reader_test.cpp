@@ -33,9 +33,7 @@
 #include <cerrno>
 #include <future>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -867,5 +865,4 @@ TEST_F(AbortableBlockingReaderTest, WillUnblockReadsForMultipleFileDescriptorsSi
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

@@ -15,9 +15,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace mw
+namespace score::mw
 {
 
 ///
@@ -37,7 +35,6 @@ enum class LogMode : uint8_t
     kInvalid = 0xff   ///< Invalid log mode,
 };
 
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw
 
 #endif  // SCORE_MW_LOG_LOG_MODE_H

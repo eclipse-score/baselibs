@@ -66,11 +66,12 @@ class QnxUnistdImplFixture : public ::testing::Test
 
 TEST_F(QnxUnistdImplFixture, SetgroupspidReturnsErrorIfPassInvalidParams)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Set groups pid returns Error If Pass Invalid Params");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that QnxUnistdImpl::setgroupspid returns a failure result when given a negative group count "
+                   "and null group list.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto val = unit_->setgroupspid(-1, nullptr, 0);
     ASSERT_FALSE(val.has_value());
@@ -78,11 +79,12 @@ TEST_F(QnxUnistdImplFixture, SetgroupspidReturnsErrorIfPassInvalidParams)
 
 TEST_F(QnxUnistdImplFixture, SetgroupspidNewGroupAdded)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Set groups pid New Group Added");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that QnxUnistdImpl::setgroupspid adds a supplementary group ID and updates the process "
+                   "group count.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ForkAndExpectTrue([]() noexcept {
         score::os::qnx::QnxUnistdImpl unistd_inst{};
@@ -132,11 +134,12 @@ class QnxUnistdFixture : public ::testing::Test
 // reason: "Elevated privileges required for this test which are not available in Linux";
 TEST_F(QnxUnistdFixture, SetuidChangesUidIfPassValidId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Set uid Changes Uid If Pass Valid Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that UnistdImpl::setuid succeeds and changes the child process user ID to the specified "
+                   "value.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_EQ(::getuid(), 0);
 
@@ -151,11 +154,12 @@ TEST_F(QnxUnistdFixture, SetuidChangesUidIfPassValidId)
 // reason: "Elevated privileges required for this test which are not available in Linux";
 TEST_F(QnxUnistdFixture, SetGidSetsGidIfPassValidId)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Set Gid Sets Gid If Pass Valid Id");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that UnistdImpl::setgid succeeds and changes the child process group ID to the specified "
+                   "value.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_EQ(::getuid(), 0);
 

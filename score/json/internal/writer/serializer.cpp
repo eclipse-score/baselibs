@@ -35,9 +35,6 @@ namespace score::json::internal::writer
 namespace
 {
 
-using score::json::vajson::FormattingWriter;
-using score::json::vajson::internal::EscapedJsonString;
-
 void WriteText(std::ostream& out_stream, const std::string_view text) noexcept
 {
     static_cast<void>(out_stream.write(text.data(), static_cast<std::streamsize>(text.size())));
@@ -92,7 +89,7 @@ void WriteNumber(std::ostream& out_stream, const Number& number) noexcept
 
 // Deviation from MISRA C++:2023 Rule 8.2.10 for WriteValue, WriteList and WriteObject:
 // they recurse once per nesting level of the written Any.
-// The depth of parsed trees is limited by comp_req__json__nesting_depth.
+// The depth of parsed trees is limited by comp_req__json__maximum_nesting_depth.
 // The depth of other trees is covered by aou_req__json__stack_budget.
 void WriteValue(FormattingWriter& writer, const Any& value) noexcept;
 
@@ -173,11 +170,19 @@ score::Result<void> SerializeToStreamInternal(std::ostream& out_stream, const T&
         WriteValue(writer, json_data);
     }
 
+    // Transfers buffered output, so that a failure to write it is detected below.
+    static_cast<void>(out_stream.flush());
+
     // A default constructed Result<void> already carries the success state.
     score::Result<void> result{};
-    if (out_stream.fail())
+    // A failed write sets badbit, while a non-representable number only sets failbit, see WriteNumber().
+    if (out_stream.bad())
     {
-        result = score::MakeUnexpected(Error::kUnknownError, "JSON writer failed to write to stream");
+        result = score::MakeUnexpected(Error::kIoError, "JSON writer failed to write to stream");
+    }
+    else if (out_stream.fail())
+    {
+        result = score::MakeUnexpected(Error::kInvalidValue, "Number has no JSON representation");
     }
 
     return result;

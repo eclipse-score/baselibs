@@ -15,9 +15,7 @@
 
 #include "score/result/result.h"
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 enum class ErrorCode : score::result::ErrorCode
@@ -56,11 +54,11 @@ enum class ErrorCode : score::result::ErrorCode
     kCloseFailed,
     kNotImplemented,
     kWritePermissionDenied,
+    kNotARegularFile,
 };
 
 score::result::Error MakeError(const ErrorCode code, const std::string_view user_message = "") noexcept;
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_ERROR_H

@@ -19,9 +19,7 @@
 #include <array>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class DlfcnImpl final : public Dlfcn
@@ -44,7 +42,6 @@ class DlfcnImpl final : public Dlfcn
     mutable bool has_dl_error_{false};
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_DLFCN_IMPL_H

@@ -13,12 +13,9 @@
 
 #include "score/json/i_json_writer.h"
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 IJsonWriter::~IJsonWriter() noexcept = default;
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

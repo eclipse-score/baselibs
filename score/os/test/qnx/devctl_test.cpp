@@ -42,12 +42,6 @@ struct DevctlTestMock : ::testing::Test
 
 TEST_F(DevctlTestMock, TestFunction_Devctl)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function Devctl");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     std::array<std::uint8_t, 3> dev_data{1, 2, 3};
     std::int32_t dev_info{};
     std::array<std::uint8_t, 3>* arg_ptr{};
@@ -72,12 +66,6 @@ TEST_F(DevctlTestMock, TestFunction_Devctl)
 
 TEST_F(DevctlTestMock, TestFunction_Devctlv)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Function Devctlv");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     std::array<std::uint8_t, 3> vec_data_1{1, 2, 3};
     iovec s_vec[1];
     iovec r_vec{};
@@ -121,11 +109,11 @@ struct DevctlTestQnx : ::testing::Test
 
 TEST_F(DevctlTestQnx, TestDevctl_GetFlags_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Devctl: Get Flags Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that devctl with DCMD_ALL_GETFLAGS retrieves the O_NONBLOCK flag of an opened file.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const OpenFlag open_flags{OpenFlag::kReadOnly | OpenFlag::kNonBlocking | OpenFlag::kCreate};
     const ModeFlag mode_flags{ModeFlag::kReadUser | ModeFlag::kWriteUser};
@@ -145,11 +133,11 @@ TEST_F(DevctlTestQnx, TestDevctl_GetFlags_Success)
 
 TEST_F(DevctlTestQnx, TestDevctlv_GetFlags_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Devctl:v Get Flags Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that devctlv with DCMD_ALL_GETFLAGS retrieves the O_NONBLOCK flag of an opened file.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const OpenFlag open_flags{OpenFlag::kReadOnly | OpenFlag::kNonBlocking | OpenFlag::kCreate};
     const ModeFlag mode_flags{ModeFlag::kReadUser | ModeFlag::kWriteUser};
@@ -177,11 +165,12 @@ TEST_F(DevctlTestQnx, TestDevctlv_GetFlags_Success)
 
 TEST_F(DevctlTestQnx, TestDevctl_SetGetFlags_Success)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Devctl: Set Get Flags Success");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that devctl updates file flags via DCMD_ALL_SETFLAGS and reads them back via "
+                   "DCMD_ALL_GETFLAGS.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const OpenFlag open_flags{OpenFlag::kReadOnly | OpenFlag::kNonBlocking | OpenFlag::kCreate};
     const ModeFlag mode_flags{ModeFlag::kReadUser | ModeFlag::kWriteUser};
@@ -205,11 +194,10 @@ TEST_F(DevctlTestQnx, TestDevctl_SetGetFlags_Success)
 
 TEST_F(DevctlTestQnx, TestDevctl_SetFlagsWrongFd_Fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Devctl: Set Flags Wrong Fd Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that devctl returns an error when invoked with an invalid file descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::int32_t set_flags{O_APPEND | O_LARGEFILE};
     auto res_devctl =
@@ -219,11 +207,10 @@ TEST_F(DevctlTestQnx, TestDevctl_SetFlagsWrongFd_Fails)
 
 TEST_F(DevctlTestQnx, TestDevctlv_SetFlagsWrongFd_Fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Devctl:v Set Flags Wrong Fd Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that devctlv returns an error when invoked with an invalid file descriptor.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto res_devctl = score::os::Devctl::instance().devctlv(-1, DCMD_ALL_SETFLAGS, 0, 0, nullptr, nullptr, nullptr);
     ASSERT_FALSE(res_devctl.has_value());
@@ -231,11 +218,11 @@ TEST_F(DevctlTestQnx, TestDevctlv_SetFlagsWrongFd_Fails)
 
 TEST_F(DevctlTestQnx, TestDevctl_GetFlagsNullptr_Fails)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Test Devctl: Get Flags Nullptr Fails");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that devctl with DCMD_ALL_GETFLAGS returns an error when the output buffer pointer is null.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const OpenFlag open_flags{OpenFlag::kReadOnly | OpenFlag::kNonBlocking | OpenFlag::kCreate};
     const ModeFlag mode_flags{ModeFlag::kReadUser | ModeFlag::kWriteUser};

@@ -15,9 +15,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 TEST(HexToString, CorrectInput)
@@ -37,5 +35,4 @@ TEST(HexToString, InputNotHex)
     EXPECT_DEATH(HexStringToBytes("zebra!"), "");
 }
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization

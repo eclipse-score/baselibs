@@ -14,9 +14,7 @@
 #ifndef SCORE_JSON_NULL_H
 #define SCORE_JSON_NULL_H
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 
 class Null
@@ -32,7 +30,6 @@ class Null
 
 bool operator==(const Null&, const Null&) noexcept;
 
-}  // namespace json
-}  // namespace score
+}  // namespace score::json
 
 #endif  // SCORE_JSON_NULL_H

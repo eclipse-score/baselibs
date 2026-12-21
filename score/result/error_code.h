@@ -15,9 +15,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace result
+namespace score::result
 {
 
 /// \brief Every user-defined error code shall inherit from here
@@ -25,6 +23,6 @@ namespace result
 /// \details This way we can ensure that the user-defined error codes can be stored in our globally defined Error class.
 using ErrorCode = std::int32_t;
 
-}  // namespace result
-}  // namespace score
+}  // namespace score::result
+
 #endif  // SCORE_LIB_RESULT_ERROR_CODE_H

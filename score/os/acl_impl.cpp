@@ -18,9 +18,7 @@
 // switch statement.", respectively. This is false positive. The `return` statement in this case clause
 // unconditionally exits the function, making an additional `break` statement redundant.
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<Acl::AclCollection, score::os::Error> AclInstance::acl_get_fd(
@@ -338,5 +336,4 @@ score::cpp::expected<char*, score::os::Error> AclInstance::acl_to_text(const Acl
     return acl_text;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

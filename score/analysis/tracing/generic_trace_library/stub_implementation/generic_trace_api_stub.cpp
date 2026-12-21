@@ -12,11 +12,7 @@
  ********************************************************************************/
 #include "score/analysis/tracing/generic_trace_library/interface_types/generic_trace_api.h"
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 ITraceLibrary* GenericTraceAPI::gMock{nullptr};
@@ -97,6 +93,4 @@ void GenericTraceAPI::InjectMock(ITraceLibrary* mock) noexcept
     gMock = mock;
 }
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing

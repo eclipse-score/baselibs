@@ -18,11 +18,7 @@
 #include <glob.h>
 #include <tuple>
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 class FlagToIntegerTests : public ::testing::TestWithParam<std::tuple<Glob::Flag, int>>
@@ -31,11 +27,10 @@ class FlagToIntegerTests : public ::testing::TestWithParam<std::tuple<Glob::Flag
 
 TEST_P(FlagToIntegerTests, ConvertFlag)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FlagToIntegerTests Convert Flag");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that FlagToInteger maps each Glob::Flag enumerator to its native GLOB_* bit.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto flag = std::get<0>(GetParam());
     auto expected = std::get<1>(GetParam());
@@ -73,11 +68,11 @@ INSTANTIATE_TEST_SUITE_P(ConvertNonLinuxSpecificFlags,
 
 TEST(FlagToIntegerTests, MultipleFlagsConversion)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "FlagToIntegerTests Multiple Flags Conversion");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that FlagToInteger maps combined Glob::Flag bitmasks to combined native GLOB_* flags.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto combinedFlags = Glob::Flag::kAppend | Glob::Flag::kNoCheck | Glob::Flag::kPeriod;
     Glob::FlagType expected = GLOB_APPEND | GLOB_NOCHECK | GLOB_PERIOD;
@@ -98,6 +93,4 @@ TEST(FlagToIntegerTests, MultipleFlagsConversion)
 #endif
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

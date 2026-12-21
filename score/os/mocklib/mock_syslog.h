@@ -20,9 +20,7 @@
 
 #include <string>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class MockSyslog : public Syslog
@@ -43,7 +41,6 @@ class MockSyslog : public Syslog
         __attribute__((format(printf, 3, 4)));
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_MOCKLIB_MOCK_SYSLOG_H

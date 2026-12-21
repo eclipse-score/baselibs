@@ -47,7 +47,7 @@ Static Architecture
    :safety:  ASIL_B
    :status: valid
    :version: 1
-   :fulfils: comp_req__filesystem__api_abstraction[version==1], comp_req__filesystem__path_utilities[version==1], comp_req__filesystem__directory_iterators[version==1], comp_req__filesystem__file_io[version==1], comp_req__filesystem__full_testability[version==1], comp_req__filesystem__file_utils[version==1], comp_req__filesystem__mock_fake[version==1]
+   :fulfils: comp_req__filesystem__api_abstraction[version==1], comp_req__filesystem__path_utilities[version==1], comp_req__filesystem__directory_iterators[version==1], comp_req__filesystem__file_io[version==1], comp_req__filesystem__atomic_file_update[version==1], comp_req__filesystem__full_testability[version==1], comp_req__filesystem__file_utils[version==1], comp_req__filesystem__mock_fake[version==1]
    :belongs_to: comp__baselibs_filesystem[version==1]
 
    .. needarch::

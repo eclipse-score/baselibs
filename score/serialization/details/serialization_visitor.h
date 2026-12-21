@@ -27,9 +27,7 @@
 #include <cstddef>
 #include <limits>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 namespace helper
@@ -146,10 +144,10 @@ class SerializationVisitor : public CommonVisitorLogic
 
     template <typename T>
     auto Serialize(const T& value)
-        -> std::enable_if_t<std::is_void<decltype(std::declval<SerializationStrategy>().Serialize(
+        -> std::enable_if_t<std::is_void_v<decltype(std::declval<SerializationStrategy>().Serialize(
                                 helper::AsReference<SerializationVisitor<SequenceContainer, SerializationStrategy>>(),
                                 std::declval<SerializeIterator<SequenceContainer>>(),
-                                std::declval<T>()))>::value,
+                                std::declval<T>()))>,
                             void>
     {
         strategy_.Serialize(*this, iterator_, value);
@@ -190,11 +188,11 @@ class DeSerializationVisitor : public CommonVisitorLogic
 
     template <typename T>
     auto DeSerialize(T& value) -> std::enable_if_t<
-        std::is_same<decltype(std::declval<SerializationStrategy>().DeSerialize(
-                         helper::AsReference<DeSerializationVisitor<SequenceContainer, SerializationStrategy>>(),
-                         helper::AsReference<DeSerializeIterator<SequenceContainer>>(),
-                         helper::AsReference<T>())),
-                     Result<void>>::value,
+        std::is_same_v<decltype(std::declval<SerializationStrategy>().DeSerialize(
+                           helper::AsReference<DeSerializationVisitor<SequenceContainer, SerializationStrategy>>(),
+                           helper::AsReference<DeSerializeIterator<SequenceContainer>>(),
+                           helper::AsReference<T>())),
+                       Result<void>>,
         void>
     {
         const auto result =
@@ -248,7 +246,6 @@ class DeSerializationVisitor : public CommonVisitorLogic
     Result<void> result_;
 };
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_DETAILS_SERIALIZATION_VISITOR_H

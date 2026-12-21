@@ -16,9 +16,9 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace filesystem
+#include <string>
+
+namespace score::filesystem
 {
 namespace
 {
@@ -52,11 +52,6 @@ TEST(FileFactoryFakeTest, FailedToOpenStringStream)
 
 TEST(FileFactoryFakeTest, AtomicUpdateOfFailedStreamKeepsContent)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__filesystem__mock_fake");
-    RecordProperty("Description",
-                   "Check that the fake keeps the previous content when an atomic update stream has failed.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "error-guessing");
 
     SimpleStringStreamCollection collection{};
     FileFactoryFake unit{collection};
@@ -74,11 +69,6 @@ TEST(FileFactoryFakeTest, AtomicUpdateOfFailedStreamKeepsContent)
 
 TEST(FileFactoryFakeTest, AtomicUpdateKeepsContentOfStreamFailingAfterClose)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__filesystem__mock_fake");
-    RecordProperty("Description",
-                   "Check that the fake keeps the content committed by Close() when the stream fails afterwards.");
-    RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "error-guessing");
 
     SimpleStringStreamCollection collection{};
     FileFactoryFake unit{collection};
@@ -94,6 +84,32 @@ TEST(FileFactoryFakeTest, AtomicUpdateKeepsContentOfStreamFailingAfterClose)
     EXPECT_EQ(unit.Get("/tmp/some_file").str(), "Bar");
 }
 
+TEST(FileFactoryFakeTest, OpenRegularFileReadsStringStream)
+{
+
+    SimpleStringStreamCollection collection{};
+    FileFactoryFake unit{collection};
+    *unit.Open("/tmp/some_file", std::ios_base::out).value() << "Foo";
+
+    auto file_result = unit.OpenRegularFile("/tmp/some_file", std::ios_base::in);
+
+    ASSERT_TRUE(file_result.has_value());
+    std::string content{};
+    *file_result.value() >> content;
+    EXPECT_EQ(content, "Foo");
+}
+
+TEST(FileFactoryFakeTest, OpenRegularFileFailsToOpenStringStream)
+{
+
+    BadStringStreamCollection bad_collection{};  // LCOV_EXCL_LINE
+    FileFactoryFake unit{bad_collection};
+
+    const auto file_result = unit.OpenRegularFile("/tmp/some_file", std::ios_base::in);
+
+    ASSERT_FALSE(file_result.has_value());
+    EXPECT_EQ(static_cast<ErrorCode>(*file_result.error()), ErrorCode::kCouldNotOpenFileStream);
+}
+
 }  // namespace
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

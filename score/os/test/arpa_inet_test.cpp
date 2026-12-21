@@ -21,9 +21,7 @@
 #include <netinet/in.h>
 #include <thread>
 
-namespace score::os
-{
-namespace test
+namespace score::os::test
 {
 using namespace ::testing;
 
@@ -97,6 +95,13 @@ INSTANTIATE_TEST_SUITE_P(InetAddrInvalidIpAddresses, ArpaInetInetAddrFixture, in
 
 TEST_P(ArpaInetInetAddrFixture, InetAddrShouldReturnExpectedValue)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation");
+    RecordProperty("Description",
+                   "Check that InetAddr converts valid IPv4 strings to network byte order and returns INADDR_NONE "
+                   "for invalid strings.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     const auto& testcase = GetParam();
 
     EXPECT_EQ(instance_.InetAddr(testcase.first), testcase.second);
@@ -112,6 +117,13 @@ INSTANTIATE_TEST_SUITE_P(InetPtonInvalidIpAddresses, ArpaInetInetPtonFixture, in
 
 TEST_P(ArpaInetInetPtonFixture, InetPtonShouldReturnExpectedValue)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_operation_delegation, comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that InetPton converts valid IPv4 strings into binary addresses and returns "
+                   "kInvalidArgument for invalid strings.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
     const auto& testcase = GetParam();
     const auto& address = testcase.first;
     const auto& addr_t = testcase.second;
@@ -130,6 +142,4 @@ TEST_P(ArpaInetInetPtonFixture, InetPtonShouldReturnExpectedValue)
     }
 }
 
-}  // namespace test
-
-}  // namespace score::os
+}  // namespace score::os::test

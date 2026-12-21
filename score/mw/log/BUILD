@@ -494,9 +494,31 @@ cc_unit_test_suites_for_host_and_qnx(
     ],
 )
 
+exports_files(
+    [
+        "docs/detailed_design/_assets/configuration_sequence.puml",
+        "docs/detailed_design/_assets/wait_free_stack_trypush.puml",
+    ],
+    visibility = ["//score/mw/log/architectural_design:__pkg__"],
+)
+
 docs_bundle(
     name = "docs",
+    code_targets = [
+        ":console",
+        ":minimal",
+        ":plugin_api",
+    ],
     primary_need_id = "comp__log",
     source_dir = "docs",
+    visibility = ["//visibility:public"],
+)
+
+# For consumption in score_logging mw/log backend
+exports_files(
+    [
+        "docs/requirements/index.rst",
+        "docs/safety_analysis/aou_requirements.rst",
+    ],
     visibility = ["//visibility:public"],
 )

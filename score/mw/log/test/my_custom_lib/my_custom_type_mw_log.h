@@ -16,18 +16,12 @@
 #include "score/mw/log/log_stream.h"
 #include "score/mw/log/test/my_custom_lib/my_custom_type.h"
 
-namespace my
-{
-namespace custom
-{
-namespace type
+namespace my::custom::type
 {
 
 score::mw::log::LogStream& operator<<(score::mw::log::LogStream& log_stream,
                                       const my::custom::type::MyCustomType& my_custom_type) noexcept;
 
-}  // namespace type
-}  // namespace custom
-}  // namespace my
+}  // namespace my::custom::type
 
 #endif  // SCORE_MW_LOG_TEST_MY_CUSTOM_LIB_MY_CUSTOM_TYPE_MW_LOG_H

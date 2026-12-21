@@ -10,6 +10,9 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
+
+"""Compiler warning features for libraries using the safecpp language rules."""
+
 # Owned by @score_cpp_policies. `minimal_warnings` and `warnings_as_errors` are enabled
 # globally, so only the opt-in level belongs here.
 COMPILER_WARNING_FEATURES = [

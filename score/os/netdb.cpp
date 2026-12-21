@@ -16,9 +16,7 @@ extern "C" {
 #include <netdb.h>
 }
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 namespace
@@ -76,8 +74,7 @@ class NetdbImpl final : public Netdb
 };
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 score::os::Netdb& score::os::Netdb::instance() noexcept
 {

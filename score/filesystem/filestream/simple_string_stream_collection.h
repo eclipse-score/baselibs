@@ -21,9 +21,7 @@
 #include <sstream>
 #include <unordered_map>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class SimpleStringStreamCollection : public IStringStreamCollection
@@ -35,7 +33,6 @@ class SimpleStringStreamCollection : public IStringStreamCollection
     std::unordered_map<std::string, std::stringstream> files_;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_FILESTREAM_SIMPLE_STRING_STREAM_COLLECTION_H

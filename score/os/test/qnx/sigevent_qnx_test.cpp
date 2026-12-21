@@ -40,12 +40,6 @@ class SigEventQnxTest : public testing::Test
 
 TEST_F(SigEventQnxTest, SetUnblock)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest set unblock");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     signal_event_qnx_->SetUnblock();
 
     const auto raw_sigevent = signal_event_qnx_->GetSigevent();
@@ -54,12 +48,6 @@ TEST_F(SigEventQnxTest, SetUnblock)
 
 TEST_F(SigEventQnxTest, SetPulse)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest set pulse");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     signal_event_qnx_->SetPulse(kConnectionId, kPriority, kCode, kSignalEventValue);
 
     const auto& raw_sigevent = signal_event_qnx_->GetSigevent();
@@ -72,12 +60,6 @@ TEST_F(SigEventQnxTest, SetPulse)
 
 TEST_F(SigEventQnxTest, SetSignalThread)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest set signal thread");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     signal_event_qnx_->SetSignalThread(kSignalNumber, kSignalEventValue, kThreadId);
 
     auto& raw_sigevent = const_cast<sigevent&>(signal_event_qnx_->GetSigevent());
@@ -88,12 +70,6 @@ TEST_F(SigEventQnxTest, SetSignalThread)
 
 TEST_F(SigEventQnxTest, SetSignalCode)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest set signal code");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     signal_event_qnx_->SetSignalCode(kSignalNumber, kSignalEventValue, kSignalCode);
 
     const auto& raw_sigevent = signal_event_qnx_->GetSigevent();
@@ -105,12 +81,6 @@ TEST_F(SigEventQnxTest, SetSignalCode)
 
 TEST_F(SigEventQnxTest, SetMemory)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest set memory");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     volatile std::uint32_t dummy_mem = 0;
     constexpr std::int32_t kSize = 4;
     constexpr std::int32_t kOffset = 0;
@@ -123,12 +93,6 @@ TEST_F(SigEventQnxTest, SetMemory)
 
 TEST_F(SigEventQnxTest, SetInterrupt)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest set interrupt");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     signal_event_qnx_->SetInterrupt();
 
     const auto& raw_sigevent = signal_event_qnx_->GetSigevent();
@@ -137,12 +101,6 @@ TEST_F(SigEventQnxTest, SetInterrupt)
 
 TEST_F(SigEventQnxTest, SetSignalEventValue)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest set signal event value");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     SigEventErrorCodeDomain errorDomain;
     std::variant<int, void*> signal_event_value;
     bool value = false;
@@ -172,12 +130,6 @@ TEST_F(SigEventQnxTest, SetSignalEventValue)
 
 TEST_F(SigEventQnxTest, Reset)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest reset sigevent");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     auto result = signal_event_qnx_->SetNotificationType(SigEvent::NotificationType::kThread);
     EXPECT_TRUE(result.has_value());
     pthread_attr_t attributes{};
@@ -203,12 +155,6 @@ TEST_F(SigEventQnxTest, Reset)
 
 TEST_F(SigEventQnxTest, Getter)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest getters sigevent");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     auto&& const_ref = signal_event_qnx_->GetSigevent();
 
     EXPECT_TRUE((std::is_const_v<std::remove_reference_t<decltype(const_ref)>>));
@@ -216,12 +162,6 @@ TEST_F(SigEventQnxTest, Getter)
 
 TEST_F(SigEventQnxTest, ModifySigevent)
 {
-    RecordProperty("ParentRequirement", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "SigEventQnxTest modify sigevent");
-    RecordProperty("TestingTechnique", "Interface test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
-
     signal_event_qnx_->ModifySigevent([](sigevent& raw_sigevent) {
         raw_sigevent.sigev_notify = SIGEV_SIGNAL;
         raw_sigevent.sigev_signo = SIGUSR1;

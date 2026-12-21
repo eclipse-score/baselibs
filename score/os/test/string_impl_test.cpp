@@ -16,20 +16,15 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace os
-{
-namespace test
+namespace score::os::test
 {
 
 TEST(StringImplTest, StrMemcpy)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StringImplTest Str Memcpy");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that StringImpl::memcpy copies the specified byte range into destination.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     StringImpl str;
     char str1[] = "mem1";
@@ -40,11 +35,11 @@ TEST(StringImplTest, StrMemcpy)
 
 TEST(StringImplTest, StrStderr)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StringImplTest Str Stderr");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that StringImpl::strerror returns the expected error description string for EINVAL.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     StringImpl str;
     EXPECT_STREQ(str.strerror(EINVAL), "Invalid argument");
@@ -52,11 +47,11 @@ TEST(StringImplTest, StrStderr)
 
 TEST(StringImplTest, StrMemset)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StringImplTest Str Memset");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that StringImpl::memset fills the requested number of bytes with the given character.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     StringImpl str;
     char str1[20] = "Sample";
@@ -64,6 +59,4 @@ TEST(StringImplTest, StrMemset)
     EXPECT_STREQ(str1, "111111");
 }
 
-}  // namespace test
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::test

@@ -14,42 +14,37 @@
 /// @brief  Contains tests concerning the JsonOps class.
 #include "score/json/internal/parser/vajson/json_ops.h"
 
-#include <sstream>
+#include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 
 #include "gtest/gtest.h"
+#include "score/json/error.h"
 #include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/json_error_domain.h"
 #include "score/json/internal/parser/vajson/types.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 
 namespace
 {
-/// @brief Helper to create a JsonData + JsonOps pair from a string literal.
-struct TestStream
+/// @brief Helper to create a JsonData + JsonOps pair from a string.
+struct TestDocument
 {
-    std::istringstream iss;
+    std::string input;
     JsonData data;
-    internal::JsonOps ops;
+    JsonOps ops;
 
-    explicit TestStream(const std::string& input) : iss{input}, data{iss}, ops{data} {}
+    explicit TestDocument(std::string document) : input{std::move(document)}, data{input}, ops{data} {}
 };
 }  // namespace
 
 /// @brief           Test that Skip can skip characters and handles eof.
-/// @trace           score::json::vajson::internal::JsonOps::Skip
-TEST(UT__JsonOps, Skip)
+/// @trace           score::json::internal::parser::JsonOps::Skip
+TEST(JsonOpsTest, SkipConsumesOnlyMatchingCharacter)
 {
-    TestStream ts{"ab"};
+    TestDocument ts{"ab"};
 
     ASSERT_TRUE(ts.ops.Skip('a'));
     ASSERT_FALSE(ts.ops.Skip('a'));  // 'b' is next, not 'a'
@@ -58,19 +53,19 @@ TEST(UT__JsonOps, Skip)
 }
 
 /// Test that Take can take characters.
-/// @trace           score::json::vajson::internal::JsonOps::Take
-TEST(UT__JsonOps, Take)
+/// @trace           score::json::internal::parser::JsonOps::Take
+TEST(JsonOpsTest, TakeReturnsNextCharacter)
 {
-    TestStream ts{"ab"};
+    TestDocument ts{"ab"};
 
     ASSERT_EQ(ts.ops.Take(), 'a');
 }
 
 /// Test that TryTake returns an error if position is at end of string.
-/// @trace           score::json::vajson::internal::JsonOps::TryTake
-TEST(UT__JsonOps, TryTake__Error)
+/// @trace           score::json::internal::parser::JsonOps::TryTake
+TEST(JsonOpsTest, TryTakeReturnsParsingErrorAtEndOfInput)
 {
-    TestStream ts{"ab"};
+    TestDocument ts{"ab"};
 
     {
         const auto r1{ts.ops.TryTake()};
@@ -85,15 +80,15 @@ TEST(UT__JsonOps, TryTake__Error)
     {
         const auto r3{ts.ops.TryTake()};
         ASSERT_FALSE(r3.has_value());
-        ASSERT_EQ(r3.error(), JsonErrc::kStreamFailure);
+        ASSERT_EQ(r3.error(), Error::kParsingError);
     }
 }
 
 /// Test that Move skips the current character.
-/// @trace           score::json::vajson::internal::JsonOps::Move
-TEST(UT__JsonOps, Move)
+/// @trace           score::json::internal::parser::JsonOps::Move
+TEST(JsonOpsTest, MoveAdvancesToNextCharacter)
 {
-    TestStream ts{"ab"};
+    TestDocument ts{"ab"};
 
     ASSERT_TRUE(ts.ops.Move());
     ASSERT_EQ(ts.ops.Take(), 'b');
@@ -103,30 +98,30 @@ TEST(UT__JsonOps, Move)
 ///
 /// - Assert that CheckString succeeds if the expected string comes next.
 /// - Assert that CheckString fails if the next string is not as expected.
-/// @trace           score::json::vajson::internal::JsonOps::CheckString
-TEST(UT__JsonOps, CheckString)
+/// @trace           score::json::internal::parser::JsonOps::CheckString
+TEST(JsonOpsTest, CheckStringAcceptsOnlyExpectedString)
 {
     const std::string_view expected{"expected string"};
 
     {
-        TestStream ts{std::string{expected}};
+        TestDocument ts{std::string{expected}};
         const auto result{ts.ops.CheckString(expected, "No error")};
         ASSERT_TRUE(result.has_value());
     }
 
     {
-        TestStream ts{std::string{expected}};
+        TestDocument ts{std::string{expected}};
         const auto result{ts.ops.CheckString("different string", "No error")};
         ASSERT_FALSE(result.has_value());
-        ASSERT_EQ(result.error(), JsonErrc::kStreamFailure);
+        ASSERT_EQ(result.error(), Error::kParsingError);
     }
 }
 
 /// Test that ReadString aborts if the requested string is empty.
-/// @trace           score::json::vajson::internal::JsonOps::ReadString
-TEST(UT__JsonOps, ReadStringAbortsOnEmpty)
+/// @trace           score::json::internal::parser::JsonOps::ReadString
+TEST(JsonOpsDeathTest, ReadStringAbortsOnEmptyString)
 {
-    TestStream ts{"Does not matter"};
+    TestDocument ts{"Does not matter"};
 
     ASSERT_DEATH(score::cpp::ignore = ts.ops.ReadString(""), "");
 }
@@ -135,38 +130,52 @@ TEST(UT__JsonOps, ReadStringAbortsOnEmpty)
 ///
 /// - Assert that all whitespace characters are skipped.
 /// - Assert that an EOF after whitespace characters is recognized.
-/// @trace           score::json::vajson::internal::JsonOps::SkipWhitespace
-TEST(UT__JsonOps, SkipWhitespace)
+/// @trace           score::json::internal::parser::JsonOps::SkipWhitespace
+TEST(JsonOpsTest, SkipWhitespaceReturnsWhetherNonWhitespaceFollows)
 {
     {
-        TestStream ts{"  \t\n\r  a"};
+        TestDocument ts{"  \t\n\r  a"};
         ASSERT_TRUE(ts.ops.SkipWhitespace());
     }
     {
-        TestStream ts{"  \t\n\r  "};
+        TestDocument ts{"  \t\n\r  "};
         ASSERT_FALSE(ts.ops.SkipWhitespace());
     }
 }
 
 /// Test that ReadUntil reads until the specified delimiter.
 ///
-/// - Assert that the callback is invoked and gets all characters excluding the specified delimiter.
-/// @trace           score::json::vajson::internal::JsonOps::ReadUntil
-TEST(UT__JsonOps, ReadUntil)
+/// - Assert that all characters before the delimiter are appended to the buffer.
+/// - Assert that the delimiter is returned and not consumed.
+/// @trace           score::json::internal::parser::JsonOps::ReadUntil
+TEST(JsonOpsTest, ReadUntilAppendsContentBeforeDelimiter)
 {
-    const std::string input{"123456789:"};
-    TestStream ts{input};
+    TestDocument ts{"123456789:"};
+    std::string buffer{"0"};
 
-    const std::string_view expected_content{input.data(), input.size() - 1};
+    const std::optional<char> result{ts.ops.ReadUntil(":", buffer)};
 
-    const auto result{ts.ops.ReadUntil(":", [&expected_content](std::string_view view) noexcept {
-        ASSERT_EQ(view, expected_content);
-    })};
     ASSERT_TRUE(result.has_value());
-    ASSERT_EQ(result.value().Value(), ':');
+    EXPECT_EQ(result.value(), ':');
+    EXPECT_EQ(buffer, "0123456789");
+    EXPECT_TRUE(ts.ops.Skip(':'));
 }
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+/// Test that ReadUntil reports the end of the document.
+///
+/// - Assert that all remaining characters are appended to the buffer if no delimiter is found.
+/// - Assert that no delimiter is returned.
+/// @trace           score::json::internal::parser::JsonOps::ReadUntil
+TEST(JsonOpsTest, ReadUntilReturnsNoDelimiterAtEndOfDocument)
+{
+    TestDocument ts{"123"};
+    std::string buffer{};
+
+    const std::optional<char> result{ts.ops.ReadUntil(":", buffer)};
+
+    EXPECT_FALSE(result.has_value());
+    EXPECT_EQ(buffer, "123");
+    EXPECT_FALSE(ts.ops.SkipWhitespace());
+}
+
+}  // namespace score::json::internal::parser

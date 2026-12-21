@@ -12,7 +12,12 @@
  ********************************************************************************/
 #include "score/json/json_parser.h"
 
+#include "score/quality/compiler_warnings/warnings.h"
+
+#include <gmock/gmock.h>
 #include <gtest/gtest.h>
+
+#include <sys/stat.h>
 
 #include <algorithm>
 #include <cmath>
@@ -28,9 +33,7 @@
 #include <type_traits>
 #include <vector>
 
-namespace score
-{
-namespace json
+namespace score::json
 {
 namespace
 {
@@ -76,7 +79,21 @@ void VerifyJson(const score::json::Any& parsed_json)
     EXPECT_EQ(foo_value.value().get(), "foo");
 }
 
-TEST(JsonParserTest, FromBuffer)
+class JsonParserTest : public testing::Test
+{
+  protected:
+    std::string CreateJsonFile(const std::string_view filename, const std::string_view json_string)
+    {
+        const auto file_path{::testing::TempDir() + std::string{filename}};
+        std::ofstream ofstream{file_path};
+        ofstream << json_string;
+        ofstream.close();
+        EXPECT_FALSE(ofstream.fail()) << "Failed to create test file " << file_path;
+        return file_path;
+    }
+};
+
+TEST_F(JsonParserTest, FromBufferParsesObject)
 {
     RecordProperty("Verifies", "::score::json::JsonParser::FromBuffer");
     RecordProperty("ASIL", "B");
@@ -91,9 +108,50 @@ TEST(JsonParserTest, FromBuffer)
     VerifyJson(result.value());
 }
 
-TEST(JsonParserTest, EnforcesMaximumNestingDepth)
+TEST_F(JsonParserTest, FromBufferRejectsInvalidArrayCommaPlacement)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth, comp_req__json__nesting_depth_inclusive");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description", "Check that leading, repeated, trailing and lone commas are rejected in arrays.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    const JsonParser parser{};
+    for (const std::string_view input : {"[ ,1]", "[1,,2]", R"(["",])", "[,]"})
+    {
+        SCOPED_TRACE(input);
+        const auto result{parser.FromBuffer(input)};
+        EXPECT_FALSE(result.has_value());
+        if (!result.has_value())
+        {
+            EXPECT_EQ(result.error(), Error::kParsingError);
+        }
+    }
+}
+
+TEST_F(JsonParserTest, FromBufferRejectsInvalidObjectCommaPlacement)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description", "Check that leading, repeated, trailing and lone commas are rejected in objects.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    const JsonParser parser{};
+    for (const std::string_view input : {R"({,"a":1})", R"({"a":1,,"b":2})", R"({"a":1,})", "{,}"})
+    {
+        SCOPED_TRACE(input);
+        const auto result{parser.FromBuffer(input)};
+        EXPECT_FALSE(result.has_value());
+        if (!result.has_value())
+        {
+            EXPECT_EQ(result.error(), Error::kParsingError);
+        }
+    }
+}
+
+TEST_F(JsonParserTest, EnforcesMaximumNestingDepth)
+{
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__json__maximum_nesting_depth, comp_req__json__nesting_depth_inclusive");
     RecordProperty("Description", "Check that the container depth limit is inclusive for arrays and objects.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
@@ -114,7 +172,7 @@ TEST(JsonParserTest, EnforcesMaximumNestingDepth)
     }
 }
 
-TEST(JsonParserTest, CountsOnlyOpenContainers)
+TEST_F(JsonParserTest, CountsOnlyOpenContainers)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth_counting");
     RecordProperty("Description",
@@ -128,7 +186,7 @@ TEST(JsonParserTest, CountsOnlyOpenContainers)
     EXPECT_TRUE(JsonParser{}.FromBuffer(input).has_value());
 }
 
-TEST(JsonParserTest, ReusesNestingBudgetAfterErrors)
+TEST_F(JsonParserTest, ReusesNestingBudgetAfterErrors)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth_independence, comp_req__json__deserialization");
     RecordProperty("Description", "Check that depth and syntax errors leave the parser reusable.");
@@ -150,9 +208,10 @@ TEST(JsonParserTest, ReusesNestingBudgetAfterErrors)
     }
 }
 
-TEST(JsonParserTest, RejectsDeepInputWithoutRetainingState)
+TEST_F(JsonParserTest, RejectsDeepInputWithoutRetainingState)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth, comp_req__json__nesting_depth_independence");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__json__maximum_nesting_depth, comp_req__json__nesting_depth_independence");
     RecordProperty("Description", "Check normal rejection and reuse for deeply nested valid arrays and objects.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "error-guessing");
@@ -168,48 +227,47 @@ TEST(JsonParserTest, RejectsDeepInputWithoutRetainingState)
     }
 }
 
-TEST(JsonParserTest, LiteralUsesMaximumNestingDepth)
+TEST_F(JsonParserTest, JsonLiteralParsesObject)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth_literal");
-    RecordProperty("Description", "Check that the literal accepts the maximum depth and terminates above it.");
-    RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "boundary-values");
-
-    const auto accepted{MakeNestedArrays(kMaxNestingDepth)};
-    EXPECT_TRUE(operator""_json(accepted.data(), accepted.size()).As<List>().has_value());
-    const auto rejected{MakeNestedArrays(kMaxNestingDepth + 1U)};
-    EXPECT_DEATH(static_cast<void>(operator""_json(rejected.data(), rejected.size())), "JSON could not be parsed!");
-}
-
-TEST(JsonParserTest, ViaLiteral)
-{
-    RecordProperty("Verifies", "::score::json::operator\"\"_json");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description",
-                   "Parsing json object using "
-                   "_json operator, cf. RFC-8259 section 9");
+    RecordProperty("Description", "Check that the deprecated _json literal parses a valid JSON object.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // boundary values
-    RecordProperty("Priority", "3");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     // Same JSON as kJsonInput; the _json operator only accepts a string literal.
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     auto parsed_json{R"({ "num": 1, "string": "foo" })"_json};
+    DISABLE_WARNING_POP
     VerifyJson(parsed_json);
 }
 
-TEST(JsonParserTest, ViaErrorLiteral)
+TEST(JsonParserDeathTest, JsonLiteralAbortsOnInvalidJson)
 {
-    RecordProperty("Verifies", "5310867");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Parsing invalid json object using _json operator, cf. RFC-8259 section 9");
-    RecordProperty("TestType", "requirements-based");  // requirements test
-    RecordProperty("DerivationTechnique", "error-guessing");
-    RecordProperty("Priority", "3");
+    RecordProperty("Description",
+                   "Check that the deprecated _json literal aborts on an object member without a value.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
     EXPECT_EXIT(R"({"something"})"_json, ::testing::KilledBySignal(SIGABRT), "");
+    DISABLE_WARNING_POP
 }
 
-TEST(JsonParserTest, FromFileSuceess)
+TEST(JsonParserDeathTest, JsonLiteralPrintsReasonBeforeAborting)
+{
+    RecordProperty("Description",
+                   "Check that the deprecated _json literal prints the parsing error reason before aborting.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    DISABLE_WARNING_PUSH
+    DISABLE_WARNING_DEPRECATED
+    EXPECT_EXIT(R"({"a": 1 "b": 2})"_json, ::testing::KilledBySignal(SIGABRT), "Missing comma");
+    DISABLE_WARNING_POP
+}
+
+TEST_F(JsonParserTest, FromFileParsesObject)
 {
     RecordProperty("Verifies", "::score::json::JsonParser::FromFile");
     RecordProperty("ASIL", "B");
@@ -218,13 +276,7 @@ TEST(JsonParserTest, FromFileSuceess)
     RecordProperty("DerivationTechnique", "equivalence-classes");  // boundary values
     RecordProperty("Priority", "3");
 
-    const std::string file_path{std::tmpnam(nullptr)};
-    std::ofstream file{file_path};
-    if (file.is_open())
-    {
-        file << kJsonInput;
-        file.close();
-    }
+    const auto file_path{CreateJsonFile("from_file_parses_object.json", kJsonInput)};
 
     json::JsonParser json_parser{};
     auto result{json_parser.FromFile(file_path)};
@@ -232,7 +284,7 @@ TEST(JsonParserTest, FromFileSuceess)
     VerifyJson(result.value());
 }
 
-TEST(JsonParserTest, FromFileParseError)
+TEST_F(JsonParserTest, FromFileReturnsParsingErrorForInvalidJson)
 {
     RecordProperty("Verifies", "5310867");
     RecordProperty("ASIL", "B");
@@ -241,14 +293,8 @@ TEST(JsonParserTest, FromFileParseError)
     RecordProperty("DerivationTechnique", "error-guessing");
     RecordProperty("Priority", "3");
 
-    const std::string file_path{std::tmpnam(nullptr)};
-    std::ofstream file{file_path};
-    if (file.is_open())
-    {
-        file << kJsonInput;
-        file << "!";  // append garbage
-        file.close();
-    }
+    // Appends garbage after the valid JSON document.
+    const auto file_path{CreateJsonFile("from_file_invalid.json", std::string{kJsonInput} + "!")};
 
     json::JsonParser json_parser{};
     auto result{json_parser.FromFile(file_path)};
@@ -256,14 +302,14 @@ TEST(JsonParserTest, FromFileParseError)
     EXPECT_EQ(result.error(), score::json::Error::kParsingError);
 }
 
-template <typename T, std::enable_if_t<!std::is_arithmetic<T>::value, bool> = true>
-const T& GetValueOfObject(const score::json::Any& any, const std::string& key)
+template <typename T, std::enable_if_t<!std::is_arithmetic_v<T>, bool> = true>
+const T& GetValueOfObject(const score::json::Any& any, const std::string_view key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>().value().get();
 }
 
-template <typename T, std::enable_if_t<std::is_arithmetic<T>::value, bool> = true>
-T GetValueOfObject(const score::json::Any& any, const std::string& key)
+template <typename T, std::enable_if_t<std::is_arithmetic_v<T>, bool> = true>
+T GetValueOfObject(const score::json::Any& any, const std::string_view key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>().value();
 }
@@ -295,20 +341,7 @@ constexpr std::string_view kSimpleJsonBuffer{R"(
 }
 )"};
 
-class ParserTest : public testing::Test
-{
-  protected:
-    std::string CreateJsonFile(const std::string_view filename, const std::string_view json_string)
-    {
-        const auto file_path{::testing::TempDir() + std::string{filename}};
-        std::ofstream ofstream{file_path};
-        ofstream << json_string.data();
-        ofstream.close();
-        return file_path;
-    }
-};
-
-TEST_F(ParserTest, AppliesMaximumNestingDepthToFiles)
+TEST_F(JsonParserTest, AppliesMaximumNestingDepthToFiles)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__nesting_depth_file");
     RecordProperty("Description", "Check that files and buffers share the inclusive array and object depth limit.");
@@ -337,7 +370,7 @@ TEST_F(ParserTest, AppliesMaximumNestingDepthToFiles)
     EXPECT_TRUE(parser.FromFile(CreateJsonFile("maximum_depth.json", "[]")).has_value());
 }
 
-TEST_F(ParserTest, CanParseObjectBool)
+TEST_F(JsonParserTest, FromBufferParsesBoolMember)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a boolean value from a JSON buffer returns the correct value.");
@@ -354,7 +387,7 @@ TEST_F(ParserTest, CanParseObjectBool)
     EXPECT_EQ(value, true);
 }
 
-TEST_F(ParserTest, CanParseObjectString)
+TEST_F(JsonParserTest, FromBufferParsesStringMember)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a string value from a JSON buffer returns the correct value.");
@@ -371,7 +404,7 @@ TEST_F(ParserTest, CanParseObjectString)
     EXPECT_EQ(value, "gold");
 }
 
-TEST_F(ParserTest, CanParseObjectNull)
+TEST_F(JsonParserTest, FromBufferParsesNullMember)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a null value from a JSON buffer returns the correct value.");
@@ -388,7 +421,7 @@ TEST_F(ParserTest, CanParseObjectNull)
     EXPECT_EQ(value, Null{});
 }
 
-TEST_F(ParserTest, CanParseObjectNumber)
+TEST_F(JsonParserTest, FromBufferParsesUint64Member)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a uint64_t value from a JSON buffer returns the correct value.");
@@ -405,7 +438,7 @@ TEST_F(ParserTest, CanParseObjectNumber)
     EXPECT_EQ(value, 123);
 }
 
-TEST_F(ParserTest, CanParseObjectFloatingPointNumber)
+TEST_F(JsonParserTest, FromBufferParsesFloatMember)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a float value from a JSON buffer returns the correct value.");
@@ -426,7 +459,7 @@ TEST_F(ParserTest, CanParseObjectFloatingPointNumber)
     EXPECT_FALSE(double_as_float_value);
 }
 
-TEST_F(ParserTest, CanParseObjectInObject)
+TEST_F(JsonParserTest, FromBufferParsesNestedObject)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a nested object from a JSON buffer returns the correct value.");
@@ -443,7 +476,7 @@ TEST_F(ParserTest, CanParseObjectInObject)
     EXPECT_EQ(value.at("a").As<std::string>().value().get(), "b");
 }
 
-TEST_F(ParserTest, CanParseListInObject)
+TEST_F(JsonParserTest, FromBufferParsesListMember)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a list from a JSON buffer returns the correct values in order.");
@@ -462,7 +495,7 @@ TEST_F(ParserTest, CanParseListInObject)
     EXPECT_EQ(value[2].As<std::string>().value().get(), "third");
 }
 
-TEST_F(ParserTest, CanParseObjectInObjectAndIterateOverKeys)
+TEST_F(JsonParserTest, IteratesOverAllMembersOfParsedObject)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -498,9 +531,9 @@ TEST_F(ParserTest, CanParseObjectInObjectAndIterateOverKeys)
     auto root{JsonParser{}.FromBuffer(buffer)};
 
     // When iterating over the unknown keys
-    const auto& storage_list{root.value().As<Object>().value().get()["storage_list"]};
+    const auto& storage_list{GetValueOfObject<Object>(root.value(), "storage_list")};
     std::vector<std::string> collected_paths{};
-    for (const auto& element : storage_list.As<Object>().value().get())
+    for (const auto& element : storage_list)
     {
         collected_paths.push_back(element.second.As<Object>().value().get().at("path").As<std::string>().value().get());
     }
@@ -511,7 +544,7 @@ TEST_F(ParserTest, CanParseObjectInObjectAndIterateOverKeys)
     EXPECT_EQ(collected_paths.at(1), "/persistent/cdc/nvmblock/key_value_storage");
 }
 
-TEST_F(ParserTest, EmitsErrorWhenParsingObjectWithValueButNoKey)
+TEST_F(JsonParserTest, FromBufferRejectsObjectValueWithoutKey)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description",
@@ -531,7 +564,7 @@ false
     EXPECT_EQ(root.error(), score::json::Error::kParsingError);
 }
 
-TEST_F(ParserTest, EmitsErrorWhenParsingObjectWithBinaryValue)
+TEST_F(JsonParserTest, FromBufferRejectsBinaryValue)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description",
@@ -563,7 +596,7 @@ TEST_F(ParserTest, EmitsErrorWhenParsingObjectWithBinaryValue)
     EXPECT_EQ(root.error(), score::json::Error::kParsingError);
 }
 
-TEST_F(ParserTest, EmitsErrorWhenParsingTooLargeNumber)
+TEST_F(JsonParserTest, FromBufferRejectsTooLargeNumber)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a number too large to be represented is rejected as malformed.");
@@ -580,7 +613,7 @@ TEST_F(ParserTest, EmitsErrorWhenParsingTooLargeNumber)
     EXPECT_EQ(root.error(), score::json::Error::kParsingError);
 }
 
-TEST_F(ParserTest, EmitsErrorWhenParsingNumberOutsideTheGrammar)
+TEST_F(JsonParserTest, FromBufferRejectsNumberOutsideTheGrammar)
 {
     RecordProperty("PartiallyVerifies", "comp_req__vajson__number_grammar");
     RecordProperty("Description",
@@ -598,7 +631,7 @@ TEST_F(ParserTest, EmitsErrorWhenParsingNumberOutsideTheGrammar)
     }
 }
 
-TEST_F(ParserTest, EmitsErrorWhenParsingHexadecimalNumberExceeding64Bits)
+TEST_F(JsonParserTest, FromBufferRejectsHexadecimalNumberExceeding64Bits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
     RecordProperty("Description",
@@ -613,7 +646,7 @@ TEST_F(ParserTest, EmitsErrorWhenParsingHexadecimalNumberExceeding64Bits)
     EXPECT_EQ(root.error(), score::json::Error::kParsingError);
 }
 
-TEST_F(ParserTest, FromFileFail)
+TEST_F(JsonParserTest, FromFileFailsForNonExistentFile)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing from a non-existent file path returns an error.");
@@ -625,7 +658,117 @@ TEST_F(ParserTest, FromFileFail)
     EXPECT_FALSE(foo.has_value());
 }
 
-TEST_F(ParserTest, ParsingFromFileWorks)
+TEST_F(JsonParserTest, FromFileReportsIoErrorWhenFileCannotBeOpened)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__io_error");
+    RecordProperty("Description",
+                   "Check that parsing from a non-existent file path returns an I/O error whose user message names "
+                   "the reason.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    const auto root{JsonParser{}.FromFile("non_existent.json")};
+
+    ASSERT_FALSE(root.has_value());
+    EXPECT_EQ(root.error(), score::json::Error::kIoError);
+    EXPECT_THAT(root.error().UserMessage(), ::testing::HasSubstr("Could not open file"));
+}
+
+struct ParsingErrorReasonParam
+{
+    std::string_view name;
+    std::string_view json;
+    std::string_view reason;
+};
+
+// Found by gtest via ADL to print GetParam() in failure messages.
+void PrintTo(const ParsingErrorReasonParam& param, std::ostream* os)
+{
+    *os << param.json;
+}
+
+class JsonParserErrorReasonTest : public testing::TestWithParam<ParsingErrorReasonParam>
+{
+};
+
+TEST_P(JsonParserErrorReasonTest, ReportsReasonWithParsingError)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__parsing_error_reason");
+    RecordProperty("Description",
+                   "Check that rejecting a JSON buffer returns a parsing error whose user message names the reason, "
+                   "for malformed JSON and for well-formed JSON the data model cannot hold.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto root{JsonParser{}.FromBuffer(GetParam().json)};
+
+    ASSERT_FALSE(root.has_value());
+    EXPECT_EQ(root.error(), score::json::Error::kParsingError);
+    EXPECT_THAT(root.error().UserMessage(), ::testing::HasSubstr(GetParam().reason));
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    FromBuffer,
+    JsonParserErrorReasonTest,
+    testing::Values(
+        ParsingErrorReasonParam{"EmptyDocument", "", "Document is empty"},
+        ParsingErrorReasonParam{"MissingComma", R"({"a": 1 "b": 2})", "Missing comma"},
+        ParsingErrorReasonParam{"DuplicateMemberName", R"({"a": 1, "a": 2})", "Duplicate object member name"},
+        ParsingErrorReasonParam{"NumberOutOfRange", R"({"a": 1e+500})", "Number is outside the range"}),
+    [](const testing::TestParamInfo<ParsingErrorReasonParam>& param_info) {
+        return std::string{param_info.param.name};
+    });
+
+TEST_F(JsonParserTest, FromFileRejectsDirectory)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__regular_file");
+    RecordProperty("Description", "Check that parsing from a directory path returns an I/O error.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto result{JsonParser{}.FromFile(::testing::TempDir())};
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), score::json::Error::kIoError);
+    EXPECT_THAT(result.error().UserMessage(), ::testing::HasSubstr("Not a regular file"));
+}
+
+TEST_F(JsonParserTest, FromFileRejectsFifoWithoutBlocking)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__regular_file");
+    RecordProperty("Description", "Check that parsing from a FIFO without a writer returns an I/O error.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+    const std::string fifo_path{::testing::TempDir() + "fifo.json"};
+    static_cast<void>(std::remove(fifo_path.c_str()));
+    ASSERT_EQ(::mkfifo(fifo_path.c_str(), S_IRUSR | S_IWUSR), 0);
+
+    const auto result{JsonParser{}.FromFile(fifo_path)};
+    static_cast<void>(std::remove(fifo_path.c_str()));
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), score::json::Error::kIoError);
+    EXPECT_THAT(result.error().UserMessage(), ::testing::HasSubstr("Not a regular file"));
+}
+
+TEST_F(JsonParserTest, FromFileRejectsFileAboveMaxFileSize)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__max_file_size");
+    RecordProperty("Description", "Check that parsing valid JSON from a file of 64 MiB + 1 byte returns an I/O error.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+    std::string json(JsonParser::kMaxFileSize + 1U, ' ');
+    static_cast<void>(json.replace(0U, 2U, "{}"));
+    const auto file_path{CreateJsonFile("too_large.json", json)};
+
+    const auto result{JsonParser{}.FromFile(file_path)};
+    static_cast<void>(std::remove(file_path.c_str()));
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), score::json::Error::kIoError);
+}
+
+TEST_F(JsonParserTest, FromFileParsesBoolMember)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description", "Check that parsing a JSON buffer written to a file returns the correct value.");
@@ -657,11 +800,11 @@ void PrintTo(const DuplicateMemberNameParam& param, std::ostream* os)
     *os << param.json;
 }
 
-class DuplicateMemberNameTest : public testing::TestWithParam<DuplicateMemberNameParam>
+class JsonParserDuplicateMemberNameTest : public testing::TestWithParam<DuplicateMemberNameParam>
 {
 };
 
-TEST_P(DuplicateMemberNameTest, EmitsErrorWhenParsingObjectWithDuplicateMemberName)
+TEST_P(JsonParserDuplicateMemberNameTest, FromBufferRejectsDuplicateMemberName)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__duplicate_member_names");
     RecordProperty("Description",
@@ -676,8 +819,8 @@ TEST_P(DuplicateMemberNameTest, EmitsErrorWhenParsingObjectWithDuplicateMemberNa
     EXPECT_EQ(root.error(), score::json::Error::kParsingError);
 }
 
-INSTANTIATE_TEST_SUITE_P(ParserTest,
-                         DuplicateMemberNameTest,
+INSTANTIATE_TEST_SUITE_P(FromBuffer,
+                         JsonParserDuplicateMemberNameTest,
                          testing::Values(DuplicateMemberNameParam{"Null", R"({"a": null, "a": null})"},
                                          DuplicateMemberNameParam{"Bool", R"({"a": true, "a": false})"},
                                          DuplicateMemberNameParam{"Number", R"({"a": 1, "a": 2})"},
@@ -696,7 +839,7 @@ INSTANTIATE_TEST_SUITE_P(ParserTest,
                              return std::string{param_info.param.name};
                          });
 
-TEST_F(ParserTest, EmitsErrorWhenParsingObjectWithDuplicateEscapedMemberName)
+TEST_F(JsonParserTest, FromBufferRejectsDuplicateEscapedMemberName)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__duplicate_member_names");
     RecordProperty("Description",
@@ -711,7 +854,7 @@ TEST_F(ParserTest, EmitsErrorWhenParsingObjectWithDuplicateEscapedMemberName)
     EXPECT_EQ(root.error(), score::json::Error::kParsingError);
 }
 
-TEST_F(ParserTest, CanParseSameMemberNameInDifferentObjects)
+TEST_F(JsonParserTest, FromBufferAcceptsSameMemberNameInDifferentObjects)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__duplicate_member_names");
     RecordProperty("Description",
@@ -730,7 +873,7 @@ TEST_F(ParserTest, CanParseSameMemberNameInDifferentObjects)
     EXPECT_EQ(GetValueOfObject<std::uint64_t>(root.value(), "A"), 4U);
 }
 
-TEST_F(ParserTest, CanParseEmptyMemberName)
+TEST_F(JsonParserTest, FromBufferAcceptsEmptyMemberName)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description",
@@ -746,11 +889,13 @@ TEST_F(ParserTest, CanParseEmptyMemberName)
     EXPECT_EQ(GetValueOfObject<Object>(root.value(), "o").at("").As<std::string>().value().get(), "x");
     const auto& list{GetValueOfObject<List>(root.value(), "l")};
     EXPECT_EQ(list.at(0).As<Object>().value().get().at("").As<Null>().value().get(), Null{});
-    const auto& container{GetValueOfObject<Object>(root.value(), "c").at("").As<List>().value().get()};
+    const auto container_result{GetValueOfObject<Object>(root.value(), "c").at("").As<List>()};
+    ASSERT_TRUE(container_result.has_value());
+    const auto& container{container_result.value().get()};
     EXPECT_EQ(container.at(0).As<bool>().value(), true);
 }
 
-TEST(JsonParserVajsonTest, CanParseObjectHexadecimalNumber)
+TEST_F(JsonParserTest, FromBufferParsesHexadecimalNumbers)
 {
     RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
     RecordProperty("Description",
@@ -799,7 +944,7 @@ TEST(JsonParserVajsonTest, CanParseObjectHexadecimalNumber)
     EXPECT_EQ(GetValueOfObject<std::int64_t>(root.value(), "negative_hex"), -0x10);
 }
 
-TEST(JsonParserVajsonTest, CanParseTwoByteBuffer)
+TEST_F(JsonParserTest, FromBufferParsesTwoByteBuffer)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -818,7 +963,7 @@ TEST(JsonParserVajsonTest, CanParseTwoByteBuffer)
     EXPECT_TRUE(obj->get().empty());
 }
 
-TEST(JsonParserVajsonTest, CanParseBufferWithUtf8Bom)
+TEST_F(JsonParserTest, FromBufferSkipsUtf8Bom)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description",
@@ -863,13 +1008,13 @@ constexpr std::string_view kNumberLimitsJsonBuffer{R"(
     }
 )"};
 
-template <typename T, std::enable_if_t<std::is_arithmetic<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_arithmetic_v<T>, bool> = true>
 score::Result<T> GetNumberOfObject(const score::json::Any& any, const std::string& key)
 {
     return any.As<score::json::Object>().value().get().at(key).As<T>();
 }
 
-template <typename T, std::enable_if_t<std::is_integral<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_integral_v<T>, bool> = true>
 void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
 {
     EXPECT_TRUE(min.has_value());
@@ -878,7 +1023,7 @@ void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
     EXPECT_EQ(max, std::numeric_limits<T>::max());
 }
 
-template <typename T, std::enable_if_t<std::is_floating_point<T>::value, bool> = true>
+template <typename T, std::enable_if_t<std::is_floating_point_v<T>, bool> = true>
 void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
 {
     EXPECT_TRUE(min.has_value());
@@ -890,7 +1035,7 @@ void CheckReturnedValues(score::Result<T> min, score::Result<T> max)
     EXPECT_TRUE(diff < std::numeric_limits<T>::epsilon());
 }
 
-TEST(NumberTest, WhenParsingABoolStoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesBoolValues)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description",
@@ -912,7 +1057,7 @@ TEST(NumberTest, WhenParsingABoolStoredInAJsonThenParsingIsSuccessfulAndCorrectV
     CheckReturnedValues<bool>(min, max);
 }
 
-TEST(NumberTest, WhenParsingAUint8StoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesUint8Limits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -935,7 +1080,7 @@ TEST(NumberTest, WhenParsingAUint8StoredInAJsonThenParsingIsSuccessfulAndCorrect
     CheckReturnedValues<std::uint8_t>(min, max);
 }
 
-TEST(NumberTest, WhenParsingAUint16StoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesUint16Limits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -958,7 +1103,7 @@ TEST(NumberTest, WhenParsingAUint16StoredInAJsonThenParsingIsSuccessfulAndCorrec
     CheckReturnedValues<std::uint16_t>(min, max);
 }
 
-TEST(NumberTest, WhenParsingAUint32StoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesUint32Limits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -981,7 +1126,7 @@ TEST(NumberTest, WhenParsingAUint32StoredInAJsonThenParsingIsSuccessfulAndCorrec
     CheckReturnedValues<std::uint32_t>(min, max);
 }
 
-TEST(NumberTest, WhenParsingAUint64StoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesUint64Limits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -1004,7 +1149,7 @@ TEST(NumberTest, WhenParsingAUint64StoredInAJsonThenParsingIsSuccessfulAndCorrec
     CheckReturnedValues<std::uint64_t>(min, max);
 }
 
-TEST(NumberTest, WhenParsingAInt8StoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesInt8Limits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -1027,7 +1172,7 @@ TEST(NumberTest, WhenParsingAInt8StoredInAJsonThenParsingIsSuccessfulAndCorrectV
     CheckReturnedValues<std::int8_t>(min, max);
 }
 
-TEST(NumberTest, WhenParsingAInt16StoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesInt16Limits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -1050,7 +1195,7 @@ TEST(NumberTest, WhenParsingAInt16StoredInAJsonThenParsingIsSuccessfulAndCorrect
     CheckReturnedValues<std::int16_t>(min, max);
 }
 
-TEST(NumberTest, WhenParsingAInt32StoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesInt32Limits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -1073,7 +1218,7 @@ TEST(NumberTest, WhenParsingAInt32StoredInAJsonThenParsingIsSuccessfulAndCorrect
     CheckReturnedValues<std::int32_t>(min, max);
 }
 
-TEST(NumberTest, WhenParsingAInt64StoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesInt64Limits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty(
@@ -1095,7 +1240,7 @@ TEST(NumberTest, WhenParsingAInt64StoredInAJsonThenParsingIsSuccessfulAndCorrect
     // Then the correct values are returned
     CheckReturnedValues<std::int64_t>(min, max);
 }
-TEST(NumberTest, WhenParsingAFloatStoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesFloatLimits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description",
@@ -1118,7 +1263,7 @@ TEST(NumberTest, WhenParsingAFloatStoredInAJsonThenParsingIsSuccessfulAndCorrect
     CheckReturnedValues<float>(min, max);
 }
 
-TEST(NumberTest, WhenParsingADoubleStoredInAJsonThenParsingIsSuccessfulAndCorrectValueIsReturned)
+TEST_F(JsonParserTest, FromBufferParsesDoubleLimits)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("Description",
@@ -1142,5 +1287,4 @@ TEST(NumberTest, WhenParsingADoubleStoredInAJsonThenParsingIsSuccessfulAndCorrec
 }
 
 }  // namespace
-}  // namespace json
-}  // namespace score
+}  // namespace score::json

@@ -14,9 +14,7 @@
 
 #include <score/assert.hpp>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 using ::testing::_;
@@ -710,5 +708,4 @@ Result<Path> StandardFilesystemFake::FakeAbsolute(const Path& path) const noexce
     return current_path_res.value() / native_path;
 }
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem

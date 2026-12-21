@@ -15,9 +15,7 @@
 
 #include "score/os/sys_poll.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class SysPollImpl final : public SysPoll
@@ -32,7 +30,6 @@ class SysPollImpl final : public SysPoll
                                                    const std::int32_t timeout) const noexcept override;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_SYS_POLL_IMPL_H

@@ -15,16 +15,14 @@
 #include <sys/mount.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
 std::uint64_t Convert(const score::os::Mount::Flag flags)
 {
     std::uint64_t converted_flags{0U};
-    using utype_mountflag = std::underlying_type<score::os::Mount::Flag>::type;
+    using utype_mountflag = std::underlying_type_t<score::os::Mount::Flag>;
     if (static_cast<utype_mountflag>(flags & score::os::Mount::Flag::kReadOnly) != 0)
     {
 // Suppress "AUTOSAR C++14 A16-0-1" rule findings. This rule stated: "The pre-processor shall only be used for
@@ -112,5 +110,4 @@ score::cpp::expected_blank<Error> MountImpl::umount(const char* const target) co
     }
     return {};  // LCOV_EXCL_LINE
 }
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

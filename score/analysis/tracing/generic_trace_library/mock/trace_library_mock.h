@@ -17,11 +17,7 @@
 #include "score/analysis/tracing/generic_trace_library/interface_types/generic_trace_api.h"
 #include "score/analysis/tracing/generic_trace_library/interface_types/i_trace_library.h"
 
-namespace score
-{
-namespace analysis
-{
-namespace tracing
+namespace score::analysis::tracing
 {
 
 class TraceLibraryMock : public ITraceLibrary
@@ -65,7 +61,6 @@ class TraceLibraryMock : public ITraceLibrary
                 (noexcept, override));
 };
 
-}  // namespace tracing
-}  // namespace analysis
-}  // namespace score
+}  // namespace score::analysis::tracing
+
 #endif  // SCORE_ANALYSIS_TRACING_GENERIC_TRACE_LIBRARY_MOCK_TRACE_LIBRARY_MOCK_H

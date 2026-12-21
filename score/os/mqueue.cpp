@@ -15,11 +15,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
-namespace score
-{
-namespace os
-{
-namespace impl
+namespace score::os::impl
 {
 
 score::cpp::expected<std::int32_t, Error> MqueueImpl::mq_open(const char* const name,
@@ -228,9 +224,7 @@ mode_t MqueueImpl::modeflag_to_nativeflag(const ModeFlag flags) const noexcept
     return native_flags;
 }
 
-}  // namespace impl
-}  // namespace os
-}  // namespace score
+}  // namespace score::os::impl
 
 score::os::Mqueue& score::os::Mqueue::instance() noexcept
 {

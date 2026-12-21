@@ -19,9 +19,7 @@
 
 #include <mutex>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 
 /**
@@ -61,7 +59,6 @@ bool wait_until(const score::cpp::stop_token& token, const TimeUnit& time_point)
  */
 void wait_until_stop_requested(const score::cpp::stop_token& token);
 
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency
 
 #endif  // SCORE_LIB_CONCURRENCY_INTERRUPTIBLEWAIT_H

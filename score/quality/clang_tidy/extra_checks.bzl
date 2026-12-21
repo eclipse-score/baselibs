@@ -11,6 +11,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
+"""Placeholder macro for user-defined clang-tidy extra checks."""
+
+# buildifier: disable=unused-variable
 # clang-tidy will check every source file of the current bazel package and emit diagnostics only within such package's header files
 def clang_tidy_extra_checks(name, tags = [], extra_features = [], tidy_config_file = None, skip_testonly_targets = False):
     # this is just a dummy action for now as long as user-defined extra checks via clang-tidy are not supported

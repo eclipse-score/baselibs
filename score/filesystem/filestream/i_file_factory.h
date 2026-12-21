@@ -23,9 +23,7 @@
 #include <istream>
 #include <memory>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 using AtomicUpdateOwnershipFlags = std::uint32_t;
@@ -47,6 +45,15 @@ class IFileFactory : public os::ObjectSeam<IFileFactory>
 
     /// @brief Opens a respective file stream under the provided path
     virtual score::Result<std::unique_ptr<std::iostream>> Open(const Path&, const std::ios_base::openmode mode) = 0;
+
+    /// @brief Opens a regular file like Open, without blocking on special files such as FIFOs.
+    /// @details The file type is checked on the opened file, so replacing the path cannot bypass the check.
+    /// @param path Path to the file.
+    /// @param mode The open mode, as for Open.
+    /// @return On success, a file stream, ErrorCode::kNotARegularFile if the path does not refer to a regular file,
+    ///     another error otherwise.
+    virtual score::Result<std::unique_ptr<std::iostream>> OpenRegularFile(const Path& path,
+                                                                          const std::ios_base::openmode mode) = 0;
 
     /// Open a (possibly existing) file for atomic updating its contents, creating it if it does not exist.
     ///
@@ -88,7 +95,6 @@ class IFileFactory : public os::ObjectSeam<IFileFactory>
     IFileFactory& operator=(IFileFactory&&) & noexcept;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_I_FILE_FACTORY_H

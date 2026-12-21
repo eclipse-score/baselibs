@@ -13,9 +13,7 @@
 #include "score/os/time_impl.h"
 #include "score/os/time.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<std::int32_t, Error> TimeImpl::clock_settime(const clockid_t clkid,
@@ -100,10 +98,9 @@ score::cpp::expected<std::int32_t, Error> TimeImpl::clock_getcpuclockid(const pi
     const std::int32_t ret{::clock_getcpuclockid(pid, &clock_id)};
     if (ret != 0)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno());
+        return score::cpp::make_unexpected(Error::createFromErrno(ret));
     }
     return ret;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

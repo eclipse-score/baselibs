@@ -20,9 +20,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace score
-{
-namespace filesystem
+namespace score::filesystem
 {
 
 class StandardFilesystemFake;
@@ -60,7 +58,6 @@ class DirentFake : public score::os::MockDirent
     std::size_t next_id_;
 };
 
-}  // namespace filesystem
-}  // namespace score
+}  // namespace score::filesystem
 
 #endif  // SCORE_LIB_FILESYSTEM_ITERATOR_DIRENT_FAKE_H

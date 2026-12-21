@@ -17,9 +17,7 @@
 #include <new>
 #include <type_traits>
 
-namespace score
-{
-namespace utils
+namespace score::utils
 {
 
 /// \brief An abstraction of the Nifty Counter Idiom which ensures that variables with static storage duration are only
@@ -103,10 +101,10 @@ class StaticDestructionGuard
         }
     };
 
-    StaticDestructionGuard(const StaticDestructionGuard&) = default;
-    StaticDestructionGuard& operator=(const StaticDestructionGuard&) = default;
-    StaticDestructionGuard(StaticDestructionGuard&&) noexcept = default;
-    StaticDestructionGuard& operator=(StaticDestructionGuard&&) noexcept = default;
+    StaticDestructionGuard(const StaticDestructionGuard&) = delete;
+    StaticDestructionGuard& operator=(const StaticDestructionGuard&) = delete;
+    StaticDestructionGuard(StaticDestructionGuard&&) = delete;
+    StaticDestructionGuard& operator=(StaticDestructionGuard&&) = delete;
 
   private:
     /// \brief Raw, not-yet-typed storage. Only intended to obtain an address for placement-new (before T exists);
@@ -124,7 +122,6 @@ class StaticDestructionGuard
     }
 };
 
-}  // namespace utils
-}  // namespace score
+}  // namespace score::utils
 
 #endif  // SCORE_LIB_UTILS_STATIC_DESTRUCTION_GUARD_H

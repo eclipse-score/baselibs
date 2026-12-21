@@ -22,9 +22,7 @@
 
 #include <gtest/gtest.h>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 template <typename T>
 class SerializationTestFixture : public ::testing::TestWithParam<std::tuple<T, std::string>>
@@ -95,7 +93,6 @@ TYPED_TEST_P(SerializationTestFixture, CanSerialize)
 
 REGISTER_TYPED_TEST_SUITE_P(SerializationTestFixture, CanSerialize, CanDeSerialize, DeSerializeEmptyPayload);
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization
 
 #endif  // SCORE_SERIALIZATION_STRATEGIES_UDS_STRATEGY_SERIALIZATION_TEST_HELPER_H

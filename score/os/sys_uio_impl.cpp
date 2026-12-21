@@ -12,9 +12,7 @@
  ********************************************************************************/
 #include "score/os/sys_uio_impl.h"
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 score::cpp::expected<std::int64_t, Error> SysUioImpl::writev(const std::int32_t fd,
@@ -31,5 +29,4 @@ score::cpp::expected<std::int64_t, Error> SysUioImpl::writev(const std::int32_t 
     return ret;
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

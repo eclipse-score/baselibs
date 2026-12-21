@@ -29,9 +29,7 @@
     "Spinlock info: Unknown architecture -> no special pause instruction used while spinning. Maybe provide one?")
 #endif
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 Spinlock::Spinlock() noexcept : atomic_lock(false) {}
@@ -65,5 +63,4 @@ void Spinlock::unlock() noexcept
     atomic_lock.store(false, std::memory_order_release);
 }
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

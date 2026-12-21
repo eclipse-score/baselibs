@@ -18,9 +18,7 @@
 #include <cctype>
 #include <iterator>
 
-namespace score
-{
-namespace serialization
+namespace score::serialization
 {
 
 score::cpp::pmr::vector<std::uint8_t> HexStringToBytes(const std::string_view hex,
@@ -66,5 +64,4 @@ score::cpp::pmr::vector<std::uint8_t> HexStringToBytes(const std::string_view he
     return bytes;
 }
 
-}  // namespace serialization
-}  // namespace score
+}  // namespace score::serialization

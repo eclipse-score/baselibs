@@ -16,12 +16,9 @@
 #include <mntent.h>
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 int32_t endMntent(FILE* const stream);
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_LINUX_ENDMNTENT_H

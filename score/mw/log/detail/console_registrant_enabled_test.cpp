@@ -14,32 +14,28 @@
 
 #include "gtest/gtest.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
 
 TEST(ConsoleRegistrantTest, ConsoleBackendIsRegisteredAfterStaticInitialization)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__log__console_backend");
     RecordProperty("Description", "The console backend registrant shall be registered for LogMode::kConsole");
-    RecordProperty("TestType", "control-flow-analysis");  // data flow
-    RecordProperty("DerivationTechnique", "Analysis of functional dependencies");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_TRUE(IsBackendAvailable(LogMode::kConsole));
 }
 
 TEST(ConsoleRegistrantTest, ConsoleBackendCreatorReturnsNonNullRecorder)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__log__console_backend");
     RecordProperty("Description",
                    "The registered console backend shall return a non-null Recorder given valid configuration.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "Analysis of functional dependencies");
+    RecordProperty("DerivationTechnique", "design-analysis");
 
     ASSERT_TRUE(IsBackendAvailable(LogMode::kConsole));
 
@@ -50,7 +46,4 @@ TEST(ConsoleRegistrantTest, ConsoleBackendCreatorReturnsNonNullRecorder)
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail

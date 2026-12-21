@@ -21,9 +21,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 class Mount : public ObjectSeam<Mount>
@@ -58,8 +56,7 @@ class Mount : public ObjectSeam<Mount>
     Mount() = default;
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 namespace score
 {

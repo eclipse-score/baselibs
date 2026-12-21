@@ -16,9 +16,7 @@
 
 #include "score/result/result.h"
 
-namespace score
-{
-namespace flatbuffers
+namespace score::flatbuffers
 {
 
 /// @brief Error codes returned by the FlatBuffers utility functions.
@@ -36,7 +34,6 @@ enum class ErrorCode : score::result::ErrorCode
 
 score::result::Error MakeError(ErrorCode code, std::string_view user_message = "") noexcept;
 
-}  // namespace flatbuffers
-}  // namespace score
+}  // namespace score::flatbuffers
 
 #endif  // SCORE_LIB_FLATBUFFERS_ERROR_HPP

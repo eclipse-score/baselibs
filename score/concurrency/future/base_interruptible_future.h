@@ -20,11 +20,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace concurrency
-{
-namespace detail
+namespace score::concurrency::detail
 {
 
 // Helper functions to call a function ignoring the function result
@@ -112,7 +108,7 @@ class BaseInterruptibleFuture
     // violated.".
     // Templates are allowed to have multiple definitions across translation units as long as they are identical.
     template <typename DerivedInterruptibleFuture,
-              typename = std::enable_if_t<std::is_base_of<BaseInterruptibleFuture, DerivedInterruptibleFuture>::value>>
+              typename = std::enable_if_t<std::is_base_of_v<BaseInterruptibleFuture, DerivedInterruptibleFuture>>>
     // coverity[autosar_cpp14_a12_8_6_violation] see above
     // coverity[autosar_cpp14_m3_2_2_violation]
     // coverity[autosar_cpp14_a7_1_8_violation] false-positive; there are no non-type specs placed before type specs
@@ -260,8 +256,7 @@ class BaseInterruptibleFuture
   private:
     template <typename Callable,
               typename LocalValue = Value,
-              std::enable_if_t<(!std::is_void<LocalValue>::value) && (!std::is_lvalue_reference<LocalValue>::value),
-                               bool> = true>
+              std::enable_if_t<(!std::is_void_v<LocalValue>) && (!std::is_lvalue_reference_v<LocalValue>), bool> = true>
     static void CallContinuationWithoutState(Callable callback)
     {
         auto error = score::MakeUnexpected<Value>(Error::kNoState);
@@ -270,8 +265,8 @@ class BaseInterruptibleFuture
 
     template <typename Callable,
               typename LocalValue = Value,
-              std::enable_if_t<(!std::is_void<std::remove_reference_t<LocalValue>>::value) &&
-                                   std::is_lvalue_reference<LocalValue>::value,
+              std::enable_if_t<(!std::is_void_v<std::remove_reference_t<LocalValue>>) &&
+                                   std::is_lvalue_reference_v<LocalValue>,
                                bool> = true>
     static void CallContinuationWithoutState(Callable callback)
     {
@@ -280,9 +275,7 @@ class BaseInterruptibleFuture
         CallAndIgnoreResult(callback, error);
     }
 
-    template <typename Callable,
-              typename LocalValue = Value,
-              std::enable_if_t<std::is_void<LocalValue>::value, bool> = true>
+    template <typename Callable, typename LocalValue = Value, std::enable_if_t<std::is_void_v<LocalValue>, bool> = true>
     static void CallContinuationWithoutState(Callable callback)
     {
         auto error = score::MakeUnexpected<void>(Error::kNoState);
@@ -294,8 +287,6 @@ class BaseInterruptibleFuture
     std::shared_ptr<InterruptibleState<Value>> state_ptr_;
 };
 
-}  // namespace detail
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency::detail
 
 #endif  // SCORE_LIB_CONCURRENCY_FUTURE_BASE_INTERRUPTIBLE_FUTURE_H

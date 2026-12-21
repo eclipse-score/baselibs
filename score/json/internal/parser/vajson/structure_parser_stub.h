@@ -15,20 +15,14 @@
 
 #include "score/json/internal/parser/vajson/structure_parser.h"
 
-namespace score
-{
-namespace json
-{
-namespace vajson
-{
-namespace unit_test
+namespace score::json::internal::parser
 {
 
 /// @brief Test stub that accepts every event, so that tests only override the callbacks they observe.
-class StructureParserStub : public internal::StructureParser
+class StructureParserStub : public StructureParser
 {
   public:
-    using internal::StructureParser::StructureParser;
+    using StructureParser::StructureParser;
 
   private:
     auto OnNull() noexcept -> ParserResult override
@@ -61,7 +55,7 @@ class StructureParserStub : public internal::StructureParser
         return ParserState::kRunning;
     }
 
-    auto OnEndObject(std::size_t) noexcept -> ParserResult override
+    auto OnEndObject() noexcept -> ParserResult override
     {
         return ParserState::kRunning;
     }
@@ -71,15 +65,12 @@ class StructureParserStub : public internal::StructureParser
         return ParserState::kRunning;
     }
 
-    auto OnEndArray(std::size_t) noexcept -> ParserResult override
+    auto OnEndArray() noexcept -> ParserResult override
     {
         return ParserState::kRunning;
     }
 };
 
-}  // namespace unit_test
-}  // namespace vajson
-}  // namespace json
-}  // namespace score
+}  // namespace score::json::internal::parser
 
 #endif  // SCORE_JSON_INTERNAL_PARSER_VAJSON_STRUCTURE_PARSER_STUB_H

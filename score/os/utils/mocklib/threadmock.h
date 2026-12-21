@@ -18,9 +18,7 @@
 
 #include <gmock/gmock.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 
 struct ThreadMock
@@ -32,7 +30,6 @@ struct ThreadMock
     MOCK_METHOD(std::string, get_thread_name, (std::thread&), ());
 };
 
-}  // namespace os
-}  // namespace score
+}  // namespace score::os
 
 #endif  // SCORE_LIB_OS_UTILS_MOCKLIB_THREADMOCK_H

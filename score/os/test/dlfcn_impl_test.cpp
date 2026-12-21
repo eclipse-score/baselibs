@@ -26,9 +26,11 @@ using StrlenFn = std::size_t (*)(const char*);
 
 TEST(DlfcnImpl, DlopenSucceedsWithNullFilename)
 {
-    RecordProperty("Description", "DlfcnImpl::dlopen succeeds when called with nullptr (global symbol table)");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that dlopen with a null filename returns a valid handle to the global symbol table.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -39,9 +41,10 @@ TEST(DlfcnImpl, DlopenSucceedsWithNullFilename)
 
 TEST(DlfcnImpl, DlopenReturnsErrorForNonexistentLibrary)
 {
-    RecordProperty("Description", "DlfcnImpl::dlopen returns an error for a nonexistent library");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that dlopen with a nonexistent library path returns an error.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto result{dlfcn.dlopen("/no/such/library_xyz.so", Dlfcn::DlOpenFlag::kNow)};
@@ -50,9 +53,12 @@ TEST(DlfcnImpl, DlopenReturnsErrorForNonexistentLibrary)
 
 TEST(DlfcnImpl, DlopenSetsLastDlErrorOnFailure)
 {
-    RecordProperty("Description", "DlfcnImpl::dlerror returns a non-null string after a failed dlopen");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that a failed dlopen returns an error and causes dlerror to report a diagnostic string.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto result{dlfcn.dlopen("/no/such/library_xyz.so", Dlfcn::DlOpenFlag::kNow)};
@@ -62,9 +68,10 @@ TEST(DlfcnImpl, DlopenSetsLastDlErrorOnFailure)
 
 TEST(DlfcnImpl, DlopenClearsDlErrorOnSuccess)
 {
-    RecordProperty("Description", "DlfcnImpl::dlerror returns nullptr after a successful dlopen");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that a successful dlopen succeeds and leaves dlerror empty.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -75,9 +82,10 @@ TEST(DlfcnImpl, DlopenClearsDlErrorOnSuccess)
 
 TEST(DlfcnImpl, DlsymResolvesKnownSymbol)
 {
-    RecordProperty("Description", "DlfcnImpl::dlsym resolves a known symbol from the global symbol table");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that dlsym resolves a known libc symbol from the global symbol table.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto handle_result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -91,9 +99,10 @@ TEST(DlfcnImpl, DlsymResolvesKnownSymbol)
 
 TEST(DlfcnImpl, DlsymReturnsErrorForUnknownSymbol)
 {
-    RecordProperty("Description", "DlfcnImpl::dlsym returns an error for an unknown symbol");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that dlsym returns an error when looking up an unknown symbol name.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto handle_result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -106,9 +115,12 @@ TEST(DlfcnImpl, DlsymReturnsErrorForUnknownSymbol)
 
 TEST(DlfcnImpl, DlsymSetsLastDlErrorOnFailure)
 {
-    RecordProperty("Description", "DlfcnImpl::dlerror returns a non-null string after a failed dlsym");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__osal__asil_b_operation_delegation, comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that a failed dlsym returns an error and causes dlerror to report a diagnostic string.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto handle_result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -122,9 +134,10 @@ TEST(DlfcnImpl, DlsymSetsLastDlErrorOnFailure)
 
 TEST(DlfcnImpl, DlsymClearsDlErrorOnSuccess)
 {
-    RecordProperty("Description", "DlfcnImpl::dlerror returns nullptr after a successful dlsym");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that a successful dlsym succeeds and leaves dlerror empty.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto handle_result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -138,9 +151,10 @@ TEST(DlfcnImpl, DlsymClearsDlErrorOnSuccess)
 
 TEST(DlfcnImpl, DlopenWithCombinedFlags)
 {
-    RecordProperty("Description", "DlfcnImpl::dlopen works with combined kNow | kLocal flags");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that dlopen succeeds when given combined kNow and kLocal flags.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kNow | Dlfcn::DlOpenFlag::kLocal)};
@@ -151,9 +165,10 @@ TEST(DlfcnImpl, DlopenWithCombinedFlags)
 
 TEST(DlfcnImpl, DlopenWithGlobalFlag)
 {
-    RecordProperty("Description", "DlfcnImpl::dlopen works with the kGlobal flag");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that dlopen succeeds when given combined kNow and kGlobal flags.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kNow | Dlfcn::DlOpenFlag::kGlobal)};
@@ -164,9 +179,10 @@ TEST(DlfcnImpl, DlopenWithGlobalFlag)
 
 TEST(DlfcnImpl, DlsymAsResolvesKnownFunctionSymbol)
 {
-    RecordProperty("Description", "DlsymAs resolves a known symbol and returns a typed function pointer");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that DlsymAs resolves a known symbol into a callable typed function pointer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto handle_result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -181,9 +197,10 @@ TEST(DlfcnImpl, DlsymAsResolvesKnownFunctionSymbol)
 
 TEST(DlfcnImpl, DlsymAsReturnsErrorForUnknownSymbol)
 {
-    RecordProperty("Description", "DlsymAs returns an error when the symbol does not exist");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that DlsymAs returns an error when looking up an unknown symbol name.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto handle_result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -196,9 +213,10 @@ TEST(DlfcnImpl, DlsymAsReturnsErrorForUnknownSymbol)
 
 TEST(DlfcnImpl, DlcloseSucceedsWithValidHandle)
 {
-    RecordProperty("Description", "DlfcnImpl::dlclose succeeds when given a valid handle from dlopen");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that dlclose succeeds when given a valid handle returned by dlopen.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     const auto handle_result{dlfcn.dlopen(nullptr, Dlfcn::DlOpenFlag::kLazy)};
@@ -210,9 +228,10 @@ TEST(DlfcnImpl, DlcloseSucceedsWithValidHandle)
 
 TEST(DlfcnImpl, DlcloseClearsDlErrorOnSuccess)
 {
-    RecordProperty("Description", "DlfcnImpl::dlerror returns nullopt after a successful dlclose");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description", "Check that a successful dlclose clears a previously cached dlerror message.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const DlfcnImpl dlfcn{};
     static_cast<void>(dlfcn.dlopen("/no/such/library_xyz.so", Dlfcn::DlOpenFlag::kNow));

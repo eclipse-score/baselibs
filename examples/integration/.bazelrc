@@ -30,35 +30,31 @@ build --action_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
 
 # Exec/host toolchain for build-time tools (e.g. flatc) — required for all configs including cross-compilation
 common --extra_toolchains=@score_gcc_x86_64_toolchain//:x86_64-linux-gcc_12.2.0
+common --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:ferrocene_x86_64_unknown_linux_gnu
 common --host_platform=@score_bazel_platforms//:x86_64-linux-gcc_12.2.0-posix
 
 # Target configuration for CPU:x86-64|OS:Linux build
 build:x86_64-linux --platforms=@score_bazel_platforms//:x86_64-linux-gcc_12.2.0-posix
 build:x86_64-linux --extra_toolchains=@score_gcc_x86_64_toolchain//:x86_64-linux-gcc_12.2.0
+build:x86_64-linux --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:ferrocene_x86_64_unknown_linux_gnu
 
 # Target configuration for CPU:x86-64|OS:QNX build
 build:x86_64-qnx --platforms=@score_bazel_platforms//:x86_64-qnx-sdp_8.0.0-posix
 build:x86_64-qnx --extra_toolchains=@score_qcc_x86_64_toolchain//:x86_64-qnx-sdp_8.0.0
 build:x86_64-qnx --extra_toolchains=@score_qnx_x86_64_ifs_toolchain//:ifs-x86_64-qnx-sdp_8.0.0
+build:x86_64-qnx --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:ferrocene_x86_64_pc_nto_qnx800
 test:x86_64-qnx --run_under=@score_qnx_unit_tests//src:run_under_qnx
 
 # Target configuration for CPU:AArch64|OS:QNX build
 build:aarch64-qnx --platforms=@score_bazel_platforms//:aarch64-qnx-sdp_8.0.0-posix
 build:aarch64-qnx --extra_toolchains=@score_qcc_aarch64_toolchain//:aarch64-qnx-sdp_8.0.0
 build:aarch64-qnx --extra_toolchains=@score_qnx_aarch64_ifs_toolchain//:ifs-aarch64-qnx-sdp_8.0.0
+build:aarch64-qnx --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:ferrocene_aarch64_unknown_nto_qnx800
 test:aarch64-qnx --run_under=@score_qnx_unit_tests//src:run_under_qnx
 
-# Same as the QNX configs above, but with the QNX SDP 8.0.5 from a private GitHub release.
-# Fetching the SDP requires a GitHub token with read access to eclipse-score/qnx_sdp_pkg (GH_TOKEN or ~/.netrc).
-# The toolchains registered last via --extra_toolchains have the highest priority and override the inherited ones.
-# The overridden SDP is not downloaded.
-# This config is temporary and will be removed once QNX SDP 8.0.5 becomes the default.
+# Deprecated aliases kept for compatibility; QNX SDP 8.0.5 is now the default and these will be removed.
 build:x86_64-qnx-sdp_8.0.5 --config=x86_64-qnx
-build:x86_64-qnx-sdp_8.0.5 --extra_toolchains=@score_qcc_x86_64_toolchain_805//:x86_64-qnx-sdp_8.0.0
-build:x86_64-qnx-sdp_8.0.5 --extra_toolchains=@score_qnx_x86_64_ifs_toolchain_805//:ifs-x86_64-qnx-sdp_8.0.0
 build:aarch64-qnx-sdp_8.0.5 --config=aarch64-qnx
-build:aarch64-qnx-sdp_8.0.5 --extra_toolchains=@score_qcc_aarch64_toolchain_805//:aarch64-qnx-sdp_8.0.0
-build:aarch64-qnx-sdp_8.0.5 --extra_toolchains=@score_qnx_aarch64_ifs_toolchain_805//:ifs-aarch64-qnx-sdp_8.0.0
 
 # Import user-specific configurations
 try-import %workspace%/user.bazelrc

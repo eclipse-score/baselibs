@@ -16,20 +16,18 @@
 
 #include <fstream>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
 
 TEST(StatvfsTest, StatvfsSuccess)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatvfsTest Statvfs Success");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that querying filesystem statistics for an existing file succeeds and populates fields.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     char tmp_dir_template[] = "statvfs_test.XXXXXX";
     char* result = ::mkdtemp(tmp_dir_template);
@@ -56,11 +54,11 @@ TEST(StatvfsTest, StatvfsSuccess)
 
 TEST(StatvfsTest, StatvfsFailure)
 {
-    RecordProperty("Verifies", "SCR-46010294");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "StatvfsTest Statvfs Failure");
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that querying filesystem statistics for a non-existent path returns an error result.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     struct statvfs buf;
     std::string invalid_path = "/invalid/path";
@@ -70,5 +68,4 @@ TEST(StatvfsTest, StatvfsFailure)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

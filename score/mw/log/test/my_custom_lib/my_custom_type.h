@@ -15,11 +15,7 @@
 
 #include <string>
 
-namespace my
-{
-namespace custom
-{
-namespace type
+namespace my::custom::type
 {
 
 struct MyCustomType
@@ -28,8 +24,6 @@ struct MyCustomType
     std::string string_field;
 };
 
-}  // namespace type
-}  // namespace custom
-}  // namespace my
+}  // namespace my::custom::type
 
 #endif  // SCORE_MW_LOG_TEST_MY_CUSTOM_LIB_MY_CUSTOM_TYPE_H

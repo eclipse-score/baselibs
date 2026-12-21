@@ -26,9 +26,7 @@
 #include <netinet/in.h>
 #include <sys/ioctl.h>
 
-namespace score
-{
-namespace os
+namespace score::os
 {
 namespace
 {
@@ -285,5 +283,4 @@ TEST_F(NetUtilsLinuxTestFixture, SetAliasIpAddress_ReturnsError)
 }
 
 }  // namespace
-}  // namespace os
-}  // namespace score
+}  // namespace score::os

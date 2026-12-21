@@ -19,11 +19,7 @@
 
 #include "score/mw/log/detail/logging_identifier.h"
 
-namespace score
-{
-namespace mw
-{
-namespace log
+namespace score::mw::log
 {
 
 /// \brief The logger creates LogStreams with a user-defined context.
@@ -122,8 +118,6 @@ score::mw::log::Logger& CreateLogger(const std::string_view context) noexcept;
 score::mw::log::Logger& CreateLogger(const std::string_view context_id, const std::string_view) noexcept;
 const std::string& GetDefaultContextId() noexcept;
 
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log
 
 #endif  // SCORE_MW_LOG_LOGGER_H

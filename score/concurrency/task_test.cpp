@@ -19,9 +19,7 @@
 
 #include <memory>
 
-namespace score
-{
-namespace concurrency
+namespace score::concurrency
 {
 namespace
 {
@@ -59,5 +57,4 @@ TEST(TaskTest, ConstructionAndDestructionOnHeapWithBasePointer)
 }
 
 }  // namespace
-}  // namespace concurrency
-}  // namespace score
+}  // namespace score::concurrency

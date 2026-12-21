@@ -16,13 +16,7 @@
 
 #include <cstdint>
 
-namespace score
-{
-namespace mw
-{
-namespace log
-{
-namespace detail
+namespace score::mw::log::detail
 {
 namespace
 {
@@ -58,7 +52,6 @@ INSTANTIATE_TEST_SUITE_P(ErrorCodes,
 
 TEST_P(LogDetailErrorFixture, EachErrorShallReturnNonEmptyMessage)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of raising the error codes with a specific error message.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -69,7 +62,6 @@ TEST_P(LogDetailErrorFixture, EachErrorShallReturnNonEmptyMessage)
 
 TEST(LgDetailErrorUnknown, TestUnknownError)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of raising the error codes with a specific error message.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");  // equivalence classes
@@ -80,7 +72,4 @@ TEST(LgDetailErrorUnknown, TestUnknownError)
 }
 
 }  // namespace
-}  // namespace detail
-}  // namespace log
-}  // namespace mw
-}  // namespace score
+}  // namespace score::mw::log::detail
