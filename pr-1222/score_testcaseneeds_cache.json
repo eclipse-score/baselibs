@@ -317424,7 +317424,7 @@
   {
     "name": "JsonParserHeapTest__FromBufferStaysWithinHeapBound",
     "file": "score/json/json_parser_heap_test.cpp",
-    "line": "295",
+    "line": "296",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317438,7 +317438,7 @@
   {
     "name": "JsonParserHeapTest__FromFileStaysWithinHeapBound",
     "file": "score/json/json_parser_heap_test.cpp",
-    "line": "309",
+    "line": "310",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317452,7 +317452,7 @@
   {
     "name": "JsonParserHeapTest__FromFileWithLongPathStaysWithinHeapBound",
     "file": "score/json/json_parser_heap_test.cpp",
-    "line": "329",
+    "line": "330",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
