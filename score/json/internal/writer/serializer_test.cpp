@@ -173,11 +173,11 @@ TEST(SerializerTest, EscapesEveryControlCharacterAndNothingElse)
 }
 TEST(SerializerTest, PassesMultiByteUtf8CharactersThrough)
 {
-    RecordProperty("Verifies", "SCR-5310867");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "passing multi-byte UTF-8 characters through unescaped, cf. RFC-8259 section 8");
-    RecordProperty("TestType", "requirements-based");                // requirements test
-    RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
+    RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
+    RecordProperty("Description",
+                   "Check that two, three and four byte UTF-8 characters are written unescaped and unchanged.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     Object object{};
     object["value"] = Any{std::string{"\u00e4\u20ac\U0001F600"}};
