@@ -936,6 +936,18 @@
     "url": ""
   },
   {
+    "name": "TypeTraitsTest__IsSharedLockableCompileTimeChecks",
+    "file": "score/concurrency/type_traits_test.cpp",
+    "line": 283,
+    "need": "comp_req__concurrency__synchronized_shared",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "ThreadPool__ExecutesSubmittedCallables",
     "file": "score/concurrency/long_running_threads_container_test.cpp",
     "line": 41,
@@ -1646,7 +1658,7 @@
   {
     "name": "SynchronizedTest__TryLockSupportsMutableConstAndUnavailableLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 271,
+    "line": 286,
     "need": "comp_req__concurrency__synchronized_try_lock",
     "verify_type": "fully",
     "result": "passed",
@@ -1658,7 +1670,7 @@
   {
     "name": "SynchronizedTest__TryLockForSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 325,
+    "line": 340,
     "need": "comp_req__concurrency__synchronized_for",
     "verify_type": "fully",
     "result": "passed",
@@ -1670,9 +1682,21 @@
   {
     "name": "SynchronizedTest__TryLockUntilSupportsMutableConstAndTimedLockables",
     "file": "score/concurrency/synchronized_test.cpp",
-    "line": 383,
+    "line": 398,
     "need": "comp_req__concurrency__synchronized_until",
     "verify_type": "fully",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "SynchronizedTest__SharedLockProvidesConstAccessAndRequiresSharedMutexes",
+    "file": "score/concurrency/synchronized_test.cpp",
+    "line": 454,
+    "need": "comp_req__concurrency__synchronized_shared",
+    "verify_type": "partially",
     "result": "passed",
     "result_text": "",
     "repo_name": "score_baselibs",
@@ -50330,7 +50354,7 @@
   {
     "name": "UnistdFixture__CloseFileDescriptor",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 129,
+    "line": 130,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50342,7 +50366,7 @@
   {
     "name": "UnistdFixture__UnlinkRemovesFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 151,
+    "line": 152,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50354,7 +50378,7 @@
   {
     "name": "UnistdFixture__UnlinkReturnsErrorIfNonExistingPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 172,
+    "line": 173,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50366,7 +50390,7 @@
   {
     "name": "UnistdFixture__PipeOpensWithoutError",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 188,
+    "line": 189,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50378,7 +50402,7 @@
   {
     "name": "UnistdFixture__PipeCreatesDescriptorsWithCloseOnExec",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 205,
+    "line": 206,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50390,7 +50414,7 @@
   {
     "name": "UnistdFixture__Pipe2WithNoFlagsCreatesInheritableBlockingDescriptors",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 229,
+    "line": 230,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50402,7 +50426,7 @@
   {
     "name": "UnistdFixture__Pipe2WithCloseOnExecAndNonBlockingSetsBothFlagsOnBothEnds",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 260,
+    "line": 261,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50414,7 +50438,7 @@
   {
     "name": "UnistdFixture__Pipe2WithUnknownFlagReturnsInvalidArgument",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 290,
+    "line": 291,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50426,7 +50450,7 @@
   {
     "name": "UnistdFixture__DupReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 311,
+    "line": 312,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50438,7 +50462,7 @@
   {
     "name": "UnistdFixture__DupReturnsNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 322,
+    "line": 323,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50450,7 +50474,7 @@
   {
     "name": "UnistdFixture__Dup2ReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 336,
+    "line": 337,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50462,7 +50486,7 @@
   {
     "name": "UnistdFixture__ReadReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 347,
+    "line": 348,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50474,7 +50498,7 @@
   {
     "name": "UnistdFixture__PReadReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 361,
+    "line": 362,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50486,7 +50510,7 @@
   {
     "name": "UnistdFixture__PReadReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 375,
+    "line": 376,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50498,7 +50522,7 @@
   {
     "name": "UnistdFixture__WriteReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 394,
+    "line": 395,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50510,7 +50534,7 @@
   {
     "name": "UnistdFixture__PWriteReturnsNonErrorIfPassPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 408,
+    "line": 409,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50522,7 +50546,7 @@
   {
     "name": "UnistdFixture__PWriteReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 427,
+    "line": 428,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50534,7 +50558,7 @@
   {
     "name": "UnistdFixture__LSeekReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 441,
+    "line": 442,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50546,7 +50570,7 @@
   {
     "name": "UnistdFixture__LSeekReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 452,
+    "line": 453,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50558,7 +50582,7 @@
   {
     "name": "UnistdFixture__FTruncateReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 469,
+    "line": 470,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50570,7 +50594,7 @@
   {
     "name": "UnistdFixture__FTruncateNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 480,
+    "line": 481,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50582,7 +50606,7 @@
   {
     "name": "UnistdFixture__GetUiIdMatchSystemGetuid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 496,
+    "line": 497,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50594,7 +50618,7 @@
   {
     "name": "UnistdFixture__GetGidMatchSystemGetGid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 506,
+    "line": 507,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50606,7 +50630,7 @@
   {
     "name": "UnistdFixture__GetPidMatchSystemGetPid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 516,
+    "line": 517,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50618,7 +50642,7 @@
   {
     "name": "UnistdFixture__GetPpidMatchSystemGetPpid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 526,
+    "line": 527,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50630,7 +50654,7 @@
   {
     "name": "UnistdFixture__SetuidNotChangesUidIfPassInvalidId",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 536,
+    "line": 537,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50642,7 +50666,7 @@
   {
     "name": "UnistdFixture__SetGidNotChangesGidIfPassInvalidId",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 554,
+    "line": 555,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50654,7 +50678,7 @@
   {
     "name": "UnistdFixture__ReadLinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 574,
+    "line": 575,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50666,7 +50690,7 @@
   {
     "name": "UnistdFixture__ReadLinkReturnsNoErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 588,
+    "line": 589,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50678,7 +50702,7 @@
   {
     "name": "UnistdFixture__FSyncReturnsErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 618,
+    "line": 619,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50690,7 +50714,7 @@
   {
     "name": "UnistdFixture__FSyncReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 629,
+    "line": 630,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50702,7 +50726,7 @@
   {
     "name": "UnistdFixture__FDataSyncReturnsNonErrorIfPassInvalidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 645,
+    "line": 646,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50714,7 +50738,7 @@
   {
     "name": "UnistdFixture__FDataSyncReturnsNonErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 656,
+    "line": 657,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50726,7 +50750,7 @@
   {
     "name": "UnistdFixture__NanosleepReturnsNonErrorIfPassValidSleepParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 672,
+    "line": 673,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50738,7 +50762,7 @@
   {
     "name": "UnistdFixture__NanosleepReturnsErrorIfPassInvalidSleepParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 685,
+    "line": 686,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50750,7 +50774,7 @@
   {
     "name": "UnistdFixture__SysconfReturnsErrorIfPassInvalidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 697,
+    "line": 698,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50762,7 +50786,7 @@
   {
     "name": "UnistdFixture__SysconfReturnsNonErrorIfPassValidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 708,
+    "line": 709,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50774,7 +50798,7 @@
   {
     "name": "UnistdFixture__LinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 719,
+    "line": 720,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50786,7 +50810,7 @@
   {
     "name": "UnistdFixture__LinkReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 730,
+    "line": 731,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50798,7 +50822,7 @@
   {
     "name": "UnistdFixture__SymlinkReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 747,
+    "line": 748,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50810,7 +50834,7 @@
   {
     "name": "UnistdFixture__SymlinkReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 758,
+    "line": 759,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50822,7 +50846,7 @@
   {
     "name": "UnistdFixture__ChdirReturnsErrorIfPassEmptyPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 775,
+    "line": 776,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50834,7 +50858,7 @@
   {
     "name": "UnistdFixture__ChdirReturnsNonErrorIfPassValidPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 786,
+    "line": 787,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50846,7 +50870,7 @@
   {
     "name": "UnistdFixture__ChownReturnsErrorIfPassInvalidParams",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 797,
+    "line": 798,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50858,7 +50882,7 @@
   {
     "name": "UnistdFixture__ChownReturnsNonErrorIfPassValidParams",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 808,
+    "line": 809,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50870,7 +50894,7 @@
   {
     "name": "UnistdFixture__GetcwdReturnsErrorIfPassNullBuffer",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 826,
+    "line": 827,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50882,7 +50906,7 @@
   {
     "name": "UnistdFixture__GetcwdReturnsNonErrorIfPassAllocatedBuffer",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 838,
+    "line": 839,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50894,7 +50918,7 @@
   {
     "name": "UnistdFixture__AccessMatchesReadWriteAccessForExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 850,
+    "line": 851,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50906,7 +50930,7 @@
   {
     "name": "UnistdFixture__AccessMatchesReadWriteAccessForExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 850,
+    "line": 851,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50918,7 +50942,7 @@
   {
     "name": "UnistdFixture__AccessReturnsErrorIfPassNonExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 880,
+    "line": 881,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50930,7 +50954,7 @@
   {
     "name": "UnistdFixture__AccessReturnsNonErrorForExistingFileWithReadWriteAccess",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 904,
+    "line": 905,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50942,7 +50966,7 @@
   {
     "name": "UnistdFixture__AccessReturnsNonErrorForExistingFileWithReadWriteAccess",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 904,
+    "line": 905,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50954,7 +50978,7 @@
   {
     "name": "UnistdFixture__UnistdAccessReturnsErrorIfPassNonExistingFile",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 934,
+    "line": 935,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -50966,7 +50990,7 @@
   {
     "name": "UnistdFixture__UnistdGettidReturnsPositiveTid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 958,
+    "line": 959,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50978,7 +51002,7 @@
   {
     "name": "UnistdFixture__UnistdAlarmSetsAndReportsPendingAlarm",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 968,
+    "line": 969,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -50990,7 +51014,7 @@
   {
     "name": "UnistdFixture__UnistdAlarmTriggersInExpectedTime",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 983,
+    "line": 984,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51002,7 +51026,7 @@
   {
     "name": "UnistdFixture__CloseReturnsErrIfPassInvalidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1024,
+    "line": 1025,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51014,7 +51038,7 @@
   {
     "name": "UnistdFixture__Dup2ReturnsNoErrorIfPassValidParam",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1036,
+    "line": 1037,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51026,7 +51050,7 @@
   {
     "name": "UnistdFixture__ReadReturnsNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1055,
+    "line": 1056,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51038,7 +51062,7 @@
   {
     "name": "UnistdFixture__WriteReturnNoErrorIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1094,
+    "line": 1095,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51050,7 +51074,7 @@
   {
     "name": "UnistdFixture__SetuidReturnsErrorIfPassInvalidUid",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1127,
+    "line": 1128,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51062,7 +51086,7 @@
   {
     "name": "UnistdFixture__SetuidReturnsNoErrorIfPassValidID",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1144,
+    "line": 1145,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51074,7 +51098,7 @@
   {
     "name": "UnistdFixture__WriteReturnNoErrorAndSyncIfPassValidFd",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1163,
+    "line": 1164,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51086,7 +51110,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsNoErrorIfPassValidUser",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1205,
+    "line": 1206,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51098,7 +51122,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsErrorIfBufferIsToSmall",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1226,
+    "line": 1227,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51110,7 +51134,7 @@
   {
     "name": "UnistdFixture__GetpwnamReturnsErrorIfPassInvalidUser",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1245,
+    "line": 1246,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51122,7 +51146,7 @@
   {
     "name": "UnistdFixture__ForkReturnsZeroToChildAndChildPidToParent",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1263,
+    "line": 1264,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51134,7 +51158,7 @@
   {
     "name": "UnistdFixture__ExecveReturnsErrorIfPassNonExistingPath",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1292,
+    "line": 1293,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51146,7 +51170,7 @@
   {
     "name": "UnistdFixture__ExecveReplacesProcessImageOfForkedChild",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1310,
+    "line": 1311,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51158,7 +51182,7 @@
   {
     "name": "UnistdFixture__SetpgidReturnsErrorIfPassNegativeGroupId",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1340,
+    "line": 1341,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51170,7 +51194,7 @@
   {
     "name": "UnistdFixture__SetpgidMakesCallingProcessLeaderOfNewGroup",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1353,
+    "line": 1354,
     "need": "comp_req__osal__asil_b_operation_delegation",
     "verify_type": "partially",
     "result": "passed",
@@ -51182,7 +51206,7 @@
   {
     "name": "UnistdFixture__SetgroupsReturnsErrorIfPassTooLargeSize",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1367,
+    "line": 1368,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
@@ -51194,11 +51218,23 @@
   {
     "name": "UnistdFixture__SetgroupsReturnsErrorIfCallerIsNotPrivileged",
     "file": "score/os/test/unistdTest.cpp",
-    "line": 1392,
+    "line": 1393,
     "need": "comp_req__osal__asil_b_error_reporting",
     "verify_type": "partially",
     "result": "passed",
     "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "UnistdFixture__SetgroupsSetsAndClearsSupplementaryGroups",
+    "file": "score/os/test/unistdTest.cpp",
+    "line": 1427,
+    "need": "comp_req__osal__asil_b_operation_delegation",
+    "verify_type": "partially",
+    "result": "skipped",
+    "result_text": "score/os/test/unistdTest.cpp:1437 Changing the supplementary groups requires a privileged process.",
     "repo_name": "score_baselibs",
     "hash": "",
     "url": ""
