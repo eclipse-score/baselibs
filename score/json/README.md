@@ -197,7 +197,10 @@ for (const auto& element : my_array_result.value().get())
 
 If the value lies outside the range of the requested type, a `kOutOfRange` error is returned.
 If the value lies within the range but cannot be converted, e.g. a fractional value requested as an integer type, a `kWrongType` error is returned.
-Requesting a floating-point value as `float` can lose precision.
+The result depends on the value, on whether the number is an integer or a floating-point value and on the requested type, but not on the type the number was created from.
+For example, a number created from `std::int32_t{5}` can be read as `std::uint8_t`, and `5000000000` can be read as `double`.
+An integer is converted to a floating-point type only if the type represents it exactly, so `16777217` cannot be read as `float`.
+A floating-point value is rounded when requested as `float`, so `16777217.0` is read as `16777216.0F`.
 To access the value, use the `As<T>()` method, where `T` is one of the types above, on instances of `score::json::Any` and `score::json::Number`:
 
 ```c++
