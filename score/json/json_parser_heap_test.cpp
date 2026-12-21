@@ -14,6 +14,7 @@
 
 #include <gtest/gtest.h>
 
+#include <climits>
 #include <cstddef>
 #include <cstdlib>
 #include <fstream>
@@ -334,13 +335,15 @@ TEST_F(JsonParserHeapTest, FromFileWithLongPathStaysWithinHeapBound)
         file << "[]";
     }
     // Each "./" component allocates heap memory while the path is parsed, independent of the JSON data.
-    constexpr std::size_t kComponentCount{1500U};
+    // The path is as long as the platform allows; PATH_MAX includes the terminating null character.
+    constexpr std::string_view kFileName{"long_path.json"};
+    constexpr std::size_t kMaxPathLength{static_cast<std::size_t>(PATH_MAX) - 1U};
     std::string file_path{directory};
-    for (std::size_t index{0U}; index < kComponentCount; ++index)
+    while ((file_path.size() + 2U + kFileName.size()) <= kMaxPathLength)
     {
         file_path += "./";
     }
-    file_path += "long_path.json";
+    file_path += kFileName;
 
     bool parsed{false};
     const auto peak{MeasurePeak([&file_path, &parsed]() {
