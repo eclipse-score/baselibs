@@ -24074,7 +24074,7 @@
   {
     "name": "VerifierDeathTest__ConstructionAssertsOnABufferNotSmallerThanMaxSize",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 1005,
+    "line": 1013,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -24086,7 +24086,7 @@
   {
     "name": "VerifierDeathTest__GetComputedSizeAssertsWithoutSizeTracking",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 1024,
+    "line": 1032,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25886,7 +25886,7 @@
   {
     "name": "TableVerifyTest__VerifyTableStartSucceeds",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 87,
+    "line": 90,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25898,7 +25898,7 @@
   {
     "name": "TableVerifyTest__VerifyTableStartFailsForATruncatedBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 100,
+    "line": 103,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25910,7 +25910,7 @@
   {
     "name": "TableVerifyTest__VerifyFieldShortCircuitsWhenAbsentAndDelegatesWhenPresent",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 117,
+    "line": 120,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25922,7 +25922,7 @@
   {
     "name": "TableVerifyTest__VerifyFieldRequiredFailsWhenAbsentAndSucceedsWhenPresent",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 135,
+    "line": 138,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25934,7 +25934,7 @@
   {
     "name": "TableVerifyTest__VerifyOffsetShortCircuitsWhenAbsentAndDelegatesWhenPresent",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 150,
+    "line": 153,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25946,7 +25946,7 @@
   {
     "name": "TableVerifyTest__VerifyOffsetRequiredFailsWhenAbsentAndSucceedsWhenPresent",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 168,
+    "line": 171,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25958,7 +25958,7 @@
   {
     "name": "TableVerifyTest__VerifyOffset64AndRequiredSucceedForA64BitOffsetField",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 183,
+    "line": 186,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25970,7 +25970,7 @@
   {
     "name": "TableVerifyTest__VerifyOffset64FamilyFailsWhenAbsentOrOutOfBounds",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 199,
+    "line": 202,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25982,7 +25982,7 @@
   {
     "name": "TableVerifyTest__VerifyStringWithDefaultHandlesAbsentAndPresentFields",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 230,
+    "line": 233,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -25994,7 +25994,7 @@
   {
     "name": "TableVerifyTest__VerifyVectorWithDefaultHandlesAbsentAndPresentFields",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 246,
+    "line": 249,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26006,7 +26006,7 @@
   {
     "name": "TableVerifyTest__VerifyVector64WithDefaultSucceedsForA64BitVectorField",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 262,
+    "line": 265,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26018,7 +26018,7 @@
   {
     "name": "TableVerifyTest__VerifyFieldAndVerifyFieldRequiredFailWhenAlignmentCannotBeSatisfied",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 277,
+    "line": 280,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26030,7 +26030,7 @@
   {
     "name": "TableVerifyTest__VerifyOffsetAndStringHelpersRejectCorruption",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 299,
+    "line": 302,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26042,7 +26042,7 @@
   {
     "name": "TableVerifyTest__VerifyVectorWithDefaultFamilyFailsWhenLengthExceedsBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 321,
+    "line": 324,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26054,7 +26054,7 @@
   {
     "name": "VerifierBufferTest__AcceptsAWellFormedBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 347,
+    "line": 350,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26066,7 +26066,7 @@
   {
     "name": "VerifierBufferTest__AcceptsABufferWithoutOptionalFields",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 363,
+    "line": 366,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26078,7 +26078,7 @@
   {
     "name": "VerifierBufferTest__RejectsAnotherIdentifier",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 377,
+    "line": 380,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26090,7 +26090,7 @@
   {
     "name": "VerifierBufferTest__RejectsANegativeRootOffset",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 391,
+    "line": 394,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26102,7 +26102,7 @@
   {
     "name": "VerifierBufferTest__RejectsARootTableThatFailsVerification",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 407,
+    "line": 410,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26114,7 +26114,7 @@
   {
     "name": "VerifierBufferTest__VerifySizePrefixedBufferChecksThePrefixAgainstTheBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 426,
+    "line": 429,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26126,7 +26126,7 @@
   {
     "name": "VerifierTableStartTest__RejectsAVtableOutsideTheBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 459,
+    "line": 462,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26138,7 +26138,7 @@
   {
     "name": "VerifierTableStartTest__RejectsAnOddVtableSize",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 474,
+    "line": 477,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26150,7 +26150,7 @@
   {
     "name": "VerifierTableStartTest__RejectsAVtableSizeBeyondTheBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 500,
+    "line": 503,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26162,7 +26162,7 @@
   {
     "name": "VerifierTableStartTest__EnforcesTheMaximumDepth",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 517,
+    "line": 520,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26174,7 +26174,7 @@
   {
     "name": "VerifierTableStartTest__EnforcesTheMaximumTableCount",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 540,
+    "line": 543,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26186,7 +26186,7 @@
   {
     "name": "VerifierOffsetTest__RejectsAnOffsetFieldOutsideTheBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 567,
+    "line": 570,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26198,7 +26198,7 @@
   {
     "name": "VerifierOffsetTest__RejectsZeroAndNegativeOffsets",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 584,
+    "line": 587,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26210,7 +26210,7 @@
   {
     "name": "VerifierStringTest__RejectsAStringWithoutTerminator",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 609,
+    "line": 617,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26222,7 +26222,7 @@
   {
     "name": "VerifierStringTest__RejectsAStringWhoseTerminatorLiesOutsideTheBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 630,
+    "line": 638,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26234,7 +26234,7 @@
   {
     "name": "VerifierStringTest__RejectsAMisalignedString",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 649,
+    "line": 657,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26246,7 +26246,7 @@
   {
     "name": "VerifierStringTest__VerifyVectorOfStringsChecksEveryElement",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 667,
+    "line": 675,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26258,7 +26258,7 @@
   {
     "name": "VerifierVectorTest__RejectsALengthWhoseByteSizeWouldOverflow",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 696,
+    "line": 704,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26270,7 +26270,7 @@
   {
     "name": "VerifierTableTest__VerifyTableAcceptsAbsentAndValidTablesAndRejectsACorruptOne",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 722,
+    "line": 730,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26282,7 +26282,7 @@
   {
     "name": "VerifierTableTest__VerifyVectorOfTablesChecksEveryElement",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 744,
+    "line": 752,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26294,7 +26294,7 @@
   {
     "name": "VerifierNestedBufferTest__AcceptsAValidNestedBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 772,
+    "line": 780,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26306,7 +26306,7 @@
   {
     "name": "VerifierNestedBufferTest__RejectsANestedBufferBelowTheMinimumSize",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 786,
+    "line": 794,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26318,7 +26318,7 @@
   {
     "name": "VerifierNestedBufferTest__RejectsACorruptNestedBufferUnlessTheCheckIsDisabled",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 801,
+    "line": 809,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26330,7 +26330,7 @@
   {
     "name": "VerifierRangeTest__VerifyFieldRejectsAnAlignedFieldPastTheVerifiedRange",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 829,
+    "line": 837,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26342,7 +26342,7 @@
   {
     "name": "VerifierRangeTest__VerifyFromPointerChecksTheRangeAgainstTheBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 847,
+    "line": 855,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26354,7 +26354,7 @@
   {
     "name": "VerifierRangeTest__VerifyFieldStructChecksAlignmentAndRange",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 866,
+    "line": 874,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26366,7 +26366,7 @@
   {
     "name": "VerifierRangeTest__AlignmentIsNotCheckedWhenTheOptionIsOff",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 892,
+    "line": 900,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26378,7 +26378,7 @@
   {
     "name": "SizeVerifierTest__ComputesTheSizeOfAVerifiedBuffer",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 917,
+    "line": 925,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26390,7 +26390,7 @@
   {
     "name": "SizeVerifierTest__ComputedSizeExcludesTrailingPadding",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 936,
+    "line": 944,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26402,7 +26402,7 @@
   {
     "name": "SizeVerifierTest__ComputedSizeIsZeroAfterAFailedVerification",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 956,
+    "line": 964,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
@@ -26414,7 +26414,7 @@
   {
     "name": "SizeVerifierTest__RejectsABufferWhoseAlignedSizeExceedsTheGivenLength",
     "file": "score/flatbuffers/details/flatbuffers_verifier_test.cpp",
-    "line": 972,
+    "line": 980,
     "need": "comp_req__flatbuffers__verification",
     "verify_type": "partially",
     "result": "passed",
