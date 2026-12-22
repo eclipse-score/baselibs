@@ -57,7 +57,7 @@ jobs:
               -//score/os/test:errno_test
               -//score/os/test:socket_test
             # Emulated tests need longer timeouts than native tests.
-            bazel-test-extra-flags: "--test_timeout=180,900,2700,10800 --test_tag_filters=-no_rust_doc_test"
+            bazel-test-extra-flags: "--test_timeout=180,900,2700,10800"
           - name: x86_64-linux (examples/integration)
             artifact-name: x86_64-linux-integration
             bazel-config: x86_64-linux
