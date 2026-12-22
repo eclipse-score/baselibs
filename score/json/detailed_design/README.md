@@ -5,7 +5,7 @@ You can find the design as below:
 <img alt="Class diagram" src="https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/eclipse-score/baselibs/refs/heads/main/score/json/detailed_design/class_diagram.puml">
 
 The main idea is to split the library into two parts, one user facing and one
-implementation detail (the vaJson parser and the output formatting).
+implementation detail (the internal parser and writer).
 The implementation detail is not selectable.
 
 Basically we offer to the user the actual JSON data structure as also a parser
