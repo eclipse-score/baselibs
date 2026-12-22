@@ -21,6 +21,8 @@ build:clang-tidy --features=-strict_warnings --features=-warnings_as_errors
 # score/mw still requests treat_warnings_as_errors, the -Werror feature of the rules_cc unix
 # toolchain config that backs the Clang toolchain of this config.
 build:clang-tidy --features=-treat_warnings_as_errors
+# Targets built in the exec configuration, such as the tests of rules_score units, use the Clang toolchain too.
+build:clang-tidy --host_features=-strict_warnings --host_features=-warnings_as_errors --host_features=-treat_warnings_as_errors
 build:clang-tidy --copt=-ffp-exception-behavior=strict
 build:clang-tidy --copt=-frounding-math
 

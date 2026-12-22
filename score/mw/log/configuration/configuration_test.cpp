@@ -123,6 +123,7 @@ TEST(ConfigurationTestSuite, IsLogEnabledShallReturnFalseIfLogLevelIsBelowDefaul
 TEST(ConfigurationTestSuite, AppidWithMoreThanFourCharactersShallBeTruncated)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_log_app_id");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_log_app_id@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "The application identifier shall be limited to four characters.");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
@@ -136,6 +137,7 @@ TEST(ConfigurationTestSuite, AppidWithMoreThanFourCharactersShallBeTruncated)
 TEST(ConfigurationTestSuite, EcuidWithMoreThanFourCharactersShallBeTruncated)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_log_ecu_id");
+    RecordProperty("lobster-tracing", "comp_req__log__cfg_log_ecu_id@1");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("Description", "The ECU identifier shall be limited to four characters.");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
