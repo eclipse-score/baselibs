@@ -69,7 +69,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../../search.html" />
-    <link rel="next" title="Logical" href="../logical/Logical.html" />
+    <link rel="next" title="Writer" href="Writer.html" />
     <link rel="prev" title="Initialization" href="Common.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -532,10 +532,14 @@
 <section id="deserialization">
 <h2>Deserialization<a class="headerlink" href="#deserialization" title="Link to this heading">#</a></h2>
 <p>Reading of JSON documents is done by the class score::json::internal::parser::StructureParser by implementing a SAX-style JSON parser.
-The JSON data must be provided to the parser as
-* a path to a file
-* a character buffer.</p>
-<p>The JSON document size and the number of concurrently parsed documents is not restricted by vaJson.</p>
+The JSON data must be provided to the parser as</p>
+<ul class="simple">
+<li><p>a path to a file together with the maximum size of the file, or</p></li>
+<li><p>a character buffer.</p></li>
+</ul>
+<p>Reading from a file fails if the path does not refer to a regular file, if the file cannot be read or if the file is
+larger than the maximum size.
+The number of concurrently parsed documents is not restricted by vaJson.</p>
 <section id="sequences">
 <h3>Sequences<a class="headerlink" href="#sequences" title="Link to this heading">#</a></h3>
 <p class="plantuml">
@@ -547,7 +551,8 @@ The JSON data must be provided to the parser as
 <p>JSON syntax is ASCII-based, but JSON strings can contain UTF-8 encoded characters.
 The score::json::internal::parser::StructureParser decodes JSON string escapes, including the two-character escapes and the <code class="docutils literal notranslate"><span class="pre">\uXXXX</span></code> escapes, before reporting strings and keys to the event handler.
 An escaped code point is reported UTF-8 encoded, and a UTF-16 surrogate pair is combined into the single code point it denotes.
-UTF-8 bytes present directly in the input are passed through without transcoding, so the user must provide input in the expected encoding and handle any application-specific encoding needs.</p>
+Bytes present directly in a string or key must form well-formed UTF-8 according to RFC 3629, otherwise the parser reports a parsing error.
+Well-formed UTF-8 is passed through without transcoding.</p>
 </section>
 <section id="data-items">
 <h2>Data Items<a class="headerlink" href="#data-items" title="Link to this heading">#</a></h2>
@@ -584,7 +589,8 @@ The parameter of the function (score::json::internal::parser::JsonNumber) contai
 </section>
 <section id="error-reporting">
 <h2>Error reporting<a class="headerlink" href="#error-reporting" title="Link to this heading">#</a></h2>
-<p>Upon detection of an error, the parser returns from Parse() with the error of the JSON library that describes it.</p>
+<p>Upon detection of an error, the parser returns from Parse() with a score::Result&lt;void&gt; that holds the error of the
+JSON library that describes it.</p>
 </section>
 </section>
 
@@ -608,11 +614,11 @@ The parameter of the function (score::json::internal::parser::JsonNumber) contai
       </div>
     </a>
     <a class="right-next"
-       href="../logical/Logical.html"
+       href="Writer.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Logical</p>
+        <p class="prev-next-title">Writer</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
