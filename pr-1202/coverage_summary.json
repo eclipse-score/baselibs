@@ -17,7 +17,7 @@
     },
     {
       "branches": {
-        "percent": 96,
+        "percent": 95,
         "total": 282
       },
       "files": {
@@ -26,7 +26,7 @@
       },
       "lines": {
         "percent": 99,
-        "total": 1956
+        "total": 1959
       },
       "primary_need_id": "comp__baselibs_concurrency"
     },
@@ -116,7 +116,7 @@
       },
       "lines": {
         "percent": 98,
-        "total": 699
+        "total": 694
       },
       "primary_need_id": "comp__baselibs_json"
     },
