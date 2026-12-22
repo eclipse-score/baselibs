@@ -17,6 +17,51 @@
 
 namespace score::mw::log::detail
 {
+namespace
+{
+
+// Returns the decimal digit of a non-negative value at the given place (1, 10, 100, ...).
+constexpr Byte DigitAt(const std::int32_t value, const std::int32_t place) noexcept
+{
+    return static_cast<Byte>('0' + ((value / place) % 10));
+}
+
+// Writes "YYYY/MM/DD hh:mm:ss." without a null terminator and returns its length, or 0 if it does not fit.
+std::size_t PutDateTime(const std::tm& time, score::cpp::span<Byte> buffer) noexcept
+{
+    constexpr std::int32_t kTmYearBase{1900};
+    const std::int32_t year{time.tm_year + kTmYearBase};
+    const std::int32_t month{time.tm_mon + 1};
+    const std::array text{DigitAt(year, 1000),
+                          DigitAt(year, 100),
+                          DigitAt(year, 10),
+                          DigitAt(year, 1),
+                          '/',
+                          DigitAt(month, 10),
+                          DigitAt(month, 1),
+                          '/',
+                          DigitAt(time.tm_mday, 10),
+                          DigitAt(time.tm_mday, 1),
+                          ' ',
+                          DigitAt(time.tm_hour, 10),
+                          DigitAt(time.tm_hour, 1),
+                          ':',
+                          DigitAt(time.tm_min, 10),
+                          DigitAt(time.tm_min, 1),
+                          ':',
+                          DigitAt(time.tm_sec, 10),
+                          DigitAt(time.tm_sec, 1),
+                          '.'};
+
+    if (GetSpanSizeCasted(buffer) < text.size())
+    {
+        return 0U;
+    }
+    std::ignore = std::copy(text.begin(), text.end(), buffer.begin());
+    return text.size();
+}
+
+}  // namespace
 
 std::size_t GetSpanSizeCasted(const score::cpp::span<Byte> buffer) noexcept
 {
@@ -100,10 +145,9 @@ std::size_t TextFormat::PutFormattedTimeData(const std::time_t& time_point, scor
     const struct tm* const time_structure =
         localtime_r(&time_point, &time_structure_buffer);  // LCOV_EXCL_BR_LINE: there are no branches to be covered.
 
-    if ((nullptr != time_structure) &&  // LCOV_EXCL_BR_LINE: "nullptr" condition can't be controlled via test case.
-        (!buffer.empty()))
+    if (nullptr != time_structure)  // LCOV_EXCL_BR_LINE: "nullptr" condition can't be controlled via test case.
     {
-        total = std::strftime(buffer.data(), GetSpanSizeCasted(buffer), "%Y/%m/%d %H:%M:%S.", time_structure);
+        total = PutDateTime(*time_structure, buffer);
     }
 
     return total;
