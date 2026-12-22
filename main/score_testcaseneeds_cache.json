@@ -331884,6 +331884,20 @@
     "FullyVerifies": null
   },
   {
+    "name": "score/mw/log/architectural_design/mw_log_architectural_design_verdict_test",
+    "file": null,
+    "line": null,
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": null,
+    "DerivationTechnique": null,
+    "result_text": "",
+    "PartiallyVerifies": null,
+    "FullyVerifies": null
+  },
+  {
     "name": "VerbosePayloadFixtureDeathTest__AssertForInvalidPointerKicksIn",
     "file": "score/mw/log/detail/verbose_payload_test.cpp",
     "line": "121",
