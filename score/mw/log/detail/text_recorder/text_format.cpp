@@ -23,7 +23,8 @@ namespace
 // Returns the decimal digit of a non-negative value at the given place (1, 10, 100, ...).
 constexpr Byte DigitAt(const std::int32_t value, const std::int32_t place) noexcept
 {
-    return static_cast<Byte>('0' + ((value / place) % 10));
+    constexpr std::int32_t kDecimalBase{10};
+    return static_cast<Byte>('0' + ((value / place) % kDecimalBase));
 }
 
 // Writes "YYYY/MM/DD hh:mm:ss." without a null terminator and returns its length, or 0 if it does not fit.
@@ -147,6 +148,7 @@ std::size_t TextFormat::PutFormattedTimeData(const std::time_t& time_point, scor
 
     if (nullptr != time_structure)  // LCOV_EXCL_BR_LINE: "nullptr" condition can't be controlled via test case.
     {
+        // Custom formatter used to avoid heap usage and being affected by locale.
         total = PutDateTime(*time_structure, buffer);
     }
 
