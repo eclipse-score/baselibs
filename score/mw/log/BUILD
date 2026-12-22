@@ -297,6 +297,25 @@ cc_test(
 )
 
 cc_test(
+    name = "logging_allocation_test",
+    srcs = [
+        "logging_allocation_test.cpp",
+    ],
+    features = COMPILER_WARNING_FEATURES + [
+        "aborts_upon_exception",
+    ],
+    tags = ["unit"],
+    target_compatible_with = select({
+        "@score_baselibs//score/mw/log/detail/flags:config_KConsole_Logging": [],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
+    deps = [
+        ":console",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_test(
     name = "runtime_test",
     srcs = [
         ":runtime_test.cpp",
@@ -475,6 +494,7 @@ cc_unit_test_suites_for_host_and_qnx(
         ":log_stream_factory_test",
         ":logger_container_test",
         ":logger_test",
+        ":logging_allocation_test",
         ":logging_test",
         ":plugin_api_test",
         ":runtime_test",

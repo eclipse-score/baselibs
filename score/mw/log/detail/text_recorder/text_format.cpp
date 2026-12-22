@@ -13,7 +13,7 @@
 #include "score/mw/log/detail/text_recorder/text_format.h"
 
 #include <array>
-#include <iomanip>
+#include <ctime>
 
 namespace score::mw::log::detail
 {
@@ -100,19 +100,10 @@ std::size_t TextFormat::PutFormattedTimeData(const std::time_t& time_point, scor
     const struct tm* const time_structure =
         localtime_r(&time_point, &time_structure_buffer);  // LCOV_EXCL_BR_LINE: there are no branches to be covered.
 
-    if (nullptr != time_structure)  // LCOV_EXCL_BR_LINE: "nullptr" condition can't be controlled via test case.
+    if ((nullptr != time_structure) &&  // LCOV_EXCL_BR_LINE: "nullptr" condition can't be controlled via test case.
+        (!buffer.empty()))
     {
-        const std::size_t buffer_space = GetSpanSizeCasted(buffer);
-
-        std::stringstream ss_time_str;
-        ss_time_str << std::put_time(&time_structure_buffer, "%Y/%m/%d %H:%M:%S.");
-        const std::string& time_str = ss_time_str.str();
-
-        if (buffer_space > time_str.length())
-        {
-            std::ignore = std::copy(time_str.begin(), time_str.end(), buffer.begin());
-            total = time_str.length();
-        }
+        total = std::strftime(buffer.data(), GetSpanSizeCasted(buffer), "%Y/%m/%d %H:%M:%S.", time_structure);
     }
 
     return total;
