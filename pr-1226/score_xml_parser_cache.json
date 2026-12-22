@@ -35870,7 +35870,7 @@
   {
     "name": "JsonTest__NestedTreeAtMaximumDepthSurvivesRoundTrip",
     "file": "score/json/json_test.cpp",
-    "line": 23,
+    "line": 24,
     "need": "comp_req__json__nesting_depth_inclusive",
     "verify_type": "partially",
     "result": "passed",
@@ -35882,7 +35882,7 @@
   {
     "name": "JsonTest__NestedTreeAtMaximumDepthSurvivesRoundTrip",
     "file": "score/json/json_test.cpp",
-    "line": 23,
+    "line": 24,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -35894,7 +35894,7 @@
   {
     "name": "JsonTest__ReadsBackWrittenEmptyMemberNames",
     "file": "score/json/json_test.cpp",
-    "line": 110,
+    "line": 111,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -35906,7 +35906,7 @@
   {
     "name": "JsonTest__ReadsBackWrittenEmptyMemberNames",
     "file": "score/json/json_test.cpp",
-    "line": 110,
+    "line": 111,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -35918,7 +35918,7 @@
   {
     "name": "JsonTest__ReadsUnicodeEscapeSequences",
     "file": "score/json/json_test.cpp",
-    "line": 134,
+    "line": 135,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -35930,7 +35930,7 @@
   {
     "name": "JsonTest__ReadsNonAsciiUnicodeEscapeSequences",
     "file": "score/json/json_test.cpp",
-    "line": 152,
+    "line": 153,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -35942,7 +35942,7 @@
   {
     "name": "JsonTest__RejectsUnescapedControlCharacters",
     "file": "score/json/json_test.cpp",
-    "line": 170,
+    "line": 171,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -35954,7 +35954,7 @@
   {
     "name": "JsonTest__ReadsBackWrittenEscapedCharacters",
     "file": "score/json/json_test.cpp",
-    "line": 182,
+    "line": 183,
     "need": "comp_req__json__serialization",
     "verify_type": "partially",
     "result": "passed",
@@ -35966,7 +35966,7 @@
   {
     "name": "JsonTest__ReadsBackWrittenEscapedCharacters",
     "file": "score/json/json_test.cpp",
-    "line": 182,
+    "line": 183,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
     "result": "passed",
@@ -35978,7 +35978,7 @@
   {
     "name": "JsonTest__ReadsBackWrittenNumbersAsEqualNumbers",
     "file": "score/json/json_test.cpp",
-    "line": 209,
+    "line": 210,
     "need": "comp_req__json__number_round_trip",
     "verify_type": "partially",
     "result": "passed",
@@ -35990,7 +35990,7 @@
   {
     "name": "JsonTest__ConvertsAndComparesParsedNumbersByValue",
     "file": "score/json/json_test.cpp",
-    "line": 246,
+    "line": 247,
     "need": "comp_req__json__integral_number_conversion",
     "verify_type": "partially",
     "result": "passed",
@@ -36002,7 +36002,7 @@
   {
     "name": "JsonTest__ConvertsAndComparesParsedNumbersByValue",
     "file": "score/json/json_test.cpp",
-    "line": 246,
+    "line": 247,
     "need": "comp_req__json__inexact_integer_error",
     "verify_type": "partially",
     "result": "passed",
@@ -36014,7 +36014,7 @@
   {
     "name": "JsonTest__ConvertsAndComparesParsedNumbersByValue",
     "file": "score/json/json_test.cpp",
-    "line": 246,
+    "line": 247,
     "need": "comp_req__json__number_equality",
     "verify_type": "partially",
     "result": "passed",
@@ -40167,6 +40167,42 @@
     "name": "NumberTest__ComparesIntegerAndFloatingPointNumberByValue",
     "file": "score/json/number_test.cpp",
     "line": 313,
+    "need": "comp_req__json__number_equality",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NumberTest__StoresNonNegativeIntegersUnsignedNegativeIntegersSignedAndOtherValuesAsDouble",
+    "file": "score/json/number_test.cpp",
+    "line": 365,
+    "need": "comp_req__json__number_storage",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NumberTest__DeprecatedArithmeticTypeConstructsEqualNumber",
+    "file": "score/json/number_test.cpp",
+    "line": 386,
+    "need": "comp_req__json__number_storage",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "NumberTest__DeprecatedArithmeticTypeConstructsEqualNumber",
+    "file": "score/json/number_test.cpp",
+    "line": 386,
     "need": "comp_req__json__number_equality",
     "verify_type": "partially",
     "result": "passed",
