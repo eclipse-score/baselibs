@@ -69,7 +69,7 @@ class BaseInterruptibleState
 
     void MakeReady() noexcept
     {
-        [[maybe_unused]] std::lock_guard<std::remove_reference_t<Lockable>> lock{ready_mutex_};
+        [[maybe_unused]] const std::lock_guard<std::remove_reference_t<Lockable>> lock{ready_mutex_};
         ready_ = true;
         ActualSetStateReady();
     }
@@ -158,7 +158,7 @@ class BaseInterruptibleState
         {
             if (!ready_)
             {
-                [[maybe_unused]] std::lock_guard<Lockable> lock{callback_mutex_};
+                [[maybe_unused]] const std::lock_guard<Lockable> lock{callback_mutex_};
                 if (on_abort_.has_value())
                 {
                     (*on_abort_)();

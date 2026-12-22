@@ -36,7 +36,7 @@ Ipv4Address::Ipv4Address() noexcept = default;
 Ipv4Address::Ipv4Address(const std::string& address) noexcept
 {
     std::smatch match;
-    std::regex pattern(
+    const std::regex pattern(
         "^([[:digit:]]{1,3})\\.([[:digit:]]{1,3})\\.([[:digit:]]{1,3})\\.([[:digit:]]{1,3})(?:/"
         "([[:digit:]]{1,2}))?$");
     if (std::regex_search(address, match, pattern) && match.size() >= 5U)

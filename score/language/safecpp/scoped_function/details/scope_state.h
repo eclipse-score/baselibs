@@ -66,7 +66,7 @@ class ScopeState final
         // synchronize the function itself.
         // coverity[autosar_cpp14_m0_1_9_violation : FALSE]
         // coverity[autosar_cpp14_m0_1_3_violation : FALSE]
-        std::shared_lock<std::shared_mutex> lock{expiration_mutex_};
+        const std::shared_lock<std::shared_mutex> lock{expiration_mutex_};
 
         if (!expired_)
         {

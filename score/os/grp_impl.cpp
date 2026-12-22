@@ -28,7 +28,7 @@ score::cpp::expected<GroupBuffer, Error> GrpImpl::getgrnam(const std::string& gr
         return score::cpp::make_unexpected<>(score::os::Error::createFromErrno(ENOMEM));
     }
 
-    std::lock_guard<std::mutex> lock{gr_buffer_mutex_};
+    const std::lock_guard<std::mutex> lock{gr_buffer_mutex_};
     // Suppress "AUTOSAR C++14 M19-3-1", The rule states: "The error indicator errno shall not be used."
     // Using library-defined macro to ensure correct operation.
     // coverity[autosar_cpp14_m19_3_1_violation]

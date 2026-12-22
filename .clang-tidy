@@ -110,7 +110,6 @@ WarningsAsErrors: >
   -cppcoreguidelines-use-default-member-init,
   -cppcoreguidelines-virtual-class-destructor,
   -misc-anonymous-namespace-in-header,
-  -misc-const-correctness,
   -misc-header-include-cycle,
   -misc-misplaced-const,
   -misc-multiple-inheritance,
@@ -181,6 +180,8 @@ ExtraArgsBefore:
   # single translation unit, unrelated to this repository's own code.
   - '-Wno-builtin-macro-redefined'
 CheckOptions:
+  - key: misc-const-correctness.WarnPointersAsPointers
+    value: false
   - key: misc-uniqueptr-reset-release.IncludeStyle
     value: "llvm"
   - key: readability-avoid-return-with-void-value.StrictMode

@@ -194,7 +194,7 @@ auto ::score::os::AccessControlList::VerifyMaskPermissions(
     }
 
     const std::string acl_text{acl_text_result.value()};
-    bool mask_permissions_ok = CheckMaskPermissions(acl_text, len, permissions);
+    const bool mask_permissions_ok = CheckMaskPermissions(acl_text, len, permissions);
     operating_system.acl_free(acl_text_result.value());
     return mask_permissions_ok;
 }
@@ -214,7 +214,7 @@ bool ::score::os::AccessControlList::CheckMaskPermissions(
         return false;
     }
 
-    std::size_t mask_pos = acl_text.find(kMaskPrefix);
+    const std::size_t mask_pos = acl_text.find(kMaskPrefix);
     if ((mask_pos == std::string::npos) || ((mask_pos + MASK_STR_LENGTH) > static_cast<std::size_t>(len)))
     {
         return false;

@@ -22,7 +22,7 @@ InotifyEvent::InotifyEvent(const struct ::inotify_event& event)
     {
         // Event.name is a null-terminated string stored in a flexible array, and string_view can safely reference it.
         // NOLINTNEXTLINE(hicpp-no-array-decay, cppcoreguidelines-pro-bounds-array-to-pointer-decay) see comment above
-        std::string_view name_view{event.name};
+        const std::string_view name_view{event.name};
         name_ = score::cpp::static_vector<char, NAME_MAX + 1>{name_view.begin(), name_view.end()};
         name_.push_back('\0');
     }
