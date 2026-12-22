@@ -17,7 +17,6 @@ cc_test(
     name = "compiler_warnings_demo",
     size = "small",
     srcs = ["compiler_warnings_demo_test.cpp"],
-    copts = ["-Werror=deprecated-declarations"],
     deps = [
         "@googletest//:gtest_main",
         "@score_baselibs//score/quality/compiler_warnings",
