@@ -827,12 +827,12 @@ Component vajson Work products List
         * - :need:`wp__sw_implementation`
           - :need:`gd_guidl__implementation`
           - :ndf:`copy('status', need_id='gd_guidl__implementation')`
-          - `parser <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/parser/vajson>`_, `writer <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/writer/vajson>`_, :need:`doc__vajson_detailed_design`
+          - `parser <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/parser>`_, `writer <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/writer>`_, :need:`doc__vajson_detailed_design`
 
         * - :need:`wp__verification_sw_unit_test`
           - :need:`gd_guidl__verification_guide`
           - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
-          - vajson/test.cpp: `parser <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/parser/vajson>`_, `writer <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/writer/vajson>`_
+          - ``*_test.cpp``: `parser <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/parser>`_, `writer <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/writer>`_
 
         * - :need:`wp__sw_implementation_inspection`
           - :need:`gd_chklst__impl_inspection_checklist`

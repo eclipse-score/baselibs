@@ -21,8 +21,8 @@ cc_library(
     hdrs = ["serializer.h"],
     features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
+        ":formatting_writer",
         "@score_baselibs//score/json/internal/utf8:utf8_validation",
-        "@score_baselibs//score/json/internal/writer/vajson:formatting_writer",
         "@score_baselibs//score/language/futurecpp",
     ],
     tags = ["FFI"],
@@ -31,6 +31,19 @@ cc_library(
         "@score_baselibs//score/json:formatting",
         "@score_baselibs//score/json:model",
         "@score_baselibs//score/result",
+    ],
+)
+
+cc_library(
+    name = "formatting_writer",
+    hdrs = [
+        "escaped_json_string.h",
+        "formatting_writer.h",
+    ],
+    features = COMPILER_WARNING_FEATURES,
+    tags = ["FFI"],
+    deps = [
+        "@score_baselibs//score/json:formatting",
     ],
 )
 

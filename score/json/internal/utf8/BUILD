@@ -21,7 +21,7 @@ cc_library(
     features = COMPILER_WARNING_FEATURES,
     tags = ["FFI"],
     visibility = [
-        "@score_baselibs//score/json/internal/parser/vajson:__pkg__",
+        "@score_baselibs//score/json/internal/parser:__pkg__",
         "@score_baselibs//score/json/internal/writer:__pkg__",
     ],
 )

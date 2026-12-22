@@ -62,7 +62,6 @@ cc_library(
     tags = ["FFI"],
     visibility = [
         "@score_baselibs//score/json/internal/writer:__pkg__",
-        "@score_baselibs//score/json/internal/writer/vajson:__pkg__",
     ],
 )
 
@@ -85,7 +84,7 @@ cc_library(
     hdrs = ["json_parser.h"],
     features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
-        "@score_baselibs//score/json/internal/parser/vajson",
+        "@score_baselibs//score/json/internal/parser",
         "@score_baselibs//score/language/futurecpp",
     ],
     tags = ["FFI"],

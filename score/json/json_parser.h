@@ -25,7 +25,7 @@
 namespace score::json
 {
 
-/// @brief Parses JSON with the vaJson parser.
+/// @brief Parses JSON data into the data model.
 class JsonParser : public IJsonParser
 {
   public:

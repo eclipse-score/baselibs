@@ -14,8 +14,8 @@
 #include "score/json/json_parser.h"
 
 #include "score/assert.hpp"
-#include "score/json/internal/parser/vajson/json_data.h"
-#include "score/json/internal/parser/vajson/structure_parser.h"
+#include "score/json/internal/parser/json_data.h"
+#include "score/json/internal/parser/structure_parser.h"
 
 #include <cstddef>
 #include <optional>
@@ -38,7 +38,7 @@ constexpr std::size_t kMaxNestingDepth{64U};
 /// @details Bounds the heap memory of the parsed tree.
 constexpr std::size_t kMaxValueCount{std::size_t{1U} << 20U};
 
-/// @brief Builds the tree of data elements from the events reported by the vaJson parser.
+/// @brief Builds the tree of data elements from the events reported by the structure parser.
 class AnyTreeBuilder final : private internal::parser::StructureParser
 {
   public:

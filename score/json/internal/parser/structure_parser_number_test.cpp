@@ -1,0 +1,66 @@
+/********************************************************************************
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Apache License Version 2.0 which is available at
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ ********************************************************************************/
+/// @file
+/// @brief  Contains tests concerning the parsing of numbers.
+
+#include "score/json/internal/parser/structure_parser.h"
+
+#include "gtest/gtest.h"
+#include "score/json/internal/parser/json_data.h"
+#include "score/json/internal/parser/structure_parser_stub.h"
+
+namespace score::json::internal::parser
+{
+namespace
+{
+
+using Count = std::size_t;
+
+class DynamicNumberParser final : public StructureParserStub
+{
+  public:
+    using StructureParserStub::StructureParserStub;
+
+    Count number_{0};
+
+  private:
+    auto OnNumber(JsonNumber) noexcept -> ParserResult override
+    {
+        this->number_ += 1;
+        return ParserState::kRunning;
+    }
+};
+
+}  // namespace
+
+/// Test that numbers are counted — integer array.
+/// @trace           CREQ-Json-EventCallbacks
+TEST(StructureParserNumberTest, CallsOnNumberForEachInteger)
+{
+    JsonData data{std::string_view{"[1,2,3,4,5]"}};
+    DynamicNumberParser parser{data};
+    ASSERT_TRUE(parser.Parse().has_value());
+    EXPECT_EQ(parser.number_, 5U);
+}
+
+/// Test that numbers are counted — float array.
+/// @trace           CREQ-Json-EventCallbacks
+TEST(StructureParserNumberTest, CallsOnNumberForEachFloatingPointNumber)
+{
+    JsonData data{std::string_view{"[1.0,-1.5,3.14]"}};
+    DynamicNumberParser parser{data};
+    ASSERT_TRUE(parser.Parse().has_value());
+    EXPECT_EQ(parser.number_, 3U);
+}
+
+}  // namespace score::json::internal::parser
