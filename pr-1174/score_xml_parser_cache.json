@@ -40764,6 +40764,30 @@
     "url": ""
   },
   {
+    "name": "JsonParserValueCountTest__EnforcesMaximumValueCount",
+    "file": "score/json/json_parser_value_count_test.cpp",
+    "line": 51,
+    "need": "comp_req__json__maximum_value_count",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "JsonParserValueCountTest__AppliesMaximumValueCountToFiles",
+    "file": "score/json/json_parser_value_count_test.cpp",
+    "line": 67,
+    "need": "comp_req__json__maximum_value_count",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "JsonWriterFormattingTest/0__ToUnsyncedFileReturnsIoErrorIfFileCannotBeOpened",
     "file": "score/json/json_writer_test.cpp",
     "line": 196,
