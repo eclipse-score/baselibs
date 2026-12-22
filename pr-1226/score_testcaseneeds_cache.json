@@ -317494,7 +317494,7 @@
   {
     "name": "JsonTest__NestedTreeAtMaximumDepthSurvivesRoundTrip",
     "file": "score/json/json_test.cpp",
-    "line": "24",
+    "line": "23",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317508,7 +317508,7 @@
   {
     "name": "JsonTest__ReadsBackWrittenObject",
     "file": "score/json/json_test.cpp",
-    "line": "59",
+    "line": "58",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317522,7 +317522,7 @@
   {
     "name": "JsonTest__ReadsBackWrittenEmptyMemberNames",
     "file": "score/json/json_test.cpp",
-    "line": "111",
+    "line": "110",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317536,7 +317536,7 @@
   {
     "name": "JsonTest__ReadsUnicodeEscapeSequences",
     "file": "score/json/json_test.cpp",
-    "line": "135",
+    "line": "134",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317550,7 +317550,7 @@
   {
     "name": "JsonTest__ReadsNonAsciiUnicodeEscapeSequences",
     "file": "score/json/json_test.cpp",
-    "line": "153",
+    "line": "152",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317564,7 +317564,7 @@
   {
     "name": "JsonTest__RejectsUnescapedControlCharacters",
     "file": "score/json/json_test.cpp",
-    "line": "171",
+    "line": "170",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317578,7 +317578,7 @@
   {
     "name": "JsonTest__ReadsBackWrittenEscapedCharacters",
     "file": "score/json/json_test.cpp",
-    "line": "183",
+    "line": "182",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -317590,23 +317590,9 @@
     "FullyVerifies": null
   },
   {
-    "name": "JsonTest__ReadsBackWrittenNumbersAsEqualNumbers",
-    "file": "score/json/json_test.cpp",
-    "line": "210",
-    "result": "passed",
-    "repo_name": "score_baselibs",
-    "hash": "",
-    "url": "",
-    "TestType": "requirements-based",
-    "DerivationTechnique": "boundary-values",
-    "result_text": "",
-    "PartiallyVerifies": "comp_req__json__number_round_trip",
-    "FullyVerifies": null
-  },
-  {
     "name": "JsonTest__ConvertsAndComparesParsedNumbersByValue",
     "file": "score/json/json_test.cpp",
-    "line": "247",
+    "line": "209",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -328646,7 +328632,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "boundary-values",
     "result_text": "",
-    "PartiallyVerifies": "comp_req__json__number_round_trip",
+    "PartiallyVerifies": "comp_req__json__serialization",
     "FullyVerifies": null
   },
   {
@@ -331893,6 +331879,20 @@
     "url": "",
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": null,
+    "FullyVerifies": null
+  },
+  {
+    "name": "score/mw/log/architectural_design/mw_log_architectural_design_verdict_test",
+    "file": null,
+    "line": null,
+    "result": "passed",
+    "repo_name": "score_baselibs",
+    "hash": "",
+    "url": "",
+    "TestType": null,
+    "DerivationTechnique": null,
     "result_text": "",
     "PartiallyVerifies": null,
     "FullyVerifies": null
