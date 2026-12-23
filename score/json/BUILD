@@ -147,9 +147,21 @@ alias(
 )
 
 alias(
+    name = "json_writer",
+    actual = ":json_writer_impl",
+    visibility = [
+        "//visibility:public",  # platform_only
+    ],
+)
+
+# A forwarding library instead of an alias, because Bazel ignores `deprecation` on an alias.
+cc_library(
     name = "json_impl",
-    actual = ":json",
+    deprecation = "Use @score_baselibs//score/json instead. This target will be removed in a future release.",
+    features = COMPILER_WARNING_FEATURES,
+    tags = ["FFI"],
     visibility = LIB_JSON_VISIBILITY,
+    deps = [":json"],
 )
 
 cc_library(
