@@ -1,0 +1,52 @@
+/*******************************************************************************
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Apache License Version 2.0 which is available at
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *******************************************************************************/
+
+/**********************************************************************************************************************
+ *  FILE DESCRIPTION
+ *  -------------------------------------------------------------------------------------------------------------------
+ *
+ *     \file  {{ header.path }}
+ *  \details  Implementation data type /{{ header.namespaces | join("/") }}/{{ header.declaration.name }}
+ *
+ *********************************************************************************************************************/
+
+#ifndef {{ header.guard }}
+#define {{ header.guard }}
+
+{% for include in header.includes %}#include {% if include.startswith("<") or include.startswith('"') %}{{ include }}{% else %}"{{ include }}"{% endif %}{{ "\n" }}{% endfor %}
+
+{% for namespace in header.namespaces %}
+namespace {{ namespace }} {
+{% endfor %}
+
+{% if is_alias %}
+using {{ header.declaration.name }} = {{ header.declaration.cpp_type }};
+{% elif is_variant %}
+using {{ header.declaration.name }} = std::variant<{{ header.declaration.alternatives | join(", ") }}>;
+{% elif is_enum %}
+enum class {{ header.declaration.name }} : {{ header.declaration.underlying_type }} {
+{% for value in header.declaration.values %}
+{{ "    " }}{{ value.name }} = {{ value.value }}{% if not loop.last %},{% endif %}{{ "\n" }}{% endfor %}
+};
+{% else %}
+struct {{ header.declaration.name }} {
+{% for member in header.declaration.fields %}
+{{ "    " }}{{ member.cpp_type }} {{ member.name }};
+{% endfor %}
+};
+{% endif %}
+{% for namespace in header.namespaces | reverse %}
+}  // namespace {{ namespace }}
+{% endfor %}
+
+#endif  // {{ header.guard }}{{ "\n" -}}
