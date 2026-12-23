@@ -10,7 +10,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
-#include "score/json/internal/writer/serializer.h"
+#include "score/json/internal/writer/data_model_writer.h"
 
 #include <gtest/gtest.h>
 
@@ -37,7 +37,7 @@ constexpr std::array<std::string_view, 6U> kInvalidUtf8{
     "\xF4\x90\x80\x80",  // code point above U+10FFFF
 };
 
-TEST(SerializerTest, SerializesNestedAnyToCompactJson)
+TEST(DataModelWriterTest, SerializesNestedAnyToCompactJson)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -56,13 +56,13 @@ TEST(SerializerTest, SerializesNestedAnyToCompactJson)
     root["boolean"] = Any{true};
     root["list"] = Any{std::move(list)};
     root["string"] = Any{std::string{"line1\n\"quoted\"\\line2"}};
-    const auto result{SerializeToBuffer(Any{std::move(root)}, Formatting::kCompact)};
+    const auto result{WriteToBuffer(Any{std::move(root)}, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result,
               std::string{
                   "{\"boolean\":true,\"list\":[null,{\"number\":7}],\"string\":\"line1\\n\\\"quoted\\\"\\\\line2\"}"});
 }
-TEST(SerializerTest, SerializesObjectKeysUsingStringComparisonAdaptor)
+TEST(DataModelWriterTest, SerializesObjectKeysUsingStringComparisonAdaptor)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -75,12 +75,12 @@ TEST(SerializerTest, SerializesObjectKeysUsingStringComparisonAdaptor)
     Object object{};
     object[std::string_view{"alpha"}] = Any{std::string{"a"}};
     object["beta"] = Any{std::uint32_t{2U}};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"{\"alpha\":\"a\",\"beta\":2}"});
 }
 // RFC 8259, section 7 does not allow characters in the range U+0000 to U+001F to appear unescaped in a string.
-TEST(SerializerTest, EscapesControlCharactersWithoutShortEscapeSequence)
+TEST(DataModelWriterTest, EscapesControlCharactersWithoutShortEscapeSequence)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -91,11 +91,11 @@ TEST(SerializerTest, EscapesControlCharactersWithoutShortEscapeSequence)
 
     Object object{};
     object["value"] = Any{std::string{"\x01\x0b\x1f"}};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"{\"value\":\"\\u0001\\u000b\\u001f\"}"});
 }
-TEST(SerializerTest, EscapesNullCharacterInsideString)
+TEST(DataModelWriterTest, EscapesNullCharacterInsideString)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -105,11 +105,11 @@ TEST(SerializerTest, EscapesNullCharacterInsideString)
 
     Object object{};
     object["value"] = Any{std::string{std::string_view{"a\0b", 3U}}};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"{\"value\":\"a\\u0000b\"}"});
 }
-TEST(SerializerTest, EscapesControlCharactersInObjectKeys)
+TEST(DataModelWriterTest, EscapesControlCharactersInObjectKeys)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -121,11 +121,11 @@ TEST(SerializerTest, EscapesControlCharactersInObjectKeys)
     object[std::string{
         "a\x1e"
         "b"}] = Any{std::string{"v"}};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"{\"a\\u001eb\":\"v\"}"});
 }
-TEST(SerializerTest, PrefersShortEscapeSequencesOverUnicodeEscapes)
+TEST(DataModelWriterTest, PrefersShortEscapeSequencesOverUnicodeEscapes)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -137,11 +137,11 @@ TEST(SerializerTest, PrefersShortEscapeSequencesOverUnicodeEscapes)
 
     Object object{};
     object["value"] = Any{std::string{"\b\f\n\r\t"}};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"{\"value\":\"\\b\\f\\n\\r\\t\"}"});
 }
-TEST(SerializerTest, EscapesEveryControlCharacterAndNothingElse)
+TEST(DataModelWriterTest, EscapesEveryControlCharacterAndNothingElse)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -158,7 +158,7 @@ TEST(SerializerTest, EscapesEveryControlCharacterAndNothingElse)
     }
     Object object{};
     object["value"] = Any{value};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
 
     // No unescaped control character may survive in the output.
@@ -171,7 +171,7 @@ TEST(SerializerTest, EscapesEveryControlCharacterAndNothingElse)
     EXPECT_NE(result->find("!\\\"#$%&'()*+,-./0123456789:;<=>?"), std::string::npos);
     EXPECT_NE(result->find("[\\\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\x7f"), std::string::npos);
 }
-TEST(SerializerTest, PassesMultiByteUtf8CharactersThrough)
+TEST(DataModelWriterTest, PassesMultiByteUtf8CharactersThrough)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty("Description",
@@ -181,11 +181,11 @@ TEST(SerializerTest, PassesMultiByteUtf8CharactersThrough)
 
     Object object{};
     object["value"] = Any{std::string{"\u00e4\u20ac\U0001F600"}};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"{\"value\":\"\u00e4\u20ac\U0001F600\"}"});
 }
-TEST(SerializerTest, SerializesFiniteDouble)
+TEST(DataModelWriterTest, SerializesFiniteDouble)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -195,11 +195,11 @@ TEST(SerializerTest, SerializesFiniteDouble)
 
     Object object{};
     object["number"] = Any{double{1.5}};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"{\"number\":1.5}"});
 }
-TEST(SerializerTest, PreservesDoublePrecision)
+TEST(DataModelWriterTest, PreservesDoublePrecision)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -212,11 +212,11 @@ TEST(SerializerTest, PreservesDoublePrecision)
     Object object{};
     object["third"] = Any{1.0 / 3.0};
     object["pi"] = Any{3.14159265358979311599796346854};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{R"({"pi":3.141592653589793,"third":0.3333333333333333})"});
 }
-TEST(SerializerTest, SerializesNumbersInTheirStoredArithmeticType)
+TEST(DataModelWriterTest, SerializesNumbersInTheirStoredArithmeticType)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -235,14 +235,14 @@ TEST(SerializerTest, SerializesNumbersInTheirStoredArithmeticType)
     object["i64"] = Any{std::numeric_limits<std::int64_t>::min()};
     object["f"] = Any{0.1F};
     object["d"] = Any{0.1};
-    const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+    const auto result{WriteToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result,
               std::string{R"({"d":0.1,"f":0.1,"i16":-32768,"i32":-2147483648,"i64":-9223372036854775808,"i8":-128,)"
                           R"("u16":65535,"u32":4294967295,"u64":18446744073709551615,"u8":255})"});
 }
 // RFC 8259, section 6 has no representation for infinity or NaN, hence they cannot be serialized.
-TEST(SerializerTest, RejectsInfiniteDouble)
+TEST(DataModelWriterTest, RejectsInfiniteDouble)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty(
@@ -253,11 +253,11 @@ TEST(SerializerTest, RejectsInfiniteDouble)
 
     Object object{};
     object["number"] = Any{std::numeric_limits<double>::infinity()};
-    const auto result{SerializeToBuffer(object, Formatting::kPrettyPrint)};
+    const auto result{WriteToBuffer(object, Formatting::kPrettyPrint)};
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), Error::kInvalidValue);
 }
-TEST(SerializerTest, RejectsNegativeInfiniteFloat)
+TEST(DataModelWriterTest, RejectsNegativeInfiniteFloat)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty(
@@ -268,11 +268,11 @@ TEST(SerializerTest, RejectsNegativeInfiniteFloat)
 
     Object object{};
     object["number"] = Any{-std::numeric_limits<float>::infinity()};
-    const auto result{SerializeToBuffer(object, Formatting::kPrettyPrint)};
+    const auto result{WriteToBuffer(object, Formatting::kPrettyPrint)};
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), Error::kInvalidValue);
 }
-TEST(SerializerTest, RejectsNotANumber)
+TEST(DataModelWriterTest, RejectsNotANumber)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty("Description",
@@ -282,11 +282,11 @@ TEST(SerializerTest, RejectsNotANumber)
 
     List list{};
     list.emplace_back(Any{std::numeric_limits<double>::quiet_NaN()});
-    const auto result{SerializeToBuffer(list, Formatting::kPrettyPrint)};
+    const auto result{WriteToBuffer(list, Formatting::kPrettyPrint)};
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), Error::kInvalidValue);
 }
-TEST(SerializerTest, RejectsNotANumberOnStream)
+TEST(DataModelWriterTest, RejectsNotANumberOnStream)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty(
@@ -298,14 +298,14 @@ TEST(SerializerTest, RejectsNotANumberOnStream)
     Object object{};
     object["number"] = Any{std::numeric_limits<double>::quiet_NaN()};
     std::ostringstream out_stream{};
-    const auto result{SerializeToStream(out_stream, object, Formatting::kPrettyPrint)};
+    const auto result{WriteToStream(out_stream, object, Formatting::kPrettyPrint)};
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), Error::kInvalidValue);
     // The non-representable number itself must not have been written.
     EXPECT_EQ(out_stream.str().find("nan"), std::string::npos);
 }
 // RFC 8259, section 8.1 requires UTF-8, hence a string that is not valid UTF-8 cannot be serialized.
-TEST(SerializerTest, RejectsInvalidUtf8InString)
+TEST(DataModelWriterTest, RejectsInvalidUtf8InString)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization_utf8");
     RecordProperty("Description",
@@ -321,13 +321,13 @@ TEST(SerializerTest, RejectsInvalidUtf8InString)
         list.emplace_back(Any{std::string{"a"} + std::string{invalid}});
         list.emplace_back(Any{std::string{"b"}});
         std::ostringstream out_stream{};
-        const auto result{SerializeToStream(out_stream, list, Formatting::kCompact)};
+        const auto result{WriteToStream(out_stream, list, Formatting::kCompact)};
         ASSERT_FALSE(result.has_value());
         EXPECT_EQ(result.error(), Error::kInvalidValue);
         EXPECT_EQ(out_stream.str(), std::string{"["});
     }
 }
-TEST(SerializerTest, RejectsInvalidUtf8InObjectKey)
+TEST(DataModelWriterTest, RejectsInvalidUtf8InObjectKey)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization_utf8");
     RecordProperty("Description",
@@ -341,12 +341,12 @@ TEST(SerializerTest, RejectsInvalidUtf8InObjectKey)
         SCOPED_TRACE(testing::PrintToString(invalid));
         Object object{};
         object[std::string{"k"} + std::string{invalid}] = Any{std::string{"v"}};
-        const auto result{SerializeToBuffer(object, Formatting::kCompact)};
+        const auto result{WriteToBuffer(object, Formatting::kCompact)};
         ASSERT_FALSE(result.has_value());
         EXPECT_EQ(result.error(), Error::kInvalidValue);
     }
 }
-TEST(SerializerTest, SerializesBothBooleanValues)
+TEST(DataModelWriterTest, SerializesBothBooleanValues)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -357,11 +357,11 @@ TEST(SerializerTest, SerializesBothBooleanValues)
     List list{};
     list.emplace_back(Any{true});
     list.emplace_back(Any{false});
-    const auto result{SerializeToBuffer(list, Formatting::kCompact)};
+    const auto result{WriteToBuffer(list, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"[true,false]"});
 }
-TEST(SerializerTest, SerializesTopLevelList)
+TEST(DataModelWriterTest, SerializesTopLevelList)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -372,11 +372,11 @@ TEST(SerializerTest, SerializesTopLevelList)
     List list{};
     list.emplace_back(Any{std::uint8_t{5U}});
     list.emplace_back(Any{std::string{"value"}});
-    const auto result{SerializeToBuffer(list, Formatting::kCompact)};
+    const auto result{WriteToBuffer(list, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"[5,\"value\"]"});
 }
-TEST(SerializerTest, PrettyPrintsNestedAny)
+TEST(DataModelWriterTest, PrettyPrintsNestedAny)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty("Description",
@@ -395,7 +395,7 @@ TEST(SerializerTest, PrettyPrintsNestedAny)
     Object root{};
     root["list"] = Any{std::move(list)};
     root["string"] = Any{std::string{"text"}};
-    const auto result{SerializeToBuffer(Any{std::move(root)}, Formatting::kPrettyPrint)};
+    const auto result{WriteToBuffer(Any{std::move(root)}, Formatting::kPrettyPrint)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{R"({
     "list": [
@@ -410,7 +410,7 @@ TEST(SerializerTest, PrettyPrintsNestedAny)
     "string": "text"
 })"});
 }
-TEST(SerializerTest, PrettyPrintsEmptyContainersOnOneLine)
+TEST(DataModelWriterTest, PrettyPrintsEmptyContainersOnOneLine)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -426,7 +426,7 @@ TEST(SerializerTest, PrettyPrintsEmptyContainersOnOneLine)
     root["empty_list"] = Any{List{}};
     root["empty_object"] = Any{Object{}};
     root["list"] = Any{std::move(list)};
-    const auto result{SerializeToBuffer(root, Formatting::kPrettyPrint)};
+    const auto result{WriteToBuffer(root, Formatting::kPrettyPrint)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{R"({
     "empty_list": [],
@@ -436,10 +436,10 @@ TEST(SerializerTest, PrettyPrintsEmptyContainersOnOneLine)
         []
     ]
 })"});
-    EXPECT_EQ(SerializeToBuffer(Object{}, Formatting::kPrettyPrint).value(), std::string{"{}"});
-    EXPECT_EQ(SerializeToBuffer(List{}, Formatting::kPrettyPrint).value(), std::string{"[]"});
+    EXPECT_EQ(WriteToBuffer(Object{}, Formatting::kPrettyPrint).value(), std::string{"{}"});
+    EXPECT_EQ(WriteToBuffer(List{}, Formatting::kPrettyPrint).value(), std::string{"[]"});
 }
-TEST(SerializerTest, PrettyPrintsTopLevelScalarWithoutWhitespace)
+TEST(DataModelWriterTest, PrettyPrintsTopLevelScalarWithoutWhitespace)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -447,11 +447,11 @@ TEST(SerializerTest, PrettyPrintsTopLevelScalarWithoutWhitespace)
     RecordProperty("TestType", "requirements-based");  // requirements test
     RecordProperty("DerivationTechnique", "boundary-values");
 
-    const auto result{SerializeToBuffer(Any{std::string{"value"}}, Formatting::kPrettyPrint)};
+    const auto result{WriteToBuffer(Any{std::string{"value"}}, Formatting::kPrettyPrint)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{"\"value\""});
 }
-TEST(SerializerTest, PrettyPrintsToStream)
+TEST(DataModelWriterTest, PrettyPrintsToStream)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -463,11 +463,11 @@ TEST(SerializerTest, PrettyPrintsToStream)
     list.emplace_back(Any{std::uint8_t{5U}});
     list.emplace_back(Any{std::string{"value"}});
     std::ostringstream out_stream{};
-    const auto result{SerializeToStream(out_stream, list, Formatting::kPrettyPrint)};
+    const auto result{WriteToStream(out_stream, list, Formatting::kPrettyPrint)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(out_stream.str(), std::string{"[\n    5,\n    \"value\"\n]"});
 }
-TEST(SerializerTest, SerializesEmptyContainersCompactly)
+TEST(DataModelWriterTest, SerializesEmptyContainersCompactly)
 {
     RecordProperty("Verifies", "SCR-5310867");
     RecordProperty("ASIL", "B");
@@ -479,7 +479,7 @@ TEST(SerializerTest, SerializesEmptyContainersCompactly)
     Object root{};
     root["empty_list"] = Any{List{}};
     root["empty_object"] = Any{Object{}};
-    const auto result{SerializeToBuffer(root, Formatting::kCompact)};
+    const auto result{WriteToBuffer(root, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{R"({"empty_list":[],"empty_object":{}})"});
 }
@@ -504,7 +504,7 @@ Object MakeMixedDocument()
     root["members"] = Any{std::move(members)};
     return root;
 }
-TEST(SerializerTest, PrettyPrintsMixedNesting)
+TEST(DataModelWriterTest, PrettyPrintsMixedNesting)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty("Description",
@@ -513,7 +513,7 @@ TEST(SerializerTest, PrettyPrintsMixedNesting)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
-    const auto result{SerializeToBuffer(Any{MakeMixedDocument()}, Formatting::kPrettyPrint)};
+    const auto result{WriteToBuffer(Any{MakeMixedDocument()}, Formatting::kPrettyPrint)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{R"({
     "empty_containers": [
@@ -534,7 +534,7 @@ TEST(SerializerTest, PrettyPrintsMixedNesting)
     ]
 })"});
 }
-TEST(SerializerTest, SerializesMixedNestingCompactly)
+TEST(DataModelWriterTest, SerializesMixedNestingCompactly)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty("Description",
@@ -543,12 +543,12 @@ TEST(SerializerTest, SerializesMixedNestingCompactly)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
-    const auto result{SerializeToBuffer(MakeMixedDocument(), Formatting::kCompact)};
+    const auto result{WriteToBuffer(MakeMixedDocument(), Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result,
               std::string{R"({"empty_containers":[{},[]],"members":[{"id":1,"tags":["a"]},{"id":2,"tags":[]}]})"});
 }
-TEST(SerializerTest, SerializesTopLevelScalars)
+TEST(DataModelWriterTest, SerializesTopLevelScalars)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty("Description",
@@ -556,20 +556,20 @@ TEST(SerializerTest, SerializesTopLevelScalars)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    const auto string_result{SerializeToBuffer(Any{std::string{"text"}}, Formatting::kCompact)};
+    const auto string_result{WriteToBuffer(Any{std::string{"text"}}, Formatting::kCompact)};
     ASSERT_TRUE(string_result.has_value());
     EXPECT_EQ(*string_result, std::string{"\"text\""});
-    const auto number_result{SerializeToBuffer(Any{std::int32_t{-42}}, Formatting::kCompact)};
+    const auto number_result{WriteToBuffer(Any{std::int32_t{-42}}, Formatting::kCompact)};
     ASSERT_TRUE(number_result.has_value());
     EXPECT_EQ(*number_result, std::string{"-42"});
-    const auto bool_result{SerializeToBuffer(Any{false}, Formatting::kCompact)};
+    const auto bool_result{WriteToBuffer(Any{false}, Formatting::kCompact)};
     ASSERT_TRUE(bool_result.has_value());
     EXPECT_EQ(*bool_result, std::string{"false"});
-    const auto null_result{SerializeToBuffer(Any{Null{}}, Formatting::kCompact)};
+    const auto null_result{WriteToBuffer(Any{Null{}}, Formatting::kCompact)};
     ASSERT_TRUE(null_result.has_value());
     EXPECT_EQ(*null_result, std::string{"null"});
 }
-TEST(SerializerTest, EscapesObjectKeysInNestedObjects)
+TEST(DataModelWriterTest, EscapesObjectKeysInNestedObjects)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty("Description", "Check that the key of a member of a nested object is escaped.");
@@ -580,11 +580,11 @@ TEST(SerializerTest, EscapesObjectKeysInNestedObjects)
     inner[std::string{"a\"b\\c\n"}] = Any{std::int32_t{1}};
     Object root{};
     root["outer"] = Any{std::move(inner)};
-    const auto result{SerializeToBuffer(root, Formatting::kCompact)};
+    const auto result{WriteToBuffer(root, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{R"({"outer":{"a\"b\\c\n":1}})"});
 }
-TEST(SerializerTest, RejectsNonFiniteNumberNestedDeepInsideContainers)
+TEST(DataModelWriterTest, RejectsNonFiniteNumberNestedDeepInsideContainers)
 {
     RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
     RecordProperty("Description",
@@ -603,7 +603,7 @@ TEST(SerializerTest, RejectsNonFiniteNumberNestedDeepInsideContainers)
     outer.emplace_back(Any{std::move(inner)});
     Object root{};
     root["outer"] = Any{std::move(outer)};
-    EXPECT_FALSE(SerializeToBuffer(Any{std::move(root)}, Formatting::kCompact).has_value());
+    EXPECT_FALSE(WriteToBuffer(Any{std::move(root)}, Formatting::kCompact).has_value());
 }
 }  // namespace
 }  // namespace score::json::internal::writer

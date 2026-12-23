@@ -65,7 +65,14 @@ score::json::IJsonWriter --> score::json::List : use
 score::json::IJsonWriter --> score::Result : use
 
 
+enum score::json::FileSyncMode {
+  kSynced
+  kUnsynced
+}
+
+
 class score::json::JsonWriter {
+  +JsonWriter(file_sync_mode: score::json::FileSyncMode, ownership: score::filesystem::AtomicUpdateOwnershipFlags, formatting: score::json::Formatting)
   +ToFile(json_data: score::json::Object, file_path: std::string_view, file_factory: std::shared_ptr<score::filesystem::IFileFactory>): score::Result<void>
   +ToFile(json_data: score::json::List, file_path: std::string_view, file_factory: std::shared_ptr<score::filesystem::IFileFactory>): score::Result<void>
   +ToFile(json_data: score::json::Any, file_path: std::string_view, file_factory: std::shared_ptr<score::filesystem::IFileFactory>): score::Result<void>
@@ -76,7 +83,8 @@ class score::json::JsonWriter {
 
 score::json::JsonWriter --> score::json::Error : use
 score::json::JsonWriter --> score::json::Formatting : use
-score::json::JsonWriter --> score::json::internal::writer::Serializer : use
+score::json::JsonWriter --> score::json::FileSyncMode : use
+score::json::JsonWriter --> score::json::internal::writer::DataModelWriter : use
 
 
 interface score::json::IJsonParser {
@@ -89,12 +97,13 @@ score::json::IJsonParser --> score::Result : use
 
 
 class score::json::JsonParser {
+  +{static} kMaxFileSize: std::size_t
   +FromFile(file_path: std::string_view): score::Result<Any>
   +FromBuffer(buffer: std::string_view): score::Result<Any>
 }
 
 score::json::JsonParser --> score::json::Error : use
-score::json::JsonParser --> score::json::internal::parser::JsonData : use
+score::json::JsonParser --> score::json::internal::parser::ReadFile : use
 
 
 enum score::json::Formatting {
@@ -103,48 +112,67 @@ enum score::json::Formatting {
 }
 
 
-class score::json::internal::writer::Serializer <<free functions>> #LightSteelBlue {
-  {static}+SerializeToStream(out_stream: std::ostream, json_data: score::json::Object, formatting: score::json::Formatting): score::Result<void>
-  {static}+SerializeToStream(out_stream: std::ostream, json_data: score::json::List, formatting: score::json::Formatting): score::Result<void>
-  {static}+SerializeToStream(out_stream: std::ostream, json_data: score::json::Any, formatting: score::json::Formatting): score::Result<void>
-  {static}+SerializeToBuffer(json_data: score::json::Object, formatting: score::json::Formatting): score::Result<std::string>
-  {static}+SerializeToBuffer(json_data: score::json::List, formatting: score::json::Formatting): score::Result<std::string>
-  {static}+SerializeToBuffer(json_data: score::json::Any, formatting: score::json::Formatting): score::Result<std::string>
+class score::json::internal::writer::DataModelWriter <<free functions>> #LightSteelBlue {
+  {static}+WriteToStream(out_stream: std::ostream, json_data: score::json::Object, formatting: score::json::Formatting): score::Result<void>
+  {static}+WriteToStream(out_stream: std::ostream, json_data: score::json::List, formatting: score::json::Formatting): score::Result<void>
+  {static}+WriteToStream(out_stream: std::ostream, json_data: score::json::Any, formatting: score::json::Formatting): score::Result<void>
+  {static}+WriteToBuffer(json_data: score::json::Object, formatting: score::json::Formatting): score::Result<std::string>
+  {static}+WriteToBuffer(json_data: score::json::List, formatting: score::json::Formatting): score::Result<std::string>
+  {static}+WriteToBuffer(json_data: score::json::Any, formatting: score::json::Formatting): score::Result<std::string>
 }
 
-score::json::internal::writer::Serializer --> score::json::Formatting : use
-score::json::internal::writer::Serializer --> score::json::Any : use
-score::json::internal::writer::Serializer --> score::json::Object : use
-score::json::internal::writer::Serializer --> score::json::List : use
-score::json::internal::writer::Serializer --> score::json::Null : use
-score::json::internal::writer::Serializer --> score::json::Error : use
-score::json::internal::writer::Serializer --> score::Result : use
+score::json::internal::writer::DataModelWriter --> score::json::Formatting : use
+score::json::internal::writer::DataModelWriter --> score::json::Any : use
+score::json::internal::writer::DataModelWriter --> score::json::Object : use
+score::json::internal::writer::DataModelWriter --> score::json::List : use
+score::json::internal::writer::DataModelWriter --> score::json::Null : use
+score::json::internal::writer::DataModelWriter --> score::json::Error : use
+score::json::internal::writer::DataModelWriter --> score::Result : use
+score::json::internal::writer::DataModelWriter --> score::json::internal::writer::FormattingWriter : use
+score::json::internal::writer::DataModelWriter --> score::json::internal::writer::EscapedJsonString : use
+score::json::internal::writer::DataModelWriter --> score::json::internal::Utf8Validation : use
 
 
-enum score::json::internal::parser::ParserState #LightSteelBlue
-
-
-class score::json::internal::parser::ParserResult <<typedef>> #LightSteelBlue
-
-
-class score::json::internal::parser::StructureParser #LightSteelBlue
-
-
-class score::json::internal::parser::JsonData #LightSteelBlue
-
-score::json::internal::parser::StructureParser <|-- AnyTreeBuilder
-
-
-class AnyTreeBuilder <<internal to JsonParser>> #LightSteelBlue {
-  +GetData(): score::Result<Any>
+class score::json::internal::writer::FormattingWriter #LightSteelBlue {
+  +BeginContainer(begin: char)
+  +BeginElement(preceded_by_element: bool)
+  +WriteNameSeparator()
+  +EndContainer(end: char)
 }
 
-score::json::JsonParser --> AnyTreeBuilder : use
-AnyTreeBuilder *-- score::json::Any
-AnyTreeBuilder --> score::json::Error : use
-AnyTreeBuilder --> score::Result : use
-AnyTreeBuilder --> score::json::internal::parser::ParserResult : use
-AnyTreeBuilder --> score::json::internal::parser::ParserState : use
+score::json::internal::writer::FormattingWriter --> score::json::Formatting : use
+
+
+class score::json::internal::writer::EscapedJsonString #LightSteelBlue
+
+
+class score::json::internal::Utf8Validation <<free functions>> #LightSteelBlue {
+  {static}+IsValidUtf8(text: std::string_view): bool
+}
+
+
+class score::json::internal::parser::Parser #LightSteelBlue {
+  +Parse(): score::Result<Any>
+}
+
+class score::json::internal::parser::ReadFile <<free function>> #LightSteelBlue {
+  {static}+ReadFile(path: std::string_view, max_size: std::size_t): score::Result<std::vector<char>>
+}
+
+class score::json::internal::parser::JsonNumber #LightSteelBlue {
+  +{static} New(view: std::string_view): score::Result<JsonNumber>
+  +<T: typename>As(): score::cpp::optional<T>
+}
+
+class score::json::internal::parser::NumberParser #LightSteelBlue
+
+score::json::JsonParser --> score::json::internal::parser::Parser : use
+score::json::internal::parser::Parser *-- score::json::Any
+score::json::internal::parser::Parser --> score::json::Error : use
+score::json::internal::parser::Parser --> score::Result : use
+score::json::internal::parser::Parser --> score::json::internal::parser::JsonNumber : use
+score::json::internal::parser::Parser --> score::json::internal::Utf8Validation : use
+score::json::internal::parser::JsonNumber --> score::json::internal::parser::NumberParser : use
 
 
 class score::json::Any {
@@ -179,6 +207,7 @@ class score::json::ArithmeticType <<typedef>>
 class score::json::Number {
   +Number(value: ArithmeticType)
   +<T: typename>As(): score::Result<T>
+  +<Visitor: typename>Visit(visitor: Visitor)
 }
 
 score::json::Number *-- score::json::ArithmeticType
@@ -200,6 +229,24 @@ enum score::json::Error {
 class score::json::ErrorDomain
 score::json::ErrorDomain --> score::result::ErrorCode : use
 score::json::ErrorDomain --> score::json::Error : use
+
+
+class score::json::JsonSerializer<T>
+
+class score::json::conversion <<free functions>> {
+  {static}+<T: typename>ToJsonAny(value: T): score::json::Any
+  {static}+<T: typename>FromJsonAny(any: score::json::Any): score::Result<T>
+}
+
+score::json::conversion --> score::json::JsonSerializer : use
+score::json::JsonSerializer --> score::json::Any : use
+
+
+class score::json::literals <<test only>> {
+  {static}+operator""_json(data: const char*, size: std::size_t): score::json::Any
+}
+
+score::json::literals --> score::json::JsonParser : use
 
 
 @enduml

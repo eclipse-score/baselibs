@@ -79,15 +79,15 @@ cc_library(
 )
 
 cc_library(
-    name = "json_parser_impl",
+    name = "json_parser",
     srcs = ["json_parser.cpp"],
     hdrs = ["json_parser.h"],
     features = COMPILER_WARNING_FEATURES,
-    implementation_deps = [
-        "@score_baselibs//score/json/internal/parser",
-        "@score_baselibs//score/language/futurecpp",
-    ],
+    implementation_deps = ["@score_baselibs//score/json/internal/parser"],
     tags = ["FFI"],
+    visibility = [
+        "//visibility:public",  # platform_only
+    ],
     deps = [
         ":model",
         ":parser_interface",
@@ -96,15 +96,18 @@ cc_library(
 )
 
 cc_library(
-    name = "json_writer_impl",
+    name = "json_writer",
     srcs = ["json_writer.cpp"],
     hdrs = ["json_writer.h"],
     features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         ":model",
-        "@score_baselibs//score/json/internal/writer:serializer",
+        "@score_baselibs//score/json/internal/writer:data_model_writer",
     ],
     tags = ["FFI"],
+    visibility = [
+        "//visibility:public",  # platform_only
+    ],
     deps = [
         ":formatting",
         ":writer_interface",
@@ -118,8 +121,8 @@ cc_library(
     tags = ["FFI"],
     visibility = LIB_JSON_VISIBILITY,
     deps = [
-        ":json_parser_impl",
-        ":json_writer_impl",
+        ":json_parser",
+        ":json_writer",
     ],
 )
 
@@ -141,18 +144,14 @@ cc_library(
     ],
 )
 
-alias(
-    name = "json_parser",
-    actual = ":json_parser_impl",
-    visibility = [
-        "//visibility:public",  # platform_only
-    ],
-)
-
-alias(
+# A forwarding library instead of an alias, because Bazel ignores `deprecation` on an alias.
+cc_library(
     name = "json_impl",
-    actual = ":json",
+    deprecation = "Use @score_baselibs//score/json instead. This target will be removed in a future release.",
+    features = COMPILER_WARNING_FEATURES,
+    tags = ["FFI"],
     visibility = LIB_JSON_VISIBILITY,
+    deps = [":json"],
 )
 
 cc_library(
@@ -177,7 +176,7 @@ cc_library(
     srcs = ["json_literals.cpp"],
     hdrs = ["json_literals.h"],
     features = COMPILER_WARNING_FEATURES,
-    implementation_deps = [":json_parser_impl"],
+    implementation_deps = [":json_parser"],
     visibility = LIB_JSON_VISIBILITY,
     deps = [":model"],
 )

@@ -11,7 +11,7 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 
-#include "score/json/internal/writer/serializer.h"
+#include "score/json/internal/writer/data_model_writer.h"
 
 #include "score/json/error.h"
 #include "score/json/internal/utf8/utf8_validation.h"
@@ -159,7 +159,7 @@ void WriteValue(FormattingWriter& writer, const Any& value) noexcept
 }
 
 template <typename T>
-score::Result<void> SerializeToStreamInternal(std::ostream& out_stream, const T& json_data, const Formatting formatting)
+score::Result<void> WriteToStreamInternal(std::ostream& out_stream, const T& json_data, const Formatting formatting)
 {
     FormattingWriter writer{out_stream, formatting};
     if constexpr (std::is_same_v<T, Object>)
@@ -195,13 +195,13 @@ score::Result<void> SerializeToStreamInternal(std::ostream& out_stream, const T&
 }
 
 template <typename T>
-score::Result<std::string> SerializeToBufferInternal(const T& json_data, const Formatting formatting)
+score::Result<std::string> WriteToBufferInternal(const T& json_data, const Formatting formatting)
 {
     std::ostringstream out_stream{};
 
     // and_then keeps a single exit point: the buffer is only extracted once serialization succeeded,
     // and any error is forwarded unchanged.
-    return SerializeToStreamInternal(out_stream, json_data, formatting)
+    return WriteToStreamInternal(out_stream, json_data, formatting)
         .and_then([&out_stream](auto&&...) -> score::Result<std::string> {
             return out_stream.str();
         });
@@ -209,43 +209,40 @@ score::Result<std::string> SerializeToBufferInternal(const T& json_data, const F
 
 }  // namespace
 
-score::Result<void> SerializeToStream(std::ostream& out_stream,
-                                      const score::json::Object& json_data,
-                                      const score::json::Formatting formatting)
+score::Result<void> WriteToStream(std::ostream& out_stream,
+                                  const score::json::Object& json_data,
+                                  const score::json::Formatting formatting)
 {
-    return SerializeToStreamInternal(out_stream, json_data, formatting);
+    return WriteToStreamInternal(out_stream, json_data, formatting);
 }
 
-score::Result<void> SerializeToStream(std::ostream& out_stream,
-                                      const score::json::List& json_data,
-                                      const score::json::Formatting formatting)
+score::Result<void> WriteToStream(std::ostream& out_stream,
+                                  const score::json::List& json_data,
+                                  const score::json::Formatting formatting)
 {
-    return SerializeToStreamInternal(out_stream, json_data, formatting);
+    return WriteToStreamInternal(out_stream, json_data, formatting);
 }
 
-score::Result<void> SerializeToStream(std::ostream& out_stream,
-                                      const score::json::Any& json_data,
-                                      const score::json::Formatting formatting)
+score::Result<void> WriteToStream(std::ostream& out_stream,
+                                  const score::json::Any& json_data,
+                                  const score::json::Formatting formatting)
 {
-    return SerializeToStreamInternal(out_stream, json_data, formatting);
+    return WriteToStreamInternal(out_stream, json_data, formatting);
 }
 
-score::Result<std::string> SerializeToBuffer(const score::json::Object& json_data,
-                                             const score::json::Formatting formatting)
+score::Result<std::string> WriteToBuffer(const score::json::Object& json_data, const score::json::Formatting formatting)
 {
-    return SerializeToBufferInternal(json_data, formatting);
+    return WriteToBufferInternal(json_data, formatting);
 }
 
-score::Result<std::string> SerializeToBuffer(const score::json::List& json_data,
-                                             const score::json::Formatting formatting)
+score::Result<std::string> WriteToBuffer(const score::json::List& json_data, const score::json::Formatting formatting)
 {
-    return SerializeToBufferInternal(json_data, formatting);
+    return WriteToBufferInternal(json_data, formatting);
 }
 
-score::Result<std::string> SerializeToBuffer(const score::json::Any& json_data,
-                                             const score::json::Formatting formatting)
+score::Result<std::string> WriteToBuffer(const score::json::Any& json_data, const score::json::Formatting formatting)
 {
-    return SerializeToBufferInternal(json_data, formatting);
+    return WriteToBufferInternal(json_data, formatting);
 }
 
 }  // namespace score::json::internal::writer

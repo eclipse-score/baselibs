@@ -34,10 +34,16 @@ abstraction and use-cases that are not yet covered are extended.
 
 ### Bazel target
 
-This library offers the Bazel target `//score/json`, which is ASIL B certified.
-It uses the internal parser, the only parser this library supports.
+Users of the library depend on the Bazel target that matches their needs:
 
-Additionally, there is [another](#declarative-parsing-of-json-data) Bazel target, `//score/json:json_serializer`, which is **not** ASIL B certified.
+* `//score/json` provides the parser, the writer and the data model, and is ASIL B certified.
+  It uses the internal parser, the only parser this library supports.
+* `//score/json:json_parser` provides the parser and the data model without the writer.
+* `//score/json:json_writer` provides the writer and the data model without the parser.
+* `//score/json:json_serializer` additionally provides [declarative parsing](#declarative-parsing-of-json-data), and is **not** ASIL B certified.
+
+The target `//score/json:json_impl` is deprecated and will be removed in a future release.
+Depend on `//score/json` instead.
 
 Public targets expose the JSON API and data model, while parser and writer implementation dependencies remain private.
 Neither the parser nor the writer implementation depends on the other.
@@ -451,7 +457,7 @@ Currently, the following data types can be serialized to and from JSON:
 
 ## Design
 
-[Detailed design](detailed_design/README.md)
+The design of the library is described in the detailed design of the component documentation.
 
 ## Constraints
 
@@ -489,7 +495,7 @@ Use decimal numbers for documents that must be interoperable with other RFC 8259
 For the most up to date information on Requirements please follow the provided links to CodeBeamer.
 
 Adaptive Platform SW Safety Requirements
-- [The users of the JSON library SHALL guarantee the integrity of the data used to initialize the `score::json::internal::parser::JsonData` buffer.](broken_link_c/issue/6576406)
+- [The users of the JSON library SHALL guarantee the integrity of the data passed to the JSON parser.](broken_link_c/issue/6576406)
 
 [SW Component Requirements](broken_link_c/tracker/566325?workingSetId=-1&layout_name=document&subtreeRoot=5310849)
 - The JSON-Library shall support at least the functional set of RFC-8259.

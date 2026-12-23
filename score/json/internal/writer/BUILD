@@ -16,9 +16,9 @@ load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
 load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 
 cc_library(
-    name = "serializer",
-    srcs = ["serializer.cpp"],
-    hdrs = ["serializer.h"],
+    name = "data_model_writer",
+    srcs = ["data_model_writer.cpp"],
+    hdrs = ["data_model_writer.h"],
     features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         ":formatting_writer",
@@ -48,8 +48,8 @@ cc_library(
 )
 
 cc_gtest_unit_test(
-    name = "serializer_test",
-    srcs = ["serializer_test.cpp"],
+    name = "data_model_writer_test",
+    srcs = ["data_model_writer_test.cpp"],
     features = COMPILER_WARNING_FEATURES,
-    deps = [":serializer"],
+    deps = [":data_model_writer"],
 )

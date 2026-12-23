@@ -167,7 +167,7 @@ TEST(JsonTest, ReadsNonAsciiUnicodeEscapeSequences)
 
 TEST(JsonTest, RejectsUnescapedControlCharacters)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that documents with an unescaped newline or null character inside a string are rejected.");
     RecordProperty("TestType", "requirements-based");

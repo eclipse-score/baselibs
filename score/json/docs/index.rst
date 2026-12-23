@@ -18,7 +18,7 @@ JSON-Library
 .. document:: JSON-Library
    :id: doc__json
    :status: valid
-   :version: 2
+   :version: 4
    :safety: ASIL_B
    :security: YES
    :tags: component_request
@@ -32,8 +32,7 @@ JSON-Library
    requirements/chklst_req_inspection.rst
    architecture/index.rst
    architecture/chklst_arc_inspection.rst
-   json_wrapper/index.rst
-   vajson/index.rst
+   detailed_design/index.rst
    safety_analysis/fmea.rst
    safety_analysis/dfa.rst
    detailed_design/chklst_impl_inspection.rst
@@ -78,6 +77,10 @@ General considerations
 The JSON-Library should provide parsing, writing and data conversion capabilities:
 
 * :need:`comp_req__json__deserialization`
+* :need:`comp_req__json__malformed_data`
+* :need:`comp_req__json__hex_integers`
+* :need:`comp_req__json__string_decoding`
+* :need:`comp_req__json__deserialization_utf8`
 * :need:`comp_req__json__serialization`
 * :need:`comp_req__json__serialization_utf8`
 * :need:`comp_req__json__user_format`
@@ -123,10 +126,17 @@ Security Impact
 
 The parser processes data that may come from an untrusted source.
 It rejects malformed JSON, files that are not regular files, files larger than 64 MiB and JSON data with more than 1048576 values.
-The integrity and the access control of the JSON data are Assumptions of Use:
+It also rejects JSON data nested deeper than 64 levels, and it bounds the heap memory of a parse call:
+
+* :need:`comp_req__json__maximum_nesting_depth`
+* :need:`comp_req__json__parse_heap_bound`
+
+The integrity and the access control of the JSON data, the stack budget and the heap budget are Assumptions of Use:
 
 * :need:`aou_req__json__data_integrity`
 * :need:`aou_req__json__access_control`
+* :need:`aou_req__json__stack_budget`
+* :need:`aou_req__json__heap_budget`
 
 Safety Impact
 =============
@@ -140,7 +150,8 @@ The failure modes of the component and their mitigations are analyzed in :need:`
 License Impact
 ==============
 
-The vaJson parser is licensed under the Apache License Version 2.0, see :need:`doc__vajson`.
+The parsing and writing code of the component originates from the vaJson library of Vector and has been modified in S-CORE.
+It is licensed under the Apache License Version 2.0.
 No other third-party JSON library is used.
 
 How to Teach This
