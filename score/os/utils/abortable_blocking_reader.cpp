@@ -289,7 +289,7 @@ AbortableBlockingReader::MakeNonBlockingPipe(Fcntl& fcntl, const std::shared_ptr
     // Suppressed here as it is safely used:
     // Provided error check preventing the use of an uninitialized or invalid pipe.
     // NOLINTNEXTLINE(score-banned-function) see comment above
-    const auto pipe_result = unistd->pipe(signaling_pipe.data());
+    const auto pipe_result = unistd->pipe2(signaling_pipe.data(), Unistd::PipeFlag::kCloseOnExec);
     if (!pipe_result.has_value())
     {
         return score::cpp::make_unexpected(pipe_result.error());
