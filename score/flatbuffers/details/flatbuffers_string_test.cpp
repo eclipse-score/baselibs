@@ -18,6 +18,7 @@
 #include <string_view>
 
 #include "gtest/gtest.h"
+#include "score/flatbuffers/details/header_test_fixture.hpp"
 #include <flatbuffers/flatbuffer_builder.h>
 
 // string.h declares the string_view accessors only when FlatBuffers detects a usable string_view type.
@@ -31,33 +32,18 @@ namespace score::flatbuffers::test
 {
 
 using namespace ::flatbuffers;
-
-// These tests compare against native values, so they assume a little-endian host, matching FlatBuffers' wire format.
-static_assert(FLATBUFFERS_LITTLEENDIAN, "flatbuffers string tests assume a little-endian host");
+using fixture::FullTable;
 
 namespace
 {
 
-// Initial capacity hint for each test's FlatBufferBuilder64; the builder grows as needed.
-constexpr std::size_t kInitialBufferCapacity{256U};
+// The strings sit in the shared table's `text` and `second_text` fields, which have fields both before and after
+// them: their in-table offsets are then ones the vtable has to supply, rather than ones a reader could assume.
+constexpr voffset_t kLeadingStringFieldSlot{FullTable::VT_TEXT};
+constexpr voffset_t kNextStringFieldSlot{FullTable::VT_SECOND_TEXT};
 
-// A vtable entry for field index i sits at byte position 4 + 2 * i, the formula
-// FlatBufferBuilder::FieldIndexToOffset() uses internally.
-// The tables in this file have no .fbs schema, so the slot numbers are hardcoded here.
-// The strings sit at field indices 1 and 2 so that the table stores fields both before and after them: their
-// in-table offsets are then ones the vtable has to supply, rather than ones a reader could assume.
-constexpr voffset_t kLeadingScalarFieldSlot{4};    // Field 0: int32 scalar.
-constexpr voffset_t kLeadingStringFieldSlot{6};    // Field 1: string offset.
-constexpr voffset_t kNextStringFieldSlot{8};       // Field 2: string offset.
-constexpr voffset_t kTrailingScalarFieldSlot{10};  // Field 3: int32 scalar.
-
-constexpr std::int32_t kLeadingScalarValue{17};
 constexpr char kLeadingStringValue[]{"leading"};
 constexpr char kNextStringValue[]{"next"};
-constexpr std::int32_t kTrailingScalarValue{23};
-
-static_assert(kLeadingScalarValue != 0, "A zero value would be omitted from the table as a default.");
-static_assert(kTrailingScalarValue != 0, "A zero value would be omitted from the table as a default.");
 
 // A strict prefix of kLeadingStringValue, used to test that operator< breaks ties on length
 // once the common bytes compare equal.
@@ -66,25 +52,13 @@ constexpr char kShortPrefixValue[]{"lead"};
 constexpr char kEmbeddedNulValue[]{"embedded\0value"};
 constexpr std::size_t kEmbeddedNulLength{14U};
 
-// Builds a table with two strings surrounded by scalars on both sides.
+// Builds the shared fixture table with the two given strings.
 // The FlatBufferBuilder must outlive the returned pointer.
 Table* BuildTable(FlatBufferBuilder64& fbb,
                   std::string_view leading_str = kLeadingStringValue,
                   std::string_view next_str = kNextStringValue)
 {
-    // The strings are serialized to the tail first; the table then stores offsets to them.
-    const auto leading_string = fbb.CreateString(leading_str);
-    const auto next_string = fbb.CreateString(next_str);
-
-    const auto start = fbb.StartTable();
-    fbb.AddElement<std::int32_t>(kLeadingScalarFieldSlot, kLeadingScalarValue, 0);
-    fbb.AddOffset(kLeadingStringFieldSlot, leading_string);
-    fbb.AddOffset(kNextStringFieldSlot, next_string);
-    fbb.AddElement<std::int32_t>(kTrailingScalarFieldSlot, kTrailingScalarValue, 0);
-    const auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-
-    return GetMutableRoot<Table>(fbb.GetBufferPointer());
+    return BuildFullTable(fbb, leading_str, next_str);
 }
 
 // Takes a string_view by value, so that passing a String to it exercises the implicit conversion in a

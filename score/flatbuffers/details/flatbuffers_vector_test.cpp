@@ -27,21 +27,13 @@ DISABLE_WARNING_POP
 #include <vector>
 
 #include "gtest/gtest.h"
-#include "score/flatbuffers/details/vector_lookup_fixture_generated.h"
+#include "score/flatbuffers/details/header_test_fixture.hpp"
 #include <flatbuffers/flatbuffer_builder.h>
 
 namespace score::flatbuffers::test
 {
 
-// These tests compare against native values, so they assume a little-endian host, matching FlatBuffers' wire format.
-static_assert(FLATBUFFERS_LITTLEENDIAN, "flatbuffers vector tests assume a little-endian host");
-
 using namespace ::flatbuffers;
-
-// The slot number for a table's first field. The test tables built in this file (e.g.
-// BuildScalarVector below) have only one field and no .fbs schema, so flatc can't generate this
-// slot number for us; we hardcode it here instead, everywhere that field is written or read.
-constexpr ::flatbuffers::voffset_t kSingleFieldSlot = 4;
 
 namespace
 {
@@ -52,12 +44,8 @@ namespace
 template <typename T>
 const Vector<T>* BuildScalarVector(FlatBufferBuilder& fbb, const std::vector<T>& data)
 {
-    auto vec = fbb.CreateVector(data);
-    auto start = fbb.StartTable();
-    fbb.AddOffset(kSingleFieldSlot, vec);
-    auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-    const auto* table = GetRoot<Table>(fbb.GetBufferPointer());
+    // The table's type is spelled out, because the call depends on T and would otherwise hide that it is a Table.
+    const Table* const table = BuildSingleOffsetTable(fbb, fbb.CreateVector(data));
     return table->GetPointer<const Vector<T>*>(kSingleFieldSlot);
 }
 
@@ -87,24 +75,24 @@ enum class Color : int32_t
     kBlue = 30,
 };
 
-// Builds a Container holding a key-sorted vector of Item{id, label} using the
-// generated fixture schema. Items are inserted out of key order on purpose so
-// CreateVectorOfSortedTables() (and hence LookupByKey's precondition) is
-// actually exercised. The FlatBufferBuilder must outlive the returned pointer.
-// Hand-writing Item instead of generating it from the schema would work too,
-// but it would just reimplement what flatc does. This approach is far less
-// error-prone.
-const fixture::Container* BuildSortedItemContainer(FlatBufferBuilder& fbb)
+// Builds a FullTable whose only field is a key-sorted vector of Item tables.
+// The items are inserted out of key order on purpose, so that CreateVectorOfSortedTables, and hence
+// LookupByKey's precondition, is actually exercised.
+// The buffer holds no 64-bit content: on a 64-bit builder that does, CreateVectorOfSortedTables reads the wrong
+// memory, because its key comparator ignores the length of the 64-bit region.
+// The FlatBufferBuilder must outlive the returned pointer.
+const fixture::FullTable* BuildSortedItemContainer(FlatBufferBuilder64& fbb)
 {
     std::vector<Offset<fixture::Item>> items = {
         fixture::CreateItemDirect(fbb, 30, "thirty"),
         fixture::CreateItemDirect(fbb, 10, "ten"),
         fixture::CreateItemDirect(fbb, 20, "twenty"),
     };
-    auto items_vec = fbb.CreateVectorOfSortedTables(&items);
-    auto container = fixture::CreateContainer(fbb, items_vec);
-    fbb.Finish(container);
-    return fixture::GetContainer(fbb.GetBufferPointer());
+    const auto items_vec = fbb.CreateVectorOfSortedTables(&items);
+    fixture::FullTableBuilder table_builder{fbb};
+    table_builder.add_items(items_vec);
+    fixture::FinishFullTableBuffer(fbb, table_builder.Finish());
+    return fixture::GetFullTable(fbb.GetBufferPointer());
 }
 
 }  // namespace
@@ -419,12 +407,7 @@ TEST(VectorReverseIteratorTest, ArrowOperator)
     auto s2 = fbb.CreateString("beta");
     const std::vector<Offset<String>> str_offsets = {s1, s2};
     auto vec = fbb.CreateVector(str_offsets);
-    auto start = fbb.StartTable();
-    fbb.AddOffset(kSingleFieldSlot, vec);
-    auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-
-    const auto* table = GetRoot<Table>(fbb.GetBufferPointer());
+    const auto* table = BuildSingleOffsetTable(fbb, vec);
     const auto* v = table->GetPointer<const Vector<Offset<String>>*>(kSingleFieldSlot);
     ASSERT_NE(v, nullptr);
 
@@ -952,12 +935,7 @@ TEST(VectorOfStringsTest, Offsets)
     auto s3 = fbb.CreateString("gamma");
     const std::vector<Offset<String>> str_offsets = {s1, s2, s3};
     auto vec = fbb.CreateVector(str_offsets);
-    auto start = fbb.StartTable();
-    fbb.AddOffset(kSingleFieldSlot, vec);
-    auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-
-    const auto* table = GetRoot<Table>(fbb.GetBufferPointer());
+    const auto* table = BuildSingleOffsetTable(fbb, vec);
     const auto* v = table->GetPointer<const Vector<Offset<String>>*>(kSingleFieldSlot);
     ASSERT_NE(v, nullptr);
     EXPECT_EQ(v->size(), 3U);
@@ -986,12 +964,7 @@ TEST(VectorOfStringsTest, IteratorArrow)
     auto s2 = fbb.CreateString("beta");
     const std::vector<Offset<String>> str_offsets = {s1, s2};
     auto vec = fbb.CreateVector(str_offsets);
-    auto start = fbb.StartTable();
-    fbb.AddOffset(kSingleFieldSlot, vec);
-    auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-
-    const auto* table = GetRoot<Table>(fbb.GetBufferPointer());
+    const auto* table = BuildSingleOffsetTable(fbb, vec);
     const auto* v = table->GetPointer<const Vector<Offset<String>>*>(kSingleFieldSlot);
     ASSERT_NE(v, nullptr);
 
@@ -1017,12 +990,7 @@ TEST(VectorMutableObjectTest, GetMutableObjectAndMutateOffset)
     auto s2 = fbb.CreateString("second");
     const std::vector<Offset<String>> str_offsets = {s1, s2};
     auto vec = fbb.CreateVector(str_offsets);
-    auto start = fbb.StartTable();
-    fbb.AddOffset(kSingleFieldSlot, vec);
-    auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-
-    auto* table = GetMutableRoot<Table>(fbb.GetBufferPointer());
+    auto* table = BuildSingleOffsetTable(fbb, vec);
     auto* v = table->GetPointer<Vector<Offset<String>>*>(kSingleFieldSlot);
     ASSERT_NE(v, nullptr);
 
@@ -1199,7 +1167,7 @@ TEST(VectorLookupByKeyTest, FindsAndMissesKeys)
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    FlatBufferBuilder fbb(256);
+    FlatBufferBuilder64 fbb{kInitialBufferCapacity};
     const auto* c = BuildSortedItemContainer(fbb);
     ASSERT_NE(c, nullptr);
     const auto* v = c->items();
@@ -1230,7 +1198,7 @@ TEST(VectorLookupByKeyTest, MutableLookup)
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    FlatBufferBuilder fbb(256);
+    FlatBufferBuilder64 fbb{kInitialBufferCapacity};
     const auto* c = BuildSortedItemContainer(fbb);
     ASSERT_NE(c, nullptr);
     auto* v = const_cast<Vector<Offset<fixture::Item>>*>(c->items());
@@ -1257,7 +1225,7 @@ TEST(VectorCastTest, UpcastToBaseTable)
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
-    FlatBufferBuilder fbb(256);
+    FlatBufferBuilder64 fbb{kInitialBufferCapacity};
     const auto* c = BuildSortedItemContainer(fbb);
     ASSERT_NE(c, nullptr);
     const auto* v = c->items();
@@ -1327,12 +1295,7 @@ TEST(VectorFaultDeathTest, MutateOffsetOutOfBounds)
     auto s1 = fbb.CreateString("only");
     const std::vector<Offset<String>> str_offsets = {s1};
     auto vec = fbb.CreateVector(str_offsets);
-    auto start = fbb.StartTable();
-    fbb.AddOffset(kSingleFieldSlot, vec);
-    auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-
-    auto* table = GetMutableRoot<Table>(fbb.GetBufferPointer());
+    auto* table = BuildSingleOffsetTable(fbb, vec);
     auto* v = table->GetPointer<Vector<Offset<String>>*>(kSingleFieldSlot);
     ASSERT_NE(v, nullptr);
 
@@ -1351,12 +1314,7 @@ TEST(VectorFaultDeathTest, GetMutableObjectOutOfBounds)
     auto s1 = fbb.CreateString("only");
     const std::vector<Offset<String>> str_offsets = {s1};
     auto vec = fbb.CreateVector(str_offsets);
-    auto start = fbb.StartTable();
-    fbb.AddOffset(kSingleFieldSlot, vec);
-    auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-
-    auto* table = GetMutableRoot<Table>(fbb.GetBufferPointer());
+    auto* table = BuildSingleOffsetTable(fbb, vec);
     auto* v = table->GetPointer<Vector<Offset<String>>*>(kSingleFieldSlot);
     ASSERT_NE(v, nullptr);
 

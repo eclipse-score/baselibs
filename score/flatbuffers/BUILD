@@ -171,12 +171,23 @@ cc_test(
     ],
 )
 
-# Generated C++ header for the keyed-table fixture used by the vector test to
-# cover LookupByKey / MutableLookupByKey / VectorCast.
+# Test data shared by the unit tests of the vendored FlatBuffers headers.
 generate_cpp(
-    name = "gen_vector_lookup_fixture_h",
-    output = "details/vector_lookup_fixture_generated.h",
-    schema = "details/vector_lookup_fixture.fbs",
+    name = "gen_header_test_fixture_h",
+    output = "details/header_test_fixture_generated.h",
+    schema = "details/header_test_fixture.fbs",
+)
+
+cc_library(
+    name = "header_test_fixture",
+    testonly = True,
+    hdrs = [
+        "details/header_test_fixture.hpp",
+        ":gen_header_test_fixture_h",
+    ],
+    features = COMPILER_WARNING_FEATURES,
+    visibility = ["//visibility:private"],
+    deps = [":flatbufferscpp"],
 )
 
 cc_test(
@@ -190,11 +201,13 @@ cc_test(
         "details/flatbuffers_struct_test.cpp",
         "details/flatbuffers_table_test.cpp",
         "details/flatbuffers_vector_test.cpp",
-        ":gen_vector_lookup_fixture_h",
+        "details/flatbuffers_verifier_test.cpp",
+        "details/header_test_fixture_test.cpp",
     ],
     features = COMPILER_WARNING_FEATURES,
     deps = [
         ":flatbufferscpp",
+        ":header_test_fixture",
         "@googletest//:gtest_main",
         "@score_baselibs//score/language/safecpp/coverage_termination_handler",
         "@score_baselibs//score/quality/compiler_warnings",

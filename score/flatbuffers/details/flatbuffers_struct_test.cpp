@@ -16,6 +16,7 @@
 #include <cstdint>
 
 #include "gtest/gtest.h"
+#include "score/flatbuffers/details/header_test_fixture.hpp"
 #include <flatbuffers/base.h>
 #include <flatbuffers/flatbuffer_builder.h>
 #include <flatbuffers/table.h>
@@ -24,73 +25,30 @@ namespace score::flatbuffers::test
 {
 
 using namespace ::flatbuffers;
-
-// These tests compare against native values, so they assume a little-endian host, matching FlatBuffers' wire format.
-static_assert(FLATBUFFERS_LITTLEENDIAN, "flatbuffers struct tests assume a little-endian host");
+using fixture::FullTable;
 
 namespace
 {
 
-// Initial capacity hint for each test's FlatBufferBuilder64; the builder grows as needed.
-constexpr std::size_t kInitialBufferCapacity{256U};
-
-// A vtable entry for field index i sits at byte position 4 + 2 * i, the formula
-// FlatBufferBuilder::FieldIndexToOffset() uses internally.
-// The tables in this file have no .fbs schema, so the slot numbers are hardcoded here.
-// The struct sits at field index 2 so that the table stores fields both before and after it: its in-table
-// offset is then one the vtable has to supply, rather than one a reader could assume.
-constexpr voffset_t kLeadingScalarFieldSlot{4};    // Field 0: int32 scalar.
-constexpr voffset_t kLeadingStringFieldSlot{6};    // Field 1: string offset.
-constexpr voffset_t kStructFieldSlot{8};           // Field 2: inline struct.
-constexpr voffset_t kTrailingStringFieldSlot{10};  // Field 3: string offset.
-constexpr voffset_t kTrailingScalarFieldSlot{12};  // Field 4: int32 scalar.
-
-constexpr std::int32_t kLeadingScalarValue{17};
-constexpr char kLeadingStringValue[]{"before"};
-constexpr char kTrailingStringValue[]{"after"};
-constexpr std::int32_t kTrailingScalarValue{23};
-
-constexpr std::int32_t kStructFieldX{11};
-constexpr std::int32_t kStructFieldY{22};
-
-// Inline struct stored in the surrounded struct field.
+// A plain struct with the layout of the schema's Point2D, used as a member of Rect below.
 struct Point2D
 {
     std::int32_t x;
     std::int32_t y;
 };
 
-// Byte offsets of Point2D's two members within the inline struct stored at kStructFieldSlot.
+// Byte offsets of the members of the shared table's Point2D field.
 // A struct has no vtable, so its members are addressed by their fixed offset rather than by a slot number.
 constexpr uoffset_t kStructMemberXOffset{0U};
 constexpr uoffset_t kStructMemberYOffset{sizeof(std::int32_t)};
 
-// Value written by the mutation test; it differs from every value the tables in this file store.
-constexpr std::int32_t kMutatedValue{99};
-
-// Builds a table whose struct field is surrounded by scalar and string fields, and returns that struct's
-// inline storage viewed as a flatbuffers::Struct.
-// Table::GetStruct casts away constness internally, so this yields a mutable view even though the struct
-// lives in the buffer the builder owns. The FlatBufferBuilder must outlive the returned pointer.
+// Returns the inline storage of the shared table's `point` field, viewed as a flatbuffers::Struct.
+// The field sits between other fields, so its in-table offset is one the vtable has to supply.
+// BuildFullTable returns a mutable table, so the view allows writes into the builder's buffer.
+// The FlatBufferBuilder must outlive the returned pointer.
 Struct* GetFixtureStruct(FlatBufferBuilder64& fbb)
 {
-    // The strings are serialized to the tail first; the table then stores offsets to them.
-    const auto leading_string = fbb.CreateString(kLeadingStringValue);
-    const auto trailing_string = fbb.CreateString(kTrailingStringValue);
-    const Point2D point{kStructFieldX, kStructFieldY};
-
-    const auto start = fbb.StartTable();
-    fbb.AddElement<std::int32_t>(kLeadingScalarFieldSlot, kLeadingScalarValue, 0);
-    fbb.AddOffset(kLeadingStringFieldSlot, leading_string);
-    // AddStruct is like AddElement, not AddOffset: it copies the whole struct directly into the
-    // table, since Point2D is fixed-size and needs no tail storage.
-    fbb.AddStruct(kStructFieldSlot, &point);
-    fbb.AddOffset(kTrailingStringFieldSlot, trailing_string);
-    fbb.AddElement<std::int32_t>(kTrailingScalarFieldSlot, kTrailingScalarValue, 0);
-    const auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-
-    return GetMutableRoot<Table>(fbb.GetBufferPointer())->GetStruct<Struct*>(kStructFieldSlot);
+    return BuildFullTable(fbb)->GetStruct<Struct*>(FullTable::VT_POINT);
 }
 
 // A struct of mixed scalar types and widths, declared in an order that leaves gaps a compiler
@@ -108,19 +66,11 @@ constexpr std::uint8_t kMixedFlagValue{1U};
 constexpr std::int32_t kMixedIdValue{123456};
 constexpr std::int64_t kMixedTimestampValue{9'876'543'210LL};
 
-// This table has only one field, so it reuses the first slot regardless of what the fixture table above uses.
-constexpr voffset_t kMixedStructFieldSlot{4};
-
 // Builds a table whose only field is a mixed-type struct, and returns a pointer to that struct's
 // inline storage. The FlatBufferBuilder must outlive the returned pointer.
 Struct* BuildMixedFieldsTable(FlatBufferBuilder64& fbb, const MixedFieldsStruct& value)
 {
-    const auto start = fbb.StartTable();
-    fbb.AddStruct(kMixedStructFieldSlot, &value);
-    const auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-    auto* table = GetMutableRoot<Table>(fbb.GetBufferPointer());
-    return table->GetStruct<Struct*>(kMixedStructFieldSlot);
+    return BuildSingleStructTable(fbb, value)->GetStruct<Struct*>(kSingleFieldSlot);
 }
 
 // An outer struct whose two members are themselves structs, the schema-realistic shape of a nested
@@ -135,19 +85,11 @@ struct Rect
 constexpr Point2D kRectTopLeft{10, 20};
 constexpr Point2D kRectBottomRight{30, 40};
 
-// This table has only one field, so it reuses the first slot regardless of what the other tables above use.
-constexpr voffset_t kRectFieldSlot{4};
-
 // Builds a table whose only field is a Rect, and returns a pointer to that struct's inline storage.
 // The FlatBufferBuilder must outlive the returned pointer.
 const Struct* BuildRectTable(FlatBufferBuilder64& fbb, const Rect& value)
 {
-    const auto start = fbb.StartTable();
-    fbb.AddStruct(kRectFieldSlot, &value);
-    const auto root = fbb.EndTable(start);
-    fbb.Finish(Offset<Table>(root));
-    const auto* table = GetRoot<Table>(fbb.GetBufferPointer());
-    return table->GetStruct<const Struct*>(kRectFieldSlot);
+    return BuildSingleStructTable(fbb, value)->GetStruct<const Struct*>(kSingleFieldSlot);
 }
 
 }  // namespace
@@ -166,8 +108,8 @@ TEST(StructFieldAccessTest, GetFieldReturnsEachMemberAtItsOffset)
     const auto* point = GetFixtureStruct(fbb);
     ASSERT_NE(point, nullptr);
 
-    EXPECT_EQ(point->GetField<std::int32_t>(kStructMemberXOffset), kStructFieldX);
-    EXPECT_EQ(point->GetField<std::int32_t>(kStructMemberYOffset), kStructFieldY);
+    EXPECT_EQ(point->GetField<std::int32_t>(kStructMemberXOffset), kPointFieldX);
+    EXPECT_EQ(point->GetField<std::int32_t>(kStructMemberYOffset), kPointFieldY);
 }
 
 // StructNestedAccessTest
@@ -219,7 +161,7 @@ TEST(StructAddressTest, GetAddressOfReturnsTheMemberAddressForReading)
 
     const auto* address = point->GetAddressOf(kStructMemberYOffset);
     ASSERT_NE(address, nullptr);
-    EXPECT_EQ(ReadScalar<std::int32_t>(address), kStructFieldY);
+    EXPECT_EQ(ReadScalar<std::int32_t>(address), kPointFieldY);
 }
 
 TEST(StructAddressTest, GetAddressOfReturnsTheMemberAddressForWriting)
@@ -240,7 +182,7 @@ TEST(StructAddressTest, GetAddressOfReturnsTheMemberAddressForWriting)
     WriteScalar(address, kMutatedValue);
 
     EXPECT_EQ(point->GetField<std::int32_t>(kStructMemberXOffset), kMutatedValue);
-    EXPECT_EQ(point->GetField<std::int32_t>(kStructMemberYOffset), kStructFieldY);
+    EXPECT_EQ(point->GetField<std::int32_t>(kStructMemberYOffset), kPointFieldY);
 }
 
 // StructMixedFieldTypesTest
