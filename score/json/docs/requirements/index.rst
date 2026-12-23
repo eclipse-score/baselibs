@@ -319,6 +319,91 @@ User friendly API for information exchange
    When a user requests a number as a type whose range does not include the number, the public API shall report an
    out-of-range error.
 
+.. comp_req:: Integral number conversion
+   :id: comp_req__json__integral_number_conversion
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When a user requests a number without fractional part as an integer type whose range includes the number, the public API shall return the number.
+
+.. comp_req:: Fractional number as integer
+   :id: comp_req__json__fractional_number_error
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When a user requests a number with a fractional part as an integer type whose range includes the number, the public API shall report a wrong-type error.
+
+.. comp_req:: Inexact integer as floating-point type
+   :id: comp_req__json__inexact_integer_error
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When a user requests an integer number as a floating-point type that cannot represent the number exactly, the public API shall report a wrong-type error.
+
+   Note: A number is an integer number if it is constructed from an integer type, or parsed from a JSON number without fraction and exponent that lies within the range of a signed or unsigned 64-bit integer.
+   Every other number is a floating-point number.
+
+.. comp_req:: Floating-point number as float
+   :id: comp_req__json__float_rounding
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When a user requests a floating-point number within the range of float as float, the public API shall return the number rounded to the nearest float value.
+
+   Note: :need:`comp_req__json__inexact_integer_error` defines floating-point numbers.
+   A floating-point number without fractional part can be serialized without fraction and exponent and is then parsed as an integer number, to which :need:`comp_req__json__inexact_integer_error` applies.
+
+.. comp_req:: Number equality
+   :id: comp_req__json__number_equality
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   The public API shall consider two numbers equal if and only if they have the same mathematical value.
+
+   Note: NaN is not equal to any number, including itself.
+   Positive and negative zero are equal.
+
+   Note: Equal numbers can convert to different results, see :need:`comp_req__json__inexact_integer_error` and :need:`comp_req__json__float_rounding`.
+
+.. comp_req:: Number storage representation
+   :id: comp_req__json__number_storage
+   :reqtype: Interface
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+
+   When a user visits a number, the public API shall pass a non-negative integer number as an unsigned 64-bit integer, a negative integer number as a signed 64-bit integer and a floating-point number as an IEEE 754 double-precision value.
+
+   Note: :need:`comp_req__json__inexact_integer_error` defines integer and floating-point numbers.
+
 Full testability for the user facing API
 ========================================
 

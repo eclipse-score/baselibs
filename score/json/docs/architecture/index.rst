@@ -103,8 +103,8 @@ Static Architecture
    :security: YES
    :safety:  ASIL_B
    :status: valid
-   :version: 7
-   :fulfils: comp_req__json__deserialization[version==1], comp_req__json__serialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__json__parsing_error_reason[version==1], comp_req__json__io_error[version==1], comp_req__json__regular_file[version==1], comp_req__json__max_file_size[version==1], comp_req__json__deserialization_error_field[version==1], comp_req__json__null_to_empty_optional[version==1], comp_req__json__lang_idioms[version==1], comp_req__json__lang_infra[version==1], comp_req__json__type_compatibility[version==1], comp_req__json__out_of_range_error[version==1], comp_req__json__full_testability[version==1], comp_req__json__asil[version==1]
+   :version: 8
+   :fulfils: comp_req__json__deserialization[version==1], comp_req__json__serialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==1], comp_req__json__parsing_error_reason[version==1], comp_req__json__io_error[version==1], comp_req__json__regular_file[version==1], comp_req__json__max_file_size[version==1], comp_req__json__deserialization_error_field[version==1], comp_req__json__null_to_empty_optional[version==1], comp_req__json__lang_idioms[version==1], comp_req__json__lang_infra[version==1], comp_req__json__type_compatibility[version==1], comp_req__json__out_of_range_error[version==1], comp_req__json__integral_number_conversion[version==1], comp_req__json__fractional_number_error[version==1], comp_req__json__inexact_integer_error[version==1], comp_req__json__float_rounding[version==1], comp_req__json__number_equality[version==1], comp_req__json__number_storage[version==1], comp_req__json__full_testability[version==1], comp_req__json__asil[version==1]
    :belongs_to: comp__baselibs_json[version==2]
 
    .. needarch::

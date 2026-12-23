@@ -216,12 +216,13 @@ TEST(SerializerTest, PreservesDoublePrecision)
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::string{R"({"pi":3.141592653589793,"third":0.3333333333333333})"});
 }
-TEST(SerializerTest, SerializesNumbersInTheirStoredArithmeticType)
+TEST(SerializerTest, SerializesNumbersOfEveryArithmeticType)
 {
-    RecordProperty("Verifies", "SCR-5310867");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "serializing every arithmetic type a Number can hold, cf. RFC-8259 section 6");
-    RecordProperty("TestType", "requirements-based");  // requirements test
+    RecordProperty("PartiallyVerifies", "comp_req__json__serialization");
+    RecordProperty("Description",
+                   "Check that numbers created from every arithmetic type are written with their exact value, a float "
+                   "with all digits of the equal double.");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
 
     Object object{};
@@ -237,9 +238,11 @@ TEST(SerializerTest, SerializesNumbersInTheirStoredArithmeticType)
     object["d"] = Any{0.1};
     const auto result{SerializeToBuffer(object, Formatting::kCompact)};
     ASSERT_TRUE(result.has_value());
-    EXPECT_EQ(*result,
-              std::string{R"({"d":0.1,"f":0.1,"i16":-32768,"i32":-2147483648,"i64":-9223372036854775808,"i8":-128,)"
-                          R"("u16":65535,"u32":4294967295,"u64":18446744073709551615,"u8":255})"});
+    EXPECT_EQ(
+        *result,
+        std::string{
+            R"({"d":0.1,"f":0.10000000149011612,"i16":-32768,"i32":-2147483648,"i64":-9223372036854775808,"i8":-128,)"
+            R"("u16":65535,"u32":4294967295,"u64":18446744073709551615,"u8":255})"});
 }
 // RFC 8259, section 6 has no representation for infinity or NaN, hence they cannot be serialized.
 TEST(SerializerTest, RejectsInfiniteDouble)

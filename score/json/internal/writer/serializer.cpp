@@ -85,13 +85,9 @@ void WriteNumber(std::ostream& out_stream, const Number& number) noexcept
                 out_stream.setstate(std::ios_base::failbit);
             }
         }
-        else if constexpr (std::is_unsigned_v<Stored>)
-        {
-            WriteArithmetic(out_stream, static_cast<std::uint64_t>(value));
-        }
         else
         {
-            WriteArithmetic(out_stream, static_cast<std::int64_t>(value));
+            WriteArithmetic(out_stream, value);
         }
     });
 }

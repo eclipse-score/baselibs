@@ -194,7 +194,10 @@ cc_gtest_unit_test(
     visibility = [
         "@score_baselibs//score/json:__pkg__",
     ],
-    deps = [":model"],
+    deps = [
+        ":model",
+        "//score/quality/compiler_warnings",
+    ],
 )
 
 cc_gtest_unit_test(

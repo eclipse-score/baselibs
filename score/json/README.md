@@ -197,7 +197,10 @@ for (const auto& element : my_array_result.value().get())
 
 If the value lies outside the range of the requested type, a `kOutOfRange` error is returned.
 If the value lies within the range but cannot be converted, e.g. a fractional value requested as an integer type, a `kWrongType` error is returned.
-Requesting a floating-point value as `float` can lose precision.
+The result depends on the value, on whether the number is an integer or a floating-point value and on the requested type, but not on the type the number was created from.
+For example, a number created from `std::int32_t{5}` can be read as `std::uint8_t`, and `5000000000` can be read as `double`.
+An integer is converted to a floating-point type only if the type represents it exactly, so `16777217` cannot be read as `float`.
+A floating-point value is rounded when requested as `float`, so `16777217.0` is read as `16777216.0F`.
 To access the value, use the `As<T>()` method, where `T` is one of the types above, on instances of `score::json::Any` and `score::json::Number`:
 
 ```c++
@@ -207,6 +210,21 @@ if (integer.has_value())
     score::mw::log::LogError() << integer.value();
 }
 ```
+
+A number stores a non-negative integer as `std::uint64_t`, a negative integer as `std::int64_t` and any other value as `double`.
+A number is an integer if it is created from an integer type, or parsed from a JSON number without fraction and exponent that fits into one of these integer types.
+`score::json::Number::Visit()` passes the stored value to a visitor that accepts these three types.
+A number created from `float` holds the equal `double` and is written with all digits of that `double`, for example `0.1F` as `0.10000000149011612`.
+A floating-point value without fractional part can be written as an integer, for example `16777217.0` as `16777217`, and is then parsed as an integer, which cannot be read as `float`.
+
+Two numbers are equal if they have the same mathematical value, regardless of their stored types.
+For example, `5`, `5U` and `5.0` are equal, but `1e-20` and `2e-20` are not.
+NaN is not equal to any number, including itself.
+Equality compares only the values.
+It does not mean that both numbers convert to the same result: `16777217` and `16777217.0` are equal, but only `16777217.0` can be read as `float`.
+
+`score::json::ArithmeticType` and the `score::json::Number` constructor taking it are deprecated.
+Construct a `score::json::Number` directly from the arithmetic value instead.
 
 Please see tests and design for more detailed usage.
 
