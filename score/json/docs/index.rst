@@ -32,7 +32,6 @@ JSON-Library
    requirements/chklst_req_inspection.rst
    architecture/index.rst
    architecture/chklst_arc_inspection.rst
-   vajson/detailed_design/CADS.rst
    vajson/safety/SafetyAnalysis.rst
    vajson/safety/SafetyManual.rst
    safety_analysis/fmea.rst
