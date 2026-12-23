@@ -108,7 +108,7 @@ TEST_F(JsonParserTest, FromBufferParsesObject)
 
 TEST_F(JsonParserTest, FromBufferRejectsInvalidArrayCommaPlacement)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description", "Check that leading, repeated, trailing and lone commas are rejected in arrays.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -128,7 +128,7 @@ TEST_F(JsonParserTest, FromBufferRejectsInvalidArrayCommaPlacement)
 
 TEST_F(JsonParserTest, FromBufferRejectsInvalidObjectCommaPlacement)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description", "Check that leading, repeated, trailing and lone commas are rejected in objects.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -504,7 +504,7 @@ TEST_F(JsonParserTest, IteratesOverAllMembersOfParsedObject)
 
 TEST_F(JsonParserTest, FromBufferRejectsObjectValueWithoutKey)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that parsing an object value without a preceding key is rejected as malformed.");
     RecordProperty("TestType", "requirements-based");
@@ -524,7 +524,7 @@ false
 
 TEST_F(JsonParserTest, FromBufferRejectsBinaryValue)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that parsing an object with a non-UTF-8 binary value element is rejected as malformed.");
     RecordProperty("TestType", "requirements-based");
@@ -573,7 +573,7 @@ TEST_F(JsonParserTest, FromBufferRejectsTooLargeNumber)
 
 TEST_F(JsonParserTest, FromBufferRejectsNumberOutsideTheGrammar)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__number_grammar");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that numbers matching neither the RFC 8259 number grammar nor the hexadecimal integer "
                    "extension are rejected as malformed.");
@@ -591,7 +591,7 @@ TEST_F(JsonParserTest, FromBufferRejectsNumberOutsideTheGrammar)
 
 TEST_F(JsonParserTest, FromBufferRejectsHexadecimalNumberExceeding64Bits)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
+    RecordProperty("PartiallyVerifies", "comp_req__json__hex_integers");
     RecordProperty("Description",
                    "Check that a hexadecimal integer exceeding the 64-bit range is rejected as malformed instead of "
                    "being converted to a floating-point number.");
@@ -855,7 +855,7 @@ TEST_F(JsonParserTest, FromBufferAcceptsEmptyMemberName)
 
 TEST_F(JsonParserTest, FromBufferParsesHexadecimalNumbers)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
+    RecordProperty("PartiallyVerifies", "comp_req__json__hex_integers");
     RecordProperty("Description",
                    "Check that parsing positive and negative hexadecimal integers, an extension beyond RFC 8259, "
                    "returns the correct values.");

@@ -32,7 +32,6 @@ JSON-Library
    requirements/chklst_req_inspection.rst
    architecture/index.rst
    architecture/chklst_arc_inspection.rst
-   vajson/requirements/index.rst
    vajson/detailed_design/CADS.rst
    vajson/safety/SafetyAnalysis.rst
    vajson/safety/SafetyManual.rst
@@ -80,6 +79,10 @@ General considerations
 The JSON-Library should provide parsing, writing and data conversion capabilities:
 
 * :need:`comp_req__json__deserialization`
+* :need:`comp_req__json__malformed_data`
+* :need:`comp_req__json__hex_integers`
+* :need:`comp_req__json__string_decoding`
+* :need:`comp_req__json__deserialization_utf8`
 * :need:`comp_req__json__serialization`
 * :need:`comp_req__json__serialization_utf8`
 * :need:`comp_req__json__user_format`

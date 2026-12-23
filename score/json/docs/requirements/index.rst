@@ -36,8 +36,64 @@ General Requirements
    :version: 2
    :satisfied_by: comp__baselibs_json[version==3]
 
-   The JSON-Library shall provide a service to deserialize JSON data according to RFC8259, i.e.
-   parse and check for well-formedness.
+   The JSON-Library shall provide a service to deserialize JSON data that conforms to RFC 8259 extended by hexadecimal integers, as defined in :need:`comp_req__json__hex_integers`.
+
+   Note: Other requirements restrict the accepted JSON data, see :need:`comp_req__json__duplicate_member_names`, :need:`comp_req__json__deserialization_utf8`, :need:`comp_req__json__maximum_nesting_depth`, :need:`comp_req__json__maximum_value_count` and :need:`comp_req__json__max_file_size`.
+   The parser also rejects numbers outside the supported range.
+
+.. comp_req:: Rejection of malformed JSON
+   :id: comp_req__json__malformed_data
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==3]
+
+   The JSON parser shall return a parsing error for JSON data that does not match the JSON grammar of RFC 8259 extended by hexadecimal integers, as defined in :need:`comp_req__json__hex_integers`.
+
+.. comp_req:: JSON Deserialization RFC extension hexadecimal integers
+   :id: comp_req__json__hex_integers
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==3]
+
+   The JSON parser shall accept a number of the form ``[ "-" ] "0" ( "x" / "X" ) 1*HEXDIG`` (ABNF) as a hexadecimal integer if its value is representable as a 64-bit signed or unsigned integer.
+
+   Note: This behavior extends RFC 8259.
+
+.. comp_req:: Decoding of string escape sequences
+   :id: comp_req__json__string_decoding
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==3]
+
+   The JSON parser shall decode the escape sequences defined by RFC 8259 in strings and object member names into UTF-8.
+
+.. comp_req:: UTF-8 validation of parsed strings
+   :id: comp_req__json__deserialization_utf8
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==3]
+
+   The JSON parser shall return a parsing error for a string or an object member name that does not decode to well-formed UTF-8.
+
+   Note: Well-formed UTF-8 is defined by RFC 3629.
+   It excludes overlong encodings, encoded surrogates, truncated sequences and code points above U+10FFFF.
+   An unpaired surrogate escape sequence does not decode to well-formed UTF-8.
 
 .. comp_req:: JSON maximum nesting depth
    :id: comp_req__json__maximum_nesting_depth

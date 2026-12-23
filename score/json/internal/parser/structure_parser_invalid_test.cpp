@@ -122,7 +122,7 @@ TEST(StructureParserInvalidTest, RejectsFalseWithDigits)
 
 TEST(StructureParserInvalidTest, RejectsTruncatedInput)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("Description",
@@ -235,7 +235,7 @@ TEST(StructureParserInvalidTest, RejectsWhitespaceSeparatedTopLevelValues)
 
 TEST(StructureParserInvalidTest, RejectsTruncatedUnicodeEscape)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode, comp_req__vajson__validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that an incomplete Unicode escape at end of input is rejected.");
@@ -245,7 +245,7 @@ TEST(StructureParserInvalidTest, RejectsTruncatedUnicodeEscape)
 
 TEST(StructureParserInvalidTest, RejectsNonHexadecimalUnicodeEscape)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode, comp_req__vajson__validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that a Unicode escape with a non-hexadecimal digit is rejected.");
@@ -255,7 +255,7 @@ TEST(StructureParserInvalidTest, RejectsNonHexadecimalUnicodeEscape)
 
 TEST(StructureParserInvalidTest, RejectsLoneHighSurrogate)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization_utf8");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that a high surrogate without a following low surrogate is rejected.");
@@ -265,7 +265,7 @@ TEST(StructureParserInvalidTest, RejectsLoneHighSurrogate)
 
 TEST(StructureParserInvalidTest, RejectsHighSurrogateFollowedByNonSurrogate)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization_utf8");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that a high surrogate followed by a non-surrogate escape is rejected.");
@@ -275,7 +275,7 @@ TEST(StructureParserInvalidTest, RejectsHighSurrogateFollowedByNonSurrogate)
 
 TEST(StructureParserInvalidTest, RejectsHighSurrogateFollowedByOtherEscape)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization_utf8");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that a high surrogate followed by an escape other than \\u is rejected.");
@@ -285,7 +285,7 @@ TEST(StructureParserInvalidTest, RejectsHighSurrogateFollowedByOtherEscape)
 
 TEST(StructureParserInvalidTest, RejectsLoneLowSurrogate)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization_utf8");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that a low surrogate without a preceding high surrogate is rejected.");
@@ -300,7 +300,7 @@ TEST(StructureParserInvalidTest, RejectsUnknownEscape)
 
 TEST(StructureParserInvalidTest, RejectsUnescapedControlCharacterInString)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("Description",
@@ -316,7 +316,7 @@ TEST(StructureParserInvalidTest, RejectsUnescapedControlCharacterInString)
 
 TEST(StructureParserInvalidTest, RejectsUnescapedControlCharacterInKey)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that an object key containing an unescaped tab character is rejected.");
@@ -326,7 +326,7 @@ TEST(StructureParserInvalidTest, RejectsUnescapedControlCharacterInKey)
 
 TEST(StructureParserInvalidTest, RejectsInvalidUtf8InString)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__utf8_validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization_utf8");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "equivalence-classes");
     RecordProperty("Description",
@@ -344,7 +344,7 @@ TEST(StructureParserInvalidTest, RejectsInvalidUtf8InString)
 
 TEST(StructureParserInvalidTest, RejectsInvalidUtf8InKey)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__utf8_validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization_utf8");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "equivalence-classes");
     RecordProperty("Description", "Check that an object key containing each class of invalid UTF-8 is rejected.");

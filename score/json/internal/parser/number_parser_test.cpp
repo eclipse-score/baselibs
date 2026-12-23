@@ -30,7 +30,7 @@ TEST(NumberParserTest, IsDigitAcceptsOnlyDecimalDigits)
 /// @brief           Tests if IsHexDigit works as expected.
 TEST(NumberParserTest, IsHexDigitAcceptsOnlyHexadecimalDigits)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
+    RecordProperty("PartiallyVerifies", "comp_req__json__hex_integers");
     RecordProperty("Description",
                    "Check that decimal digits and uppercase and lowercase hexadecimal letters are accepted as "
                    "hexadecimal digits, while other characters are rejected.");

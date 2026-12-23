@@ -146,7 +146,7 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :id: comp_saf_fmea__json__invalid_input_accepted
    :fault_id: MF_01_07
    :failure_effect: Malformed JSON is accepted and deserialized, so safety requirements may be violated.
-   :mitigated_by: comp_req__vajson__validation[version==3], comp_req__vajson__number_grammar[version==1], comp_req__json__duplicate_member_names[version==2], comp_req__vajson__utf8_validation[version==1]
+   :mitigated_by: comp_req__json__malformed_data[version==1], comp_req__json__duplicate_member_names[version==2], comp_req__json__deserialization_utf8[version==1]
    :sufficient: yes
    :status: draft
    :version: 2
@@ -158,7 +158,7 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :id: comp_saf_fmea__json__wrong_value
    :fault_id: CO_01_01,CO_01_02,EX_01_01
    :failure_effect: The user receives or writes a value that differs from the JSON data, so safety requirements may be violated.
-   :mitigated_by: comp_req__json__type_compatibility[version==2], comp_req__json__out_of_range_error[version==2], comp_req__vajson__unicode[version==2], comp_req__json__max_file_size[version==2], comp_req__json__serialization[version==1], comp_req__json__serialization_utf8[version==1]
+   :mitigated_by: comp_req__json__type_compatibility[version==2], comp_req__json__out_of_range_error[version==2], comp_req__json__string_decoding[version==1], comp_req__json__max_file_size[version==2], comp_req__json__serialization[version==1], comp_req__json__serialization_utf8[version==1]
    :sufficient: yes
    :status: draft
    :version: 2

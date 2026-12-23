@@ -31,16 +31,15 @@ is documented in :need:`doc__json_fmea` and :need:`doc__json_dfa`.
    * - Upstream safety requirement
      - S-CORE need
    * - ``CREQ-Json-Validation``
-     - :need:`comp_req__vajson__validation`, :need:`comp_req__vajson__utf8_validation`
+     - :need:`comp_req__json__malformed_data`, :need:`comp_req__json__deserialization_utf8`
    * - ``CREQ-Json-Deserialization``
-     - :need:`comp_req__json__deserialization`, :need:`comp_req__vajson__hex_integers`,
-       :need:`comp_req__vajson__number_grammar`
+     - :need:`comp_req__json__deserialization`, :need:`comp_req__json__hex_integers`
    * - ``CREQ-Json-EventCallbacks``
      - No dedicated need.
        The event interface is internal to the parser and its behavior is observable through
        :need:`comp_req__json__deserialization` and :need:`comp_req__json__user_format`.
    * - ``CREQ-Json-Unicode``
-     - :need:`comp_req__vajson__unicode`
+     - :need:`comp_req__json__string_decoding`
    * - ``CREQ-Json-Concurrency``
      - No need.
        The statement that instances do not share state is not an S-CORE requirement.

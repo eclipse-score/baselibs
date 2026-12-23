@@ -110,7 +110,7 @@ Static Architecture
    :safety:  ASIL_B
    :status: valid
    :version: 8
-   :fulfils: comp_req__json__deserialization[version==2], comp_req__json__serialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==2], comp_req__json__parsing_error_reason[version==2], comp_req__json__io_error[version==2], comp_req__json__regular_file[version==2], comp_req__json__max_file_size[version==2], comp_req__json__deserialization_error_field[version==2], comp_req__json__null_to_empty_optional[version==2], comp_req__json__lang_idioms[version==2], comp_req__json__lang_infra[version==2], comp_req__json__type_compatibility[version==2], comp_req__json__out_of_range_error[version==2], comp_req__json__full_testability[version==1], comp_req__json__asil[version==1]
+   :fulfils: comp_req__json__deserialization[version==2], comp_req__json__malformed_data[version==1], comp_req__json__hex_integers[version==1], comp_req__json__string_decoding[version==1], comp_req__json__deserialization_utf8[version==1], comp_req__json__serialization[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==2], comp_req__json__parsing_error_reason[version==2], comp_req__json__io_error[version==2], comp_req__json__regular_file[version==2], comp_req__json__max_file_size[version==2], comp_req__json__deserialization_error_field[version==2], comp_req__json__null_to_empty_optional[version==2], comp_req__json__lang_idioms[version==2], comp_req__json__lang_infra[version==2], comp_req__json__type_compatibility[version==2], comp_req__json__out_of_range_error[version==2], comp_req__json__full_testability[version==1], comp_req__json__asil[version==1]
    :belongs_to: comp__baselibs_json[version==3]
 
    .. needarch::
@@ -129,7 +129,7 @@ Dynamic Architecture
    :safety: ASIL_B
    :status: valid
    :version: 10
-   :fulfils: comp_req__json__deserialization[version==2], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==2], comp_req__json__parsing_error_reason[version==2], comp_req__json__maximum_nesting_depth[version==1], comp_req__json__maximum_value_count[version==1], comp_req__json__parse_heap_bound[version==1]
+   :fulfils: comp_req__json__deserialization[version==2], comp_req__json__malformed_data[version==1], comp_req__json__hex_integers[version==1], comp_req__json__string_decoding[version==1], comp_req__json__deserialization_utf8[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==2], comp_req__json__parsing_error_reason[version==2], comp_req__json__maximum_nesting_depth[version==1], comp_req__json__maximum_value_count[version==1], comp_req__json__parse_heap_bound[version==1]
    :belongs_to: comp__baselibs_json[version==3]
 
    .. uml::
