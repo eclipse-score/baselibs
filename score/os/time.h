@@ -63,6 +63,23 @@ class Time : public ObjectSeam<Time>
     virtual score::cpp::expected<std::int32_t, Error> clock_getcpuclockid(const pid_t pid,
                                                                           clockid_t& clock_id) const noexcept = 0;
 
+    /// @brief Suspends the calling thread until a relative interval or an absolute time on the given clock elapses.
+    /// @details A signal handled by the calling thread interrupts the sleep, and the sleep is not restarted.
+    /// @param clock_id Clock against which the sleep is measured, for example CLOCK_MONOTONIC.
+    ///                 The supported clocks depend on the operating system.
+    /// @param flags 0 for a relative interval, or TIMER_ABSTIME for an absolute time on @p clock_id.
+    /// @param request Interval or absolute wake-up time. It must not be nullptr.
+    /// @param remain Receives the remaining interval when a relative sleep is interrupted by a signal.
+    ///               It may be nullptr, and it is not written for an absolute sleep.
+    /// @return 0 on success, or an Error created from the error number that clock_nanosleep() returned.
+    ///         clock_nanosleep() returns the error number directly and does not set errno.
+    /// @see https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_nanosleep.html
+    [[nodiscard]] virtual score::cpp::expected<std::int32_t, Error> clock_nanosleep(
+        const clockid_t clock_id,
+        const std::int32_t flags,
+        const struct timespec* const request,
+        struct timespec* const remain) const noexcept = 0;
+
     ~Time() override = default;
     // Below special member functions declared to avoid autosar_cpp14_a12_0_1_violation
     Time(const Time&) = delete;
