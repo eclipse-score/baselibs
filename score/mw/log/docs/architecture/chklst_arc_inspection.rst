@@ -132,6 +132,8 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - ARC_03_01
       - Is the architectural element modular and encapsulated?
       - Check e.g. that only minimal interfaces are used. Design should be object oriented. Interfaces and interactions are clearly defined. Usage of access types (private, protected) properly set. Limited global variables.
+        File discovery and file-backend I/O use OSAL interfaces, contributing to verification of :need:`comp_req__log__compat_os`.
+        QNX-specific behavior is isolated from Linux builds.
       -
       -
       -
