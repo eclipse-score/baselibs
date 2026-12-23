@@ -68,7 +68,7 @@ Neither is selectable at build time or at run time.
 
 Design Decisions:
 
-The vaJson parser from Vector (see :need:`doc__vajson`) is used for parsing, because it comes with ASIL D qualification evidence.
+The vaJson parser from Vector is used for parsing, because it comes with ASIL D qualification evidence.
 
 JSON writing is built on the vaJson output formatting and string escaping.
 The writer produces compact and pretty-printed output from the same implementation.
