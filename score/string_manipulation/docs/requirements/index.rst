@@ -18,7 +18,7 @@ Requirements
 .. document:: String Manipulation Requirements
    :id: doc__string_manipulation_requirements
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: YES
    :realizes: wp__requirements_comp[version==1]
@@ -58,10 +58,10 @@ Functional Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__utils_library[version==2]
    :status: valid
-   :version: 1
+   :version: 2
    :satisfied_by: comp__baselibs_string_manipulation[version==1]
 
-   The String Manipulation component shall provide an adaptor that unifies distinct string-like representations (`std::string`, `std::string_view`, and string literals) into a single value type, so callers can compare and use them interchangeably by content, including as keys in associative containers, regardless of the underlying representation.
+   The String Manipulation component shall provide an adaptor that unifies distinct string-like representations (`std::string`, `std::string_view`, and string literals) into a single value type that compares by content, can be used as keys in associative containers regardless of the underlying representation, and owns its content independently of the input character storage.
 
 .. needextend:: c.this_doc() and type == "comp_req"
    :+tags: baselibs

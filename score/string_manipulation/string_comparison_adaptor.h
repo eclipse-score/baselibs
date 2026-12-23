@@ -16,7 +16,6 @@
 #include <functional>
 #include <string>
 #include <string_view>
-#include <variant>
 
 namespace score::string_manipulation
 {
@@ -46,14 +45,20 @@ class StringComparisonAdaptor
     StringComparisonAdaptor(std::string&& str);
     StringComparisonAdaptor& operator=(std::string&& str);
 
-    /// @brief Constructor for string literal / null-terminated C string
+    /// @brief Constructs an adaptor by copying a null-terminated C string.
+    /// @param str The null-terminated string to copy. It must not be nullptr.
     // NOLINTNEXTLINE(google-explicit-constructor): IMPLICIT CONVERSION JUSTIFICATION
     StringComparisonAdaptor(const char* str);
+    /// @brief Assigns the content of a null-terminated C string.
+    /// @param str The null-terminated string to copy. It must not be nullptr.
     StringComparisonAdaptor& operator=(const char* str);
 
-    /// @brief Constructors for std::string view
+    /// @brief Constructs an adaptor by copying the content of a string view.
+    /// @param str_view The view whose content is copied.
     // NOLINTNEXTLINE(google-explicit-constructor): IMPLICIT CONVERSION JUSTIFICATION
     StringComparisonAdaptor(const std::string_view& str_view);
+    /// @brief Assigns the content of a string view.
+    /// @param str_view The view whose content is copied.
     StringComparisonAdaptor& operator=(const std::string_view& str_view);
 
     ~StringComparisonAdaptor() = default;
@@ -63,7 +68,7 @@ class StringComparisonAdaptor
     std::string_view GetAsStringView() const noexcept;
 
   private:
-    std::variant<std::string_view, std::string> str_;
+    std::string str_;
 };
 
 /// @brief Compares the underlying content of the string/string_view.
