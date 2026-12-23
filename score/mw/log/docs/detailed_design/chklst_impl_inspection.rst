@@ -78,6 +78,17 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
      - Is the implementation according to specification?
      - Check if the linked component requirements are fulfilled
        and detailed design also matches architecture description.
+
+       :need:`comp_req__log__compat_languages` is an interface requirement.
+       The C++ API is verified by C++ unit tests linked via ``PartiallyVerifies``.
+       The Rust API is verified by the following test suites:
+       ``//score/log_rust/score_log:tests`` (core Rust API),
+       ``//score/log_rust/score_log_fmt:tests`` (formatting),
+       ``//score/log_rust/score_log_fmt_macro:tests`` (proc macros).
+       The Rust-to-C++ bridge is tested in the logging repo via
+       ``//score/mw/log/rust/score_log_bridge:tests``.
+       Rust tests cannot carry ``RecordProperty`` links due to a tooling
+       limitation in docs-as-code (see ``test_to_doc_links.rst``).
      - no
      - Checked: 72 existing test cases are linked to 14 of the 18 component
        requirements. The requirement-to-test traceability is shown in
