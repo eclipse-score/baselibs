@@ -154,4 +154,17 @@ genrule(
 
 # The LLVM coverage pipeline (//tools/coverage, eclipse-score/baselibs#512)
 # resolves the workspace root through MODULE.bazel at report time.
-exports_files(["MODULE.bazel"])
+# The product SBOM (//tools/sbom) reads module versions from MODULE.bazel.lock.
+exports_files([
+    "MODULE.bazel",
+    "MODULE.bazel.lock",
+])
+
+# Product SBOM, defined in //tools/sbom so that this package loads no dev dependency:
+# it holds the docs bundle and must load when Baselibs is not the root module.
+alias(
+    name = "sbom_product",
+    actual = "//tools/sbom:sbom_product",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)

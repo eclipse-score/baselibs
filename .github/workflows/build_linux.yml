@@ -123,6 +123,8 @@ jobs:
           EOF
   coverage-report:
     uses: ./.github/workflows/coverage_report.yml
+  sbom:
+    uses: ./.github/workflows/sbom.yml
   docs-build:
     needs: [linux-build-and-test, coverage-report]
     uses: eclipse-score/cicd-workflows/.github/workflows/docs.yml@a5f30a480baf997ce176bfc79282b9127c0a5a08 # main (2026-12-07)
