@@ -79,12 +79,15 @@ cc_library(
 )
 
 cc_library(
-    name = "json_parser_impl",
+    name = "json_parser",
     srcs = ["json_parser.cpp"],
     hdrs = ["json_parser.h"],
     features = COMPILER_WARNING_FEATURES,
     implementation_deps = ["@score_baselibs//score/json/internal/parser"],
     tags = ["FFI"],
+    visibility = [
+        "//visibility:public",  # platform_only
+    ],
     deps = [
         ":model",
         ":parser_interface",
@@ -93,7 +96,7 @@ cc_library(
 )
 
 cc_library(
-    name = "json_writer_impl",
+    name = "json_writer",
     srcs = ["json_writer.cpp"],
     hdrs = ["json_writer.h"],
     features = COMPILER_WARNING_FEATURES,
@@ -102,6 +105,9 @@ cc_library(
         "@score_baselibs//score/json/internal/writer:data_model_writer",
     ],
     tags = ["FFI"],
+    visibility = [
+        "//visibility:public",  # platform_only
+    ],
     deps = [
         ":formatting",
         ":writer_interface",
@@ -115,8 +121,8 @@ cc_library(
     tags = ["FFI"],
     visibility = LIB_JSON_VISIBILITY,
     deps = [
-        ":json_parser_impl",
-        ":json_writer_impl",
+        ":json_parser",
+        ":json_writer",
     ],
 )
 
@@ -135,22 +141,6 @@ cc_library(
         "@score_baselibs//score/language/futurecpp",
         "@score_baselibs//score/result",
         "@score_baselibs//score/static_reflection_with_serialization/visitor",
-    ],
-)
-
-alias(
-    name = "json_parser",
-    actual = ":json_parser_impl",
-    visibility = [
-        "//visibility:public",  # platform_only
-    ],
-)
-
-alias(
-    name = "json_writer",
-    actual = ":json_writer_impl",
-    visibility = [
-        "//visibility:public",  # platform_only
     ],
 )
 
@@ -186,7 +176,7 @@ cc_library(
     srcs = ["json_literals.cpp"],
     hdrs = ["json_literals.h"],
     features = COMPILER_WARNING_FEATURES,
-    implementation_deps = [":json_parser_impl"],
+    implementation_deps = [":json_parser"],
     visibility = LIB_JSON_VISIBILITY,
     deps = [":model"],
 )
