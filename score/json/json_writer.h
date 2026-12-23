@@ -30,7 +30,7 @@ enum class FileSyncMode
     kUnsynced,
 };
 
-/// @brief Writes JSON with the vaJson serializer.
+/// @brief Writes the data model as JSON data.
 class JsonWriter final : public IJsonWriter
 {
   public:

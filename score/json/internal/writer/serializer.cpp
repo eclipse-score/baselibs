@@ -15,8 +15,8 @@
 
 #include "score/json/error.h"
 #include "score/json/internal/utf8/utf8_validation.h"
-#include "score/json/internal/writer/vajson/escaped_json_string.h"
-#include "score/json/internal/writer/vajson/formatting_writer.h"
+#include "score/json/internal/writer/escaped_json_string.h"
+#include "score/json/internal/writer/formatting_writer.h"
 
 #include <score/assert.hpp>
 

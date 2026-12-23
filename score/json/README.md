@@ -21,8 +21,8 @@
   - [Requirements](#requirements)
   - [Assumptions of Use](#assumptions-of-use)
 
-This JSON library is designed as an abstraction layer over the underlying JSON implementation. At the moment it
-uses vaJson from Vector for parsing, which is ASIL D certified. Serialization is built on the vaJson writer.
+This JSON library is designed as an abstraction layer over the underlying JSON implementation.
+It has one internal parser implementation and one internal writer implementation.
 
 This library requires to be ASIL B certified, so it can be used in other ASIL B
 certified components.
@@ -34,8 +34,8 @@ abstraction and use-cases that are not yet covered are extended.
 
 ### Bazel target
 
-This library offers the Bazel target `//score/json`, which is ASIL B certified. It uses the vaJson parser from
-Vector, the only parser this library supports.
+This library offers the Bazel target `//score/json`, which is ASIL B certified.
+It uses the internal parser, the only parser this library supports.
 
 Additionally, there is [another](#declarative-parsing-of-json-data) Bazel target, `//score/json:json_serializer`, which is **not** ASIL B certified.
 
@@ -489,16 +489,11 @@ Use decimal numbers for documents that must be interoperable with other RFC 8259
 For the most up to date information on Requirements please follow the provided links to CodeBeamer.
 
 Adaptive Platform SW Safety Requirements
-- [The users of the vaJson Library SHALL guarantee the integrity of the data used to initialize the `score::json::internal::parser::JsonData` buffer.](broken_link_c/issue/6576406)
+- [The users of the JSON library SHALL guarantee the integrity of the data used to initialize the `score::json::internal::parser::JsonData` buffer.](broken_link_c/issue/6576406)
 
 [SW Component Requirements](broken_link_c/tracker/566325?workingSetId=-1&layout_name=document&subtreeRoot=5310849)
 - The JSON-Library shall support at least the functional set of RFC-8259.
 - The JSON-Library shall not change or manipulate the data that is read from a filesystem.
-
-vaJson Requirements (taken from the safety manual)
-- vaJson shall provide a service to check the well-formedness of JSON data.
-- vaJson shall provide a service to parse JSON data according to RFC8259.
-- vaJson shall provide a service to listen to events for every parsed JSON item.
 
 ## Assumptions of Use
 
@@ -509,9 +504,3 @@ For the most up to date information on AoUs please follow the provided links to 
 - Filesystem Integrity Responsibility Lies with the User
 
 This library provides the functionality to read and write JSON files/data from and to the filesystem however this functionality is considered ASIL QM as this library itself does not do any filesystem integrity checks. The responsibility of filesystem integrity lies within the user (see AoU).
-
-[AoUs for vaJson (taken from the safety manual)](broken_link_c/tracker/940190?view_id=-11&layout_name=document&subtreeRoot=6204897)
-- The user of MICROSAR Adaptive Safe shall ensure the integrity of the character
-buffer used to initialize vaJson where safety requirements are assumed.
-- The user of MICROSAR Adaptive Safe shall ensure the integrity of the file when
-initializing vaJson from a path to the file where safety requirements are assumed.

@@ -530,7 +530,7 @@ TEST_F(JsonParserTest, FromBufferRejectsBinaryValue)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "error-guessing");
 
-    // Binary content - format specific to vaJSON Parser
+    // Binary content that is not valid UTF-8
     // First 4 bytes represent length of binary content in std::uint64_t
     // Following 8 bytes represent binary content
     // Hence, this is a binary content of one std::uint64_t with all ones
