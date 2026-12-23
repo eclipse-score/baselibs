@@ -12,6 +12,7 @@
  ********************************************************************************/
 #include "score/mw/log/configuration/configuration_file_discoverer.h"
 
+#include "score/mw/log/configuration/global_config_path.h"
 #include "score/span.hpp"
 
 #include <algorithm>
@@ -24,7 +25,6 @@ namespace
 {
 using safecpp::literals::operator""_zsv;
 
-constexpr const safecpp::zstring_view kGlobalConfigPath{"/etc/ecu_logging_config.json"};
 constexpr const safecpp::zstring_view kLocalEtcConfigPath{"etc/logging.json"};
 constexpr const safecpp::zstring_view kCwdConfigPath{"logging.json"};
 constexpr const auto kEnvironmentVariableConfig = "MW_LOG_CONFIG_FILE"_zsv;

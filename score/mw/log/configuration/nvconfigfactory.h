@@ -20,6 +20,7 @@
 
 #include <memory>
 #include <optional>
+#include <string>
 
 namespace score::mw::log
 {
@@ -37,16 +38,17 @@ class NvConfigFactory
   public:
     using TypeMap = std::unordered_map<std::string, config::NvMsgDescriptor>;
 
-    // Creates and initializes an NvConfig instance with the given file path
-    // Returns Result containing NvConfig on success, or Error on failure
-    static score::Result<NvConfig> CreateAndInit(
-        const std::string& file_path = "/bmw/platform/opt/datarouter/etc/class-id.json");
+    /// @brief Creates and initializes a configuration from the given path.
+    /// @param file_path Path to the configuration file, defaulting to the build-configured path.
+    /// @return The configuration on success, or an error on failure.
+    static score::Result<NvConfig> CreateAndInit(const std::string& file_path = DefaultClassIdPath());
 
     // Creates an empty NvConfig instance with no message descriptors
     // Always succeeds
     static NvConfig CreateEmpty() noexcept;
 
   private:
+    static std::string DefaultClassIdPath();
     static score::Result<TypeMap> ParseFromJson(const std::string& json_path) noexcept;
     static INvConfig::ReadResult HandleParseResult(const score::json::Object& parse_result,
                                                    NvConfigFactory::TypeMap& typemap) noexcept;
