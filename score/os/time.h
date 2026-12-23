@@ -63,6 +63,19 @@ class Time : public ObjectSeam<Time>
     virtual score::cpp::expected<std::int32_t, Error> clock_getcpuclockid(const pid_t pid,
                                                                           clockid_t& clock_id) const noexcept = 0;
 
+    /// @brief Suspends the calling thread until a relative interval elapses.
+    /// @details A signal handled by the calling thread interrupts the sleep, and the sleep is not restarted.
+    ///          POSIX specifies CLOCK_REALTIME and QNX uses it, while Linux measures against CLOCK_MONOTONIC.
+    /// @param request Interval to sleep. It must not be nullptr.
+    /// @param remain Receives the remaining time when a signal interrupts the sleep.
+    ///               It may be nullptr.
+    /// @return 0 on success, or an Error created from errno.
+    ///         A sleep interrupted by a signal fails with EINTR.
+    /// @see https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/n/nanosleep.html
+    /// @see https://man7.org/linux/man-pages/man2/nanosleep.2.html
+    virtual score::cpp::expected<std::int32_t, Error> nanosleep(const struct timespec* const request,
+                                                                struct timespec* const remain) const noexcept = 0;
+
     ~Time() override = default;
     // Below special member functions declared to avoid autosar_cpp14_a12_0_1_violation
     Time(const Time&) = delete;

@@ -318,7 +318,10 @@ The unistd lib functions are used for handling various low-level, system-call-li
 * `readlink` - This is a wrapper over the os readlink(). This function place the contents of a symbolic link into a buffer. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/r/readlink.html
 * `fsync` - This is a wrapper over the os fsync(). This function synchronize the file state. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/f/fsync.html
 * `fdatasync` - This is a wrapper over the os fdatasync(). This function synchronize file data. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/f/fdatasync.html
-* `nanosleep` - This is a wrapper over the os nanosleep(). This function suspend a thread until a timeout or signal occurs. Reference:
+* `nanosleep` - Deprecated, use `nanosleep` of the time library.
+  This is a wrapper over the os nanosleep().
+  This function suspends a thread until a timeout or signal occurs.
+  Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/n/nanosleep.html
 * `sysconf` - This is a wrapper over the os sysconf(). This function return the value of a configurable system limit or option. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sysconf.html
 * `link` - This is a wrapper over the os link(). This function create a link to an existing file. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/l/link.html
 * `symlink` - This is a wrapper over the os symlink(). This function create a symbolic link to a path. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/symlink.html
@@ -393,6 +396,7 @@ The time library accurately retrieving and setting system time, essential for pr
 The time library exports the following function:
 * `clock_settime` - This function sets a clock. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_settime.html
 * `clock_gettime` - This function gets the current time of a clock. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_gettime.html
+* `nanosleep` - This function suspends the calling thread until a timeout or a signal occurs. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/n/nanosleep.html
 ### External Dependencies
 * errno
 * object_seam

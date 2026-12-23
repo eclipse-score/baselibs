@@ -49,6 +49,7 @@ test_suite(
         ":stdlib_impl_test",
         ":string_impl_test",
         ":sys_wait_impl_test",
+        ":time_nanosleep_test",
         ":uname_test",
         ":version_test",
         "@score_baselibs//score/os/test/linux:unit_tests_linux",
@@ -247,6 +248,21 @@ cc_test(
     deps = [
         "@googletest//:gtest_main",
         "@score_baselibs//score/os:time",
+    ],
+)
+
+cc_test(
+    name = "time_nanosleep_test",
+    srcs = ["time_nanosleep_test.cpp"],
+    features = COMPILER_WARNING_FEATURES + [
+        "aborts_upon_exception",
+    ],
+    tags = ["unit"],
+    deps = [
+        "@googletest//:gtest_main",
+        "@score_baselibs//score/os:errno",
+        "@score_baselibs//score/os:time",
+        "@score_baselibs//score/scope_exit",
     ],
 )
 
@@ -464,6 +480,7 @@ cc_test(
         "@score_baselibs//score/os:socket",
         "@score_baselibs//score/os:unistd",
         "@score_baselibs//score/os/utils:signal",
+        "@score_baselibs//score/quality/compiler_warnings",
     ],
 )
 
