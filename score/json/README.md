@@ -121,16 +121,16 @@ for (const auto& element : obj)
 }
 
 // JSON objects can be used just like a std::map.
-const auto foo = obj.find("key");
+const auto foo = obj.find("foo");
 if (foo == obj.end())
 {
-    score::mw::log::LogInfo() << "Failed to find 'key' in object.";
+    score::mw::log::LogInfo() << "Failed to find 'foo' in object.";
     return -1;
 }
 const auto foo_value = foo->second.As<bool>();
 if (foo_value.has_value())
 {
-    score::mw::log::LogInfo() << "key: " << foo_value.value();
+    score::mw::log::LogInfo() << "foo: " << foo_value.value();
 }
 ```
 
@@ -190,10 +190,12 @@ for (const auto& element : my_array_result.value().get())
 
 `score::json` supports the following arithmetic types:
 
-- Boolean: `bool`
 - Unsigned: `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`
 - Signed: `int8_t`, `int16_t`, `int32_t`, `int64_t`
 - Floating point: `float`, `double`
+
+Booleans and numbers are distinct JSON types.
+Requesting a JSON boolean as one of these types, or a JSON number as `bool`, returns a `kWrongType` error.
 
 If the value lies outside the range of the requested type, a `kOutOfRange` error is returned.
 If the value lies within the range but cannot be converted, e.g. a fractional value requested as an integer type, a `kWrongType` error is returned.

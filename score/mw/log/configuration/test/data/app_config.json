@@ -3,7 +3,7 @@
     "appDesc": "Application One Description",
     "logLevel": "kError",
     "logMode": "kRemote",
-    "overwriteOnFull": "true",
+    "overwriteOnFull": true,
     "contextConfigs":[
         {
             "name": "DTC",
