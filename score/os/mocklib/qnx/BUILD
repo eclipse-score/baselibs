@@ -134,8 +134,8 @@ cc_library(
     deps = [
         "@googletest//:gtest",
     ],
-    # alwayslink ensures the linker includes our extern "C" procmgr_daemon
-    # definition even if the only reference to it comes indirectly through
+    # alwayslink ensures the linker includes our extern "C" procmgr
+    # definitions even if the only reference to them comes indirectly through
     # ProcMgrImpl (another archive member).
     alwayslink = True,
 )

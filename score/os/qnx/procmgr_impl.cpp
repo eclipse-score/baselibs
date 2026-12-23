@@ -78,7 +78,7 @@ score::cpp::expected_blank<score::os::Error> ProcMgrImpl::procmgr_daemon(const s
     std::int32_t result = ::procmgr_daemon(status, flags);
     if (result == -1)
     {
-        return score::cpp::make_unexpected(score::os::Error::createFromErrno(result));
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno());
     }
     return {};
 }
@@ -95,7 +95,7 @@ score::cpp::expected<std::int32_t, score::os::Error> ProcMgrImpl::procmgr_event_
     std::int32_t result = ::procmgr_event_notify_add(flags, event);
     if (result == -1)
     {
-        return score::cpp::make_unexpected(score::os::Error::createFromErrno(result));
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno());
     }
     return result;
 }
@@ -107,7 +107,7 @@ score::cpp::expected_blank<score::os::Error> ProcMgrImpl::procmgr_event_notify_d
     std::int32_t result = ::procmgr_event_notify_delete(handle);
     if (result == -1)
     {
-        return score::cpp::make_unexpected(score::os::Error::createFromErrno(result));
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno());
     }
     return {};
 }
@@ -126,7 +126,7 @@ score::cpp::expected<std::int32_t, score::os::Error> ProcMgrImpl::procmgr_value_
     std::int32_t result = ::procmgr_value_notify_add(type, sub_id, value, event);
     if (result == -1)
     {
-        return score::cpp::make_unexpected(score::os::Error::createFromErrno(result));
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno());
     }
     return result;
 }
