@@ -339,15 +339,26 @@ cc_library(
 
 cc_library(
     name = "netdb",
-    srcs = ["netdb.cpp"],
-    hdrs = ["netdb.h"],
+    srcs = [
+        "netdb.cpp",
+        "netdb_error.cpp",
+    ],
+    hdrs = [
+        "netdb.h",
+        "netdb_error.h",
+    ],
     features = COMPILER_WARNING_FEATURES,
     visibility = ["//visibility:public"],
     deps = [
         ":errno",
         ":object_seam",
         "@score_baselibs//score/bitmanipulation:bitmask_operators",
-    ],
+    ] + select({
+        "@platforms//os:qnx": [
+            "//third_party/libsocket",
+        ],
+        "//conditions:default": [],
+    }),
 )
 
 cc_library(

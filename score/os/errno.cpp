@@ -15,6 +15,7 @@
 #include <score/utility.hpp>
 
 #include <glob.h>
+#include <algorithm>
 #include <array>
 #include <cerrno>
 #include <cstring>
@@ -187,12 +188,12 @@ score::os::Error::Code convertFlockErrorToCode(const std::int32_t error) noexcep
 
 score::os::Error score::os::Error::createFromErrno(const std::int32_t error_number) noexcept
 {
-    return Error{convertErrnoToCode(error_number), error_number};
+    return Error{convertErrnoToCode(error_number), error_number, nullptr};
 }
 
 score::os::Error score::os::Error::createFromErrnoFlockSpecific(const std::int32_t error_number) noexcept
 {
-    return Error{convertFlockErrorToCode(error_number), error_number};
+    return Error{convertFlockErrorToCode(error_number), error_number, nullptr};
 }
 
 score::os::Error score::os::Error::createFromErrno() noexcept
@@ -200,23 +201,34 @@ score::os::Error score::os::Error::createFromErrno() noexcept
     // Suppress "AUTOSAR C++14 M19-3-1", The rule states: "The error indicator errno shall not be used."
     // Using library-defined macro to ensure correct operation.
     // coverity[autosar_cpp14_m19_3_1_violation]
-    return Error{convertErrnoToCode(errno), errno};
+    return Error{convertErrnoToCode(errno), errno, nullptr};
 }
 
 score::os::Error score::os::Error::createUnspecifiedError() noexcept
 {
-    return Error{score::os::Error::Code::kUnexpected, -1};
+    return Error{score::os::Error::Code::kUnexpected, -1, nullptr};
 }
 
 score::os::Error score::os::Error::createFromGlobError(const std::int32_t glob_error) noexcept
 {
     const auto error_code = convertGlobErrorToCode(glob_error);
 
-    return Error{error_code, glob_error};
+    return Error{error_code, glob_error, nullptr};
 }
 
-score::os::Error::Error(const Code os_independent_error, const std::int32_t os_dependent_error_code) noexcept
-    : os_independent_error_{os_independent_error}, os_dependent_error_code_{os_dependent_error_code}
+score::os::Error score::os::Error::CreateFromDomainError(const Code os_independent_error,
+                                                         const std::int32_t os_dependent_error_code,
+                                                         const ErrorStringFunction error_string_function) noexcept
+{
+    return Error{os_independent_error, os_dependent_error_code, error_string_function};
+}
+
+score::os::Error::Error(const Code os_independent_error,
+                        const std::int32_t os_dependent_error_code,
+                        const ErrorStringFunction error_string_function) noexcept
+    : os_independent_error_{os_independent_error},
+      os_dependent_error_code_{os_dependent_error_code},
+      error_string_function_{error_string_function}
 {
 }
 
@@ -241,18 +253,28 @@ std::array<char, 32> score::os::Error::ToStringContainer(const score::os::Error&
 {
     std::array<char, 32> result{};
 
+    if (error.error_string_function_ != nullptr)
+    {
+        const auto* const message = error.error_string_function_(error.os_dependent_error_code_);
+        const auto message_size = std::strlen(message);
+        const auto copy_size = std::min(message_size, result.size() - 1U);
+        score::cpp::ignore = std::memcpy(result.data(), message, copy_size);
+    }
+    else
+    {
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #if defined(__linux__) && defined(__x86_64__)
-    /*As per *man 3 strerror_r* since _GNU_SOURCE is defined: the GNU-specific strerror_r() returns a pointer to a
-    string  containing the  error  message.  This may be either a pointer to a string that the function stores in buf,
-    or a pointer to some (immutable) static  string (in which case buf is unused). */
-    const auto msg = strerror_r(error.os_dependent_error_code_, result.data(), result.size());
-    score::cpp::ignore = memcpy(result.data(), msg, result.size());
+        /*As per *man 3 strerror_r* since _GNU_SOURCE is defined: the GNU-specific strerror_r() returns a pointer to a
+        string  containing the  error  message.  This may be either a pointer to a string that the function stores in
+        buf, or a pointer to some (immutable) static  string (in which case buf is unused). */
+        auto* const msg = strerror_r(error.os_dependent_error_code_, result.data(), result.size());
+        score::cpp::ignore = memcpy(result.data(), msg, result.size());
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #else
-    std::ignore = strerror_r(error.os_dependent_error_code_, result.data(), result.size());
+        std::ignore = strerror_r(error.os_dependent_error_code_, result.data(), result.size());
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #endif
+    }
 
     // adding null terminator to last element.
     const size_t size = result.size();
@@ -291,7 +313,8 @@ namespace score::os
 
 bool operator==(const score::os::Error& lhs, const score::os::Error& rhs) noexcept
 {
-    return lhs.GetOsDependentErrorCode() == rhs.GetOsDependentErrorCode();
+    return lhs.GetOsDependentErrorCode() == rhs.GetOsDependentErrorCode() &&
+           lhs.error_string_function_ == rhs.error_string_function_;
 }
 
 bool operator!=(const score::os::Error& lhs, const Error& rhs) noexcept

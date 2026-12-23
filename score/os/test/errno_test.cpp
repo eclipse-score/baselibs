@@ -17,6 +17,7 @@
 
 #include <glob.h>
 #include <sstream>
+#include <string_view>
 
 #include <gtest/gtest.h>
 
@@ -209,6 +210,68 @@ TEST(Error, CreateFromGlobErrorNotImplemented)
 
     const auto error1{Error::createFromGlobError(GLOB_NOSYS)};
     EXPECT_EQ(error1, Error::Code::kUnexpected);
+}
+
+const char* DomainErrorString(const std::int32_t) noexcept
+{
+    return "domain error";
+}
+
+const char* OtherDomainErrorString(const std::int32_t) noexcept
+{
+    return "this description is longer than the 31 characters that fit the container";
+}
+
+TEST(Error, CreateFromDomainErrorKeepsCodes)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that CreateFromDomainError retains the OS-independent and OS-dependent error codes.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto error = Error::CreateFromDomainError(Error::Code::kNoSuchDeviceOrAddress, 1234, &DomainErrorString);
+    EXPECT_EQ(error, Error::Code::kNoSuchDeviceOrAddress);
+    EXPECT_EQ(error.GetOsDependentErrorCode(), 1234);
+}
+
+TEST(Error, DomainErrorStringUsesErrorStringFunction)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that an error of another domain is described by its error string function and that a "
+                   "long description is truncated to the container size.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto error = Error::CreateFromDomainError(Error::Code::kUnexpected, 1, &DomainErrorString);
+    EXPECT_EQ(std::string_view{error.ToStringContainer(error).data()}, "domain error");
+
+    const auto long_error = Error::CreateFromDomainError(Error::Code::kUnexpected, 1, &OtherDomainErrorString);
+    const auto formatted_error = long_error.ToStringContainer(long_error);
+    EXPECT_EQ(std::string_view{formatted_error.data()},
+              std::string_view{OtherDomainErrorString(1)}.substr(0U, formatted_error.size() - 1U));
+}
+
+TEST(Error, ErrorsFromDifferentDomainsCompareUnequal)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that equal numeric codes from different error domains are distinct errors, while errors "
+                   "of the same domain and code are equal.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto domain_error = Error::CreateFromDomainError(Error::Code::kInvalidArgument, EINVAL, &DomainErrorString);
+    const auto same_domain_error =
+        Error::CreateFromDomainError(Error::Code::kInvalidArgument, EINVAL, &DomainErrorString);
+    const auto other_domain_error =
+        Error::CreateFromDomainError(Error::Code::kInvalidArgument, EINVAL, &OtherDomainErrorString);
+    const auto errno_error = Error::createFromErrno(EINVAL);
+
+    EXPECT_EQ(domain_error, same_domain_error);
+    EXPECT_NE(domain_error, other_domain_error);
+    EXPECT_NE(domain_error, errno_error);
 }
 
 TEST(Error, CreateFromErrnoFlockSpecificOperationNotSupported)

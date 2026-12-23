@@ -13,12 +13,18 @@
 #include "score/os/netdb.h"
 
 #include "score/os/arpa_inet.h"
+#include "score/os/netdb_error.h"
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
 #include <ifaddrs.h>
 #include <net/if.h>
 #include <netdb.h>
+#include <algorithm>
+#include <cerrno>
+#include <cstring>
+#include <limits>
+#include <string_view>
 #include <thread>
 
 namespace score::os::test
@@ -169,6 +175,124 @@ TEST_F(NetdbTestFixture, ShouldFailOnInvalidArguments)
     result_ = subject_.getnameinfo(
         reinterpret_cast<sockaddr*>(&addr_), 0U, nullptr, 0U, nullptr, 0U, Netdb::NameFlag::kNameReq);
     ASSERT_FALSE(result_.has_value());
+}
+
+TEST_F(NetdbTestFixture, ShouldReportGetnameinfoErrorCode)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that getnameinfo reports its EAI_FAMILY result rather than the current errno value.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    addr_.sin_family = 223;
+    addr_.sin_port = htons(80);
+    addr_.sin_addr.s_addr = htonl(0x7f000001u);
+    const auto previous_errno = geterrno();
+    seterrno(EACCES);
+
+    result_ = subject_.getnameinfo(reinterpret_cast<sockaddr*>(&addr_),
+                                   sizeof(addr_),
+                                   host_buffer_.data(),
+                                   static_cast<unsigned int>(host_buffer_.size()),
+                                   service_buffer_.data(),
+                                   static_cast<unsigned int>(service_buffer_.size()),
+                                   Netdb::NameFlag{0});
+    seterrno(previous_errno);
+    ASSERT_FALSE(result_.has_value());
+    EXPECT_EQ(result_.error(), Error::Code::kInvalidArgument);
+    EXPECT_EQ(result_.error().GetOsDependentErrorCode(), EAI_FAMILY);
+}
+
+TEST(NetdbErrorTest, CreateErrorMapsNoName)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description",
+                   "Check that CreateErrorFromNetdbResult maps EAI_NONAME without treating it as an errno value.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto error = CreateErrorFromNetdbResult(EAI_NONAME);
+    EXPECT_EQ(error, Error::Code::kNoSuchDeviceOrAddress);
+    EXPECT_EQ(error.GetOsDependentErrorCode(), EAI_NONAME);
+}
+
+TEST(NetdbErrorTest, CreateErrorMapsCodes)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that getnameinfo error codes map to OS-independent Error codes.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto expect_error_mapping = [](const std::int32_t netdb_result, const Error::Code expected_error) {
+        const auto error = CreateErrorFromNetdbResult(netdb_result);
+        EXPECT_EQ(error, expected_error);
+        EXPECT_EQ(error.GetOsDependentErrorCode(), netdb_result);
+    };
+
+    expect_error_mapping(EAI_AGAIN, Error::Code::kResourceTemporarilyUnavailable);
+    expect_error_mapping(EAI_BADFLAGS, Error::Code::kInvalidArgument);
+    expect_error_mapping(EAI_FAMILY, Error::Code::kInvalidArgument);
+    expect_error_mapping(EAI_SOCKTYPE, Error::Code::kInvalidArgument);
+    expect_error_mapping(EAI_FAIL, Error::Code::kUnexpected);
+    expect_error_mapping(EAI_MEMORY, Error::Code::kNotEnoughSpace);
+    expect_error_mapping(EAI_NONAME, Error::Code::kNoSuchDeviceOrAddress);
+
+#if defined(EAI_NODATA) && (EAI_NODATA != EAI_NONAME)
+    expect_error_mapping(EAI_NODATA, Error::Code::kNoSuchDeviceOrAddress);
+#endif
+#ifdef EAI_SERVICE
+    expect_error_mapping(EAI_SERVICE, Error::Code::kOperationNotSupported);
+#endif
+#ifdef EAI_OVERFLOW
+    expect_error_mapping(EAI_OVERFLOW, Error::Code::kValueTooLargeForDataType);
+#endif
+
+    expect_error_mapping(std::numeric_limits<std::int32_t>::max(), Error::Code::kUnexpected);
+}
+
+TEST(NetdbErrorTest, CreateErrorSystemUsesErrno)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that EAI_SYSTEM maps the current errno to the returned Error.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto previous_errno = geterrno();
+    seterrno(EACCES);
+    const auto error = CreateErrorFromNetdbResult(EAI_SYSTEM);
+    seterrno(previous_errno);
+
+    EXPECT_EQ(error, Error::Code::kPermissionDenied);
+    EXPECT_EQ(error.GetOsDependentErrorCode(), EACCES);
+}
+
+TEST(NetdbErrorTest, ErrorStringUsesGaiStrerror)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that a netdb error is formatted using gai_strerror.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto error = CreateErrorFromNetdbResult(EAI_NONAME);
+    const auto formatted_error = error.ToStringContainer(error);
+    const auto* const expected_message = ::gai_strerror(EAI_NONAME);
+    ASSERT_NE(expected_message, nullptr);
+    const auto expected_size = std::min(std::strlen(expected_message), formatted_error.size() - 1U);
+
+    EXPECT_EQ(std::string_view{formatted_error.data()}, std::string_view(expected_message, expected_size));
+}
+
+TEST(NetdbErrorTest, NetdbAndErrnoErrorsWithEqualNumberCompareUnequal)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
+    RecordProperty("Description", "Check that equal numeric codes from errno and netdb are distinct errors.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    const auto netdb_error = CreateErrorFromNetdbResult(EAI_NONAME);
+    const auto errno_error = Error::createFromErrno(EAI_NONAME);
+    EXPECT_NE(netdb_error, errno_error);
 }
 
 TEST_F(NetdbTestFixture, UdpResolveTest)
