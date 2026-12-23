@@ -15,6 +15,7 @@
 #include <gtest/gtest.h>
 #include <unistd.h>
 #include <string.h>
+#include <cerrno>
 #include <csignal>
 #include <future>
 #include <thread>
@@ -230,6 +231,47 @@ TEST_F(SignalTest, PthreadSigMaskReturnsOldSet)
     val = unit_->SigIsMember(oldsigset, SIGUSR1);
     EXPECT_TRUE(val.has_value());
     EXPECT_EQ(val.value(), 1) << "Error: " << strerror(errno);
+}
+
+TEST_F(SignalTest, PthreadSigMaskWithInvalidHowReturnsErrorFromReturnValue)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that PthreadSigMask reports an invalid 'how' argument as an error, although "
+                   "pthread_sigmask returns the error number instead of -1 and does not set errno.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    constexpr std::int32_t kInvalidHow{12345};
+    sigset_t sigset{};
+    ASSERT_TRUE(unit_->SigAddSet(sigset, SIGUSR1).has_value());
+
+    errno = EACCES;
+    const auto val{unit_->PthreadSigMask(kInvalidHow, sigset)};
+    ASSERT_FALSE(val.has_value());
+    EXPECT_EQ(val.error(), Error::Code::kInvalidArgument);
+    EXPECT_EQ(val.error().GetOsDependentErrorCode(), EINVAL);
+}
+
+TEST_F(SignalTest, PthreadSigMaskWithOldSetAndInvalidHowReturnsErrorFromReturnValue)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that PthreadSigMask with an old set reports an invalid 'how' argument as an error, "
+                   "although pthread_sigmask returns the error number instead of -1 and does not set errno.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    constexpr std::int32_t kInvalidHow{12345};
+    sigset_t sigset{};
+    sigset_t oldsigset{};
+    ASSERT_TRUE(unit_->SigAddSet(sigset, SIGUSR1).has_value());
+
+    errno = EACCES;
+    const auto val{unit_->PthreadSigMask(kInvalidHow, sigset, oldsigset)};
+    ASSERT_FALSE(val.has_value());
+    EXPECT_EQ(val.error(), Error::Code::kInvalidArgument);
+    EXPECT_EQ(val.error().GetOsDependentErrorCode(), EINVAL);
 }
 
 TEST_F(SignalTest, SendSelfSigTerm)

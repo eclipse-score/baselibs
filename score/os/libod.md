@@ -591,14 +591,19 @@ The signal library is used for variour signal functionalities.
 
 The signal library provides the following functions:
 * `AddTerminationSignal` - This function calls os sigaddset(). It add a signal to a set. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sigaddset.html
-* `PthreadSigMask` - This function calls os pthread_sigmask() and returns the value. It modify or examine a thread's signal-blocked mask. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_sigmask.html
+* `PthreadSigMask` - This function calls os pthread_sigmask(). It modify or examine a thread's signal-blocked mask.
+  pthread_sigmask() returns the error number instead of -1 and does not set errno, so a non-zero return value is reported as an error created from that value.
+  Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_sigmask.html
 * `SendSelfSigterm` - This function calls os kill() with itsown pid.
-* `GetCurrentBlockedSignals` - This function calls the os sigemptyset() to initialize a set to contain no signals and calls Signal::PthreadSigMask() populates the signal set.
+* `GetCurrentBlockedSignals` - This function calls the os sigemptyset() to initialize a set to contain no signals and calls os pthread_sigmask() to populate the signal set.
 * `IsSignalBlocked` - This function calls the os sigemptyset() to initialize a set to contain no signals, then calls GetCurrentBlockedSignals() to get the set of blocked siganls and checks if a specified signal is blocked
 * `SigIsMember` - This function calls os sigismember() which see if a given signal is in a given set. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sigismember.html
 * `SigFillSet` - This function calls os sigfillset(). It initialize a set to contain all signals. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sigfillset.html
 * `SigEmptySet` - This function calls os sigemptyset().
-* `SigWait` - This function calls os sigwait()
+* `SigWait` - This function calls os sigwait().
+  sigwait() returns the error number instead of -1 and does not set errno, so a non-zero return value is reported as an error created from that value.
+  QNX documents that sigwait() may fail with EINTR; this is not retried and is returned as `Error::Code::kOperationWasInterruptedBySignal`, so the caller decides how to react.
+  Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sigwait.html
 * `SigAddSet` - This function calls os sigaddset().
 * `SigAction` - This function calls os sigaction().
 * `Kill` - This function calls os kill(). It send a signal SIGTERM to a process or a group of processes. Reference: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/k/kill.html
