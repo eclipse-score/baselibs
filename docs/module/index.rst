@@ -14,8 +14,7 @@
 
 .. mod:: Baselibs
    :id: mod__baselibs
-   :includes: comp__baselibs_json[version==2], comp__baselibs_json_wrapper[version==1],
-              comp__baselibs_vajson[version==1],
+   :includes: comp__baselibs_json[version==3],
               comp__baselibs_memory[version==1], comp__baselibs_result[version==1],
               comp__baselibs_bit_manipulation[version==1], comp__baselibs_containers[version==2],
               comp__baselibs_containers_rust[version==2], comp__baselibs_filesystem[version==1],
@@ -27,15 +26,14 @@
               comp__log[version==1]
    :status: valid
    :maturity: experimental
-   :version: 4
+   :version: 5
    :safety: ASIL_B
    :security: YES
 
 .. mod_view_sta:: Baselibs Static View
    :id: mod_view_sta__baselibs__baselibs
-   :version: 4
-   :includes: comp__baselibs_json[version==2], comp__baselibs_json_wrapper[version==1],
-              comp__baselibs_vajson[version==1],
+   :version: 5
+   :includes: comp__baselibs_json[version==3],
               comp__baselibs_memory[version==1], comp__baselibs_result[version==1],
               comp__baselibs_bit_manipulation[version==1], comp__baselibs_containers[version==2],
               comp__baselibs_containers_rust[version==2], comp__baselibs_filesystem[version==1],

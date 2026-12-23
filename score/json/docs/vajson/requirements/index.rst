@@ -38,7 +38,7 @@ In addition, the following VaJson-specific requirements apply:
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 3
-   :satisfied_by: comp__baselibs_vajson[version==1]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    VaJson shall reject malformed JSON data with an error that identifies the data as invalid JSON.
 
@@ -52,7 +52,7 @@ In addition, the following VaJson-specific requirements apply:
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 2
-   :satisfied_by: comp__baselibs_vajson[version==1]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    VaJson shall accept a number of the form ``[ "-" ] "0" ( "x" / "X" ) 1*HEXDIG`` (ABNF) as a hexadecimal integer
    if its value is representable as a 64-bit signed or unsigned integer.
@@ -66,7 +66,7 @@ In addition, the following VaJson-specific requirements apply:
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_vajson[version==1]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    VaJson shall reject a number that matches neither the RFC 8259 number grammar nor the hexadecimal integer extension
    as malformed JSON.
@@ -79,7 +79,7 @@ In addition, the following VaJson-specific requirements apply:
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 2
-   :satisfied_by: comp__baselibs_vajson[version==1]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    VaJson shall encode and decode UTF-8 encoded strings, including the escape sequences defined by RFC 8259.
 
@@ -91,7 +91,7 @@ In addition, the following VaJson-specific requirements apply:
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_vajson[version==1]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    VaJson shall reject a string or an object member name that is not well-formed UTF-8 as malformed JSON.
 
@@ -109,6 +109,6 @@ Safety Impact
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_vajson[version==1]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    VaJson shall be ASIL-B compliant.

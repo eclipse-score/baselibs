@@ -26,7 +26,7 @@ VaJson Detailed Design
 Description
 -----------
 
-This is the detailed design of the vaJson component, see :need:`doc__vajson_architecture`.
+This is the detailed design of the vaJson code of the JSON component, see :need:`doc__json_architecture`.
 It describes the parser and the writer of vaJson from the functional, logical and structural point of view.
 The design of the public API and the data model of the JSON component is described in the README of the component.
 
