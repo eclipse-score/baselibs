@@ -20,19 +20,14 @@ package(default_visibility = ["@score_baselibs//score/json:__subpackages__"])
 cc_library(
     name = "parser",
     srcs = [
-        "json_data.cpp",
-        "json_ops.cpp",
-        "structure_parser.cpp",
-        "structure_validator.cpp",
+        "file_reader.cpp",
+        "parser.cpp",
     ],
     hdrs = [
-        "json_data.h",
+        "file_reader.h",
         "json_number.h",
-        "json_ops.h",
         "number_parser.h",
-        "parser_state.h",
-        "structure_parser.h",
-        "structure_validator.h",
+        "parser.h",
         "types.h",
     ],
     features = COMPILER_WARNING_FEATURES,
@@ -42,7 +37,6 @@ cc_library(
         "@score_baselibs//score/filesystem",
         "@score_baselibs//score/json:model",
         "@score_baselibs//score/language/futurecpp",
-        "@score_baselibs//score/language/safecpp/string_view:zstring_view",
         "@score_baselibs//score/result",
     ],
 )
@@ -50,34 +44,10 @@ cc_library(
 cc_gtest_unit_test(
     name = "unit_test",
     srcs = [
-        "json_data_test.cpp",
+        "file_reader_test.cpp",
         "json_number_test.cpp",
-        "json_ops_test.cpp",
         "number_parser_test.cpp",
-        "structure_parser_array_test.cpp",
-        "structure_parser_bool_test.cpp",
-        "structure_parser_invalid_test.cpp",
-        "structure_parser_key_test.cpp",
-        "structure_parser_null_test.cpp",
-        "structure_parser_number_test.cpp",
-        "structure_parser_object_test.cpp",
-        "structure_parser_string_test.cpp",
-        "structure_parser_test.cpp",
-        "structure_parser_valid_test.cpp",
-        "structure_validator_test.cpp",
     ],
     features = COMPILER_WARNING_FEATURES,
-    deps = [
-        ":parser",
-        ":structure_parser_stub",
-    ],
-)
-
-cc_library(
-    name = "structure_parser_stub",
-    testonly = True,
-    hdrs = ["structure_parser_stub.h"],
-    features = COMPILER_WARNING_FEATURES,
-    visibility = ["//visibility:private"],
     deps = [":parser"],
 )

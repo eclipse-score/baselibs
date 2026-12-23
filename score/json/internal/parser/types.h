@@ -16,10 +16,8 @@
 #ifndef SCORE_JSON_INTERNAL_PARSER_TYPES_H
 #define SCORE_JSON_INTERNAL_PARSER_TYPES_H
 
-#include <string>
 #include <string_view>
 
-#include "score/language/safecpp/string_view/zstring_view.h"
 #include "score/optional.hpp"
 
 namespace score::json::internal::parser
@@ -29,14 +27,8 @@ namespace score::json::internal::parser
 template <typename T>
 using Optional = score::cpp::optional<T>;
 
-/// @brief           Unqualified access to CStringView
-using CStringView = score::safecpp::zstring_view;
-
 /// @brief           Unqualified access to StringView
 using StringView = std::string_view;
-
-/// @brief           Unqualified access to String
-using String = std::string;
 
 /// @brief           Short form for creating a StringView
 using std::literals::string_view_literals::operator""sv;
