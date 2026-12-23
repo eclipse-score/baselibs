@@ -99,7 +99,7 @@ cc_library(
     features = COMPILER_WARNING_FEATURES,
     implementation_deps = [
         ":model",
-        "@score_baselibs//score/json/internal/writer:serializer",
+        "@score_baselibs//score/json/internal/writer:data_model_writer",
     ],
     tags = ["FFI"],
     deps = [

@@ -42,9 +42,7 @@ Terminology
    * - Writer
      - Converts the data model into JSON data in a file or a buffer, either compact or pretty-printed (serialization in the requirements).
    * - Serializer
-     - Name used in the code for two different things.
-       For the writer, it names the internal implementation, which is not part of the public API.
-       For the declarative conversion, it names the public customization facility, which converts between user-defined types and the data model and does not write JSON text.
+     - Converts between user-defined types and the data model and does not write JSON text.
    * - Data model
      - The tree of JSON values (object, list, string, number, boolean, null) that the parser returns and the writer consumes.
    * - Declarative conversion
@@ -197,7 +195,7 @@ Dynamic Architecture
 
       actor User
       participant "JsonWriter" as Writer
-      participant "Serializer" as Serializer
+      participant "DataModelWriter" as DataModelWriter
 
       User -> Writer : ToFile(data, path) / ToBuffer(data)
       opt ToFile
@@ -207,7 +205,7 @@ Dynamic Architecture
         end
       end
       loop for each element of the data model
-        Writer -> Serializer : write element (compact or pretty-printed)
+        Writer -> DataModelWriter : write element (compact or pretty-printed)
       end
       alt stream failure
         Writer --> User : I/O error

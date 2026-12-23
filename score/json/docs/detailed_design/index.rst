@@ -69,7 +69,7 @@ Units
      - ``IJsonWriter``, ``JsonWriter``
      - Public writer interface and its implementation.
    * - Writer
-     - ``Serializer``
+     - ``DataModelWriter``
      - Traverses the data model, writes numbers and reports errors.
    * - Writer
      - ``FormattingWriter``
@@ -187,7 +187,7 @@ Writer
 ``JsonWriter`` writes a data model to a buffer or to a file, in the pretty-printed layout by default or in the compact layout.
 A file is either written directly or, if file synchronization is requested, replaced by an atomic update.
 
-``Serializer`` traverses the data model recursively.
+``DataModelWriter`` traverses the data model recursively.
 It writes integers in decimal notation and a floating-point number as its shortest representation that reads back to the same value.
 
 ``FormattingWriter`` omits all insignificant whitespace in the compact layout.

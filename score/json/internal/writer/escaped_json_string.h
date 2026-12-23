@@ -11,7 +11,7 @@
  * SPDX-License-Identifier: Apache-2.0
  ********************************************************************************/
 /// @file
-/// @brief Serializer for JSON string literals.
+/// @brief Writer for JSON string literals.
 
 #ifndef SCORE_JSON_INTERNAL_WRITER_ESCAPED_JSON_STRING_H
 #define SCORE_JSON_INTERNAL_WRITER_ESCAPED_JSON_STRING_H

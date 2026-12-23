@@ -84,7 +84,7 @@ class score::json::JsonWriter {
 score::json::JsonWriter --> score::json::Error : use
 score::json::JsonWriter --> score::json::Formatting : use
 score::json::JsonWriter --> score::json::FileSyncMode : use
-score::json::JsonWriter --> score::json::internal::writer::Serializer : use
+score::json::JsonWriter --> score::json::internal::writer::DataModelWriter : use
 
 
 interface score::json::IJsonParser {
@@ -112,25 +112,25 @@ enum score::json::Formatting {
 }
 
 
-class score::json::internal::writer::Serializer <<free functions>> #LightSteelBlue {
-  {static}+SerializeToStream(out_stream: std::ostream, json_data: score::json::Object, formatting: score::json::Formatting): score::Result<void>
-  {static}+SerializeToStream(out_stream: std::ostream, json_data: score::json::List, formatting: score::json::Formatting): score::Result<void>
-  {static}+SerializeToStream(out_stream: std::ostream, json_data: score::json::Any, formatting: score::json::Formatting): score::Result<void>
-  {static}+SerializeToBuffer(json_data: score::json::Object, formatting: score::json::Formatting): score::Result<std::string>
-  {static}+SerializeToBuffer(json_data: score::json::List, formatting: score::json::Formatting): score::Result<std::string>
-  {static}+SerializeToBuffer(json_data: score::json::Any, formatting: score::json::Formatting): score::Result<std::string>
+class score::json::internal::writer::DataModelWriter <<free functions>> #LightSteelBlue {
+  {static}+WriteToStream(out_stream: std::ostream, json_data: score::json::Object, formatting: score::json::Formatting): score::Result<void>
+  {static}+WriteToStream(out_stream: std::ostream, json_data: score::json::List, formatting: score::json::Formatting): score::Result<void>
+  {static}+WriteToStream(out_stream: std::ostream, json_data: score::json::Any, formatting: score::json::Formatting): score::Result<void>
+  {static}+WriteToBuffer(json_data: score::json::Object, formatting: score::json::Formatting): score::Result<std::string>
+  {static}+WriteToBuffer(json_data: score::json::List, formatting: score::json::Formatting): score::Result<std::string>
+  {static}+WriteToBuffer(json_data: score::json::Any, formatting: score::json::Formatting): score::Result<std::string>
 }
 
-score::json::internal::writer::Serializer --> score::json::Formatting : use
-score::json::internal::writer::Serializer --> score::json::Any : use
-score::json::internal::writer::Serializer --> score::json::Object : use
-score::json::internal::writer::Serializer --> score::json::List : use
-score::json::internal::writer::Serializer --> score::json::Null : use
-score::json::internal::writer::Serializer --> score::json::Error : use
-score::json::internal::writer::Serializer --> score::Result : use
-score::json::internal::writer::Serializer --> score::json::internal::writer::FormattingWriter : use
-score::json::internal::writer::Serializer --> score::json::internal::writer::EscapedJsonString : use
-score::json::internal::writer::Serializer --> score::json::internal::Utf8Validation : use
+score::json::internal::writer::DataModelWriter --> score::json::Formatting : use
+score::json::internal::writer::DataModelWriter --> score::json::Any : use
+score::json::internal::writer::DataModelWriter --> score::json::Object : use
+score::json::internal::writer::DataModelWriter --> score::json::List : use
+score::json::internal::writer::DataModelWriter --> score::json::Null : use
+score::json::internal::writer::DataModelWriter --> score::json::Error : use
+score::json::internal::writer::DataModelWriter --> score::Result : use
+score::json::internal::writer::DataModelWriter --> score::json::internal::writer::FormattingWriter : use
+score::json::internal::writer::DataModelWriter --> score::json::internal::writer::EscapedJsonString : use
+score::json::internal::writer::DataModelWriter --> score::json::internal::Utf8Validation : use
 
 
 class score::json::internal::writer::FormattingWriter #LightSteelBlue {

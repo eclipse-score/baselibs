@@ -29,7 +29,7 @@ namespace score::json::internal::writer
 ///     In pretty print mode every array element and object member is placed on its own line, indented by four spaces
 ///     per nesting level, and the name separator is followed by a single space.
 ///     Empty arrays and objects are written as `[]` and `{}` in both modes.
-///     The serializers share one instance per document and only reference it, hence it must outlive them.
+///     The write functions share one instance per document and only reference it, hence it must outlive them.
 class FormattingWriter final
 {
   public:

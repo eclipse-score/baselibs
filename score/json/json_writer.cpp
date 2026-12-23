@@ -14,7 +14,7 @@
 #include "score/json/json_writer.h"
 #include "score/json/error.h"
 #include "score/json/i_json_writer.h"
-#include "score/json/internal/writer/serializer.h"
+#include "score/json/internal/writer/data_model_writer.h"
 
 #include <ios>
 #include <string>
@@ -37,7 +37,7 @@ score::Result<void> ToFileInternal(const T& json_data,
         return score::Result<void>{score::unexpect, error};
     }
 
-    return score::json::internal::writer::SerializeToStream(**file, json_data, formatting);
+    return score::json::internal::writer::WriteToStream(**file, json_data, formatting);
 }
 
 template <typename T>
@@ -54,7 +54,7 @@ score::Result<void> ToFileInternalAtomic(const T& json_data,
         })
         .and_then([&json_data, formatting](auto filestream) -> score::Result<void> {
             // Serialization errors stem from a failed stream, whose destructor discards the update.
-            return score::json::internal::writer::SerializeToStream(*filestream, json_data, formatting)
+            return score::json::internal::writer::WriteToStream(*filestream, json_data, formatting)
                 .and_then([&filestream](auto&&...) {
                     return filestream->Close().transform_error([](auto err) noexcept {
                         return score::json::MakeError(score::json::Error::kIoError, err.UserMessage());
@@ -108,15 +108,15 @@ score::Result<void> score::json::JsonWriter::ToFile(const score::json::Any& json
 
 score::Result<std::string> score::json::JsonWriter::ToBuffer(const score::json::Object& json_data)
 {
-    return score::json::internal::writer::SerializeToBuffer(json_data, formatting_);
+    return score::json::internal::writer::WriteToBuffer(json_data, formatting_);
 }
 
 score::Result<std::string> score::json::JsonWriter::ToBuffer(const score::json::List& json_data)
 {
-    return score::json::internal::writer::SerializeToBuffer(json_data, formatting_);
+    return score::json::internal::writer::WriteToBuffer(json_data, formatting_);
 }
 
 score::Result<std::string> score::json::JsonWriter::ToBuffer(const score::json::Any& json_data)
 {
-    return score::json::internal::writer::SerializeToBuffer(json_data, formatting_);
+    return score::json::internal::writer::WriteToBuffer(json_data, formatting_);
 }
