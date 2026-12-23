@@ -54,7 +54,12 @@ note right of CFD
   config files.
 end note
 
-CFD -> OS: access(/etc/ecu_logging_config.json)
+opt MW_LOG_ECU_CONFIG_FILE is defined and non-empty
+  CFD -> OS: access(MW_LOG_ECU_CONFIG_FILE)
+end
+opt MW_LOG_ECU_CONFIG_FILE is unset, empty, or names a missing file
+  CFD -> OS: access(/etc/ecu_logging_config.json)
+end
 alt MW_LOG_CONFIG_FILE is defined
   CFD -> OS: access(MW_LOG_CONFIG_FILE)
 else MW_LOG_CONFIG_FILE is undefined

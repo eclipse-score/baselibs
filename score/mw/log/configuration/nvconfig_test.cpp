@@ -16,8 +16,14 @@
 #include <iostream>
 
 #include "score/mw/log/log_level.h"
+#include "score/os/mocklib/fcntl_mock.h"
+#include "score/os/mocklib/stdlib_mock.h"
+#include "score/os/mocklib/unistdmock.h"
 
+#include "gmock/gmock.h"
 #include "gtest/gtest.h"
+
+#include <cerrno>
 
 namespace
 {
@@ -292,6 +298,114 @@ TEST_F(NonVerboseConfig, CreateEmptyReturnsValidEmptyConfig)
     const score::mw::log::config::NvMsgDescriptor* desc2 =
         empty_config.GetDltMsgDesc("score::logging::PersistentLogFileEvent");
     EXPECT_EQ(nullptr, desc2);  // Should also return nullptr
+}
+
+class NonVerboseConfigEnvironment : public NonVerboseConfig
+{
+  protected:
+    void SetUp() override
+    {
+        RecordProperty("PartiallyVerifies", "comp_req__log__nv_cfg_file_loc");
+        RecordProperty("TestType", "requirements-based");
+    }
+
+    void ExpectEnvironmentVariable(const char* value)
+    {
+        EXPECT_CALL(*stdlib_mock_, getenv(::testing::StrEq("MW_LOG_NV_CONFIG_FILE")))
+            .WillOnce(::testing::Return(const_cast<char*>(value)));
+    }
+
+    void ExpectFileExists(const std::string& path, const bool exists)
+    {
+        const score::cpp::expected_blank<score::os::Error> access_result{
+            exists ? score::cpp::expected_blank<score::os::Error>{}
+                   : score::cpp::expected_blank<score::os::Error>{
+                         score::cpp::make_unexpected(score::os::Error::createFromErrno(ENOENT))}};
+        EXPECT_CALL(*unistd_mock_, access(::testing::StrEq(path), score::os::Unistd::AccessMode::kExists))
+            .WillOnce(::testing::Return(access_result));
+    }
+
+    score::os::MockGuard<score::os::StdlibMock> stdlib_mock_{};
+    score::os::MockGuard<score::os::UnistdMock> unistd_mock_{};
+};
+
+TEST_F(NonVerboseConfigEnvironment, CreateAndInitLoadsFileFromEnvironmentVariable)
+{
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("Description",
+                   "Check that CreateAndInit() loads the file named by MW_LOG_NV_CONFIG_FILE when that file exists.");
+
+    const std::string path{JsonPath()};
+    ExpectEnvironmentVariable(path.c_str());
+    ExpectFileExists(path, true);
+
+    auto result = NvConfigFactory::CreateAndInit();
+
+    ASSERT_TRUE(result.has_value());
+    EXPECT_NE(nullptr, result.value().GetDltMsgDesc("score::logging::PersistentLogFileEvent"));
+}
+
+class NonVerboseConfigDefaultPath : public NonVerboseConfigEnvironment
+{
+  protected:
+    void ExpectDefaultFileOpenAttempt()
+    {
+        EXPECT_CALL(*fcntl_mock_,
+                    open(::testing::StrEq("/opt/datarouter/etc/class-id.json"), ::testing::_, ::testing::_))
+            .WillOnce(::testing::Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(ENOENT))));
+    }
+
+    score::os::MockGuard<score::os::FcntlMock> fcntl_mock_{};
+};
+
+TEST_F(NonVerboseConfigDefaultPath, CreateAndInitUsesDefaultPathIfEnvironmentVariableIsUnset)
+{
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("Description",
+                   "Check that CreateAndInit() opens /opt/datarouter/etc/class-id.json when MW_LOG_NV_CONFIG_FILE "
+                   "is not set.");
+
+    ExpectEnvironmentVariable(nullptr);
+    ExpectDefaultFileOpenAttempt();
+
+    auto result = NvConfigFactory::CreateAndInit();
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(static_cast<uint8_t>(score::mw::log::NvConfigErrorCode::kParseError), *result.error());
+}
+
+TEST_F(NonVerboseConfigDefaultPath, CreateAndInitUsesDefaultPathIfEnvironmentVariableIsEmpty)
+{
+    RecordProperty("DerivationTechnique", "boundary-values");
+    RecordProperty("Description",
+                   "Check that CreateAndInit() opens /opt/datarouter/etc/class-id.json when MW_LOG_NV_CONFIG_FILE "
+                   "is empty.");
+
+    ExpectEnvironmentVariable("");
+    ExpectDefaultFileOpenAttempt();
+
+    auto result = NvConfigFactory::CreateAndInit();
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(static_cast<uint8_t>(score::mw::log::NvConfigErrorCode::kParseError), *result.error());
+}
+
+TEST_F(NonVerboseConfigDefaultPath, CreateAndInitUsesDefaultPathIfFileFromEnvironmentVariableIsMissing)
+{
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("Description",
+                   "Check that CreateAndInit() ignores the file named by MW_LOG_NV_CONFIG_FILE when access() reports "
+                   "it as missing and opens /opt/datarouter/etc/class-id.json instead.");
+
+    const std::string path{JsonPath()};
+    ExpectEnvironmentVariable(path.c_str());
+    ExpectFileExists(path, false);
+    ExpectDefaultFileOpenAttempt();
+
+    auto result = NvConfigFactory::CreateAndInit();
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(static_cast<uint8_t>(score::mw::log::NvConfigErrorCode::kParseError), *result.error());
 }
 
 }  // namespace

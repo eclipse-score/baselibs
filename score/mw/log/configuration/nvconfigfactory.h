@@ -37,10 +37,15 @@ class NvConfigFactory
   public:
     using TypeMap = std::unordered_map<std::string, config::NvMsgDescriptor>;
 
+    /// @brief Creates and initializes an NvConfig instance from the file named by the MW_LOG_NV_CONFIG_FILE
+    /// environment variable if that file exists, otherwise from /opt/datarouter/etc/class-id.json.
+    /// @details A set variable that is empty or names a missing file is reported on stderr.
+    /// @return Result containing the NvConfig on success, or an Error if the file cannot be read or parsed.
+    static score::Result<NvConfig> CreateAndInit();
+
     // Creates and initializes an NvConfig instance with the given file path
     // Returns Result containing NvConfig on success, or Error on failure
-    static score::Result<NvConfig> CreateAndInit(
-        const std::string& file_path = "/bmw/platform/opt/datarouter/etc/class-id.json");
+    static score::Result<NvConfig> CreateAndInit(const std::string& file_path);
 
     // Creates an empty NvConfig instance with no message descriptors
     // Always succeeds

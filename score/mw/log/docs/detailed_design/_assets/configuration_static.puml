@@ -225,7 +225,9 @@ note right of ConfigurationFileDiscoverer
   application configuration files and returns all that exists.
 
   Global configuration:
-  1. /etc/ecu_logging_config.json if it exists.
+  1. path under the MW_LOG_ECU_CONFIG_FILE environmental
+  variable if it is defined and the file exists.
+  2. /etc/ecu_logging_config.json if it exists.
 
   Environmental configuration:
   1. path under the MW_LOG_CONFIG_FILE environmental

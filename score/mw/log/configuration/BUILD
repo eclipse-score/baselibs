@@ -255,6 +255,8 @@ cc_library(
         "@score_baselibs//score/language/futurecpp",
         "@score_baselibs//score/mw/log:shared_types",
         "@score_baselibs//score/mw/log/detail:logging_identifier",
+        "@score_baselibs//score/os:stdlib",
+        "@score_baselibs//score/os:unistd",
         "@score_baselibs//score/result",
     ],
 )
@@ -284,6 +286,9 @@ cc_test(
         ":nvconfig",
         ":nvconfigfactory",
         "@googletest//:gtest_main",
+        "@score_baselibs//score/os/mocklib:fcntl_mock",
+        "@score_baselibs//score/os/mocklib:stdlib_mock",
+        "@score_baselibs//score/os/mocklib:unistd_mock",
     ],
 )
 
