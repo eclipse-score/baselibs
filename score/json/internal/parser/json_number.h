@@ -31,7 +31,6 @@ namespace score::json::internal::parser
 {
 /// @brief           A representation of a parsed JSON number
 /// @details         Not thread-safe.
-/// @trace           DSGN-JSON-Reader-Number-Formatting
 class JsonNumber final
 {
   public:

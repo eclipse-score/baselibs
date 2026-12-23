@@ -88,7 +88,7 @@ class StructureValidatorRejectsTest : public testing::TestWithParam<RejectedPara
 
 TEST(StructureValidatorTest, AcceptsWellFormedDocuments)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "equivalence-classes");
     RecordProperty("Description",
@@ -104,7 +104,7 @@ TEST(StructureValidatorTest, AcceptsWellFormedDocuments)
 
 TEST(StructureValidatorTest, RejectsTrailingCommas)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that a comma before the end of an array or object is rejected.");
@@ -118,7 +118,7 @@ TEST(StructureValidatorTest, RejectsTrailingCommas)
 
 TEST_P(StructureValidatorRejectsTest, ReportsViolatedRule)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "equivalence-classes");
     RecordProperty("Description",

@@ -32,7 +32,6 @@ namespace score::json::internal::parser
 /// @brief           A SAX-style JSON parser that reports each JSON element to the callbacks of the derived class.
 /// @details         Not thread-safe.
 ///                  Objects that refer to the same JsonData must not be used concurrently.
-/// @trace           DSGN-JSON-Reader-Data-Items
 class StructureParser
 {
   public:

@@ -30,7 +30,6 @@ class JsonOps;
 /// @brief           A JSON data representation
 /// @details         Handles the data state, such as the current position in the document.
 ///                  Not thread-safe.
-/// @trace           DSGN-JSON-Reader-Deserialization
 class JsonData final
 {
   public:

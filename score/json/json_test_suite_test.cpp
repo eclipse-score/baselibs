@@ -62,7 +62,7 @@ constexpr std::array<KnownDeviation, 2U> kKnownDeviations{{
 }};
 
 /// Implementation-defined files with a string that is not well-formed UTF-8.
-/// comp_req__vajson__utf8_validation requires their rejection.
+/// comp_req__json__deserialization_utf8 requires their rejection.
 constexpr std::array<std::string_view, 10U> kInvalidUtf8StringFiles{
     "i_string_UTF-8_invalid_sequence.json",
     "i_string_UTF8_surrogate_U+D800.json",
@@ -152,7 +152,7 @@ TEST(JsonTestSuiteCorpusTest, CorpusIsAvailable)
 
 TEST(JsonTestSuiteCorpusTest, RejectsStringsWithInvalidUtf8)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__utf8_validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization_utf8");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "equivalence-classes");
     RecordProperty("Description",
@@ -180,7 +180,7 @@ TEST(JsonTestSuiteCorpusTest, RejectsStringsWithInvalidUtf8)
 
 TEST_P(JsonTestSuiteTest, FromBufferMatchesExpectedOutcome)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization, comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description",

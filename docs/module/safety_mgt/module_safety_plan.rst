@@ -760,7 +760,7 @@ Component json Work products List
         * - :need:`wp__sw_implementation`
           - :need:`gd_guidl__implementation`
           - :ndf:`copy('status', need_id='gd_guidl__implementation')`
-          - `json .h/.cpp <https://github.com/eclipse-score/baselibs/tree/main/score/json>`_, `json/design <https://github.com/eclipse-score/baselibs/tree/main/score/json/detailed_design>`_
+          - `json .h/.cpp <https://github.com/eclipse-score/baselibs/tree/main/score/json>`_, :need:`doc__json_detailed_design`
 
         * - :need:`wp__verification_sw_unit_test`
           - :need:`gd_guidl__verification_guide`
@@ -777,76 +777,10 @@ Component json Work products List
           - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
           - <Link to WP>
 
-
-Component vajson Work products List
------------------------------------
-
-.. list-table:: Component vajson Work products
-        :header-rows: 1
-
-        * - Work product Id
-          - Link to process
-          - Process status
-          - Link to WP
-
-        * - :need:`wp__requirements_comp`
-          - :need:`gd_temp__req_comp_req`
-          - :ndf:`copy('status', need_id='gd_temp__req_comp_req')`
-          - :need:`doc__vajson_requirements`
-
-        * - :need:`wp__requirements_comp_aou`
-          - :need:`gd_temp__req_aou_req`
-          - :ndf:`copy('status', need_id='gd_temp__req_aou_req')`
-          - :need:`doc__vajson_requirements`
-
-        * - :need:`wp__requirements_inspect`
-          - :need:`gd_chklst__req_inspection`
-          - :ndf:`copy('status', need_id='gd_chklst__req_inspection')`
-          - <Link to WP>, <https://github.com/eclipse-score/baselibs/issues/642>`_
-
-        * - :need:`wp__component_arch`
-          - :need:`gd_temp__arch_comp`
-          - :ndf:`copy('status', need_id='gd_temp__arch_comp')`
-          - :need:`doc__vajson_architecture`
-
-        * - :need:`wp__sw_arch_verification`
-          - :need:`gd_chklst__arch_inspection_checklist`
-          - :ndf:`copy('status', need_id='gd_chklst__arch_inspection_checklist')`
-          - <Link to WP>, <https://github.com/eclipse-score/baselibs/issues/642>`_
-
-        * - :need:`wp__sw_component_fmea`
-          - :need:`gd_temp__comp_saf_fmea`
-          - :ndf:`copy('status', need_id='gd_temp__comp_saf_fmea')`
-          - <Link to WP>, <https://github.com/eclipse-score/baselibs/issues/642>`_
-
-        * - :need:`wp__sw_component_dfa`
-          - :need:`gd_temp__comp_saf_dfa`
-          - :ndf:`copy('status', need_id='gd_temp__comp_saf_dfa')`
-          - <Link to WP>, <https://github.com/eclipse-score/baselibs/issues/642>`_
-
-        * - :need:`wp__sw_implementation`
-          - :need:`gd_guidl__implementation`
-          - :ndf:`copy('status', need_id='gd_guidl__implementation')`
-          - `parser <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/parser>`_, `writer <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/writer>`_, :need:`doc__vajson_detailed_design`
-
-        * - :need:`wp__verification_sw_unit_test`
-          - :need:`gd_guidl__verification_guide`
-          - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
-          - ``*_test.cpp``: `parser <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/parser>`_, `writer <https://github.com/eclipse-score/baselibs/tree/main/score/json/internal/writer>`_
-
-        * - :need:`wp__sw_implementation_inspection`
-          - :need:`gd_chklst__impl_inspection_checklist`
-          - :ndf:`copy('status', need_id='gd_chklst__impl_inspection_checklist')`
-          - <Link to WP>, <https://github.com/eclipse-score/baselibs/issues/642>`_
-
-        * - :need:`wp__verification_comp_int_test`
-          - :need:`gd_guidl__verification_guide`
-          - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
-          - <Link to WP>, <https://github.com/eclipse-score/baselibs/issues/642>`_
-
-Note: vajson is used as a realization of json read and write. This component was already qualified and used as part of several automotive products.
-In S-CORE vajson is not used as is, but needs to be modified (e.g. to resolve dependencies from the Middleware stack it originates).
-Consequently there is no component qualification planned according to Iso 26262 part 8 clause 12
+Note: The JSON component contains code of external origin that has been modified for S-CORE, see :need:`doc__json`.
+It is therefore not reused as an unchanged software component.
+It is developed according to ISO 26262 part 6 and the S-CORE process, with the work products listed above, and does not rely on evidence from before the modification.
+Consequently there is no component qualification planned according to ISO 26262 part 8 clause 12.
 
 Other Component
 ---------------

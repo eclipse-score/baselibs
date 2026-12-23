@@ -125,7 +125,7 @@ TEST(StructureParserBoolTest, RejectsFalseAsKey)
 
 TEST(StructureParserBoolTest, RejectsMalformedLiteralWithReason)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description",

@@ -104,7 +104,7 @@ TEST(StructureParserStringTest, PropagatesOnStringError)
 /// Tests that the two-character JSON string escapes are decoded before the string callback.
 TEST(StructureParserStringTest, DecodesTwoCharacterEscapes)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode");
+    RecordProperty("PartiallyVerifies", "comp_req__json__string_decoding");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that standard JSON string escapes are decoded before the callback.");
@@ -117,7 +117,7 @@ TEST(StructureParserStringTest, DecodesTwoCharacterEscapes)
 /// Tests that Unicode escapes are decoded into UTF-8, for every UTF-8 sequence length.
 TEST(StructureParserStringTest, DecodesUnicodeEscapesToUtf8)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode");
+    RecordProperty("PartiallyVerifies", "comp_req__json__string_decoding");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "equivalence-classes");
     RecordProperty("Description", "Check that Unicode escapes are decoded into UTF-8 for every sequence length.");
@@ -146,7 +146,7 @@ TEST(StructureParserStringTest, DecodesUnicodeEscapesToUtf8)
 /// Tests Unicode escapes in context, including boundary values and non-recursive decoding.
 TEST(StructureParserStringTest, DecodesUnicodeEscapesAtUtf8LengthBoundaries)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode");
+    RecordProperty("PartiallyVerifies", "comp_req__json__string_decoding");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("Description",
@@ -207,7 +207,7 @@ TEST(StructureParserStringTest, DecodesUnicodeEscapesAtUtf8LengthBoundaries)
 /// Tests that a Unicode escape is decoded when it appears in an object key.
 TEST(StructureParserStringTest, DecodesUnicodeEscapeInKey)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode");
+    RecordProperty("PartiallyVerifies", "comp_req__json__string_decoding");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description", "Check that a required control-character escape in an object key is decoded.");
@@ -224,7 +224,7 @@ TEST(StructureParserStringTest, DecodesUnicodeEscapeInKey)
 /// Tests that valid UTF-8 present directly in the input is passed on unchanged.
 TEST(StructureParserStringTest, PassesValidUtf8Through)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__unicode, comp_req__vajson__utf8_validation");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization, comp_req__json__deserialization_utf8");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Description",

@@ -451,7 +451,7 @@ Currently, the following data types can be serialized to and from JSON:
 
 ## Design
 
-[Detailed design](detailed_design/README.md)
+The design of the library is described in the detailed design of the component documentation.
 
 ## Constraints
 
