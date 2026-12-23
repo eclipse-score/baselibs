@@ -103,6 +103,23 @@ class UnistdMock : public Unistd
 
     MOCK_METHOD(score::cpp::expected_blank<score::os::Error>, setgid, (const gid_t gid), (const, noexcept, override));
 
+    MOCK_METHOD(score::cpp::expected_blank<score::os::Error>,
+                setpgid,
+                (const pid_t pid, const pid_t pgid),
+                (const, noexcept, override));
+
+    MOCK_METHOD(score::cpp::expected_blank<score::os::Error>,
+                setgroups,
+                (const std::size_t size, const gid_t* list),
+                (const, noexcept, override));
+
+    MOCK_METHOD((score::cpp::expected<pid_t, score::os::Error>), fork, (), (const, noexcept, override));
+
+    MOCK_METHOD(score::cpp::expected_blank<score::os::Error>,
+                execve,
+                (const char* path, char* const argv[], char* const envp[]),
+                (const, noexcept, override));
+
     MOCK_METHOD((score::cpp::expected<ssize_t, score::os::Error>),
                 readlink,
                 (const char* path, char* buf, const size_t bufsize),

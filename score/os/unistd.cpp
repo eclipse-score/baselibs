@@ -12,10 +12,14 @@
  ********************************************************************************/
 #include "score/os/unistd.h"
 
+#include <score/utility.hpp>
+
 #include <fcntl.h>
+#include <grp.h>
 #include <unistd.h>
 
 #include <cerrno>
+#include <limits>
 
 #if defined(__QNX__)
 #include <process.h>
@@ -288,6 +292,73 @@ score::cpp::expected_blank<score::os::Error> score::os::internal::UnistdImpl::se
     /* This path is covered within QNX tests, but not for Linux: score/os/test/qnx/unistd_test.cpp */
     return {};
 }
+
+score::cpp::expected_blank<score::os::Error> score::os::internal::UnistdImpl::setpgid(const pid_t pid,
+                                                                                      const pid_t pgid) const noexcept
+{
+    if (::setpgid(pid, pgid) == -1)
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno());
+    }
+    return {};
+}
+
+score::cpp::expected_blank<score::os::Error> score::os::internal::UnistdImpl::setgroups(
+    const std::size_t size,
+    const gid_t* const list) const noexcept
+{
+    // The OS interface takes an int (QNX) or a size_t that the kernel truncates to an int (Linux). A size above the int
+    // range is rejected here, since a truncated size could silently clear or shrink the group list.
+    if (size > static_cast<std::size_t>(std::numeric_limits<std::int32_t>::max()))
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL));
+    }
+// Suppress "AUTOSAR C++14 A16-0-1" rule findings. This rule stated: "The pre-processor shall only be used for
+// unconditional and conditional file inclusion and include guards, and using the following directives: (1) #ifndef,
+// #ifdef, (3) #if, (4) #if defined, (5) #elif, (6) #else, (7) #define, (8) #endif, (9) #include.".
+// Rationale: The parameter type of setgroups() differs between Linux and QNX.
+// coverity[autosar_cpp14_a16_0_1_violation]
+#ifdef __QNX__
+    const auto native_size = static_cast<std::int32_t>(size);
+// coverity[autosar_cpp14_a16_0_1_violation], see above rationale
+#else
+    const auto native_size = size;
+// coverity[autosar_cpp14_a16_0_1_violation], see above rationale
+#endif  // __QNX__
+    // Suppressed here because usage of this OSAL method is on banned list
+    // NOLINTNEXTLINE(score-banned-function) see comment above
+    if (::setgroups(native_size, list) == -1)
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno());
+    }
+    return {};
+}
+
+score::cpp::expected<pid_t, score::os::Error> score::os::internal::UnistdImpl::fork() const noexcept
+{
+    // Suppressed here because usage of this OSAL method is on banned list
+    // NOLINTNEXTLINE(score-banned-function) see comment above
+    const pid_t output = ::fork();
+    if (output == -1)
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno());
+    }
+    return output;
+}
+
+// Wrapped function requires C-style array params
+// NOLINTBEGIN(modernize-avoid-c-arrays) see comment above
+score::cpp::expected_blank<score::os::Error> score::os::internal::UnistdImpl::execve(const char* const path,
+                                                                                     char* const argv[],
+                                                                                     char* const envp[]) const noexcept
+{
+    // Suppressed here because usage of this OSAL method is on banned list
+    // NOLINTNEXTLINE(score-banned-function) see comment above
+    score::cpp::ignore = ::execve(path, argv, envp);
+    // execve() returns only on failure.
+    return score::cpp::make_unexpected(score::os::Error::createFromErrno());
+}
+// NOLINTEND(modernize-avoid-c-arrays)
 
 score::cpp::expected<ssize_t, score::os::Error>
 score::os::internal::UnistdImpl::readlink(const char* const path, char* const buf, const size_t bufsize) const noexcept

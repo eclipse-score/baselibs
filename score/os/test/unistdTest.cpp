@@ -21,8 +21,14 @@
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#include <algorithm>
+#include <array>
 #include <chrono>
+#include <limits>
 #include <thread>
+#include <tuple>
 
 #if defined(__QNX__)
 #include <sys/procmgr.h>
@@ -1253,6 +1259,210 @@ TEST_F(UnistdFixture, GetpwnamReturnsErrorIfPassInvalidUser)
     const auto val = unit_->getpwnam_r(kUserName, &pwd, buffer.data(), buffer.size(), &result);
     EXPECT_TRUE(val.has_value());
     EXPECT_EQ(result, nullptr);
+}
+
+TEST_F(UnistdFixture, ForkReturnsZeroToChildAndChildPidToParent)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that fork creates a child that sees the value 0 and a parent that gets the pid of the "
+                   "child.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    constexpr int kChildExitCode{42};
+
+    // When forking
+    const auto result = unit_->fork();
+    ASSERT_TRUE(result.has_value());
+
+    // Then the child gets 0 and leaves without running any test code
+    if (result.value() == 0)
+    {
+        ::_exit(kChildExitCode);
+    }
+
+    // And the parent gets the pid of that child
+    EXPECT_GT(result.value(), 0);
+    int status{};
+    ASSERT_EQ(::waitpid(result.value(), &status, 0), result.value());
+    ASSERT_TRUE(WIFEXITED(status));
+    EXPECT_EQ(WEXITSTATUS(status), kChildExitCode);
+}
+
+TEST_F(UnistdFixture, ExecveReturnsErrorIfPassNonExistingPath)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that execve returns ENOENT and keeps the process running for a missing file.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    char program_name[] = "executable";
+    std::array<char*, 2> argv{program_name, nullptr};  // QNX rejects an empty argv with EINVAL
+    std::array<char*, 1> envp{nullptr};
+
+    const auto result = unit_->execve("/non/existing/executable", argv.data(), envp.data());
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), Error::createFromErrno(ENOENT));
+}
+
+#if defined(__linux__)
+TEST_F(UnistdFixture, ExecveReplacesProcessImageOfForkedChild)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that a forked child that calls execve runs the new program, observed by its exit code.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    constexpr int kProgramExitCode{7};
+    char shell[] = "/bin/sh";
+    char option[] = "-c";
+    char command[] = "exit 7";
+    std::array<char*, 4> argv{shell, option, command, nullptr};
+    std::array<char*, 1> envp{nullptr};
+
+    const auto fork_result = unit_->fork();
+    ASSERT_TRUE(fork_result.has_value());
+    if (fork_result.value() == 0)
+    {
+        std::ignore = unit_->execve(shell, argv.data(), envp.data());
+        ::_exit(127);  // only reached if execve failed
+    }
+
+    int status{};
+    ASSERT_EQ(::waitpid(fork_result.value(), &status, 0), fork_result.value());
+    ASSERT_TRUE(WIFEXITED(status));
+    EXPECT_EQ(WEXITSTATUS(status), kProgramExitCode);
+}
+#endif
+
+TEST_F(UnistdFixture, SetpgidReturnsErrorIfPassNegativeGroupId)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that setpgid with a negative process group id returns EINVAL.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    const auto result = unit_->setpgid(0, -1);
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), Error::createFromErrno(EINVAL));
+}
+
+TEST_F(UnistdFixture, SetpgidMakesCallingProcessLeaderOfNewGroup)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that setpgid(0, 0) in a forked child makes the child the leader of a new process group.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    ForkAndExpectTrue([this]() noexcept {
+        const auto result = unit_->setpgid(0, 0);
+        return result.has_value() && (::getpgrp() == ::getpid());
+    });
+}
+
+TEST_F(UnistdFixture, SetgroupsReturnsErrorIfPassTooLargeSize)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that setgroups with a size that does not fit the OS interface returns EINVAL.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    const auto result = unit_->setgroups(std::numeric_limits<std::size_t>::max(), nullptr);
+
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), Error::createFromErrno(EINVAL));
+
+    // A size above 32 bits would be truncated by the OS interface and could silently clear the groups
+    if constexpr (sizeof(std::size_t) > sizeof(std::uint32_t))
+    {
+        constexpr std::size_t kSizeOverflowingInt{static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max()) +
+                                                  1U};
+        const auto truncated_result = unit_->setgroups(kSizeOverflowingInt, nullptr);
+
+        ASSERT_FALSE(truncated_result.has_value());
+        EXPECT_EQ(truncated_result.error(), Error::createFromErrno(EINVAL));
+    }
+}
+
+TEST_F(UnistdFixture, SetgroupsReturnsErrorIfCallerIsNotPrivileged)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description", "Check that setgroups without the privilege to change group ids returns EPERM.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    ForkAndExpectTrue([this]() noexcept {
+#if defined(__QNX__)
+        const auto remove_setgid_capability = PROCMGR_AID_SETGID | PROCMGR_AOP_DENY | PROCMGR_ADN_ROOT;
+        const auto cap_result = procmgr_ability(0, remove_setgid_capability, PROCMGR_AID_EOL);
+        if (cap_result != 0)
+        {
+            return false;  // without the removed ability the EPERM below would not prove anything
+        }
+#else
+        if (::geteuid() == 0)
+        {
+            std::ignore = ::setuid(1);  // drops the privileges of root
+        }
+#endif
+        // A group list that differs from the current one, since QNX only checks the ability if the groups change
+        const int current_group_count = ::getgroups(0, nullptr);
+        if (current_group_count < 0)
+        {
+            return false;
+        }
+        const std::array<gid_t, 1> groups{::getgid() + 1};
+        const std::size_t size = (current_group_count > 0) ? 0U : groups.size();
+        const auto result = unit_->setgroups(size, groups.data());
+        return !result.has_value() && (result.error() == Error::createFromErrno(EPERM));
+    });
+}
+
+TEST_F(UnistdFixture, SetgroupsSetsAndClearsSupplementaryGroups)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_operation_delegation");
+    RecordProperty("Description",
+                   "Check that setgroups applies the given group list and that a size of 0 removes all groups.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    if (::geteuid() != 0)
+    {
+        GTEST_SKIP() << "Changing the supplementary groups requires a privileged process.";
+    }
+
+    // The child changes only its own groups, so the process of the test keeps its groups
+    ForkAndExpectTrue([this]() noexcept {
+        const std::array<gid_t, 2> groups{1001, 1002};
+        if (!unit_->setgroups(groups.size(), groups.data()).has_value())
+        {
+            return false;
+        }
+        std::array<gid_t, 8> current_groups{};
+        const int count = ::getgroups(static_cast<int>(current_groups.size()), current_groups.data());
+        if (count != static_cast<int>(groups.size()))
+        {
+            return false;
+        }
+        const auto end = current_groups.begin() + count;
+        if ((std::find(current_groups.begin(), end, groups[0]) == end) ||
+            (std::find(current_groups.begin(), end, groups[1]) == end))
+        {
+            return false;
+        }
+
+        if (!unit_->setgroups(0U, nullptr).has_value())
+        {
+            return false;
+        }
+        return ::getgroups(0, nullptr) == 0;
+    });
 }
 
 }  // namespace
