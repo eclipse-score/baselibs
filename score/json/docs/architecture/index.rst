@@ -18,7 +18,7 @@ JSON Component Architecture
 .. document:: JSON Architecture
    :id: doc__json_architecture
    :status: draft
-   :version: 5
+   :version: 6
    :safety: ASIL_B
    :security: YES
    :realizes: wp__component_arch[version==1]
@@ -67,14 +67,14 @@ The parser and the writer do not depend on each other.
 Both operate on the data model:
 
 * The parser reads JSON data from a file or a buffer.
-  An internal structure parser checks the grammar and reports each JSON element as an event, and the parser builds the data model from these events.
+  An internal parser checks the grammar and builds the data model while it reads the JSON data.
 * The writer traverses the data model and formats it as JSON data in a compact or a pretty-printed layout.
 
 The internal units are described in :need:`doc__json_detailed_design`.
 
 Design Decisions:
 
-The parser separates reading JSON data from building the data model by an internal event interface, so that the grammar check does not depend on the data model.
+The parser checks the grammar and builds the data model in one step, so that the open objects and lists are tracked in one place and no internal interface separates the grammar check from the data model.
 
 The writer produces compact and pretty-printed output from the same implementation.
 
@@ -125,7 +125,7 @@ Dynamic Architecture
    :security: YES
    :safety: ASIL_B
    :status: valid
-   :version: 10
+   :version: 11
    :fulfils: comp_req__json__deserialization[version==2], comp_req__json__malformed_data[version==1], comp_req__json__hex_integers[version==1], comp_req__json__string_decoding[version==1], comp_req__json__deserialization_utf8[version==1], comp_req__json__user_format[version==1], comp_req__json__duplicate_member_names[version==2], comp_req__json__parsing_error_reason[version==2], comp_req__json__maximum_nesting_depth[version==1], comp_req__json__maximum_value_count[version==1], comp_req__json__parse_heap_bound[version==1]
    :belongs_to: comp__baselibs_json[version==3]
 
@@ -136,28 +136,20 @@ Dynamic Architecture
 
       actor User
       participant "JsonParser" as Parser
-      participant "StructureParser" as Reader
+      participant "Internal parser" as Reader
 
       User -> Parser : FromBuffer(buffer)
-      Parser -> Reader : Parse()
+      Parser -> Reader : Parse(buffer)
       loop until the end of the document or an error
         Reader -> Reader : read next token
-        alt malformed JSON
+        break malformed JSON, duplicate member name, maximum nesting depth or number of values exceeded, or number outside the supported range
           Reader --> Parser : parsing error
-        else well-formed
-          Reader -> Parser : event (value, key, start/end of object or list)
-          alt duplicate member name, maximum nesting depth or number of values exceeded, or number outside the supported range
-            Parser --> Reader : parsing error
-          else valid
-            Parser -> Parser : add element to the data model
-          end
+          Parser --> User : parsing error with reason
         end
+        Reader -> Reader : add element to the data model
       end
-      alt parsing error
-        Parser --> User : parsing error with reason
-      else end of document
-        Parser --> User : data model
-      end
+      Reader --> Parser : data model or parsing error
+      Parser --> User : data model or parsing error with reason
       @enduml
 
 .. comp_arc_dyn:: JSON read file dynamic view
@@ -176,7 +168,7 @@ Dynamic Architecture
 
       actor User
       participant "JsonParser" as Parser
-      participant "JsonData" as Data
+      participant "ReadFile" as Data
 
       User -> Parser : FromFile(path)
       Parser -> Data : load file

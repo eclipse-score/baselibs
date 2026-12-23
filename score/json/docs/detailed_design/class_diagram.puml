@@ -103,7 +103,7 @@ class score::json::JsonParser {
 }
 
 score::json::JsonParser --> score::json::Error : use
-score::json::JsonParser --> score::json::internal::parser::JsonData : use
+score::json::JsonParser --> score::json::internal::parser::ReadFile : use
 
 
 enum score::json::Formatting {
@@ -151,32 +151,12 @@ class score::json::internal::Utf8Validation <<free functions>> #LightSteelBlue {
 }
 
 
-enum score::json::internal::parser::ParserState #LightSteelBlue
-
-
-class score::json::internal::parser::ParserResult <<typedef>> #LightSteelBlue
-
-
-abstract class score::json::internal::parser::StructureParser #LightSteelBlue {
-  +Parse(): score::Result<void>
-  -{abstract} OnNull(): ParserResult
-  -{abstract} OnBool(value: bool): ParserResult
-  -{abstract} OnNumber(value: JsonNumber): ParserResult
-  -{abstract} OnString(value: CStringView): ParserResult
-  -{abstract} OnKey(key: CStringView): ParserResult
-  -{abstract} OnStartObject(): ParserResult
-  -{abstract} OnEndObject(): ParserResult
-  -{abstract} OnStartArray(): ParserResult
-  -{abstract} OnEndArray(): ParserResult
+class score::json::internal::parser::Parser #LightSteelBlue {
+  +Parse(): score::Result<Any>
 }
 
-class score::json::internal::parser::StructureValidator #LightSteelBlue
-
-class score::json::internal::parser::JsonOps #LightSteelBlue
-
-class score::json::internal::parser::JsonData #LightSteelBlue {
-  +JsonData(document: std::string_view)
-  +{static} FromFile(path: std::string_view, max_size: std::size_t): score::Result<JsonData>
+class score::json::internal::parser::ReadFile <<free function>> #LightSteelBlue {
+  {static}+ReadFile(path: std::string_view, max_size: std::size_t): score::Result<std::vector<char>>
 }
 
 class score::json::internal::parser::JsonNumber #LightSteelBlue {
@@ -186,25 +166,13 @@ class score::json::internal::parser::JsonNumber #LightSteelBlue {
 
 class score::json::internal::parser::NumberParser #LightSteelBlue
 
-score::json::internal::parser::StructureParser <|-- AnyTreeBuilder
-score::json::internal::parser::StructureParser *-- score::json::internal::parser::StructureValidator
-score::json::internal::parser::StructureParser *-- score::json::internal::parser::JsonOps
-score::json::internal::parser::StructureParser --> score::json::internal::parser::JsonNumber : use
-score::json::internal::parser::StructureParser --> score::json::internal::Utf8Validation : use
-score::json::internal::parser::JsonOps --> score::json::internal::parser::JsonData : use
+score::json::JsonParser --> score::json::internal::parser::Parser : use
+score::json::internal::parser::Parser *-- score::json::Any
+score::json::internal::parser::Parser --> score::json::Error : use
+score::json::internal::parser::Parser --> score::Result : use
+score::json::internal::parser::Parser --> score::json::internal::parser::JsonNumber : use
+score::json::internal::parser::Parser --> score::json::internal::Utf8Validation : use
 score::json::internal::parser::JsonNumber --> score::json::internal::parser::NumberParser : use
-
-
-class AnyTreeBuilder <<internal to JsonParser>> #LightSteelBlue {
-  +GetData(): score::Result<Any>
-}
-
-score::json::JsonParser --> AnyTreeBuilder : use
-AnyTreeBuilder *-- score::json::Any
-AnyTreeBuilder --> score::json::Error : use
-AnyTreeBuilder --> score::Result : use
-AnyTreeBuilder --> score::json::internal::parser::ParserResult : use
-AnyTreeBuilder --> score::json::internal::parser::ParserState : use
 
 
 class score::json::Any {

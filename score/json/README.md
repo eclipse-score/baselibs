@@ -489,7 +489,7 @@ Use decimal numbers for documents that must be interoperable with other RFC 8259
 For the most up to date information on Requirements please follow the provided links to CodeBeamer.
 
 Adaptive Platform SW Safety Requirements
-- [The users of the JSON library SHALL guarantee the integrity of the data used to initialize the `score::json::internal::parser::JsonData` buffer.](broken_link_c/issue/6576406)
+- [The users of the JSON library SHALL guarantee the integrity of the data passed to the JSON parser.](broken_link_c/issue/6576406)
 
 [SW Component Requirements](broken_link_c/tracker/566325?workingSetId=-1&layout_name=document&subtreeRoot=5310849)
 - The JSON-Library shall support at least the functional set of RFC-8259.

@@ -19,12 +19,12 @@ DFA (Dependent Failure Analysis)
 .. document:: JSON DFA
    :id: doc__json_dfa
    :status: draft
-   :version: 3
+   :version: 4
    :safety: ASIL_B
    :security: NO
    :realizes: wp__sw_component_dfa[version==1]
 
-The analysis covers communication between the structure parser and the data model builder, and between the component and the libraries it uses.
+The analysis covers communication between the component and the libraries it uses.
 All of them share one memory space.
 The used libraries are all libraries that the JSON component depends on directly or transitively, including the C++ standard library.
 The libraries from score_baselibs are covered by their own safety analyses.
@@ -56,31 +56,31 @@ Receiving function is affected by information that is false, lost, sent multiple
   * - CO_01_01
     - Information passed via argument through a function call, or via writing/reading a variable being global to the two software functions (data flow)
     - Yes
-    - The data model builder receives parser callback arguments and the component calls used libraries, :need:`comp_saf_dfa__json__callback_events`, :need:`comp_saf_dfa__json__ffi`
+    - The component calls used libraries, :need:`comp_saf_dfa__json__ffi`
   * - CO_01_02
     - Data or message corruption / repetition / loss / delay / masquerading or incorrect addressing of information
-    - yes
-    - Callback values can be corrupted or omitted between the structure parser and the data model builder, :need:`comp_saf_dfa__json__callback_events`
+    - no
+    - The component has no internal interface that passes messages. Function calls to used libraries are covered by CO_01_01.
   * - CO_01_03
     - Insertion / sequence of information
-    - yes
-    - Callback events can be inserted, omitted or reordered, :need:`comp_saf_dfa__json__callback_events`
+    - no
+    - The component has no internal interface that passes a sequence of messages.
   * - CO_01_04
     - Corruption of information, inconsistent data
-    - yes
-    - Inconsistent key, value or container events can produce an incorrect data model, :need:`comp_saf_dfa__json__callback_events`
+    - no
+    - Function calls to used libraries are covered by CO_01_01.
   * - CO_01_05
     - Asymmetric information sent from a sender to multiple receivers, so that not all defined receivers have the same information
     - no
-    - One callback stream has one receiver.
+    - A function call has one receiver.
   * - CO_01_06
     - Information from a sender received by only a subset of the receivers
     - no
-    - One callback stream has one receiver.
+    - A function call has one receiver.
   * - CO_01_07
     - Blocking access to a communication channel
     - no
-    - The callback interface is synchronous and has no independently shared channel.
+    - Function calls are synchronous and have no independently shared channel.
 
 Shared information inputs
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -193,21 +193,6 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :version: 1
 
    Libraries outside score_baselibs, including the C++ standard library, are required to be provided at least as ASIL_B.
-
-.. comp_saf_dfa:: JSON parser callback events
-   :violates: comp_arc_sta__baselibs__json[version==8]
-   :id: comp_saf_dfa__json__callback_events
-   :failure_id: CO_01_01,CO_01_02,CO_01_03,CO_01_04
-   :failure_effect: Missing, corrupted, duplicated or misordered parser events can cause the data model builder to build a data model that differs from the input.
-   :mitigated_by: comp_req__json__deserialization[version==2], comp_req__json__user_format[version==1]
-   :mitigation_issue: https://github.com/eclipse-score/baselibs/issues/1172
-   :sufficient: no
-   :status: draft
-   :version: 1
-
-   The structure validator checks input grammar and callback errors are propagated to the caller.
-   Tests verify nominal event sequences and parsed values, but no measure is established to detect arbitrary corruption at this internal interface.
-   Mitigation for a faulty callback stream remains unresolved.
 
 .. comp_saf_dfa:: JSON numeric locale
    :violates: comp_arc_sta__baselibs__json[version==8]

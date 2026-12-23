@@ -18,7 +18,7 @@ JSON Component Detailed Design
 .. document:: JSON Detailed Design
    :id: doc__json_detailed_design
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: YES
    :realizes: wp__sw_implementation[version==1]
@@ -57,20 +57,11 @@ Units
      - ``IJsonParser``, ``JsonParser``
      - Public parser interface and its implementation.
    * - Parser
-     - ``AnyTreeBuilder``
-     - Builds the data model from parser events and enforces the limits on the data model.
+     - ``Parser``
+     - Reads a JSON document, checks its grammar and limits, and builds the data model.
    * - Parser
-     - ``StructureParser``
-     - Reads the tokens of a JSON document and reports each element as an event.
-   * - Parser
-     - ``StructureValidator``
-     - Checks the order of the tokens of a JSON document.
-   * - Parser
-     - ``JsonData``
-     - Holds the JSON data of a file or a buffer and the buffer for the current string.
-   * - Parser
-     - ``JsonOps``
-     - Reads characters and character sequences from the JSON data.
+     - ``ReadFile``
+     - Reads a JSON file of limited size into memory.
    * - Parser
      - ``JsonNumber``, ``NumberParser``
      - Check the grammar of a number and convert it to an arithmetic type.
@@ -123,24 +114,20 @@ Parser
    hide footbox
 
    participant "JsonParser" as Parser
-   participant "JsonData" as Data
-   participant "AnyTreeBuilder\n(StructureParser)" as Builder
-   participant "JsonOps" as Ops
-   participant "StructureValidator" as Validator
+   participant "ReadFile" as File
+   participant "Parser" as Internal
 
-   alt FromFile
-     Parser -> Data : FromFile(path, maximum size)
-   else FromBuffer
-     Parser -> Data : JsonData(buffer)
+   opt FromFile
+     Parser -> File : ReadFile(path, maximum size)
+     File --> Parser : file content or error
    end
-   Parser -> Builder : GetData()
-   Builder -> Builder : Parse()
+   Parser -> Internal : Parse(JSON data)
    loop until the end of the document or an error
-     Builder -> Ops : skip whitespace and take the next character
-     Builder -> Validator : check that the token is allowed here
-     Builder -> Builder : event handler adds the element to the data model
+     Internal -> Internal : skip whitespace and take the next character
+     Internal -> Internal : check that the token is allowed here
+     Internal -> Internal : add the element to the data model
    end
-   Builder --> Parser : data model or error
+   Internal --> Parser : data model or error
    @enduml
 
 Reading the input
@@ -154,15 +141,16 @@ A UTF-8 byte order mark at the start of the JSON data is skipped.
 Grammar
 ^^^^^^^
 
-``StructureParser`` processes a document from its start to its end without recursion.
-``StructureValidator`` keeps the open objects and lists and rejects a token that is not allowed at its position.
+``Parser`` processes a document from its start to its end without recursion.
+It keeps the open objects and lists on one stack and rejects a token that is not allowed at its position.
 A document that is empty or that ends before all objects and lists are closed is rejected.
+A second member with the same name in one object is rejected.
 
 Strings
 ^^^^^^^
 
-The parser decodes the two-character escape sequences and the ``\uXXXX`` escape sequences before it reports a string or a member name.
-An escaped code point is reported UTF-8 encoded, and a UTF-16 surrogate pair is combined into the single code point it denotes.
+The parser decodes the two-character escape sequences and the ``\uXXXX`` escape sequences before it adds a string or a member name to the data model.
+An escaped code point is stored UTF-8 encoded, and a UTF-16 surrogate pair is combined into the single code point it denotes.
 The parser rejects malformed escape sequences, unpaired surrogates, unescaped control characters and bytes that are not well-formed UTF-8.
 
 Numbers
@@ -175,22 +163,14 @@ A number is stored in the first type of the following sequence that can hold it:
 A decimal integer outside the 64-bit range is therefore stored as a double and can lose precision.
 A number that none of these types can hold is rejected.
 
-Events
-^^^^^^
-
-``StructureParser`` reports each element through a virtual event handler: null, boolean, number, string, member name, start and end of an object, start and end of a list.
-Each event handler returns whether parsing continues, stops or fails.
-``AnyTreeBuilder`` rejects a second member with the same name in one object.
-
 Limits
 ^^^^^^
 
-Each parse call creates its own ``AnyTreeBuilder``, so no limit counter is carried over to a later call.
-The builder keeps the open objects and lists on a stack, whose size is the nesting depth.
-It rejects a new object or list if the stack already holds 64 entries, before the new container is added to the data model.
-``StructureValidator`` may at that point hold one additional open container.
+Each parse call creates its own ``Parser``, so no limit counter is carried over to a later call.
+The size of the stack of open objects and lists is the nesting depth.
+The parser rejects a new object or list if the stack already holds 64 entries, before the new container is added to the data model.
 Therefore partial and complete data models contain at most 64 nested containers.
-The builder also counts the values and rejects the value that exceeds 1048576.
+The parser also counts the values and rejects the value that exceeds 1048576.
 
 The nesting depth limit is not a platform-qualified stack bound, see :need:`aou_req__json__stack_budget`.
 The limits do not apply to a data model that the application creates or modifies.
@@ -236,9 +216,7 @@ Parse and write operations on separate data therefore do not interfere with each
 Design Decisions
 ----------------
 
-* The parser reports events instead of creating the data model itself, so that the grammar check does not depend on the data model.
-* The event handlers are virtual functions.
-  This avoids templates in the parser at the cost of a call through the virtual method table.
+* The parser creates the data model while it checks the grammar, so that the parsing rules and the open objects and lists are in one place.
 * The compact and the pretty-printed layout are produced by the same traversal, so that they differ only in whitespace.
 * The public parser and writer are interfaces, so that users can replace them by test doubles.
 
@@ -250,5 +228,4 @@ Used Libraries
 * ``score/filesystem`` for reading and writing files.
 * ``score/string_manipulation`` for the member names of objects.
 * ``score/language/futurecpp`` for backports of newer standard library facilities and for assertions.
-* ``score/language/safecpp`` for null-terminated string views.
 * ``score/static_reflection_with_serialization`` for the declarative conversion.
