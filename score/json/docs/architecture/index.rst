@@ -18,7 +18,7 @@ JSON Component Architecture
 .. document:: JSON Architecture
    :id: doc__json_architecture
    :status: draft
-   :version: 4
+   :version: 5
    :safety: ASIL_B
    :security: YES
    :realizes: wp__component_arch[version==1]
@@ -59,38 +59,35 @@ See the "fulfils" links in static and dynamic architecture below.
 Description
 -----------
 
-The component provides the public API, which consists of the parser and writer interfaces together with their implementations and the data model.
-The parser and the writer use internal vaJson code for parsing, output formatting and string escaping.
+The component provides the public API, which consists of the parser and writer interfaces together with their implementations, the data model and the declarative conversion.
 There is exactly one parser implementation and exactly one writer implementation.
 Neither is selectable at build time or at run time.
 
-The vaJson code has a parser part and a writer part, which do not depend on each other:
+The parser and the writer do not depend on each other.
+Both operate on the data model:
 
-* The parser part reads JSON data from a file or a buffer and reports each JSON element as an event.
-  The parser of the component uses these events to build the data model.
-* The writer part formats JSON data for output in a compact or a pretty-printed layout and escapes strings.
+* The parser reads JSON data from a file or a buffer.
+  An internal structure parser checks the grammar and reports each JSON element as an event, and the parser builds the data model from these events.
+* The writer traverses the data model and formats it as JSON data in a compact or a pretty-printed layout.
 
-The vaJson code does not depend on the public API or the data model.
-Its structure is described in :need:`doc__vajson_detailed_design`.
+The internal units are described in :need:`doc__json_detailed_design`.
 
 Design Decisions:
 
-The vaJson parser from Vector is used for parsing, because it comes with ASIL D qualification evidence.
+The parser separates reading JSON data from building the data model by an internal event interface, so that the grammar check does not depend on the data model.
 
-JSON writing is built on the vaJson output formatting and string escaping.
 The writer produces compact and pretty-printed output from the same implementation.
 
 The public API consists of interfaces (parser and writer) so that users can replace them by test doubles.
 
 Design Constraints:
 
-The public API and the observable behavior of the parser and the writer do not depend on the internal structure of vaJson.
+The public API and the observable behavior of the parser and the writer do not depend on the internal units.
 
 Rationale Behind Architecture Decomposition
 *******************************************
 
-Keeping the vaJson code internal separates the stable public API and data model from the imported parsing engine.
-This keeps the imported code, and the evidence that comes with it, isolated from the API that users depend on.
+Keeping the units for reading and formatting JSON data internal allows changing them without affecting the public API and the data model that users depend on.
 
 Static Architecture
 -------------------
@@ -139,18 +136,18 @@ Dynamic Architecture
 
       actor User
       participant "JsonParser" as Parser
-      participant "vaJson\n(JsonData, StructureParser)" as VaJson
+      participant "StructureParser" as Reader
 
       User -> Parser : FromBuffer(buffer)
-      Parser -> VaJson : Parse()
+      Parser -> Reader : Parse()
       loop until the end of the document or an error
-        VaJson -> VaJson : read next token
+        Reader -> Reader : read next token
         alt malformed JSON
-          VaJson --> Parser : parsing error
+          Reader --> Parser : parsing error
         else well-formed
-          VaJson -> Parser : event (value, key, start/end of object or list)
+          Reader -> Parser : event (value, key, start/end of object or list)
           alt duplicate member name, maximum nesting depth or number of values exceeded, or number outside the supported range
-            Parser --> VaJson : parsing error
+            Parser --> Reader : parsing error
           else valid
             Parser -> Parser : add element to the data model
           end
@@ -179,15 +176,15 @@ Dynamic Architecture
 
       actor User
       participant "JsonParser" as Parser
-      participant "vaJson\n(JsonData)" as VaJson
+      participant "JsonData" as Data
 
       User -> Parser : FromFile(path)
-      Parser -> VaJson : load file
+      Parser -> Data : load file
       alt file cannot be read, is not a regular file or is larger than 64 MiB
-        VaJson --> Parser : error
+        Data --> Parser : error
         Parser --> User : I/O error
       else file loaded
-        ref over Parser, VaJson : parse the content as in the JSON parse dynamic view
+        ref over Parser, Data : parse the content as in the JSON parse dynamic view
         Parser --> User : data model or parsing error
       end
       @enduml
@@ -208,7 +205,7 @@ Dynamic Architecture
 
       actor User
       participant "JsonWriter" as Writer
-      participant "vaJson\n(output formatting and escaping)" as VaJson
+      participant "Serializer" as Serializer
 
       User -> Writer : ToFile(data, path) / ToBuffer(data)
       opt ToFile
@@ -218,7 +215,7 @@ Dynamic Architecture
         end
       end
       loop for each element of the data model
-        Writer -> VaJson : write element (compact or pretty-printed)
+        Writer -> Serializer : write element (compact or pretty-printed)
       end
       alt stream failure
         Writer --> User : I/O error
