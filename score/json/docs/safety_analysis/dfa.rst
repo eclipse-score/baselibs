@@ -24,8 +24,8 @@ DFA (Dependent Failure Analysis)
    :security: NO
    :realizes: wp__sw_component_dfa[version==1]
 
-The analysis covers communication between the JSON-Wrapper and vaJson, which are compiled into the same library and share one memory space.
-The used libraries are all libraries that the JSON-Wrapper and vaJson depend on directly or transitively, including the C++ standard library.
+The analysis covers communication between the vaJson code and the rest of the JSON component, which are compiled into the same library and share one memory space.
+The used libraries are all libraries that the JSON component depends on directly or transitively, including the C++ standard library.
 The libraries from score_baselibs are covered by their own safety analyses.
 The libraries outside score_baselibs are covered by :need:`aou_req__json__external_libraries`.
 
@@ -55,11 +55,11 @@ Receiving function is affected by information that is false, lost, sent multiple
   * - CO_01_01
     - Information passed via argument through a function call, or via writing/reading a variable being global to the two software functions (data flow)
     - Yes
-    - The wrapper receives parser callback arguments and calls used libraries, :need:`comp_saf_dfa__json__callback_events`, :need:`comp_saf_dfa__json__ffi`
+    - The data model builder receives parser callback arguments and the component calls used libraries, :need:`comp_saf_dfa__json__callback_events`, :need:`comp_saf_dfa__json__ffi`
   * - CO_01_02
     - Data or message corruption / repetition / loss / delay / masquerading or incorrect addressing of information
     - yes
-    - Callback values can be corrupted or omitted between vaJson and the wrapper, :need:`comp_saf_dfa__json__callback_events`
+    - Callback values can be corrupted or omitted between the vaJson code and the data model builder, :need:`comp_saf_dfa__json__callback_events`
   * - CO_01_03
     - Insertion / sequence of information
     - yes
@@ -181,7 +181,7 @@ DFA
 For all identified applicable failure initiators, the DFA is performed in the following section.
 
 .. comp_saf_dfa:: JSON component FFI
-   :violates: comp_arc_sta__baselibs__json[version==7]
+   :violates: comp_arc_sta__baselibs__json[version==8]
    :id: comp_saf_dfa__json__ffi
    :failure_id: CO_01_01,UI_01_02
    :failure_effect: A used library can return incorrect data or corrupt JSON state in the shared memory space.
@@ -193,11 +193,11 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    Libraries outside score_baselibs, including the C++ standard library, are required to be provided at least as ASIL_B.
 
 .. comp_saf_dfa:: JSON parser callback events
-   :violates: comp_arc_sta__baselibs__json[version==7]
+   :violates: comp_arc_sta__baselibs__json[version==8]
    :id: comp_saf_dfa__json__callback_events
    :failure_id: CO_01_01,CO_01_02,CO_01_03,CO_01_04
-   :failure_effect: Missing, corrupted, duplicated or misordered parser events can cause the wrapper to build a data model that differs from the input.
-   :mitigated_by: comp_req__json__deserialization[version==1], comp_req__json__user_format[version==1]
+   :failure_effect: Missing, corrupted, duplicated or misordered parser events can cause the data model builder to build a data model that differs from the input.
+   :mitigated_by: comp_req__json__deserialization[version==2], comp_req__json__user_format[version==1]
    :mitigation_issue: https://github.com/eclipse-score/baselibs/issues/1172
    :sufficient: no
    :status: draft
@@ -208,7 +208,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    Mitigation for a faulty callback stream remains unresolved.
 
 .. comp_saf_dfa:: JSON numeric locale
-   :violates: comp_arc_sta__baselibs__json[version==7]
+   :violates: comp_arc_sta__baselibs__json[version==8]
    :id: comp_saf_dfa__json__numeric_locale
    :failure_id: SI_01_02,SI_01_03
    :failure_effect: A process numeric locale other than the C locale can change floating-point number conversion.
@@ -221,7 +221,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    The integrator shall maintain the C numeric locale while parsing JSON floating-point numbers.
 
 .. comp_saf_dfa:: JSON execution monitoring
-   :violates: comp_arc_sta__baselibs__json[version==7]
+   :violates: comp_arc_sta__baselibs__json[version==8]
    :id: comp_saf_dfa__json__execution
    :failure_id: UI_01_06,UI_01_10
    :failure_effect: A JSON operation can block the caller or consume excessive execution time.
@@ -234,7 +234,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    Platform flow monitoring covers blocking or excessive execution time when the application has timing requirements.
 
 .. comp_saf_dfa:: JSON excessive nesting depth
-   :violates: comp_arc_sta__baselibs__json[version==7]
+   :violates: comp_arc_sta__baselibs__json[version==8]
    :id: comp_saf_dfa__json__nesting_depth
    :failure_id: UI_01_03
    :failure_effect: Recursive destruction, cloning, comparison or serialization of a deeply nested JSON tree, including destruction of a partially parsed tree, overflows the thread stack.
@@ -249,7 +249,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    The system integrator also bounds application-created or modified trees to the validated depth before recursive operations.
 
 .. comp_saf_dfa:: JSON heap consumption
-   :violates: comp_arc_sta__baselibs__json[version==7]
+   :violates: comp_arc_sta__baselibs__json[version==8]
    :id: comp_saf_dfa__json__heap_consumption
    :failure_id: UI_01_11
    :failure_effect: Parsing JSON data with many values or long strings depletes heap memory that other software elements rely on, or terminates the process when a heap allocation fails.

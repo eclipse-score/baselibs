@@ -18,7 +18,7 @@ Requirements
 .. document:: JSON Requirements
    :id: doc__json_requirements
    :status: draft
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: YES
    :realizes: wp__requirements_comp[version==1]
@@ -33,11 +33,67 @@ General Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
-   The JSON-Library shall provide a service to deserialize JSON data according to RFC8259, i.e.
-   parse and check for well-formedness.
+   The JSON-Library shall provide a service to deserialize JSON data that conforms to RFC 8259 extended by hexadecimal integers, as defined in :need:`comp_req__json__hex_integers`.
+
+   Note: Other requirements restrict the accepted JSON data, see :need:`comp_req__json__duplicate_member_names`, :need:`comp_req__json__deserialization_utf8`, :need:`comp_req__json__maximum_nesting_depth`, :need:`comp_req__json__maximum_value_count` and :need:`comp_req__json__max_file_size`.
+   The parser also rejects numbers outside the supported range.
+
+.. comp_req:: Rejection of malformed JSON
+   :id: comp_req__json__malformed_data
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==3]
+
+   The JSON parser shall return a parsing error for JSON data that does not match the JSON grammar of RFC 8259 extended by hexadecimal integers, as defined in :need:`comp_req__json__hex_integers`.
+
+.. comp_req:: JSON Deserialization RFC extension hexadecimal integers
+   :id: comp_req__json__hex_integers
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==3]
+
+   The JSON parser shall accept a number of the form ``[ "-" ] "0" ( "x" / "X" ) 1*HEXDIG`` (ABNF) as a hexadecimal integer if its value is representable as a 64-bit signed or unsigned integer.
+
+   Note: This behavior extends RFC 8259.
+
+.. comp_req:: Decoding of string escape sequences
+   :id: comp_req__json__string_decoding
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==3]
+
+   The JSON parser shall decode the escape sequences defined by RFC 8259 in strings and object member names into UTF-8.
+
+.. comp_req:: UTF-8 validation of parsed strings
+   :id: comp_req__json__deserialization_utf8
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :derived_from: feat_req__baselibs__json_library[version==2]
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__baselibs_json[version==3]
+
+   The JSON parser shall return a parsing error for a string or an object member name that does not decode to well-formed UTF-8.
+
+   Note: Well-formed UTF-8 is defined by RFC 3629.
+   It excludes overlong encodings, encoded surrogates, truncated sequences and code points above U+10FFFF.
+   An unpaired surrogate escape sequence does not decode to well-formed UTF-8.
 
 .. comp_req:: JSON maximum nesting depth
    :id: comp_req__json__maximum_nesting_depth
@@ -47,7 +103,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
    :covers: aou_req__json__stack_budget[version==2]
 
    The JSON parser shall return a parsing error for JSON data that is nested deeper than 64 levels.
@@ -60,7 +116,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON parser shall count only the arrays and objects along a root-to-value path, including the root container, as nesting depth.
 
@@ -72,7 +128,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON parser shall accept JSON data whose nesting depth is lower than or equal to 64.
 
@@ -84,7 +140,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON parser shall apply the maximum nesting depth defined in :need:`comp_req__json__maximum_nesting_depth` to JSON data parsed from files in the same way as to JSON data parsed from buffers.
 
@@ -96,7 +152,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON parser shall not let rejected input affect the nesting depth budget of subsequent parse calls.
 
@@ -108,7 +164,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON parser shall return a parsing error for JSON data that contains more than 1048576 values.
 
@@ -123,7 +179,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
    :covers: aou_req__json__heap_budget[version==1]
 
    At any time during a parse call, the JSON parser shall hold at most 256 bytes of heap memory per value of the JSON data, plus 4 bytes per byte of JSON data, plus 128 bytes per byte of the file path, plus 128 KiB.
@@ -141,7 +197,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON-Library shall provide a service to serialize user format into JSON data according to RFC8259.
 
@@ -153,7 +209,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON-Library shall reject serializing a string or an object member name that is not well-formed UTF-8 with an invalid value error.
 
@@ -167,7 +223,7 @@ General Requirements
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON-Library shall return parsed data in a compatible user format.
 
@@ -180,8 +236,8 @@ General Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON-Library shall reject JSON data that contains an object with two or more members of the same name
    with a parsing error.
@@ -195,8 +251,8 @@ General Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON-Library shall report the reason of a parsing error together with the parsing error.
 
@@ -207,8 +263,8 @@ General Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON-Library shall report a failure to read or write a JSON file as an I/O error.
 
@@ -219,8 +275,8 @@ General Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON-Library shall report reading JSON data from a path that does not refer to a regular file as an I/O error.
 
@@ -231,8 +287,8 @@ General Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    When converting JSON data into a user type fails, the JSON-Library shall report the name of the innermost field
    that failed together with the error.
@@ -244,8 +300,8 @@ General Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    When converting a JSON null value into an optional value, the JSON-Library shall return an empty optional value.
 
@@ -256,8 +312,8 @@ General Requirements
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON-Library shall report reading JSON data from a file larger than 64 MiB as an I/O error.
 
@@ -271,8 +327,8 @@ User friendly API for information exchange
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The public API shall support the idioms of the programming language it is written in.
 
@@ -283,8 +339,8 @@ User friendly API for information exchange
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The public API shall use core infrastructure of its programming language and accompanying standard libraries,
    whenever possible and meaningful.
@@ -298,8 +354,8 @@ User friendly API for information exchange
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The public API shall enforce strict type compatibility. When a user requests a value, the API shall
    validate that the requested return type is compatible with the type and value of the stored JSON data.
@@ -313,8 +369,8 @@ User friendly API for information exchange
    :safety: ASIL_B
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
-   :version: 1
-   :satisfied_by: comp__baselibs_json_wrapper[version==1]
+   :version: 2
+   :satisfied_by: comp__baselibs_json[version==3]
 
    When a user requests a number as a type whose range does not include the number, the public API shall report an
    out-of-range error.
@@ -330,7 +386,7 @@ Full testability for the user facing API
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The public API of the library shall support dependency injection with test doubles.
 
@@ -347,7 +403,7 @@ Safety Impact
    :derived_from: feat_req__baselibs__json_library[version==2]
    :status: valid
    :version: 1
-   :satisfied_by: comp__baselibs_json[version==2]
+   :satisfied_by: comp__baselibs_json[version==3]
 
    The JSON library shall be ASIL-B compliant.
 

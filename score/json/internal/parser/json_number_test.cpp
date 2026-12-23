@@ -668,7 +668,7 @@ TEST(JsonNumberTest, RejectsFloatingPointOverflow)
 
 TEST(JsonNumberTest, AcceptsNumbersMatchingTheGrammar)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization, comp_req__vajson__hex_integers");
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization, comp_req__json__hex_integers");
     RecordProperty("Description",
                    "Check that numbers matching the RFC 8259 number grammar or the hexadecimal integer extension are "
                    "accepted.");
@@ -695,7 +695,7 @@ TEST(JsonNumberTest, AcceptsNumbersMatchingTheGrammar)
 
 TEST(JsonNumberTest, RejectsNumbersOutsideTheGrammar)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__number_grammar");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that numbers matching neither the RFC 8259 number grammar nor the hexadecimal integer "
                    "extension are rejected as invalid JSON.");
@@ -714,7 +714,7 @@ TEST(JsonNumberTest, RejectsNumbersOutsideTheGrammar)
 
 TEST(JsonNumberTest, ConvertsHexadecimalIntegersWithinTheTargetRange)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
+    RecordProperty("PartiallyVerifies", "comp_req__json__hex_integers");
     RecordProperty("Description",
                    "Check that hexadecimal integers convert to integer types at the range limits and are rejected "
                    "just outside them.");
@@ -738,7 +738,7 @@ TEST(JsonNumberTest, ConvertsHexadecimalIntegersWithinTheTargetRange)
 
 TEST(JsonNumberTest, HexadecimalIntegersDoNotConvertToFloatingPoint)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
+    RecordProperty("PartiallyVerifies", "comp_req__json__hex_integers");
     RecordProperty("Description",
                    "Check that hexadecimal integers, including those exceeding 64 bits, are not converted to "
                    "floating-point types.");

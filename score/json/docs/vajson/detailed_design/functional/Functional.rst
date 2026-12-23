@@ -17,7 +17,7 @@
 Functional
 **********
 
-These are the functionalities of the vaJson component.
+These are the functionalities of the vaJson code.
 
 .. toctree::
 
