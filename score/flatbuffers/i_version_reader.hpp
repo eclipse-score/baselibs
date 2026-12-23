@@ -25,6 +25,7 @@
 
 namespace score::flatbuffers
 {
+// # req-Id: logic_arc_int_op__flatbuffers__versionreader
 
 /// @brief Abstract interface for reading and verifying the version information
 ///        embedded in a FlatBuffer that follows the common buffer
