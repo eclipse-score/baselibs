@@ -17,10 +17,10 @@ load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 cc_library(
     name = "acl",
-    srcs = [
-        "acl.cpp",
-        "acl_impl.cpp",
-    ],
+    srcs = ["acl.cpp"] + select({
+        "@platforms//os:android": ["acl_android_impl.cpp"],
+        "//conditions:default": ["acl_impl.cpp"],
+    }),
     hdrs = [
         "acl.h",
         "acl_impl.h",
@@ -33,7 +33,10 @@ cc_library(
     deps = [
         ":errno",
         ":object_seam",
-    ] + select(
+    ] + select({
+        "@platforms//os:android": ["@score_baselibs//score/mw/log:frontend"],
+        "//conditions:default": [],
+    }) + select(
         {
             "@platforms//os:linux": [
                 "//third_party/acl",
@@ -320,6 +323,27 @@ alias(
     name = "syslog",
     actual = "syslog_impl",
     visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "android_log",
+    srcs = [
+        "android_log.cpp",
+        "android_log_impl.cpp",
+    ],
+    hdrs = [
+        "android_log.h",
+        "android_log_impl.h",
+    ],
+    features = COMPILER_WARNING_FEATURES,
+    linkopts = ["-llog"],
+    tags = ["FFI"],
+    target_compatible_with = ["@platforms//os:android"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":object_seam",
+        "@score_baselibs//score/language/futurecpp",
+    ],
 )
 
 cc_library(
@@ -613,7 +637,10 @@ cc_library(
         ":rt",
         "@score_baselibs//score/bitmanipulation:bitmask_operators",
         "@score_baselibs//score/utils:static_destruction_guard",
-    ],
+    ] + select({
+        "@platforms//os:android": ["//third_party/shm_android"],
+        "//conditions:default": [],
+    }),
 )
 
 cc_library(
@@ -683,7 +710,10 @@ cc_library(
         "pthread.h",
     ],
     features = COMPILER_WARNING_FEATURES,
-    linkopts = ["-lpthread"],
+    linkopts = select({
+        "@platforms//os:android": [],
+        "//conditions:default": ["-lpthread"],
+    }),
     target_compatible_with = select({
         "@platforms//os:qnx": ["@platforms//:incompatible"],
         "//conditions:default": [],
@@ -716,7 +746,10 @@ cc_library(
 cc_library(
     name = "rt_default",
     features = COMPILER_WARNING_FEATURES,
-    linkopts = ["-lrt"],
+    linkopts = select({
+        "@platforms//os:android": [],
+        "//conditions:default": ["-lrt"],
+    }),
     target_compatible_with = select({
         "@platforms//os:qnx": ["@platforms//:incompatible"],
         "//conditions:default": [],

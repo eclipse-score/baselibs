@@ -37,3 +37,6 @@
 # --- restricted / platform-limited ---
 //score/mw/log/detail/utils/signal_handling:signal_handling  # BUILD under restricted path score/mw/** (eclipse-score/baselibs#512); likely dead code, see PR #533 discussion
 //score/os/utils/qnx/resource_manager:error  # QNX resource-manager component; on-target coverage tracked in eclipse-score/tooling#427
+
+# --- Android-only ---
+//score/os:android_log  # liblog wrapper, Android-only (target_compatible_with android); its test runs on device, not in the host coverage run

@@ -19,11 +19,26 @@
 #include <score/expected.hpp>
 #include <score/optional.hpp>
 
+#if defined(__ANDROID__)
+#include <sys/types.h>
+#include <cstdint>
+
+// Android (bionic) has no POSIX.1e ACL library. The opaque types below mirror the libacl names used by this
+// abstraction. AclInstance on Android is a degraded no-op implementation, see acl_android_impl.cpp.
+using acl_t = void*;
+using acl_entry_t = void*;
+using acl_permset_t = void*;
+using acl_tag_t = std::int32_t;
+using acl_perm_t = std::int32_t;
+#define ACL_FIRST_ENTRY 0
+#define ACL_NEXT_ENTRY 1
+#else
 #include <sys/acl.h>
 
 #if defined(__linux__)
 #include <acl/libacl.h>
 #include <sys/types.h>
+#endif
 #endif
 
 namespace score::os

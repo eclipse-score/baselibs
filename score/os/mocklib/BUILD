@@ -41,6 +41,18 @@ cc_library(
 )
 
 cc_library(
+    name = "android_log_mock",
+    testonly = True,
+    hdrs = ["mock_android_log.h"],
+    target_compatible_with = ["@platforms//os:android"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@googletest//:gtest",
+        "@score_baselibs//score/os:android_log",
+    ],
+)
+
+cc_library(
     name = "pthread_mock",
     testonly = True,
     srcs = ["mock_pthread.cpp"],
