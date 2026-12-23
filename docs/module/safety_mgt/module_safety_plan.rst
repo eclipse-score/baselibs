@@ -760,7 +760,7 @@ Component json Work products List
         * - :need:`wp__sw_implementation`
           - :need:`gd_guidl__implementation`
           - :ndf:`copy('status', need_id='gd_guidl__implementation')`
-          - `json .h/.cpp <https://github.com/eclipse-score/baselibs/tree/main/score/json>`_, `json/design <https://github.com/eclipse-score/baselibs/tree/main/score/json/detailed_design>`_, :need:`doc__vajson_detailed_design`
+          - `json .h/.cpp <https://github.com/eclipse-score/baselibs/tree/main/score/json>`_, :need:`doc__json_detailed_design`
 
         * - :need:`wp__verification_sw_unit_test`
           - :need:`gd_guidl__verification_guide`

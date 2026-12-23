@@ -37,6 +37,7 @@ JSON-Library
    vajson/safety/SafetyManual.rst
    safety_analysis/fmea.rst
    safety_analysis/dfa.rst
+   detailed_design/index.rst
    detailed_design/chklst_impl_inspection.rst
 
 
