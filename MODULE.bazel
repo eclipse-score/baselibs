@@ -155,6 +155,15 @@ bazel_dep(name = "score_docs_as_code", version = "10.0.0")
 bazel_dep(name = "score_process_description", version = "2.3.2")
 
 bazel_dep(name = "score_tooling", version = "3.3.0", dev_dependency = True)
+bazel_dep(name = "score_tools", version = "0.0.6", dev_dependency = True)
+
+# Pin eclipse-score/tools main until the next release includes QNX extraction,
+# extraction completeness checks, and SARIF category support.
+git_override(
+    module_name = "score_tools",
+    commit = "4147ca44050195388e751c515933d284e60a667d",
+    remote = "https://github.com/eclipse-score/tools.git",
+)
 
 # LLVM source-based coverage pipeline (successor of @score_tooling//coverage),
 # see tools/coverage/. 0.2.0 fixes eclipse-score/baselibs#558 and
