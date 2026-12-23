@@ -13,258 +13,13 @@
 
 #include "score/json/json_parser.h"
 
-#include "score/assert.hpp"
-#include "score/json/internal/parser/json_data.h"
-#include "score/json/internal/parser/structure_parser.h"
+#include "score/json/internal/parser/file_reader.h"
+#include "score/json/internal/parser/parser.h"
 
-#include <cstddef>
-#include <optional>
-#include <stack>
-#include <string>
 #include <string_view>
-#include <tuple>
-#include <utility>
 
 namespace score::json
 {
-namespace
-{
-
-/// @brief Maximum number of nested arrays and objects, including the root container.
-/// @details This is a policy value, not a platform-qualified stack bound.
-constexpr std::size_t kMaxNestingDepth{64U};
-
-/// @brief Maximum number of values in a document, including the root and all containers, excluding member names.
-/// @details Bounds the heap memory of the parsed tree.
-constexpr std::size_t kMaxValueCount{std::size_t{1U} << 20U};
-
-/// @brief Builds the tree of data elements from the events reported by the structure parser.
-class AnyTreeBuilder final : private internal::parser::StructureParser
-{
-  public:
-    using internal::parser::StructureParser::StructureParser;
-
-    /// @brief Parses the data given to the constructor
-    /// @return Any as root of the tree, error on error
-    auto GetData() noexcept -> score::Result<Any>;
-
-  private:
-    template <typename T>
-    auto Store(T&& value) noexcept -> score::Result<score::json::Any*>
-    {
-        if (value_count_ >= kMaxValueCount)
-        {
-            return MakeUnexpected(Error::kParsingError, "Maximum number of values exceeded.");
-        }
-        ++value_count_;
-
-        if (hierarchy_.empty())
-        {
-            root_ = std::forward<T>(value);
-            return &root_;
-        }
-
-        Any* current_node{hierarchy_.top()};
-        auto current_node_list{current_node->As<score::json::List>()};
-        if (current_node_list.has_value())
-        {
-            // False positive, we are not forwarding a value to other functions.
-            // coverity[autosar_cpp14_a18_9_2_violation : FALSE]
-            auto& current_node_list_ref{current_node_list->get()};
-            return &(current_node_list_ref.emplace_back(std::forward<T>(value)));
-        }
-
-        // The underlying parser reports each object member's name via OnKey() before its value.
-        SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD_MESSAGE(last_key_.has_value(), "Object member without a name.");
-
-        // hierarchy_ only holds the List or Object values inserted by StartContainer(), and List is handled above.
-        auto node_object{current_node->As<score::json::Object>()};
-        SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD_MESSAGE(node_object.has_value(), "Parent node is not a container.");
-
-        // False positive, all values passed as rvalue.
-        // coverity[autosar_cpp14_a18_9_2_violation : FALSE]
-        auto it{node_object->get().emplace(std::piecewise_construct_t(std::piecewise_construct),
-                                           std::forward_as_tuple(std::move(*last_key_)),
-                                           std::forward_as_tuple(std::forward<T>(value)))};
-        last_key_.reset();
-        if (!it.second)
-        {
-            return MakeUnexpected(Error::kParsingError, "Duplicate object member name.");
-        }
-        return &((*(it.first)).second);
-    }
-
-    /// @brief Converts the result of Store() into a parser result that keeps its error.
-    static auto ToParserResult(const score::Result<score::json::Any*>& result) noexcept
-        -> internal::parser::ParserResult
-    {
-        if (!result.has_value())
-        {
-            return score::MakeUnexpected<internal::parser::ParserState>(result.error());
-        }
-        return internal::parser::ParserState::kRunning;
-    }
-
-    auto OnNull() noexcept -> internal::parser::ParserResult override;
-    auto OnBool(bool value) noexcept -> internal::parser::ParserResult override;
-    auto OnNumber(internal::parser::JsonNumber value) noexcept -> internal::parser::ParserResult override;
-    auto OnString(internal::parser::CStringView value) noexcept -> internal::parser::ParserResult override;
-    auto OnKey(internal::parser::CStringView key) noexcept -> internal::parser::ParserResult override;
-
-    /// @brief Updates the state of the parser to store any newly parsed data in the provided container
-    template <typename T>
-    auto StartContainer(T&& value) noexcept -> internal::parser::ParserResult;
-
-    /// @brief Updates the state of the parser to store any newly parsed data in the previous container
-    auto EndContainer() noexcept -> internal::parser::ParserResult;
-
-    auto OnStartObject() noexcept -> internal::parser::ParserResult override;
-    auto OnEndObject() noexcept -> internal::parser::ParserResult override;
-    auto OnStartArray() noexcept -> internal::parser::ParserResult override;
-    auto OnEndArray() noexcept -> internal::parser::ParserResult override;
-
-    template <typename... NumberType>
-    // NOLINTNEXTLINE(bugprone-exception-escape) an exception terminates, as required by the safety concept
-    auto OnNumber(internal::parser::JsonNumber& value) noexcept -> internal::parser::ParserResult
-    {
-        std::optional<score::json::Number> number{};
-        auto try_convert{[&number](auto result) -> bool {
-            if (result.has_value())
-            {
-                number.emplace(result.value());
-            }
-            return result.has_value();
-        }};
-
-        // Coverity warning: The operands of a logical && or || shall be parenthesized if the operands contain binary
-        // operators. Fold expression automatically sets parenthesis when expression is unfolded. In this case we are
-        // using Unary right fold '(E op ...) becomes (E1 op (... op (En-1 op En)))'. That means for OnNumber<int,
-        // float, double>(value) fold expression will be: ( (try_convert(value.As<int>())) || (
-        // (try_convert(value.As<float>())) || (try_convert(value.As<double>())) ) )
-        // coverity[autosar_cpp14_a5_2_6_violation]
-        static_cast<void>(((try_convert(value.As<NumberType>())) || ...));
-        if (!number.has_value())
-        {
-            return score::MakeUnexpected(Error::kParsingError,
-                                         "Number is outside the range of all supported number types.");
-        }
-        return ToParserResult(Store(*number));
-    }
-
-    /// @brief Stores the name of the object member whose value is parsed next; unset when no name is pending.
-    std::optional<std::string> last_key_{};
-    /// @brief Tracks the hierarchy of containers currently being parsed.
-    std::stack<Any*> hierarchy_{};
-    /// @brief Counts the values stored so far.
-    std::size_t value_count_{0U};
-    /// @brief Stores the root of the parsed JSON tree.
-    Any root_{};
-};
-
-auto AnyTreeBuilder::GetData() noexcept -> score::Result<score::json::Any>
-{
-    const auto parse_result{Parse()};
-    score::Result<score::json::Any> result{};
-    if (parse_result.has_value())
-    {
-        std::swap(*result, root_);
-    }
-    else
-    {
-        result = score::MakeUnexpected<score::json::Any>(parse_result.error());
-    }
-    return result;
-}
-
-auto AnyTreeBuilder::OnNull() noexcept -> internal::parser::ParserResult
-{
-    return ToParserResult(Store(Null{}));
-}
-
-auto AnyTreeBuilder::OnBool(bool value) noexcept -> internal::parser::ParserResult
-{
-    return ToParserResult(Store(value));
-}
-
-auto AnyTreeBuilder::OnNumber(internal::parser::JsonNumber value) noexcept -> internal::parser::ParserResult
-{
-    // The parser shall try first the unsigned types from smallest to largest.
-    // Then it shall try the signed types from smallest to largest.
-    // Finally it will try double.
-    // This way the model can assume that the number type is the "smallest possible type" except from floating-point
-    // numbers, they shall be always presented as a 'double'
-    return OnNumber<uint8_t, uint16_t, uint32_t, uint64_t, int8_t, int16_t, int32_t, int64_t, double>(value);
-}
-
-auto AnyTreeBuilder::OnString(internal::parser::CStringView value) noexcept -> internal::parser::ParserResult
-{
-    return ToParserResult(Store(std::string(value)));
-}
-
-auto AnyTreeBuilder::OnKey(internal::parser::CStringView key) noexcept -> internal::parser::ParserResult
-{
-    last_key_ = std::string(key);
-    return internal::parser::ParserState::kRunning;
-}
-
-template <typename T>
-// Suppress "AUTOSAR C++14 A15-5-3" rule finding. This rule states: "The std::terminate() function shall
-// not be called implicitly". Since result.has_value() is checked before calling *result,
-// std::bad_optional_access should never be thrown. This is false positive.
-// coverity[autosar_cpp14_a15_5_3_violation : FALSE]
-auto AnyTreeBuilder::StartContainer(T&& value) noexcept -> internal::parser::ParserResult
-{
-    if (hierarchy_.size() >= kMaxNestingDepth)
-    {
-        return score::MakeUnexpected(Error::kParsingError, "Maximum nesting depth exceeded.");
-    }
-
-    auto result{Store(std::forward<T>(value))};
-    if (!result.has_value())
-    {
-        return ToParserResult(result);
-    }
-
-    // Justification for autosar_cpp14_a18_9_2: Using std::move or std::forward on a raw pointer does not provide
-    // any benefit.
-    // Justification for autosar_cpp14_a15_5_3: result will never be empty, thus *result will never
-    // throw std::bad_optional_access.
-    // coverity[autosar_cpp14_a18_9_2_violation]
-    // coverity[autosar_cpp14_a15_5_3_violation : FALSE]
-    hierarchy_.push(*result);
-    return internal::parser::ParserState::kRunning;
-}
-
-auto AnyTreeBuilder::EndContainer() noexcept -> internal::parser::ParserResult
-{
-    if (!hierarchy_.empty())  // Check if the stack is not empty
-    {
-        hierarchy_.pop();
-    }
-    return internal::parser::ParserState::kRunning;
-}
-
-auto AnyTreeBuilder::OnStartObject() noexcept -> internal::parser::ParserResult
-{
-    return StartContainer(score::json::Object{});
-}
-
-auto AnyTreeBuilder::OnEndObject() noexcept -> internal::parser::ParserResult
-{
-    return EndContainer();
-}
-
-auto AnyTreeBuilder::OnStartArray() noexcept -> internal::parser::ParserResult
-{
-    return StartContainer(score::json::List{});
-}
-
-auto AnyTreeBuilder::OnEndArray() noexcept -> internal::parser::ParserResult
-{
-    return EndContainer();
-}
-
-}  // namespace
 
 // Suppress "AUTOSAR C++14 A15-5-3" rule findings: "The std::terminate() function shall not be called implicitly".
 // Calling std::terminate() if any exceptions are thrown is expected as per safety requirements
@@ -272,25 +27,19 @@ auto AnyTreeBuilder::OnEndArray() noexcept -> internal::parser::ParserResult
 // NOLINTNEXTLINE(bugprone-exception-escape) an exception terminates, as required by the safety concept
 auto JsonParser::FromFile(const std::string_view file_path) const noexcept -> score::Result<Any>
 {
-    score::Result<Any> result{};
     // NOLINTNEXTLINE(score-banned-function) Tolerated because JsonParser::FromFile is also on the banned function list
-    auto json_data{internal::parser::JsonData::FromFile(file_path, kMaxFileSize)};
-    if (json_data.has_value())
+    const auto content{internal::parser::ReadFile(file_path, kMaxFileSize)};
+    if (!content.has_value())
     {
-        result = AnyTreeBuilder{json_data.value()}.GetData();
+        return score::MakeUnexpected<Any>(content.error());
     }
-    else
-    {
-        result = score::MakeUnexpected<score::json::Any>(json_data.error());
-    }
-    return result;
+    return internal::parser::Parse(std::string_view{content.value().data(), content.value().size()});
 }
 
 // NOLINTNEXTLINE(bugprone-exception-escape) an exception terminates, as required by the safety concept
 auto JsonParser::FromBuffer(const std::string_view buffer) const noexcept -> score::Result<Any>
 {
-    internal::parser::JsonData json_data{buffer};
-    return AnyTreeBuilder{json_data}.GetData();
+    return internal::parser::Parse(buffer);
 }
 
 }  // namespace score::json

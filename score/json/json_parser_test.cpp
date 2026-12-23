@@ -25,6 +25,7 @@
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <string_view>
@@ -108,7 +109,7 @@ TEST_F(JsonParserTest, FromBufferParsesObject)
 
 TEST_F(JsonParserTest, FromBufferRejectsInvalidArrayCommaPlacement)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description", "Check that leading, repeated, trailing and lone commas are rejected in arrays.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -128,7 +129,7 @@ TEST_F(JsonParserTest, FromBufferRejectsInvalidArrayCommaPlacement)
 
 TEST_F(JsonParserTest, FromBufferRejectsInvalidObjectCommaPlacement)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description", "Check that leading, repeated, trailing and lone commas are rejected in objects.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -504,7 +505,7 @@ TEST_F(JsonParserTest, IteratesOverAllMembersOfParsedObject)
 
 TEST_F(JsonParserTest, FromBufferRejectsObjectValueWithoutKey)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that parsing an object value without a preceding key is rejected as malformed.");
     RecordProperty("TestType", "requirements-based");
@@ -524,7 +525,7 @@ false
 
 TEST_F(JsonParserTest, FromBufferRejectsBinaryValue)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that parsing an object with a non-UTF-8 binary value element is rejected as malformed.");
     RecordProperty("TestType", "requirements-based");
@@ -573,7 +574,7 @@ TEST_F(JsonParserTest, FromBufferRejectsTooLargeNumber)
 
 TEST_F(JsonParserTest, FromBufferRejectsNumberOutsideTheGrammar)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__number_grammar");
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that numbers matching neither the RFC 8259 number grammar nor the hexadecimal integer "
                    "extension are rejected as malformed.");
@@ -591,7 +592,7 @@ TEST_F(JsonParserTest, FromBufferRejectsNumberOutsideTheGrammar)
 
 TEST_F(JsonParserTest, FromBufferRejectsHexadecimalNumberExceeding64Bits)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
+    RecordProperty("PartiallyVerifies", "comp_req__json__hex_integers");
     RecordProperty("Description",
                    "Check that a hexadecimal integer exceeding the 64-bit range is rejected as malformed instead of "
                    "being converted to a floating-point number.");
@@ -651,7 +652,7 @@ class JsonParserErrorReasonTest : public testing::TestWithParam<ParsingErrorReas
 
 TEST_P(JsonParserErrorReasonTest, ReportsReasonWithParsingError)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__json__parsing_error_reason");
+    RecordProperty("PartiallyVerifies", "comp_req__json__parsing_error_reason, comp_req__json__malformed_data");
     RecordProperty("Description",
                    "Check that rejecting a JSON buffer returns a parsing error whose user message names the reason, "
                    "for malformed JSON and for well-formed JSON the data model cannot hold.");
@@ -672,7 +673,33 @@ INSTANTIATE_TEST_SUITE_P(
         ParsingErrorReasonParam{"EmptyDocument", "", "Document is empty"},
         ParsingErrorReasonParam{"MissingComma", R"({"a": 1 "b": 2})", "Missing comma"},
         ParsingErrorReasonParam{"DuplicateMemberName", R"({"a": 1, "a": 2})", "Duplicate object member name"},
-        ParsingErrorReasonParam{"NumberOutOfRange", R"({"a": 1e+500})", "Number is outside the range"}),
+        ParsingErrorReasonParam{"NumberOutOfRange", R"({"a": 1e+500})", "Number is outside the range"},
+        ParsingErrorReasonParam{"OnlyWhitespace", " \t\n\r", "Document is empty."},
+        ParsingErrorReasonParam{"SecondTopLevelValue", "2 3", "Multiple top-level values."},
+        ParsingErrorReasonParam{"ContainerAfterTopLevelValue", "{}{}", "Multiple top-level values."},
+        ParsingErrorReasonParam{"KeyAfterTopLevelValue", R"([]"key":)", "Multiple top-level values."},
+        ParsingErrorReasonParam{"ValueWithoutComma", R"(["abc" "def"])", "Missing comma."},
+        ParsingErrorReasonParam{"ContainerWithoutComma", "[{}{}]", "Missing comma."},
+        ParsingErrorReasonParam{"ValueWithoutKey", "{1", "Expected a key."},
+        ParsingErrorReasonParam{"ContainerWithoutKey", R"({"a":1,[)", "Expected a key."},
+        ParsingErrorReasonParam{"KeyAfterKey", R"({"a":"b":)", "Expected a value after a key."},
+        ParsingErrorReasonParam{"CommaAfterKey", R"({"a":,)", "Expected a value after a key."},
+        ParsingErrorReasonParam{"CloseAfterKey", R"({"a":})", "Expected a value after a key."},
+        ParsingErrorReasonParam{"TopLevelKey", R"("key": 2)", "Key outside of an object."},
+        ParsingErrorReasonParam{"KeyInArray", R"(["a": false])", "Key outside of an object."},
+        ParsingErrorReasonParam{"TopLevelComma", ",", "Comma outside of an array or object."},
+        ParsingErrorReasonParam{"CommaAfterTopLevelValue", R"(["a"],)", "Comma outside of an array or object."},
+        ParsingErrorReasonParam{"LeadingComma", "[,", "Unexpected comma."},
+        ParsingErrorReasonParam{"TrailingCommaInArray", "[1,]", "Expected a value after a comma."},
+        ParsingErrorReasonParam{"TrailingCommaInObject", R"({"a":1,})", "Expected a value after a comma."},
+        ParsingErrorReasonParam{"TopLevelArrayClose", "]", "Unexpected closing bracket."},
+        ParsingErrorReasonParam{"ArrayCloseInObject", R"({"a":])", "Unexpected closing bracket."},
+        ParsingErrorReasonParam{"ObjectCloseInArray", "[}", "Unexpected closing brace."},
+        ParsingErrorReasonParam{"UnclosedArray", R"({"a":[1)", "Expected closing bracket."},
+        ParsingErrorReasonParam{"UnclosedObject", R"([{"a":1)", "Expected closing brace."},
+        ParsingErrorReasonParam{"MalformedNull", "nul", "Expected 'null'"},
+        ParsingErrorReasonParam{"MalformedTrue", "tru", "Expected 'true'"},
+        ParsingErrorReasonParam{"MalformedFalse", "fals", "Expected 'false'"}),
     [](const testing::TestParamInfo<ParsingErrorReasonParam>& param_info) {
         return std::string{param_info.param.name};
     });
@@ -855,7 +882,7 @@ TEST_F(JsonParserTest, FromBufferAcceptsEmptyMemberName)
 
 TEST_F(JsonParserTest, FromBufferParsesHexadecimalNumbers)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__vajson__hex_integers");
+    RecordProperty("PartiallyVerifies", "comp_req__json__hex_integers");
     RecordProperty("Description",
                    "Check that parsing positive and negative hexadecimal integers, an extension beyond RFC 8259, "
                    "returns the correct values.");
@@ -1242,6 +1269,258 @@ TEST_F(JsonParserTest, FromBufferParsesDoubleLimits)
 
     // Then the correct values are returned
     CheckReturnedValues<double>(min, max);
+}
+
+/// @brief Parses a document that consists of a single string and returns the decoded value.
+std::optional<std::string> ParseString(const std::string_view json)
+{
+    const auto root{JsonParser{}.FromBuffer(json)};
+    if (!root.has_value())
+    {
+        return std::nullopt;
+    }
+    const auto value{root.value().As<std::string>()};
+    if (!value.has_value())
+    {
+        return std::nullopt;
+    }
+    return value.value().get();
+}
+
+void ExpectParsingError(const std::string_view json)
+{
+    const auto root{JsonParser{}.FromBuffer(json)};
+    ASSERT_FALSE(root.has_value());
+    EXPECT_EQ(root.error(), Error::kParsingError);
+}
+
+TEST_F(JsonParserTest, FromBufferAcceptsWellFormedStructures)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization");
+    RecordProperty("Description",
+                   "Check that a single top-level value, empty and nested arrays and objects, and comma separated "
+                   "elements and members are accepted.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    for (const std::string_view json : {"null",
+                                        "true",
+                                        "false",
+                                        "1",
+                                        R"("a")",
+                                        "[]",
+                                        "{}",
+                                        "[null,true]",
+                                        R"({"a":1,"b":2})",
+                                        R"([{"a":1},[2],3])",
+                                        R"({"a":[1],"b":{"c":{}}})"})
+    {
+        SCOPED_TRACE(json);
+        EXPECT_TRUE(JsonParser{}.FromBuffer(json).has_value());
+    }
+}
+
+TEST_F(JsonParserTest, FromBufferRejectsMalformedDocuments)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
+    RecordProperty("Description",
+                   "Check that malformed or truncated literals, numbers, escape sequences, strings and structures are "
+                   "rejected as invalid JSON.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    for (const std::string_view json : {"truee",
+                                        "falsee",
+                                        "False",
+                                        "True",
+                                        "Null",
+                                        "nxyl",
+                                        "n00l",
+                                        "txye",
+                                        "t12e",
+                                        "fxyze",
+                                        "f456e",
+                                        "n",
+                                        R"([true, fals)",
+                                        R"({"a": nul)",
+                                        R"("abc\)",
+                                        R"({true:123})",
+                                        R"({false:123})",
+                                        R"({null:123})",
+                                        R"({ "key": , "another_key": )",
+                                        R"({ "key": "value", "value", "key": 1 })",
+                                        R"({"key")",
+                                        R"({ [ })",
+                                        R"({ ] })",
+                                        R"("This goes on until the end of file)",
+                                        R"({ "this is a key: 1, "k": 1 } )",
+                                        "-",
+                                        "000",
+                                        "0a",
+                                        "0z",
+                                        "0123",
+                                        "-010",
+                                        "{",
+                                        "[",
+                                        "}",
+                                        "{{",
+                                        "{[",
+                                        "2, 3, 4",
+                                        R"({"true", ""})",
+                                        R"({"true" })",
+                                        R"({1234"true" })",
+                                        R"({"key":1 "Key":2})",
+                                        R"({unquoted_key: "keys must be quoted"})",
+                                        R"(["Extra close"]])",
+                                        R"({"Extra value after close": true} "misplaced quoted value")",
+                                        R"({"Illegal expression": 1 + 2})",
+                                        R"({"Illegal invocation": alert()})",
+                                        R"("test\u12)",
+                                        R"("test\u12g4")",
+                                        R"("test\{1234\}")",
+                                        R"(["Illegal backslash escape: \x15"])",
+                                        R"([\naked])",
+                                        R"(["Illegal backslash escape: \017"])",
+                                        R"({"Missing colon" null})",
+                                        R"({"Double colon":: null})",
+                                        R"({"Comma instead of colon", null})",
+                                        R"(["Bad value", truth])",
+                                        R"(['single quote'])",
+                                        "[\"tab\\   character\\   in\\  string\\  \"]",
+                                        "[\"line\\\nbreak\"]",
+                                        R"({"Comma instead if closing brace": true,)",
+                                        "[]123",
+                                        "\xFE\xFF{}"})
+    {
+        SCOPED_TRACE(json);
+        ExpectParsingError(json);
+    }
+}
+
+TEST_F(JsonParserTest, FromBufferRejectsUnescapedControlCharacters)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__malformed_data");
+    RecordProperty("Description",
+                   "Check that a string value containing any unescaped character from U+0000 to U+001F, and a member "
+                   "name containing a tab, are rejected.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    for (char control_character{'\x00'}; control_character < '\x20'; ++control_character)
+    {
+        SCOPED_TRACE(static_cast<int>(control_character));
+        ExpectParsingError(std::string{R"(["a)"} + control_character + R"(b"])");
+    }
+    ExpectParsingError("{\"a\tb\":1}");
+}
+
+TEST_F(JsonParserTest, FromBufferRejectsInvalidUtf8)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__deserialization_utf8");
+    RecordProperty("Description",
+                   "Check that a string value and a member name containing each class of invalid UTF-8, also directly "
+                   "before and after an escape sequence, and unpaired surrogate escapes are rejected.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    for (const std::string_view invalid : {
+             "\xFF",              // byte that never occurs in UTF-8
+             "\x80",              // continuation byte without a lead byte
+             "\xC0\xAF",          // overlong encoding of '/'
+             "\xE2\x82",          // truncated sequence
+             "\xED\xA0\x80",      // encoded surrogate U+D800
+             "\xF4\x90\x80\x80",  // code point above U+10FFFF
+         })
+    {
+        SCOPED_TRACE(testing::PrintToString(invalid));
+        const std::string sequence{invalid};
+        ExpectParsingError(R"(["a)" + sequence + R"(b"])");
+        ExpectParsingError(R"(["a)" + sequence + R"(\nb"])");
+        ExpectParsingError(R"(["a\n)" + sequence + R"(b"])");
+        ExpectParsingError(R"({"a)" + sequence + R"(b":1})");
+    }
+    for (const std::string_view json :
+         {R"("test\ud83d")", R"("test\ud83d\u0041")", R"("test\ud83d\n")", R"("test\ude00")"})
+    {
+        SCOPED_TRACE(json);
+        ExpectParsingError(json);
+    }
+}
+
+struct DecodedStringParam
+{
+    std::string_view name;
+    std::string_view json;
+    std::string_view decoded;
+};
+
+// Found by gtest via ADL to print GetParam() in failure messages.
+void PrintTo(const DecodedStringParam& param, std::ostream* os)
+{
+    *os << param.json;
+}
+
+class JsonParserStringDecodingTest : public testing::TestWithParam<DecodedStringParam>
+{
+};
+
+TEST_P(JsonParserStringDecodingTest, FromBufferDecodesEscapeSequences)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__string_decoding");
+    RecordProperty("Description",
+                   "Check that escape sequences are decoded into UTF-8 for every sequence length and at the code point "
+                   "range boundaries, and that decoded backslashes are not reprocessed.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    const auto parsed{ParseString(GetParam().json)};
+
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed.value(), GetParam().decoded);
+}
+
+using std::literals::string_view_literals::operator""sv;
+
+INSTANTIATE_TEST_SUITE_P(
+    FromBuffer,
+    JsonParserStringDecodingTest,
+    testing::Values(DecodedStringParam{"TwoCharacterEscapes", R"("\"\\\/\b\f\n\r\t")", "\"\\/\b\f\n\r\t"},
+                    DecodedStringParam{"SingleByte", R"("\u0001\u001f\u0022\u005C")", "\x01\x1F\"\\"},
+                    DecodedStringParam{"TwoBytes", R"("\u00e4")", "\xC3\xA4"},
+                    DecodedStringParam{"ThreeBytes", R"("\u20AC")", "\xE2\x82\xAC"},
+                    DecodedStringParam{"SurrogatePair", R"("\ud83d\ude00")", "\xF0\x9F\x98\x80"},
+                    DecodedStringParam{"EmbeddedNull", R"("a\u0000z")", "a\0z"sv},
+                    DecodedStringParam{"MixedEscapes", R"("\u0041\n\u0042")", "A\nB"},
+                    DecodedStringParam{"EscapedBackslash", R"("\u005Cu0041")", "\\u0041"},
+                    DecodedStringParam{"LastSingleByte", R"("\u007f")", "\x7f"},
+                    DecodedStringParam{"FirstTwoBytes", R"("\u0080")", "\xC2\x80"},
+                    DecodedStringParam{"LastTwoBytes", R"("\u07ff")", "\xDF\xBF"},
+                    DecodedStringParam{"FirstThreeBytes", R"("\u0800")", "\xE0\xA0\x80"},
+                    DecodedStringParam{"LastThreeBytes", R"("\uffff")", "\xEF\xBF\xBF"},
+                    DecodedStringParam{"FirstFourBytes", R"("\ud800\udc00")", "\xF0\x90\x80\x80"},
+                    DecodedStringParam{"LastCodePoint", R"("\udbff\udfff")", "\xF4\x8F\xBF\xBF"},
+                    DecodedStringParam{"Utf8BeforeEscape",
+                                       "\"\xE2\x82\xAC\xF0\x9F\x98\x80\\n\"",
+                                       "\xE2\x82\xAC\xF0\x9F\x98\x80\n"}),
+    [](const testing::TestParamInfo<DecodedStringParam>& param_info) {
+        return std::string{param_info.param.name};
+    });
+
+TEST_F(JsonParserTest, FromBufferDecodesEscapeSequenceInMemberName)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__json__string_decoding");
+    RecordProperty("Description", "Check that an escape sequence and UTF-8 in a member name are decoded.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    const auto root{JsonParser{}.FromBuffer("{\"a\xC3\xA4\\u001eb\":\"v\"}")};
+
+    ASSERT_TRUE(root.has_value());
+    const auto object{root.value().As<Object>()};
+    ASSERT_TRUE(object.has_value());
+    EXPECT_NE(object.value().get().find("a\xC3\xA4\x1e"
+                                        "b"),
+              object.value().get().end());
 }
 
 }  // namespace

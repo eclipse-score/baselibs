@@ -83,10 +83,7 @@ cc_library(
     srcs = ["json_parser.cpp"],
     hdrs = ["json_parser.h"],
     features = COMPILER_WARNING_FEATURES,
-    implementation_deps = [
-        "@score_baselibs//score/json/internal/parser",
-        "@score_baselibs//score/language/futurecpp",
-    ],
+    implementation_deps = ["@score_baselibs//score/json/internal/parser"],
     tags = ["FFI"],
     deps = [
         ":model",
