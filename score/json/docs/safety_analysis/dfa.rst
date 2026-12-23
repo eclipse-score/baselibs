@@ -19,12 +19,13 @@ DFA (Dependent Failure Analysis)
 .. document:: JSON DFA
    :id: doc__json_dfa
    :status: draft
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: NO
    :realizes: wp__sw_component_dfa[version==1]
 
-The analysis covers communication between the vaJson code and the rest of the JSON component, which are compiled into the same library and share one memory space.
+The analysis covers communication between the structure parser and the data model builder, and between the component and the libraries it uses.
+All of them share one memory space.
 The used libraries are all libraries that the JSON component depends on directly or transitively, including the C++ standard library.
 The libraries from score_baselibs are covered by their own safety analyses.
 The libraries outside score_baselibs are covered by :need:`aou_req__json__external_libraries`.
@@ -59,7 +60,7 @@ Receiving function is affected by information that is false, lost, sent multiple
   * - CO_01_02
     - Data or message corruption / repetition / loss / delay / masquerading or incorrect addressing of information
     - yes
-    - Callback values can be corrupted or omitted between the vaJson code and the data model builder, :need:`comp_saf_dfa__json__callback_events`
+    - Callback values can be corrupted or omitted between the structure parser and the data model builder, :need:`comp_saf_dfa__json__callback_events`
   * - CO_01_03
     - Insertion / sequence of information
     - yes
@@ -101,7 +102,8 @@ Same information input used by multiple functions.
   * - SI_01_03
     - Constants, or variables, being global to the two software functions
     - yes
-    - The process numeric locale is shared global state that can change floating-point parsing, :need:`comp_saf_dfa__json__numeric_locale`
+    - The process numeric locale is shared global state that can change floating-point parsing, :need:`comp_saf_dfa__json__numeric_locale`.
+      The component has no mutable global or static state of its own, so concurrent operations on separate data do not interfere with each other.
   * - SI_01_04
     - Basic software passes data (read from hardware register and converted into logical information) to two applications software functions
     - no

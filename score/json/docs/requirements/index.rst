@@ -456,9 +456,9 @@ AoU Requirements
    :security: NO
    :safety: ASIL_B
    :status: valid
-   :version: 1
+   :version: 2
 
-   The user shall provide a string as input which is not corrupted due to HW or QM SW errors.
+   The user shall provide JSON data, in a buffer or in a file, which is not corrupted due to HW or QM SW errors.
 
    Note: This could be achieved by using a safe read-only filesystem for JSON file storage or a checksum protection on the JSON file content.
 

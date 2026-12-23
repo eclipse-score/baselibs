@@ -20,14 +20,13 @@ FMEA (Failure Modes and Effects Analysis)
 .. document:: JSON FMEA
    :id: doc__json_fmea
    :status: draft
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: NO
    :realizes: wp__sw_component_fmea[version==1]
 
-The analysis covers the single JSON design: the parser and the writer on top of the internal vaJson code, see
+The analysis covers the parser and the writer of the component, see
 :need:`comp_arc_dyn__baselibs__json_dynamic_view`, :need:`comp_arc_dyn__baselibs__json_read_file_view` and :need:`comp_arc_dyn__baselibs__json_write_view`.
-The upstream vaJson analysis is retained as evidence in :doc:`../vajson/safety/SafetyAnalysis`.
 
 Failure Mode List
 -----------------
@@ -79,7 +78,7 @@ Failure Mode List
     * - EX_01_01
       - Process calculates wrong result(s)
       - yes
-      - Wrong parse or write result. See :need:`comp_saf_fmea__json__wrong_value`
+      - Wrong parse or write result, including the rejection of valid input. See :need:`comp_saf_fmea__json__wrong_value` and :need:`comp_saf_fmea__json__valid_input_rejected`
     * - EX_01_02
       - processing too slow (only relevant if timing is considered)
       - yes
@@ -134,7 +133,7 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :id: comp_saf_fmea__json__corrupted_input
    :fault_id: MF_01_05
    :failure_effect: Corrupted JSON data that is still well-formed is parsed and used, so safety requirements may be violated.
-   :mitigated_by: aou_req__json__data_integrity[version==1], aou_req__json__access_control[version==1]
+   :mitigated_by: aou_req__json__data_integrity[version==2], aou_req__json__access_control[version==1]
    :sufficient: yes
    :status: draft
    :version: 1
@@ -153,6 +152,19 @@ For all identified applicable failure initiators, the FMEA is performed in the f
 
    The parser rejects malformed input, numbers outside the accepted grammar, strings that are not well-formed UTF-8 and duplicate member names.
 
+.. comp_saf_fmea:: JSON Valid Input Rejected
+   :violates: comp_arc_sta__baselibs__json[version==8]
+   :id: comp_saf_fmea__json__valid_input_rejected
+   :fault_id: EX_01_01
+   :failure_effect: Valid JSON data is rejected, so a safety function relying on the data does not receive it and safety requirements may be violated.
+   :mitigated_by: comp_req__json__deserialization[version==2], comp_req__json__hex_integers[version==1], comp_req__json__nesting_depth_inclusive[version==1]
+   :sufficient: yes
+   :status: draft
+   :version: 1
+
+   The parser accepts JSON data according to RFC 8259 extended by hexadecimal integers, within the documented limits.
+   A rejection is reported as an error, so the caller does not use a wrong value.
+
 .. comp_saf_fmea:: JSON Wrong Value
    :violates: comp_arc_sta__baselibs__json[version==8]
    :id: comp_saf_fmea__json__wrong_value
@@ -161,9 +173,10 @@ For all identified applicable failure initiators, the FMEA is performed in the f
    :mitigated_by: comp_req__json__type_compatibility[version==2], comp_req__json__out_of_range_error[version==2], comp_req__json__string_decoding[version==1], comp_req__json__max_file_size[version==2], comp_req__json__serialization[version==1], comp_req__json__serialization_utf8[version==1]
    :sufficient: yes
    :status: draft
-   :version: 2
+   :version: 3
 
    Type and range are checked on access, strings are decoded and encoded as UTF-8 and oversized files are rejected.
+   The parser converts numbers with standard library functions and rejects numbers that no supported type can hold.
    The writer produces JSON data according to RFC 8259 and reports a number or a string without JSON representation as an error.
 
 .. needextend:: c.this_doc() and type == "comp_saf_fmea"
