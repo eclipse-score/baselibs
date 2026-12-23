@@ -32,6 +32,7 @@ cc_library(
     ],
     deps = [
         "@score_baselibs//score/language/futurecpp",
+        "@score_baselibs//score/mw/log:recorder",
         "@score_baselibs//score/mw/log/configuration",
         "@score_baselibs//score/os:fcntl",
     ],

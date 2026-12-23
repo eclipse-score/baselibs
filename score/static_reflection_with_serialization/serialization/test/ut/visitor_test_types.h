@@ -46,11 +46,11 @@ class serializable_container_base
     {
         return std::cbegin(container_);
     }
-    size_t size() const
+    std::size_t size() const
     {
         return container_.size();
     }
-    size_t max_size() const
+    std::size_t max_size() const
     {
         return container_.max_size();
     }
@@ -66,7 +66,7 @@ class resizeable_container : public serializable_container_base<T, A>
   public:
     resizeable_container() : max_size_{serializable_container_base<T, A>::container_.max_size()}, overflow_{false} {}
 
-    explicit resizeable_container(size_t max_size) : max_size_{max_size}, overflow_{false} {}
+    explicit resizeable_container(std::size_t max_size) : max_size_{max_size}, overflow_{false} {}
 
     // initializer list constructor for convenience in test code
     resizeable_container(const std::initializer_list<T> initializer_list)
@@ -74,12 +74,12 @@ class resizeable_container : public serializable_container_base<T, A>
     {
     }
 
-    size_t max_size() const
+    std::size_t max_size() const
     {
         return max_size_;
     }
 
-    void resize(size_t size)
+    void resize(std::size_t size)
     {
         overflow_ = size > max_size_;
         serializable_container_base<T, A>::container_.resize(size);
@@ -91,7 +91,7 @@ class resizeable_container : public serializable_container_base<T, A>
     }
 
   private:
-    size_t max_size_;
+    std::size_t max_size_;
     bool overflow_;
 };
 

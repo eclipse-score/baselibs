@@ -1,0 +1,121 @@
+diff --git a/bazel/iwyu/iwyu.bzl b/bazel/iwyu/iwyu.bzl
+--- a/bazel/iwyu/iwyu.bzl
++++ b/bazel/iwyu/iwyu.bzl
+@@ -11,6 +11,7 @@
+ _CPP_HEADER_EXTENSIONS = ["hh", "hxx", "ipp", "hpp"]
+ _C_OR_CPP_HEADER_EXTENSIONS = ["h"] + _CPP_HEADER_EXTENSIONS
+ _CPP_EXTENSIONS = ["cc", "cpp", "cxx"] + _CPP_HEADER_EXTENSIONS
++_IWYU_SOURCE_EXTENSIONS = ["c"] + _CPP_EXTENSIONS + ["h"]
+ _CUDA_EXTENSIONS = ["cu", "cuh"]
+
+ def _is_cpp_target(srcs):
+@@ -49,10 +50,19 @@
+
+     return False
+
++def _target_compilation_context(ctx, target):
++    compilation_contexts = [target[CcInfo].compilation_context]
++    if hasattr(ctx.rule.attr, "implementation_deps"):
++        for dep in ctx.rule.attr.implementation_deps:
++            if CcInfo in dep:
++                compilation_contexts.append(dep[CcInfo].compilation_context)
++    return cc_common.merge_compilation_contexts(compilation_contexts = compilation_contexts)
++
+ def _run_iwyu(ctx, iwyu_executable, iwyu_runfiles, iwyu_mappings, iwyu_options, flags, target, infile, cc_toolchain):
+-    compilation_context = target[CcInfo].compilation_context
++    compilation_context = _target_compilation_context(ctx, target)
++    source_path = infile.short_path.replace("%", "%25").replace("/", "%2F")
+     outfile = ctx.actions.declare_file(
+-        "{}.{}.iwyu.txt".format(target.label.name, infile.basename),
++        "{}.{}.iwyu.txt".format(target.label.name, source_path),
+     )
+
+     # add args specified by iwyu_options, the toolchain, on the command line and rule copts
+@@ -160,16 +170,67 @@
+     unsupported_flags = [
+         "-fno-canonical-system-headers",
+         "-fstack-usage",
++        "-z noexecstack",  # Linker-only option is invalid for IWYU's Clang frontend.
+     ]
+
+     return [flag for flag in flags if flag not in unsupported_flags]
+
++def _clang_target_from_toolchain(cc_toolchain):
++    # The IWYU setup is Linux-only, so map the target CPU to the matching Clang triple.
++    cpu = cc_toolchain.cpu or ""
++    if "aarch64" in cpu:
++        return "aarch64-unknown-linux-gnu"
++    if "x86_64" in cpu:
++        return "x86_64-unknown-linux-gnu"
++    return None
++
++def _add_unique(value, seen, values):
++    if value and value not in seen:
++        seen[value] = True
++        values.append(value)
++
++def _gcc_include_flags(cc_toolchain, target_triple):
++    # Clang needs the GCC sysroot and toolchain include directories explicitly.
++    # GCC finds them through its own installation layout, which IWYU cannot infer.
++    flags = []
++    include_dirs = []
++    seen = {}
++    files = cc_toolchain.all_files.to_list()
++
++    sysroot = cc_toolchain.sysroot
++    if sysroot:
++        flags.append("--sysroot=" + sysroot)
++        sysroot_include = sysroot + "/usr/include"
++        if any([f.path.startswith(sysroot_include + "/") for f in files]):
++            _add_unique(sysroot_include, seen, include_dirs)
++
++    for f in files:
++        path = f.path
++
++        marker = "/include/c++/"
++        index = path.find(marker)
++        if index != -1:
++            remainder = path[index + len(marker):]
++            version = remainder.split("/")[0]
++            version_dir = path[:index + len(marker) + len(version)]
++            _add_unique(version_dir, seen, include_dirs)
++            target_dir = version_dir + "/" + target_triple
++            if any([f.path.startswith(target_dir + "/") for f in files]):
++                _add_unique(target_dir, seen, include_dirs)
++            backward_dir = version_dir + "/backward"
++            if any([f.path.startswith(backward_dir + "/") for f in files]):
++                _add_unique(backward_dir, seen, include_dirs)
++
++    for directory in include_dirs:
++        flags.extend(["-isystem", directory])
++    return flags
++
+ def _iwyu_aspect_impl(target, ctx):
+     # Interested in C, C++, and CUDA (not-ready) targets only
+     if not CcInfo in target:
+         return []
+
+-    srcs = _rule_sources(ctx)
++    srcs = [src for src in _rule_sources(ctx) if src.extension in _IWYU_SOURCE_EXTENSIONS]
+     if len(srcs) == 0:
+         return []
+
+@@ -195,7 +256,17 @@
+     if hasattr(ctx.rule.attr, "copts"):
+         rule_flags.extend(ctx.rule.attr.copts)
+
+-    all_flags = _safe_flags(toolchain_flags + rule_flags)
++    target_flags = []
++    if not any([
++        flag in ("-target", "--target") or flag.startswith("--target=")
++        for flag in toolchain_flags + rule_flags
++    ]):
++        target_triple = _clang_target_from_toolchain(cc_toolchain)
++        if target_triple:
++            target_flags = ["--target=" + target_triple]
++            target_flags.extend(_gcc_include_flags(cc_toolchain, target_triple))
++
++    all_flags = _safe_flags(target_flags + toolchain_flags + rule_flags)
+
+     # Ref: https://github.com/include-what-you-use/include-what-you-use/issues/950
+     if _is_cuda_target(ctx, srcs, all_flags):
