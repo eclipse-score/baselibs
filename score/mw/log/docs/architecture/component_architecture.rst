@@ -62,6 +62,7 @@ A component can optional also consist of lower level components to further struc
    :safety: ASIL_B
    :status: valid
    :version: 1
+   :implements: logic_arc_int__log_cpp__logging, logic_arc_int__log_rust__logging_rust
    :belongs_to: feat__log_and_trace
 
 .. comp_arc_sta:: Log Frontend (Static View)
