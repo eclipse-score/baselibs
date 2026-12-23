@@ -41041,7 +41041,7 @@
   },
   {
     "name": "JsonDataTest__FromFileAppliesSizeLimitToBytesReadBeyondReportedSize",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 98,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41053,7 +41053,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint8Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 500,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41065,7 +41065,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint16Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 511,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41077,7 +41077,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint32Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 522,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41089,7 +41089,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint64Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 533,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41101,7 +41101,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt8Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 544,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41113,7 +41113,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt16Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 555,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41125,7 +41125,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt32Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 566,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41137,7 +41137,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt64Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 577,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41149,7 +41149,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideFloatRange",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 588,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41161,7 +41161,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideDoubleRange",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 599,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41173,7 +41173,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsIntegerConversionOfNumberWithDecimalPoint",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 610,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41185,7 +41185,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsIntegerConversionOfNumberWithExponent",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 622,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41197,7 +41197,7 @@
   },
   {
     "name": "JsonNumberTest__ConvertsIntegerLiteralToFloatingPoint",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 635,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41209,7 +41209,7 @@
   },
   {
     "name": "JsonNumberTest__ConvertsValuesNearDoubleLimits",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 647,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41221,7 +41221,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsFloatingPointOverflow",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 658,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41233,7 +41233,7 @@
   },
   {
     "name": "JsonNumberTest__AcceptsNumbersMatchingTheGrammar",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 669,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41245,7 +41245,7 @@
   },
   {
     "name": "JsonNumberTest__AcceptsNumbersMatchingTheGrammar",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 669,
     "need": "comp_req__vajson__hex_integers",
     "verify_type": "partially",
@@ -41257,7 +41257,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsNumbersOutsideTheGrammar",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 696,
     "need": "comp_req__vajson__number_grammar",
     "verify_type": "partially",
@@ -41269,7 +41269,7 @@
   },
   {
     "name": "JsonNumberTest__ConvertsHexadecimalIntegersWithinTheTargetRange",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 715,
     "need": "comp_req__vajson__hex_integers",
     "verify_type": "partially",
@@ -41281,7 +41281,7 @@
   },
   {
     "name": "JsonNumberTest__HexadecimalIntegersDoNotConvertToFloatingPoint",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": 739,
     "need": "comp_req__vajson__hex_integers",
     "verify_type": "partially",
@@ -41293,7 +41293,7 @@
   },
   {
     "name": "NumberParserTest__IsHexDigitAcceptsOnlyHexadecimalDigits",
-    "file": "score/json/internal/parser/vajson/number_parser_test.cpp",
+    "file": "score/json/internal/parser/number_parser_test.cpp",
     "line": 31,
     "need": "comp_req__vajson__hex_integers",
     "verify_type": "partially",
@@ -41305,7 +41305,7 @@
   },
   {
     "name": "StructureParserBoolTest__RejectsMalformedLiteralWithReason",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": 126,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41317,7 +41317,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedInput",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 123,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41329,7 +41329,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedUnicodeEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 236,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41341,7 +41341,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedUnicodeEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 236,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41353,7 +41353,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNonHexadecimalUnicodeEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 246,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41365,7 +41365,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNonHexadecimalUnicodeEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 246,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41377,7 +41377,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsLoneHighSurrogate",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 256,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41389,7 +41389,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByNonSurrogate",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 266,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41401,7 +41401,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByOtherEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 276,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41413,7 +41413,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsLoneLowSurrogate",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 286,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41425,7 +41425,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInString",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 301,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41437,7 +41437,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 317,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41449,7 +41449,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsInvalidUtf8InString",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 327,
     "need": "comp_req__vajson__utf8_validation",
     "verify_type": "partially",
@@ -41461,7 +41461,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsInvalidUtf8InKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": 345,
     "need": "comp_req__vajson__utf8_validation",
     "verify_type": "partially",
@@ -41473,7 +41473,7 @@
   },
   {
     "name": "StructureParserStringTest__DecodesTwoCharacterEscapes",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": 105,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41485,7 +41485,7 @@
   },
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapesToUtf8",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": 118,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41497,7 +41497,7 @@
   },
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapesAtUtf8LengthBoundaries",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": 147,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41509,7 +41509,7 @@
   },
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapeInKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": 208,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41521,7 +41521,7 @@
   },
   {
     "name": "StructureParserStringTest__PassesValidUtf8Through",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": 225,
     "need": "comp_req__vajson__unicode",
     "verify_type": "partially",
@@ -41533,7 +41533,7 @@
   },
   {
     "name": "StructureParserStringTest__PassesValidUtf8Through",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": 225,
     "need": "comp_req__vajson__utf8_validation",
     "verify_type": "partially",
@@ -41545,7 +41545,7 @@
   },
   {
     "name": "StructureValidatorTest__AcceptsWellFormedDocuments",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 89,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41557,7 +41557,7 @@
   },
   {
     "name": "StructureValidatorTest__RejectsTrailingCommas",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 105,
     "need": "comp_req__json__deserialization",
     "verify_type": "partially",
@@ -41569,7 +41569,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/0",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41581,7 +41581,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/1",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41593,7 +41593,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/2",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41605,7 +41605,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/3",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41617,7 +41617,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/4",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 77,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41629,7 +41629,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/0",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41641,7 +41641,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/1",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41653,7 +41653,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/2",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41665,7 +41665,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/3",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41677,7 +41677,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/4",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": 86,
     "need": "comp_req__json__max_file_size",
     "verify_type": "partially",
@@ -41689,7 +41689,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/SecondTopLevelValue",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41701,7 +41701,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ContainerAfterTopLevelValue",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41713,7 +41713,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/KeyAfterTopLevelValue",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41725,7 +41725,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ValueWithoutComma",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41737,7 +41737,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ContainerWithoutComma",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41749,7 +41749,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/KeyWithoutComma",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41761,7 +41761,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ValueWithoutKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41773,7 +41773,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ContainerWithoutKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41785,7 +41785,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/KeyAfterKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41797,7 +41797,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/CommaAfterKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41809,7 +41809,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/CloseAfterKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41821,7 +41821,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/TopLevelKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41833,7 +41833,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/KeyInArray",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41845,7 +41845,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/TopLevelComma",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41857,7 +41857,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/CommaAfterTopLevelValue",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41869,7 +41869,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/TopLevelArrayClose",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41881,7 +41881,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ArrayCloseInObject",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41893,7 +41893,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ObjectCloseInArray",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41905,7 +41905,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/EmptyDocument",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41917,7 +41917,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/UnclosedArray",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
@@ -41929,7 +41929,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/UnclosedObject",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": 119,
     "need": "comp_req__vajson__validation",
     "verify_type": "partially",
