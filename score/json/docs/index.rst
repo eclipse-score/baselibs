@@ -18,7 +18,7 @@ JSON-Library
 .. document:: JSON-Library
    :id: doc__json
    :status: valid
-   :version: 3
+   :version: 4
    :safety: ASIL_B
    :security: YES
    :tags: component_request
@@ -32,9 +32,9 @@ JSON-Library
    requirements/chklst_req_inspection.rst
    architecture/index.rst
    architecture/chklst_arc_inspection.rst
+   detailed_design/index.rst
    safety_analysis/fmea.rst
    safety_analysis/dfa.rst
-   detailed_design/index.rst
    detailed_design/chklst_impl_inspection.rst
 
 
@@ -150,7 +150,8 @@ The failure modes of the component and their mitigations are analyzed in :need:`
 License Impact
 ==============
 
-The vaJson parsing code is licensed under the Apache License Version 2.0.
+The parsing and writing code of the component originates from the vaJson library of Vector and has been modified in S-CORE.
+It is licensed under the Apache License Version 2.0.
 No other third-party JSON library is used.
 
 How to Teach This

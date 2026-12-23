@@ -777,10 +777,10 @@ Component json Work products List
           - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
           - <Link to WP>
 
-Note: The JSON component uses vaJson code to read and write JSON data.
-This code was already qualified and used as part of several automotive products.
-In S-CORE vaJson is not used as is, but needs to be modified (e.g. to resolve dependencies from the Middleware stack it originates).
-Consequently there is no component qualification planned according to Iso 26262 part 8 clause 12.
+Note: The JSON component contains code of external origin that has been modified for S-CORE, see :need:`doc__json`.
+It is therefore not reused as an unchanged software component.
+It is developed according to ISO 26262 part 6 and the S-CORE process, with the work products listed above, and does not rely on evidence from before the modification.
+Consequently there is no component qualification planned according to ISO 26262 part 8 clause 12.
 
 Other Component
 ---------------
