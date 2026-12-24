@@ -131,7 +131,7 @@ score::cpp::optional<std::uint32_t> NetutilsImpl::get_default_gateway_ip4() cons
         return gatewayAddr;
     }
 
-    std::int32_t ipAddr = 0;
+    std::uint32_t ipAddr{0U};
     // Scan for gateway attribute is performed here
     for (; NLMSG_OK(reinterpret_cast<nlmsghdr*>(pNlByte), received_bytes.value());
          pNlByte = reinterpret_cast<uint8_t*>(NLMSG_NEXT(reinterpret_cast<nlmsghdr*>(pNlByte), received_bytes.value())))
