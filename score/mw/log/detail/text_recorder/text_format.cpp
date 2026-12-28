@@ -13,10 +13,56 @@
 #include "score/mw/log/detail/text_recorder/text_format.h"
 
 #include <array>
-#include <iomanip>
+#include <ctime>
 
 namespace score::mw::log::detail
 {
+namespace
+{
+
+// Returns the decimal digit of a non-negative value at the given place (1, 10, 100, ...).
+constexpr Byte DigitAt(const std::int32_t value, const std::int32_t place) noexcept
+{
+    constexpr std::int32_t kDecimalBase{10};
+    return static_cast<Byte>('0' + ((value / place) % kDecimalBase));
+}
+
+// Writes "YYYY/MM/DD hh:mm:ss." without a null terminator and returns its length, or 0 if it does not fit.
+std::size_t PutDateTime(const std::tm& time, score::cpp::span<Byte> buffer) noexcept
+{
+    constexpr std::int32_t kTmYearBase{1900};
+    const std::int32_t year{time.tm_year + kTmYearBase};
+    const std::int32_t month{time.tm_mon + 1};
+    const std::array text{DigitAt(year, 1000),
+                          DigitAt(year, 100),
+                          DigitAt(year, 10),
+                          DigitAt(year, 1),
+                          '/',
+                          DigitAt(month, 10),
+                          DigitAt(month, 1),
+                          '/',
+                          DigitAt(time.tm_mday, 10),
+                          DigitAt(time.tm_mday, 1),
+                          ' ',
+                          DigitAt(time.tm_hour, 10),
+                          DigitAt(time.tm_hour, 1),
+                          ':',
+                          DigitAt(time.tm_min, 10),
+                          DigitAt(time.tm_min, 1),
+                          ':',
+                          DigitAt(time.tm_sec, 10),
+                          DigitAt(time.tm_sec, 1),
+                          '.'};
+
+    if (GetSpanSizeCasted(buffer) < text.size())
+    {
+        return 0U;
+    }
+    std::ignore = std::copy(text.begin(), text.end(), buffer.begin());
+    return text.size();
+}
+
+}  // namespace
 
 std::size_t GetSpanSizeCasted(const score::cpp::span<Byte> buffer) noexcept
 {
@@ -102,17 +148,8 @@ std::size_t TextFormat::PutFormattedTimeData(const std::time_t& time_point, scor
 
     if (nullptr != time_structure)  // LCOV_EXCL_BR_LINE: "nullptr" condition can't be controlled via test case.
     {
-        const std::size_t buffer_space = GetSpanSizeCasted(buffer);
-
-        std::stringstream ss_time_str;
-        ss_time_str << std::put_time(&time_structure_buffer, "%Y/%m/%d %H:%M:%S.");
-        const std::string& time_str = ss_time_str.str();
-
-        if (buffer_space > time_str.length())
-        {
-            std::ignore = std::copy(time_str.begin(), time_str.end(), buffer.begin());
-            total = time_str.length();
-        }
+        // Custom formatter used to avoid heap usage and being affected by locale.
+        total = PutDateTime(*time_structure, buffer);
     }
 
     return total;
