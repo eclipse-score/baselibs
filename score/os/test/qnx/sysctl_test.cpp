@@ -18,6 +18,7 @@
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <sys/sysctl.h>
+#include <cerrno>
 #include <cstdint>
 
 namespace score::os::qnx
@@ -135,15 +136,22 @@ TEST_F(SysctlImplTest, TestFunction_sysctl_Failure)
     RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
     RecordProperty("Description",
                    "Check that Sysctl::sysctl returns a failure result for an invalid MIB array and null output "
-                   "arguments.");
+                   "arguments, carrying the errno reported by the service.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::array<std::int32_t, 6> sys_name = {1, 2, 3, 4, 5, 6};
     std::array<std::int8_t, 1> buf_small{};
 
+    errno = 0;
+    ASSERT_EQ(
+        ::sysctl(sys_name.data(), static_cast<std::uint32_t>(sys_name.size()), nullptr, nullptr, buf_small.data(), 0),
+        -1);
+    const std::int32_t service_errno = errno;
+
     auto res = instance_.sysctl(sys_name.data(), sys_name.size(), nullptr, nullptr, buf_small.data(), 0);
     ASSERT_FALSE(res.has_value());
+    EXPECT_EQ(res.error().GetOsDependentErrorCode(), service_errno);
 }
 
 TEST_F(SysctlImplTest, TestFunction_sysctlbyname_Success)
@@ -169,12 +177,18 @@ TEST_F(SysctlImplTest, TestFunction_sysctlbyname_Failure)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
     RecordProperty("Description",
-                   "Check that Sysctl::sysctlbyname returns a failure result when given an empty parameter name.");
+                   "Check that Sysctl::sysctlbyname returns a failure result carrying the errno reported by the "
+                   "service when given an empty parameter name.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "boundary-values");
 
+    errno = 0;
+    ASSERT_EQ(::sysctlbyname("", nullptr, nullptr, nullptr, 0), -1);
+    const std::int32_t service_errno = errno;
+
     auto res = instance_.sysctlbyname("", nullptr, nullptr, nullptr, 0);
     ASSERT_FALSE(res.has_value());
+    EXPECT_EQ(res.error().GetOsDependentErrorCode(), service_errno);
 }
 
 TEST_F(SysctlTestMock, TestFunction_sysctlnametomib)
@@ -221,15 +235,21 @@ TEST_F(SysctlImplTest, TestFunction_sysctlnametomib_Failure)
 {
     RecordProperty("PartiallyVerifies", "comp_req__osal__qm_error_reporting");
     RecordProperty("Description",
-                   "Check that Sysctl::sysctlnametomib returns a failure result when given an empty parameter name.");
+                   "Check that Sysctl::sysctlnametomib returns a failure result carrying the errno reported by the "
+                   "service when given an empty parameter name.");
     RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "boundary-values");
 
     int mib[4] = {0};
     size_t mib_len = 4;
 
+    errno = 0;
+    ASSERT_EQ(::sysctlnametomib("", mib, &mib_len), -1);
+    const std::int32_t service_errno = errno;
+
     auto res = instance_.sysctlnametomib("", mib, &mib_len);
     ASSERT_FALSE(res.has_value());
+    EXPECT_EQ(res.error().GetOsDependentErrorCode(), service_errno);
 }
 
 }  // namespace

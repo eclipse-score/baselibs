@@ -27,7 +27,7 @@ score::cpp::expected_blank<Error> SysctlImpl::sysctl(std::int32_t* const name,
     const auto err = ::sysctl(name, static_cast<std::uint32_t>(namelen), oldp, oldlenp, newp, newlen);
     if (0 != err)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno(err));
+        return score::cpp::make_unexpected(Error::createFromErrno());
     }
     return {};
 }
@@ -41,7 +41,7 @@ score::cpp::expected_blank<Error> SysctlImpl::sysctlbyname(const char* sname,
     const auto err = ::sysctlbyname(sname, oldp, oldlenp, newp, newlen);
     if (0 != err)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno(err));
+        return score::cpp::make_unexpected(Error::createFromErrno());
     }
     return {};
 }
@@ -53,7 +53,7 @@ score::cpp::expected_blank<Error> SysctlImpl::sysctlnametomib(const char* sname,
     const auto err = ::sysctlnametomib(sname, mibp, sizep);
     if (0 != err)
     {
-        return score::cpp::make_unexpected(Error::createFromErrno(err));
+        return score::cpp::make_unexpected(Error::createFromErrno());
     }
     return {};
 }
