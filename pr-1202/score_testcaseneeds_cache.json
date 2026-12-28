@@ -325137,7 +325137,7 @@
   },
   {
     "name": "JsonOpsDeathTest__ReadStringAbortsOnEmptyString",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "122",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325151,7 +325151,7 @@
   },
   {
     "name": "JsonDataTest__FromFileAcceptsExistingFile",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "34",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325165,7 +325165,7 @@
   },
   {
     "name": "JsonDataTest__FromFileReturnsIoErrorForMissingFile",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "46",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325179,7 +325179,7 @@
   },
   {
     "name": "JsonDataTest__FromFileAppliesSizeLimitToBytesReadBeyondReportedSize",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "98",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325193,7 +325193,7 @@
   },
   {
     "name": "JsonDataTest__SkipsUtf8Bom",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "122",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325207,7 +325207,7 @@
   },
   {
     "name": "JsonDataTest__KeepsNonUtf8Bom",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "136",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325221,7 +325221,7 @@
   },
   {
     "name": "JsonDataTest__StringBufferHoldsCurrentStringUntilCleared",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "152",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325235,7 +325235,7 @@
   },
   {
     "name": "JsonNumberTest__FailedConversionDoesNotAffectNextConversion",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "251",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325249,7 +325249,7 @@
   },
   {
     "name": "JsonNumberTest__NewRejectsInvalidNumbers",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "282",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325263,7 +325263,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint8Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "500",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325277,7 +325277,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint16Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "511",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325291,7 +325291,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint32Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "522",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325305,7 +325305,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideUint64Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "533",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325319,7 +325319,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt8Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "544",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325333,7 +325333,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt16Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "555",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325347,7 +325347,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt32Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "566",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325361,7 +325361,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideInt64Range",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "577",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325375,7 +325375,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideFloatRange",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "588",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325389,7 +325389,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsValuesOutsideDoubleRange",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "599",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325403,7 +325403,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsIntegerConversionOfNumberWithDecimalPoint",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "610",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325417,7 +325417,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsIntegerConversionOfNumberWithExponent",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "622",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325431,7 +325431,7 @@
   },
   {
     "name": "JsonNumberTest__ConvertsIntegerLiteralToFloatingPoint",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "635",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325445,7 +325445,7 @@
   },
   {
     "name": "JsonNumberTest__ConvertsValuesNearDoubleLimits",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "647",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325459,7 +325459,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsFloatingPointOverflow",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "658",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325473,7 +325473,7 @@
   },
   {
     "name": "JsonNumberTest__AcceptsNumbersMatchingTheGrammar",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "669",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325487,7 +325487,7 @@
   },
   {
     "name": "JsonNumberTest__RejectsNumbersOutsideTheGrammar",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "696",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325501,7 +325501,7 @@
   },
   {
     "name": "JsonNumberTest__ConvertsHexadecimalIntegersWithinTheTargetRange",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "715",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325515,7 +325515,7 @@
   },
   {
     "name": "JsonNumberTest__HexadecimalIntegersDoNotConvertToFloatingPoint",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "739",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325529,7 +325529,7 @@
   },
   {
     "name": "JsonOpsTest__SkipConsumesOnlyMatchingCharacter",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "45",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325543,7 +325543,7 @@
   },
   {
     "name": "JsonOpsTest__TakeReturnsNextCharacter",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "57",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325557,7 +325557,7 @@
   },
   {
     "name": "JsonOpsTest__TryTakeReturnsParsingErrorAtEndOfInput",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "66",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325571,7 +325571,7 @@
   },
   {
     "name": "JsonOpsTest__MoveAdvancesToNextCharacter",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "89",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325585,7 +325585,7 @@
   },
   {
     "name": "JsonOpsTest__CheckStringAcceptsOnlyExpectedString",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "102",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325599,7 +325599,7 @@
   },
   {
     "name": "JsonOpsTest__SkipWhitespaceReturnsWhetherNonWhitespaceFollows",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "134",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325613,7 +325613,7 @@
   },
   {
     "name": "JsonOpsTest__ReadUntilAppendsContentBeforeDelimiter",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "151",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325627,7 +325627,7 @@
   },
   {
     "name": "JsonOpsTest__ReadUntilReturnsNoDelimiterAtEndOfDocument",
-    "file": "score/json/internal/parser/vajson/json_ops_test.cpp",
+    "file": "score/json/internal/parser/json_ops_test.cpp",
     "line": "169",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325641,7 +325641,7 @@
   },
   {
     "name": "NumberParserTest__IsDigitAcceptsOnlyDecimalDigits",
-    "file": "score/json/internal/parser/vajson/number_parser_test.cpp",
+    "file": "score/json/internal/parser/number_parser_test.cpp",
     "line": "22",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325655,7 +325655,7 @@
   },
   {
     "name": "NumberParserTest__IsHexDigitAcceptsOnlyHexadecimalDigits",
-    "file": "score/json/internal/parser/vajson/number_parser_test.cpp",
+    "file": "score/json/internal/parser/number_parser_test.cpp",
     "line": "31",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325669,7 +325669,7 @@
   },
   {
     "name": "StructureParserArrayTest__CallsArrayCallbacksForFlatArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_array_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_array_test.cpp",
     "line": "103",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325683,7 +325683,7 @@
   },
   {
     "name": "StructureParserArrayTest__CallsArrayCallbacksForNestedArrays",
-    "file": "score/json/internal/parser/vajson/structure_parser_array_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_array_test.cpp",
     "line": "115",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325697,7 +325697,7 @@
   },
   {
     "name": "StructureParserArrayTest__DoesNotCallArrayCallbacksForObject",
-    "file": "score/json/internal/parser/vajson/structure_parser_array_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_array_test.cpp",
     "line": "127",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325711,7 +325711,7 @@
   },
   {
     "name": "StructureParserArrayTest__PropagatesOnEndArrayError",
-    "file": "score/json/internal/parser/vajson/structure_parser_array_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_array_test.cpp",
     "line": "139",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325725,7 +325725,7 @@
   },
   {
     "name": "StructureParserArrayTest__PropagatesOnStartArrayError",
-    "file": "score/json/internal/parser/vajson/structure_parser_array_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_array_test.cpp",
     "line": "152",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325739,7 +325739,7 @@
   },
   {
     "name": "StructureParserBoolTest__CallsOnBoolWithTrue",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": "71",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325753,7 +325753,7 @@
   },
   {
     "name": "StructureParserBoolTest__CallsOnBoolWithFalse",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": "82",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325767,7 +325767,7 @@
   },
   {
     "name": "StructureParserBoolTest__CallsOnBoolForEachBoolInArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": "93",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325781,7 +325781,7 @@
   },
   {
     "name": "StructureParserBoolTest__RejectsTrueAsKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": "104",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325795,7 +325795,7 @@
   },
   {
     "name": "StructureParserBoolTest__RejectsFalseAsKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": "116",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325809,7 +325809,7 @@
   },
   {
     "name": "StructureParserBoolTest__RejectsMalformedLiteralWithReason",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": "126",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325823,7 +325823,7 @@
   },
   {
     "name": "StructureParserBoolTest__PropagatesOnBoolErrorForFalse",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": "150",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325837,7 +325837,7 @@
   },
   {
     "name": "StructureParserBoolTest__PropagatesOnBoolErrorForTrue",
-    "file": "score/json/internal/parser/vajson/structure_parser_bool_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_bool_test.cpp",
     "line": "163",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325851,7 +325851,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsEmptyDocument",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "57",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325865,7 +325865,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTrueWithTrailingLetter",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "64",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325879,7 +325879,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsFalseWithTrailingLetter",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "69",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325893,7 +325893,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsCapitalizedFalse",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "76",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325907,7 +325907,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsCapitalizedTrue",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "81",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325921,7 +325921,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsCapitalizedNull",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "86",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325935,7 +325935,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNullWithWrongLetters",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "93",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325949,7 +325949,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNullWithDigits",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "98",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325963,7 +325963,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTrueWithWrongLetters",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "103",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325977,7 +325977,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTrueWithDigits",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "108",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -325991,7 +325991,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsFalseWithWrongLetters",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "113",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326005,7 +326005,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsFalseWithDigits",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "118",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326019,7 +326019,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedInput",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "123",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326033,7 +326033,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsKeyWithoutValue",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "141",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326047,7 +326047,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsValueWithoutKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "146",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326061,7 +326061,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsEndOfInputAfterKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "151",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326075,7 +326075,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsObjectCloseInsteadOfValue",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "156",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326089,7 +326089,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsObjectCloseInArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "161",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326103,7 +326103,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsArrayOpenFollowedByObjectClose",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "166",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326117,7 +326117,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsArrayCloseInObject",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "171",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326131,7 +326131,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnterminatedString",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "176",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326145,7 +326145,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsKeyWithMissingClosingQuote",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "181",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326159,7 +326159,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsLoneMinusSign",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "186",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326173,7 +326173,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNumberWithLeadingZeros",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "191",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326187,7 +326187,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNumberFollowedByHexadecimalLetter",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "196",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326201,7 +326201,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNumberFollowedByNonHexadecimalLetter",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "201",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326215,7 +326215,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnclosedObject",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "206",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326229,7 +326229,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnclosedArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "211",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326243,7 +326243,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTopLevelKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "216",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326257,7 +326257,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsCommaSeparatedTopLevelValues",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "221",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326271,7 +326271,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsMultipleTopLevelObjects",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "226",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326285,7 +326285,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsWhitespaceSeparatedTopLevelValues",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "231",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326299,7 +326299,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsTruncatedUnicodeEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "236",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326313,7 +326313,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNonHexadecimalUnicodeEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "246",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326327,7 +326327,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsLoneHighSurrogate",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "256",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326341,7 +326341,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByNonSurrogate",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "266",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326355,7 +326355,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsHighSurrogateFollowedByOtherEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "276",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326369,7 +326369,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsLoneLowSurrogate",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "286",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326383,7 +326383,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnknownEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "296",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326397,7 +326397,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInString",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "301",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326411,7 +326411,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnescapedControlCharacterInKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "317",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326425,7 +326425,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsInvalidUtf8InString",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "327",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326439,7 +326439,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsInvalidUtf8InKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "345",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326453,7 +326453,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsDocumentWithOnlyWhitespace",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "359",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326467,7 +326467,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsLoneArrayClose",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "364",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326481,7 +326481,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsLoneObjectClose",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "369",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326495,7 +326495,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsOctalNumber",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "374",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326509,7 +326509,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNegativeOctalNumber",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "379",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326523,7 +326523,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsObjectOpenInsteadOfKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "384",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326537,7 +326537,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsArrayOpenInsteadOfKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "389",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326551,7 +326551,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsKeyFollowedByCommaAndString",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "394",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326565,7 +326565,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsKeyFollowedByObjectClose",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "399",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326579,7 +326579,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsNumberAsKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "404",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326593,7 +326593,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsMissingCommaInObject",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "409",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326607,7 +326607,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsMissingCommaInArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326621,7 +326621,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnquotedKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "419",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326635,7 +326635,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsCommaAfterTopLevelArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "424",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326649,7 +326649,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsExtraArrayClose",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "429",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326663,7 +326663,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsValueAfterTopLevelObject",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "434",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326677,7 +326677,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsExpressionAsValue",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "439",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326691,7 +326691,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsFunctionCallAsValue",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "444",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326705,7 +326705,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsHexadecimalEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "449",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326719,7 +326719,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsEscapeOutsideString",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "454",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326733,7 +326733,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsOctalEscape",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "459",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326747,7 +326747,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsMissingColon",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "464",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326761,7 +326761,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsDoubleColon",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "469",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326775,7 +326775,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsCommaInsteadOfColon",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "474",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326789,7 +326789,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsColonInArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326803,7 +326803,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsUnknownLiteral",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "484",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326817,7 +326817,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsSingleQuotedString",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "489",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326831,7 +326831,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsBackslashFollowedBySpace",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "494",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326845,7 +326845,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsBackslashFollowedByLineBreak",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "499",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326859,7 +326859,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsCommaInsteadOfObjectClose",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "504",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326873,7 +326873,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsMissingCommaBetweenObjectsInArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "509",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326887,7 +326887,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsValueAfterTopLevelArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "514",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326901,7 +326901,7 @@
   },
   {
     "name": "StructureParserInvalidTest__RejectsKeyAfterTopLevelArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_invalid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_invalid_test.cpp",
     "line": "519",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326915,7 +326915,7 @@
   },
   {
     "name": "StructureParserKeyTest__CallsOnKeyForSingleKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_key_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_key_test.cpp",
     "line": "51",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326929,7 +326929,7 @@
   },
   {
     "name": "StructureParserKeyTest__CallsOnKeyForEachKeyInOrder",
-    "file": "score/json/internal/parser/vajson/structure_parser_key_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_key_test.cpp",
     "line": "61",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326943,7 +326943,7 @@
   },
   {
     "name": "StructureParserKeyTest__CallsOnKeyForNestedKeys",
-    "file": "score/json/internal/parser/vajson/structure_parser_key_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_key_test.cpp",
     "line": "71",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326957,7 +326957,7 @@
   },
   {
     "name": "StructureParserNullTest__CallsOnNullForNull",
-    "file": "score/json/internal/parser/vajson/structure_parser_null_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_null_test.cpp",
     "line": "61",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326971,7 +326971,7 @@
   },
   {
     "name": "StructureParserNullTest__CallsOnNullForEachNullInArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_null_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_null_test.cpp",
     "line": "71",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326985,7 +326985,7 @@
   },
   {
     "name": "StructureParserNullTest__DoesNotCallOnNullForBool",
-    "file": "score/json/internal/parser/vajson/structure_parser_null_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_null_test.cpp",
     "line": "81",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -326999,7 +326999,7 @@
   },
   {
     "name": "StructureParserNullTest__RejectsNullAsKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_null_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_null_test.cpp",
     "line": "91",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327013,7 +327013,7 @@
   },
   {
     "name": "StructureParserNullTest__PropagatesOnNullError",
-    "file": "score/json/internal/parser/vajson/structure_parser_null_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_null_test.cpp",
     "line": "103",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327027,7 +327027,7 @@
   },
   {
     "name": "StructureParserNumberTest__CallsOnNumberForEachInteger",
-    "file": "score/json/internal/parser/vajson/structure_parser_number_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_number_test.cpp",
     "line": "48",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327041,7 +327041,7 @@
   },
   {
     "name": "StructureParserNumberTest__CallsOnNumberForEachFloatingPointNumber",
-    "file": "score/json/internal/parser/vajson/structure_parser_number_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_number_test.cpp",
     "line": "58",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327055,7 +327055,7 @@
   },
   {
     "name": "StructureParserObjectTest__CallsObjectCallbacksForSingleObject",
-    "file": "score/json/internal/parser/vajson/structure_parser_object_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_object_test.cpp",
     "line": "97",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327069,7 +327069,7 @@
   },
   {
     "name": "StructureParserObjectTest__CallsObjectCallbacksForNestedObjects",
-    "file": "score/json/internal/parser/vajson/structure_parser_object_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_object_test.cpp",
     "line": "109",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327083,7 +327083,7 @@
   },
   {
     "name": "StructureParserObjectTest__DoesNotCallObjectCallbacksForArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_object_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_object_test.cpp",
     "line": "121",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327097,7 +327097,7 @@
   },
   {
     "name": "StructureParserObjectTest__PropagatesOnEndObjectError",
-    "file": "score/json/internal/parser/vajson/structure_parser_object_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_object_test.cpp",
     "line": "133",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327111,7 +327111,7 @@
   },
   {
     "name": "StructureParserObjectTest__PropagatesOnStartObjectError",
-    "file": "score/json/internal/parser/vajson/structure_parser_object_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_object_test.cpp",
     "line": "146",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327125,7 +327125,7 @@
   },
   {
     "name": "StructureParserStringTest__CallsOnStringForEachStringInArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": "83",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327139,7 +327139,7 @@
   },
   {
     "name": "StructureParserStringTest__PropagatesOnStringError",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": "93",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327153,7 +327153,7 @@
   },
   {
     "name": "StructureParserStringTest__DecodesTwoCharacterEscapes",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": "105",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327167,7 +327167,7 @@
   },
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapesToUtf8",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": "118",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327181,7 +327181,7 @@
   },
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapesAtUtf8LengthBoundaries",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": "147",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327195,7 +327195,7 @@
   },
   {
     "name": "StructureParserStringTest__DecodesUnicodeEscapeInKey",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": "208",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327209,7 +327209,7 @@
   },
   {
     "name": "StructureParserStringTest__PassesValidUtf8Through",
-    "file": "score/json/internal/parser/vajson/structure_parser_string_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_string_test.cpp",
     "line": "225",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327223,7 +327223,7 @@
   },
   {
     "name": "StructureParserTest__PropagatesErrorOfAnyCallback",
-    "file": "score/json/internal/parser/vajson/structure_parser_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_test.cpp",
     "line": "106",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327237,7 +327237,7 @@
   },
   {
     "name": "StructureParserValidTest__AcceptsNumber",
-    "file": "score/json/internal/parser/vajson/structure_parser_valid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_valid_test.cpp",
     "line": "33",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327251,7 +327251,7 @@
   },
   {
     "name": "StructureParserValidTest__AcceptsBool",
-    "file": "score/json/internal/parser/vajson/structure_parser_valid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_valid_test.cpp",
     "line": "42",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327265,7 +327265,7 @@
   },
   {
     "name": "StructureParserValidTest__AcceptsNull",
-    "file": "score/json/internal/parser/vajson/structure_parser_valid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_valid_test.cpp",
     "line": "51",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327279,7 +327279,7 @@
   },
   {
     "name": "StructureParserValidTest__AcceptsObject",
-    "file": "score/json/internal/parser/vajson/structure_parser_valid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_valid_test.cpp",
     "line": "60",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327293,7 +327293,7 @@
   },
   {
     "name": "StructureParserValidTest__AcceptsArray",
-    "file": "score/json/internal/parser/vajson/structure_parser_valid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_valid_test.cpp",
     "line": "69",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327307,7 +327307,7 @@
   },
   {
     "name": "StructureParserValidTest__AcceptsNestedContainers",
-    "file": "score/json/internal/parser/vajson/structure_parser_valid_test.cpp",
+    "file": "score/json/internal/parser/structure_parser_valid_test.cpp",
     "line": "78",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327321,7 +327321,7 @@
   },
   {
     "name": "StructureValidatorTest__AcceptsWellFormedDocuments",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "89",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327335,7 +327335,7 @@
   },
   {
     "name": "StructureValidatorTest__RejectsTrailingCommas",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "105",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327349,7 +327349,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/0",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "77",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327363,7 +327363,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/1",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "77",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327377,7 +327377,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/2",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "77",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327391,7 +327391,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/3",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "77",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327405,7 +327405,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__AcceptsFileAtSizeLimit/4",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "77",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327419,7 +327419,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/0",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "86",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327433,7 +327433,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/1",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "86",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327447,7 +327447,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/2",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "86",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327461,7 +327461,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/3",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "86",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327475,7 +327475,7 @@
   },
   {
     "name": "ChunkBoundaries/JsonDataFileSizeTest__RejectsFileAboveSizeLimit/4",
-    "file": "score/json/internal/parser/vajson/json_data_test.cpp",
+    "file": "score/json/internal/parser/json_data_test.cpp",
     "line": "86",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327489,7 +327489,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/0",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327503,7 +327503,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/1",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327517,7 +327517,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/2",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327531,7 +327531,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/3",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327545,7 +327545,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/4",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327559,7 +327559,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/5",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327573,7 +327573,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/6",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327587,7 +327587,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/7",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327601,7 +327601,7 @@
   },
   {
     "name": "ValidInt8/JsonNumberInt8ValidTest__ConvertsToExpectedValue/8",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "331",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327615,7 +327615,7 @@
   },
   {
     "name": "InvalidInt8/JsonNumberInt8InvalidTest__RejectsConversion/0",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327629,7 +327629,7 @@
   },
   {
     "name": "InvalidInt8/JsonNumberInt8InvalidTest__RejectsConversion/1",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327643,7 +327643,7 @@
   },
   {
     "name": "InvalidInt8/JsonNumberInt8InvalidTest__RejectsConversion/2",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327657,7 +327657,7 @@
   },
   {
     "name": "InvalidInt8/JsonNumberInt8InvalidTest__RejectsConversion/3",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327671,7 +327671,7 @@
   },
   {
     "name": "InvalidInt8/JsonNumberInt8InvalidTest__RejectsConversion/4",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327685,7 +327685,7 @@
   },
   {
     "name": "InvalidInt8/JsonNumberInt8InvalidTest__RejectsConversion/5",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327699,7 +327699,7 @@
   },
   {
     "name": "InvalidInt8/JsonNumberInt8InvalidTest__RejectsConversion/6",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "356",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327713,7 +327713,7 @@
   },
   {
     "name": "ValidUint8/JsonNumberUint8ValidTest__ConvertsToExpectedValue/0",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "392",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327727,7 +327727,7 @@
   },
   {
     "name": "ValidUint8/JsonNumberUint8ValidTest__ConvertsToExpectedValue/1",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "392",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327741,7 +327741,7 @@
   },
   {
     "name": "ValidUint8/JsonNumberUint8ValidTest__ConvertsToExpectedValue/2",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "392",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327755,7 +327755,7 @@
   },
   {
     "name": "ValidUint8/JsonNumberUint8ValidTest__ConvertsToExpectedValue/3",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "392",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327769,7 +327769,7 @@
   },
   {
     "name": "ValidUint8/JsonNumberUint8ValidTest__ConvertsToExpectedValue/4",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "392",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327783,7 +327783,7 @@
   },
   {
     "name": "ValidUint8/JsonNumberUint8ValidTest__ConvertsToExpectedValue/5",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "392",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327797,7 +327797,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/0",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327811,7 +327811,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/1",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327825,7 +327825,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/2",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327839,7 +327839,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/3",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327853,7 +327853,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/4",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327867,7 +327867,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/5",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327881,7 +327881,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/6",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327895,7 +327895,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/7",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327909,7 +327909,7 @@
   },
   {
     "name": "InvalidUint8/JsonNumberUint8InvalidTest__RejectsConversion/8",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "414",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327923,7 +327923,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/0",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327937,7 +327937,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/1",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327951,7 +327951,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/2",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327965,7 +327965,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/3",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327979,7 +327979,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/4",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -327993,7 +327993,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/5",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328007,7 +328007,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/6",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328021,7 +328021,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/7",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328035,7 +328035,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/8",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328049,7 +328049,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/9",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328063,7 +328063,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/10",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328077,7 +328077,7 @@
   },
   {
     "name": "ValidDouble/JsonNumberDoubleValidTest__ConvertsToExpectedValue/11",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "452",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328091,7 +328091,7 @@
   },
   {
     "name": "InvalidDouble/JsonNumberDoubleInvalidTest__RejectsConversion/0",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328105,7 +328105,7 @@
   },
   {
     "name": "InvalidDouble/JsonNumberDoubleInvalidTest__RejectsConversion/1",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328119,7 +328119,7 @@
   },
   {
     "name": "InvalidDouble/JsonNumberDoubleInvalidTest__RejectsConversion/2",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328133,7 +328133,7 @@
   },
   {
     "name": "InvalidDouble/JsonNumberDoubleInvalidTest__RejectsConversion/3",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328147,7 +328147,7 @@
   },
   {
     "name": "InvalidDouble/JsonNumberDoubleInvalidTest__RejectsConversion/4",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328161,7 +328161,7 @@
   },
   {
     "name": "InvalidDouble/JsonNumberDoubleInvalidTest__RejectsConversion/5",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328175,7 +328175,7 @@
   },
   {
     "name": "InvalidDouble/JsonNumberDoubleInvalidTest__RejectsConversion/6",
-    "file": "score/json/internal/parser/vajson/json_number_test.cpp",
+    "file": "score/json/internal/parser/json_number_test.cpp",
     "line": "479",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328189,7 +328189,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/SecondTopLevelValue",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328203,7 +328203,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ContainerAfterTopLevelValue",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328217,7 +328217,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/KeyAfterTopLevelValue",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328231,7 +328231,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ValueWithoutComma",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328245,7 +328245,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ContainerWithoutComma",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328259,7 +328259,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/KeyWithoutComma",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328273,7 +328273,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ValueWithoutKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328287,7 +328287,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ContainerWithoutKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328301,7 +328301,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/KeyAfterKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328315,7 +328315,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/CommaAfterKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328329,7 +328329,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/CloseAfterKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328343,7 +328343,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/TopLevelKey",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328357,7 +328357,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/KeyInArray",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328371,7 +328371,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/TopLevelComma",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328385,7 +328385,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/CommaAfterTopLevelValue",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328399,7 +328399,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/TopLevelArrayClose",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328413,7 +328413,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ArrayCloseInObject",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328427,7 +328427,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/ObjectCloseInArray",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328441,7 +328441,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/EmptyDocument",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328455,7 +328455,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/UnclosedArray",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
@@ -328469,7 +328469,7 @@
   },
   {
     "name": "StructureValidatorTest/StructureValidatorRejectsTest__ReportsViolatedRule/UnclosedObject",
-    "file": "score/json/internal/parser/vajson/structure_validator_test.cpp",
+    "file": "score/json/internal/parser/structure_validator_test.cpp",
     "line": "119",
     "result": "passed",
     "repo_name": "score_baselibs",
