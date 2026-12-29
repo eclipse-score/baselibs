@@ -49,7 +49,7 @@ const ContextLogLevelMap kEcuConfigContextLogLevel{{LoggingIdentifier{"DTC"}, Lo
                                                    {LoggingIdentifier{"vcom"}, LogLevel::kOff}};
 const ContextLogLevelMap kContextConfigLogLevel{{LoggingIdentifier{"vcip"}, LogLevel::kError},
                                                 {LoggingIdentifier{"vcom"}, LogLevel::kOff}};
-const std::size_t kNumberOfSlots{8};
+const std::size_t kNumberOfSlots{12};
 const std::size_t kSlotSizeBytes{1500};
 const std::size_t kDatarouterUid{1039};
 const bool kDynamicDatarouterIdentifiers{true};
@@ -220,7 +220,8 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseBufferOverwriteOnFullSta
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
-    EXPECT_TRUE(GetReader().ReadConfig()->GetRingBufferOverwriteOnFull());
+    // The application config contains false, the hard-coded default is true.
+    EXPECT_FALSE(GetReader().ReadConfig()->GetRingBufferOverwriteOnFull());
 }
 
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseStackBufferSizeFromEcuConfig)
