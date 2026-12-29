@@ -150,7 +150,9 @@ filegroup(
     name = "tests_config_files",
     srcs = [
         "test/data/app_config.json",
+        "test/data/context_level_broken_config.json",
         "test/data/ecu_config.json",
+        "test/data/empty_config.json",
         "test/data/error-json-structure.json",
         "test/data/invalid_app_config.json",
         "test/data/syntax_error.json",

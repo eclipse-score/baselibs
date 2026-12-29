@@ -18,7 +18,7 @@
     "logLevelThresholdConsole": "kVerbose",
     "overwriteOnFull": true,
     "logFilePath": "/tmp",
-    "numberOfSlots": 8,
+    "numberOfSlots": 12,
     "slotSizeBytes": 1500,
     "datarouterUid": 1039,
     "dynamicDatarouterIdentifiers" : true
