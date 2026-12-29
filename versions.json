@@ -374,5 +374,9 @@
   {
     "version": "pr-1252",
     "url": "https://eclipse-score.github.io/baselibs/pr-1252/"
+  },
+  {
+    "version": "pr-1253",
+    "url": "https://eclipse-score.github.io/baselibs/pr-1253/"
   }
 ]
