@@ -136,6 +136,10 @@
     "url": "https://eclipse-score.github.io/baselibs/pr-1242/"
   },
   {
+    "version": "pr-1248",
+    "url": "https://eclipse-score.github.io/baselibs/pr-1248/"
+  },
+  {
     "version": "pr-191",
     "url": "https://eclipse-score.github.io/baselibs/pr-191/"
   },
@@ -354,9 +358,5 @@
   {
     "version": "v0.4.0",
     "url": "https://eclipse-score.github.io/baselibs/v0.4.0/"
-  },
-  {
-    "version": "pr-1248",
-    "url": "https://eclipse-score.github.io/baselibs/pr-1248/"
   }
 ]
