@@ -250,7 +250,12 @@ std::array<char, 32> score::os::Error::ToStringContainer(const score::os::Error&
     score::cpp::ignore = memcpy(result.data(), msg, result.size());
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #else
-    std::ignore = strerror_r(error.os_dependent_error_code_, result.data(), result.size());
+    // On QNX, strerror_r() returns ERANGE and writes nothing if the message does not fit into the buffer, e.g.
+    // "Resource temporarily unavailable" (32 characters) into result. So the message goes to a buffer that fits every
+    // QNX message, and result keeps its first result.size() - 1 characters.
+    std::array<char, 128> message{};
+    std::ignore = strerror_r(error.os_dependent_error_code_, message.data(), message.size());
+    score::cpp::ignore = std::memcpy(result.data(), message.data(), result.size() - 1U);
 // coverity[autosar_cpp14_a16_0_1_violation], see above rationale
 #endif
 

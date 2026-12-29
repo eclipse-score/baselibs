@@ -16,7 +16,9 @@
 #include "score/os/errno_logging.h"
 
 #include <glob.h>
+#include <cstring>
 #include <sstream>
+#include <string>
 
 #include <gtest/gtest.h>
 
@@ -175,6 +177,23 @@ TEST(Error, ToString)
 
     const auto error1{Error::createFromErrno(EPERM)};
     EXPECT_EQ(error1.ToString(), "An OS error has occurred with error code: Operation not permitted");
+}
+
+TEST(Error, ToStringKeepsTheStartOfALongMessage)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__osal__asil_b_error_reporting");
+    RecordProperty("Description",
+                   "Check that Error::ToString gives the first 31 characters of an OS error message that does not fit "
+                   "into 31 characters, instead of an empty text.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    // "Resource temporarily unavailable" has 32 characters on QNX and on glibc.
+    const std::string message{std::strerror(EAGAIN)};
+    ASSERT_GE(message.size(), 32U);
+
+    const auto error1{Error::createFromErrno(EAGAIN)};
+    EXPECT_EQ(error1.ToString(), "An OS error has occurred with error code: " + message.substr(0U, 31U));
 }
 
 TEST(Error, GetOsDependentErrorCode)
