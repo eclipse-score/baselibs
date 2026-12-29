@@ -62,7 +62,7 @@ std::string_view score::mw::log::detail::ErrorDomain::MessageFor(const score::re
             error_msg = "Shutdown was requested during initialization of logging library.";
             break;
         case Error::kSloggerError:
-            error_msg = "The slogger2 library error_msg =ed an error.";
+            error_msg = "The slogger2 library returned an error.";
             break;
         case Error::kLogFileCreationFailed:
             error_msg = "Failed to create the log file.";
