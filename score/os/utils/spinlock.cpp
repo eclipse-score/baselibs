@@ -34,8 +34,6 @@ namespace score::os
 
 Spinlock::Spinlock() noexcept : atomic_lock(false) {}
 
-Spinlock::~Spinlock() noexcept = default;
-
 bool Spinlock::try_lock() noexcept
 {
     // First do a relaxed load to check if lock is free in order to prevent

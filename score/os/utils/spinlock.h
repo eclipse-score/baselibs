@@ -33,7 +33,7 @@ class Spinlock
   public:
     Spinlock() noexcept;
 
-    ~Spinlock() noexcept;
+    ~Spinlock() noexcept = default;
 
     /**
      * Spinlock is not copyable (as underlying std::atomic isn't copyable)

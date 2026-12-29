@@ -15,9 +15,14 @@
 
 #include "score/os/ifaddrs.h"
 #include <ifaddrs.h>
+#include <netinet/in.h>
 #include <sys/socket.h>
 
 #include <gmock/gmock.h>
+
+#include <cstdint>
+#include <list>
+#include <string>
 
 namespace score::os
 {
@@ -42,6 +47,15 @@ class IfaddrsMock : public Ifaddrs
     score::cpp::expected<ifaddrs*, Error> GetIfaddrsList() const noexcept;
 
   private:
+    struct Entry
+    {
+        ifaddrs ifa{};
+        std::string name{};
+        sockaddr_in address{};
+        sockaddr_in netmask{};
+    };
+
+    std::list<Entry> entries_;
     ifaddrs* ifaddrs_list_;
 };
 
