@@ -24,9 +24,9 @@
 
 [Overload mw::log::LogStream with custom user types](#overload-mwloglogstream-with-custom-user-types)
 
-[Feature flags](#Feature-Flags)
+[Feature flags](#feature-flags)
 
-[Remote Logging](#Remote-Logging)
+[Remote Logging](#remote-logging)
 
 ## Introduction
 
@@ -43,7 +43,7 @@ terminal or a respective `.dlt` file. See the [details below](#logging-modes).
 
 ## Requirements
 
-The requirements are maintained in [Codebeamer](broken_link_c/issue/861469), and the high-level architecture is illustrated in the [Magic Draw diagram](broken_link_md:27112/collaborator/document/4ff2a028-8ac7-4f7a-b42e-dd90816fec81?viewId=a0683e3f-a47e-4269-9000-255abd14110a&viewType=model&sectionId=977f79a2-d84f-4932-9190-1e520cc3696b)
+The [component requirements](https://eclipse-score.github.io/baselibs/main/baselibs/components/mw_log/requirements/index.html) and the [component architecture](https://eclipse-score.github.io/baselibs/main/baselibs/components/mw_log/architecture/component_architecture.html) are part of the published documentation.
 
 ## Motivation
 
@@ -60,11 +60,11 @@ The benefits of using `mw::log` are:
 
 ## Detailed Design
 
-The Detailed Design for the `mw::log` implementation can be found under the [design](design/README.md) directory.
+The Detailed Design for the `mw::log` implementation can be found under the [design](docs/detailed_design/cpp_design/README.md) directory.
 
 ## Assumptions of use (AoUs)
 
-The AoUs are maintained in [Codebeamer](broken_link_c/share/f55e57bf89054000a975502375922db5)
+The [AoUs](https://eclipse-score.github.io/baselibs/main/baselibs/components/mw_log/safety_analysis/aou_requirements.html) are part of the published documentation.
 
 ## Limitations of use
 
@@ -84,7 +84,7 @@ Following targets are available to integrate `mw::log` into your application:
 | `//score/mw/log/backend:remote` | Adds DataRouter remote DLT as a backend plugin. |
 | `//score/mw/log/backend:slog` | Adds QNX slog2 as a backend plugin. |
 
-See [registry_aware_recorder_factory.md](./design/registry_aware_recorder_factory.md) for a complete overview of all targets, usage examples, and guidance on adding new backends.
+See [registry_aware_recorder_factory.md](docs/detailed_design/cpp_design/registry_aware_recorder_factory.md) for a complete overview of all targets, usage examples, and guidance on adding new backends.
 
 > **Note:** If your application binary requires any backend other than console (e.g., remote DLT logging), you must add the corresponding backend target to your `deps` explicitly. In the future, `@score_baselibs//mw/log` will serve as the sole logging target. The integrator will be responsible for making the required backends available for each target platform, and `mw/log` will take care of loading them dynamically as shared libraries (.so). Until dynamic backend loading is supported (score/issues/2848), you must provide each backend dependency yourself.
 
@@ -124,15 +124,15 @@ put
 * **logLevel** -- default value: LogLevel::kWarn, global log level threshold
 for the application
 * **logLevelThresholdConsole** -- if ```logMode``` includes ```kConsole```,
-console message will be filtered by this log level. Note, the global
-setting/configuration, however, has priority
+console message will be filtered by this log level instead of ```logLevel```.
+A level in ```contextConfigs``` has priority for its context.
 * **contextConfigs** -- it's a map which may contain different log levels for
 different contexts. This overrides the global log level threshold defined above
 for the specified context.
 * **stackBufferSize** -- size of the linear buffer used for storing type
 information (metadata). If your application sends a lot of different datatypes,
 you might consider increasing this limit
-* **ringBufferSize** -- size of ringbuffer for data sent to the DLT deamon. All
+* **ringBufferSize** -- size of ringbuffer for data sent to the DLT daemon. All
 verbose and non-verbose DLT messages along with CDC land in the ringbuffer, so
 please consider increasing this one if you lose messages
 * **overwriteOnFull** -- defines the ringbuffer write strategy, default
@@ -146,7 +146,7 @@ slots. Thus the amount of the memory used for logs storage is dependent on this
 number. Less slots require fewer memory, but the likelihood of logs being
 dropped increases.
 NOTE: Although this is configurable, the maximum number of slots is limited
-based on the underlying recorder/backend implmentation.
+based on the underlying recorder/backend implementation.
 * **slotSizeBytes** -- default value: 2048, the size of a single slot, which
 may affect memory usage. If the slot is too short, the message is truncated.
 
@@ -194,15 +194,15 @@ deps = [
 ```
 #include "score/mw/log/logging.h"
 
-score::mw::LogError() << "Your custom message";
+score::mw::log::LogError() << "Your custom message";
 ```
 
 ### How to log something under a specific context?
 
 ```
-#include "score/mw/log/Logger.h"
+#include "score/mw/log/logger.h"
 
-score::mw::Logger my_context{"MCTX"};
+score::mw::log::Logger my_context{"MCTX"};
 my_context.LogError() << "My custom message";
 ```
 
@@ -211,7 +211,7 @@ or
 ```
 #include "score/mw/log/logging.h"
 
-score::mw::LogError("MCTX") << "My Message";
+score::mw::log::LogError("MCTX") << "My Message";
 ```
 
 ### How to log my custom type?
@@ -221,11 +221,16 @@ Refer section [logging custom type](#overload-mwloglogstream-with-custom-user-ty
 ### How to ignore logging in Unit-Testing
 
 You can easily inject your custom recorder implementation. For most unit tests you just want to ignore the log messages.
-For this we provide an empty recorder.
+For this we provide a recorder mock in the target `@score_baselibs//score/mw/log:recorder_mock`.
 
 ```
-score::mw::log::EmptyRecorder my_recorder{};
-score::mw::test::SetLogRecorder(my_recorder);
+#include "score/mw/log/logging.h"
+#include "score/mw/log/recorder_mock.h"
+
+::testing::NiceMock<score::mw::log::RecorderMock> my_recorder{};
+score::mw::log::SetLogRecorder(&my_recorder);
+// run the code under test
+score::mw::log::SetLogRecorder(nullptr);
 ```
 
 For more advanced usage like logging custom type, go to the section of
@@ -300,13 +305,7 @@ family enables logging number in binary form.
 `LogSlog2Message` provides means to forward qnx specific slog2 code to the slog backend. This is advantageous for clients that intend to take additional actions based on the code. E.g.: Security clients like secpolllog can use this code to indicate severity/type of security failures and take necessary actions (setting DTCs) accordingly.
 NOTE: By default the slog2 code is set to zero if not set explicitly.
 
-User shall register an empty recodrder in case of log messages wanted to be
-ignored in unit tests.
-
-```c++
-score::mw::log::EmptyRecorder my_recorder{};
-score::mw::test::SetLogRecorder(my_recorder);
-```
+To ignore log messages in unit tests, see [How to ignore logging in Unit-Testing](#how-to-ignore-logging-in-unit-testing).
 
 It's preferred to link your app directly with `mw/log` no need for fakes.
 
@@ -392,7 +391,7 @@ cc_test(
 ```
 
 
-In `my_custome_type.h` there is user type defined:
+In `my_custom_type.h` there is user type defined:
 
 ```c++
 #include <string>
@@ -554,11 +553,9 @@ ara::log::LogStream& operator<<(ara::log::LogStream& log_stream,
 
 #### mw::log::LogStream overloading for ara::core::Result
 
-The example implementation can be viewed [here](test/sample_ara_core_logging).
-
 The main point to consider is **ADL (Argument-dependent lookup)**. This rule requires that operator overloads and the data types used in the overload are declared in the same namespace.
 
-To log `ara::core` types, a (new) directory containing a bazel file `/path/to/directory/BUILD` should be created. Then the following steps have to be considered.```
+To log `ara::core` types, a (new) directory containing a bazel file `/path/to/directory/BUILD` should be created. Then the following steps have to be considered.
 
 **1.** In order to use `score::mw::log::LogStream` in the new bazel target the `visibility` parameter in `//score/mw/log/BUILD` has to updated:
 
@@ -633,8 +630,8 @@ Overloads of `mw::log::LogStream` for other `ara::core` could be provided congru
 ## Feature Flags
 
 - **KConsole_Logging** : for enabling/disabling KConsole log mode, by default is enabled.
-- **KRemote_Logging** : for enabling/disabling KRemote log mode, but this additionally requires a daemon process that gathers log mesages and forwards them to external systems for Analysis. E.g.: datarouter (DLT daemon)
-- **shm_dma_enabled** : when enabled, the KRemote backend uses Generic Trace Library (GTL) implementation that supports shared memory (Shm) with Direct Memory Access (DMA) capability. When disabled, only POSIX Shm is used. See the [DltTraceBackend (DLTv2) design document](./design/backend/dlt_trace_backend.md) for details on this backend.
+- **KRemote_Logging** : for enabling/disabling KRemote log mode, but this additionally requires a daemon process that gathers log messages and forwards them to external systems for Analysis. E.g.: datarouter (DLT daemon)
+- **shm_dma_enabled** : when enabled, the KRemote backend uses Generic Trace Library (GTL) implementation that supports shared memory (Shm) with Direct Memory Access (DMA) capability. When disabled, only POSIX Shm is used.
 
 ### Building mw::log with/out feature flags.
 
@@ -650,7 +647,7 @@ Overloads of `mw::log::LogStream` for other `ara::core` could be provided congru
   bazel build --config=score-linux-x86_64 //score/mw/log/... --//score/mw/log/detail/flags:KConsole_Logging=False
   ```
 
-  * Enable Shm transport with DMA capabilty for remote backend
+  * Enable Shm transport with DMA capability for remote backend
 
   ```bash
   bazel build --config=score-linux-x86_64 //score/mw/log/... --@score_logging//score/mw/log/flags:shm_dma_enabled=True
@@ -660,13 +657,12 @@ For build or test you can enable/disable log mode.
 
 ## Remote Logging
 
-The following component diagram shows an high level overview of Remote Logging that includes the DLT remote backend. E.g.: Datarouter.
-![Remote Logging component diagram](./design/remote_logging.plantuml)
+The [feature architecture of the logging module](https://eclipse-score.github.io/logging/main/features/logging/architecture/index.html) shows a high level overview of Remote Logging that includes the DLT remote backend, e.g. Datarouter.
 
 ### DLT-formatted payload
 
 Verbose DLT-Logging is _not_ just a sequence of characters. In fact, different types are encoded differently.
-This is described in the [DLT-Protocol (PRS_Dlt_00625)](https://www.autosar.org/fileadmin/user_upload/standards/foundation/1-0/AUTOSAR_PRS_DiagnosticLogAndTraceProtocol.pdf).
+This is described in the [DLT-Protocol (PRS_Dlt_00625)](https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_LogAndTraceProtocol.pdf).
 
 To give an example:
 
@@ -695,7 +691,7 @@ Note, however, that other limitation like total bandwidth of network or processi
 Dropped log messages can be monitored and reported by the DLT-Daemon backend.
 
 ### DLT-Daemon backend (Datarouter) security policy (secpol) configuration
-For the [message exchange between Logging Clients and the Datarouter](broken_link_g/swh/safe-posix-platform/tree/master/score/mw/log/design/datarouter_backend#message-exchange-between-logging-clients-and-datarouter), it is crucial that the secpol for the Datarouter (datarouter.secpol) contains the secpol type of the client process in its channel connect configuration. Otherwise, the Datarouter will be unable to establish a connection with the client, and consequently, it cannot forward the logs to remote.
+For the [message exchange between Logging Clients and the Datarouter](https://eclipse-score.github.io/logging/main/components/mw_log/detailed_design/datarouter_backend/index.html#message-exchange-between-logging-clients-and-datarouter), it is crucial that the secpol for the Datarouter (datarouter.secpol) contains the secpol type of the client process in its channel connect configuration. Otherwise, the Datarouter will be unable to establish a connection with the client, and consequently, it cannot forward the logs to remote.
 
 ```
 allow datarouter_t {
