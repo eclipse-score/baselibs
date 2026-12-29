@@ -377,6 +377,12 @@ TEST_F(RegistryAwareRecorderFactoryConfigFixture, CreateFromConfigurationFallsBa
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");  // requirements
 
+    // The global file is not part of the test sandbox: a development machine can have it.
+    if (std::ifstream{"/etc/ecu_logging_config.json"}.good())
+    {
+        GTEST_SKIP() << "Cannot test missing config files when /etc/ecu_logging_config.json exists on this machine";
+    }
+
     // MW_LOG_CONFIG_FILE is unset and no default config files exist in the test sandbox.
     // This exercises the !result.has_value() TRUE branch -> CreateWithConsoleLoggingOnly.
     RegistryAwareRecorderFactory factory;
