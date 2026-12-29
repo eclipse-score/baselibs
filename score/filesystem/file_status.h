@@ -52,7 +52,7 @@ class FileStatus final
     FileStatus& operator=(const FileStatus&) noexcept;
     FileStatus& operator=(FileStatus&&) noexcept;
 
-    ~FileStatus() noexcept;
+    ~FileStatus() noexcept = default;
 
     /// \brief Returns the type information
     FileType Type() const noexcept;

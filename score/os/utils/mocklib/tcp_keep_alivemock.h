@@ -23,24 +23,13 @@ namespace score::os
 class TcpKeepAliveMocK
 {
   private:
-    static TcpKeepAliveMocK* instance_;
-
     TcpKeepAliveMocK() {};
-
-    static void cleanUp()
-    {
-        delete instance_;
-    }
 
   public:
     static TcpKeepAliveMocK& getInstance()
     {
-        if (!instance_)
-        {
-            instance_ = new TcpKeepAliveMocK();
-            atexit(cleanUp);
-        }
-        return *instance_;
+        static TcpKeepAliveMocK instance;
+        return instance;
     }
     MOCK_METHOD(bool, TcpKeepAlive, (int sockfd));
 };

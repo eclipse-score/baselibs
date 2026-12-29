@@ -13,6 +13,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <memory>
 #include <string_view>
 
 // C functions for Rust FFI testing - these work with actual bmw::Result
@@ -23,13 +24,13 @@ extern "C" {
 // Create a C++ std::string_view and return it as void*
 void* create_cpp_string_view(const char* data, std::size_t len)
 {
-    auto* sv = new std::string_view(data, len);
+    auto* sv = std::make_unique<std::string_view>(data, len).release();
     return static_cast<void*>(sv);
 }
 
 void* create_empty_cpp_string_view()
 {
-    auto* sv = new std::string_view();
+    auto* sv = std::make_unique<std::string_view>().release();
     return static_cast<void*>(sv);
 }
 
@@ -38,7 +39,7 @@ void destroy_cpp_string_view(void* sv)
 {
     if (sv)
     {
-        delete static_cast<std::string_view*>(sv);
+        const std::unique_ptr<std::string_view> owner{static_cast<std::string_view*>(sv)};
     }
 }
 

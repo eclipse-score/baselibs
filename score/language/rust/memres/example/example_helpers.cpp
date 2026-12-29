@@ -57,7 +57,7 @@ MemresExampleVec* memres_example_fill(score::cpp::pmr::memory_resource* mr_ptr, 
 
 void memres_example_vec_destroy(MemresExampleVec* vec_handle) noexcept
 {
-    delete vec_handle;
+    const std::unique_ptr<MemresExampleVec> owner{vec_handle};
 }
 
 const std::int32_t* memres_example_vec_data(const MemresExampleVec* vec_handle) noexcept

@@ -19,7 +19,6 @@
 #include <score/memory_resource.hpp>
 
 #include <cstddef>
-#include <cstdlib>
 #include <limits>
 
 namespace score::containers::test
@@ -75,11 +74,12 @@ class FancyPointerAllocator
     pointer allocate(size_type n)
     {
         SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD(n <= (std::numeric_limits<size_type>::max() / sizeof(T)));
-        // Falls back to malloc when unconnected to a memory resource (default-constructed), mirroring
-        // PolymorphicOffsetPtrAllocator::allocate()'s behavior for a null proxy_.
+        // Falls back to the new/delete resource when unconnected to a memory resource (default-constructed),
+        // mirroring PolymorphicOffsetPtrAllocator::allocate()'s behavior for a null proxy_.
         if (resource_ == nullptr)
         {
-            return pointer{static_cast<T*>(std::malloc(n * sizeof(T)))};
+            return pointer{
+                static_cast<T*>(score::cpp::pmr::new_delete_resource()->allocate(n * sizeof(T), alignof(T)))};
         }
         return pointer{static_cast<T*>(resource_->allocate(n * sizeof(T), alignof(T)))};
     }
@@ -89,7 +89,7 @@ class FancyPointerAllocator
         SCORE_LANGUAGE_FUTURECPP_ASSERT_PRD(n <= (std::numeric_limits<size_type>::max() / sizeof(T)));
         if (resource_ == nullptr)
         {
-            std::free(static_cast<void*>(p.get()));
+            score::cpp::pmr::new_delete_resource()->deallocate(static_cast<void*>(p.get()), n * sizeof(T), alignof(T));
             return;
         }
         resource_->deallocate(static_cast<void*>(p.get()), n * sizeof(T), alignof(T));

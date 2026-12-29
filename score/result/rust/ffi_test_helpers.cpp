@@ -13,6 +13,7 @@
 
 #include "score/result/result.h"
 #include <cstring>
+#include <memory>
 #include <string_view>
 
 namespace
@@ -55,7 +56,7 @@ extern "C" {
 // Create a score::Result<int32_t> with a success value
 void* create_score_result_success_int32(int32_t value)
 {
-    auto* result = new score::Result<int32_t>(value);
+    auto* result = std::make_unique<score::Result<int32_t>>(value).release();
     return static_cast<void*>(result);
 }
 
@@ -63,14 +64,14 @@ void* create_score_result_success_int32(int32_t value)
 void* create_score_result_error_int32(int32_t error_code, const char* message)
 {
     auto error = score::result::Error(error_code, ffi_test_domain, message ? message : "");
-    auto* result = new score::Result<int32_t>(score::MakeUnexpected<int32_t>(error));
+    auto* result = std::make_unique<score::Result<int32_t>>(score::MakeUnexpected<int32_t>(error)).release();
     return static_cast<void*>(result);
 }
 
 // Create a score::Result<bool> with a success value
 void* create_score_result_success_bool(bool value)
 {
-    auto* result = new score::Result<bool>(value);
+    auto* result = std::make_unique<score::Result<bool>>(value).release();
     return static_cast<void*>(result);
 }
 
@@ -78,7 +79,7 @@ void* create_score_result_success_bool(bool value)
 void* create_score_result_error_bool(int32_t error_code, const char* message)
 {
     auto error = score::result::Error(error_code, ffi_test_domain, message ? message : "");
-    auto* result = new score::Result<bool>(score::MakeUnexpected<bool>(error));
+    auto* result = std::make_unique<score::Result<bool>>(score::MakeUnexpected<bool>(error)).release();
     return static_cast<void*>(result);
 }
 
@@ -87,7 +88,7 @@ void destroy_score_result_int32(void* result)
 {
     if (result)
     {
-        delete static_cast<score::Result<int32_t>*>(result);
+        const std::unique_ptr<score::Result<int32_t>> owner{static_cast<score::Result<int32_t>*>(result)};
     }
 }
 
@@ -95,7 +96,7 @@ void destroy_score_result_bool(void* result)
 {
     if (result)
     {
-        delete static_cast<score::Result<bool>*>(result);
+        const std::unique_ptr<score::Result<bool>> owner{static_cast<score::Result<bool>*>(result)};
     }
 }
 

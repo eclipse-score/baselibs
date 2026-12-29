@@ -27,8 +27,6 @@ FileStatus::FileStatus(FileStatus&&) noexcept = default;
 FileStatus& FileStatus::operator=(const FileStatus&) noexcept = default;  // LCOV_EXCL_LINE
 FileStatus& FileStatus::operator=(FileStatus&&) noexcept = default;
 
-FileStatus::~FileStatus() noexcept = default;
-
 FileType FileStatus::Type() const noexcept
 {
     return type_;

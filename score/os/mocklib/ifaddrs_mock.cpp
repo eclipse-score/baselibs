@@ -21,18 +21,7 @@ IfaddrsMock::IfaddrsMock() : ifaddrs_list_(nullptr)
     ON_CALL(*this, getifaddrs()).WillByDefault(testing::Invoke(this, &IfaddrsMock::GetIfaddrsList));
 }
 
-IfaddrsMock::~IfaddrsMock()
-{
-    while (ifaddrs_list_ != nullptr)
-    {
-        const auto ifa_next = ifaddrs_list_->ifa_next;
-        delete[] ifaddrs_list_->ifa_name;
-        delete ifaddrs_list_->ifa_addr;
-        delete ifaddrs_list_->ifa_netmask;
-        delete ifaddrs_list_;
-        ifaddrs_list_ = ifa_next;
-    }
-}
+IfaddrsMock::~IfaddrsMock() = default;
 
 void IfaddrsMock::AddIfaddrsListEntry(const std::string& name,
                                       std::uint32_t address,
@@ -40,22 +29,25 @@ void IfaddrsMock::AddIfaddrsListEntry(const std::string& name,
                                       std::uint32_t netmask,
                                       std::uint16_t family_addr)
 {
-    auto new_ifa = new ifaddrs{};
-    new_ifa->ifa_name = new char[name.length() + 1U]{};
-    name.copy(new_ifa->ifa_name, std::string::npos);
+    Entry& entry = entries_.emplace_back();
+    entry.name = name;
+    entry.ifa.ifa_name = entry.name.data();
 
     sockaddr_in sockaddr_in_aux{};
     sockaddr_in_aux.sin_family = static_cast<sa_family_t>(family_addr);
     sockaddr_in_aux.sin_addr = in_addr{address};
     sockaddr_in_aux.sin_port = 0;
 
-    new_ifa->ifa_addr = reinterpret_cast<sockaddr*>(new sockaddr_in{sockaddr_in_aux});
+    entry.address = sockaddr_in_aux;
+    entry.ifa.ifa_addr = reinterpret_cast<sockaddr*>(&entry.address);
 
     if (should_add_netmask)
     {
         sockaddr_in_aux.sin_addr = in_addr{netmask};
-        new_ifa->ifa_netmask = reinterpret_cast<sockaddr*>(new sockaddr_in{sockaddr_in_aux});
+        entry.netmask = sockaddr_in_aux;
+        entry.ifa.ifa_netmask = reinterpret_cast<sockaddr*>(&entry.netmask);
     }
+    ifaddrs* const new_ifa = &entry.ifa;
     if (ifaddrs_list_ == nullptr)
     {
         ifaddrs_list_ = new_ifa;
