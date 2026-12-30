@@ -18,7 +18,7 @@ Utils Component Architecture
 .. document:: Utils Architecture
    :id: doc__utils_architecture
    :status: valid
-   :version: 3
+   :version: 4
    :security: YES
    :safety: ASIL_B
    :realizes: wp__component_arch[version==1]
@@ -46,8 +46,8 @@ Static Architecture
    :security: YES
    :safety:  ASIL_B
    :status: valid
-   :version: 1
-   :fulfils: comp_req__utils__base64_encoding[version==1], comp_req__utils__base64_decoding[version==1], comp_req__utils__threadsafe_singleton[version==1], comp_req__utils__string_registry[version==1], comp_req__utils__registry_string_view[version==1], comp_req__utils__static_destruction_guard[version==1]
+   :version: 2
+   :fulfils: comp_req__utils__base64_encoding[version==1], comp_req__utils__base64_decoding[version==1], comp_req__utils__hex_encoding[version==1], comp_req__utils__hex_encoding_separator[version==1], comp_req__utils__hex_decoding[version==1], comp_req__utils__hex_decoding_separator[version==1], comp_req__utils__hex_invalid_length[version==1], comp_req__utils__hex_invalid_character[version==1], comp_req__utils__hex_empty_input[version==1], comp_req__utils__threadsafe_singleton[version==1], comp_req__utils__string_registry[version==1], comp_req__utils__registry_string_view[version==1], comp_req__utils__static_destruction_guard[version==1]
    :belongs_to: comp__baselibs_utils[version==1]
 
    .. needarch::
@@ -63,6 +63,10 @@ No need for sequence diagram. Simple caller callee flow.
 
 Interfaces
 ----------
+
+Hexadecimal conversion is exposed through the Utils component as a stateless encoding and decoding API.
+Encoding transforms bytes into text using the requested letter case and separator.
+Decoding validates the text format before returning the decoded bytes or an error.
 
 .. logic_arc_int_op:: Encode Base64
    :id: logic_arc_int_op__utils__base64_encode

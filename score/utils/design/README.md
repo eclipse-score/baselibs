@@ -9,6 +9,7 @@ The Utils component groups independent utilities that do not form one runtime su
 Each utility has a separate Bazel target so consumers can depend on only the functionality they use:
 
 - `//score/utils:base64`
+- `//score/utils:hex`
 - `//score/utils:static_destruction_guard`
 - `//score/utils/meyer_singleton:meyer_singleton`
 - `//score/utils/string_registry:string_registry`
@@ -22,6 +23,13 @@ The other utilities do not depend on each other.
 The Base64 utility is stateless.
 `EncodeBase64` converts a `std::vector<std::uint8_t>` into a padded Base64 `std::string`.
 `DecodeBase64` converts Base64 text into a `std::vector<std::uint8_t>`.
+
+## Hexadecimal encoding and decoding
+
+The hexadecimal utility is stateless and allocates its output independently of its input.
+`EncodeHex` maps each byte to two hexadecimal digits and optionally inserts a separator between bytes.
+`DecodeHex` validates the input format and digit pairs before returning a byte vector in a `score::Result`.
+Invalid input is reported using `HexDecodeError` and never returns a partial byte sequence.
 
 ## Thread-safe singleton
 
