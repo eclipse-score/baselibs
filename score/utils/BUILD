@@ -13,6 +13,7 @@
 
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 load("@score_baselibs//:bazel/unit_tests.bzl", "cc_gtest_unit_test")
+load("@score_baselibs//score/language/safecpp:toolchain_features.bzl", "COMPILER_WARNING_FEATURES")
 load("@score_baselibs//score/quality/clang_tidy:extra_checks.bzl", "clang_tidy_extra_checks")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
@@ -68,6 +69,23 @@ cc_test(
     ],
 )
 
+cc_library(
+    name = "hex",
+    srcs = ["hex.cpp"],
+    hdrs = ["hex.h"],
+    features = COMPILER_WARNING_FEATURES,
+    tags = ["FFI"],
+    visibility = ["//visibility:public"],
+    deps = ["//score/result"],
+)
+
+cc_gtest_unit_test(
+    name = "hex_test",
+    srcs = ["hex_test.cpp"],
+    features = COMPILER_WARNING_FEATURES,
+    deps = [":hex"],
+)
+
 clang_tidy_extra_checks(
     name = "clang_tidy_extra_checks",
     extra_features = [
@@ -80,6 +98,7 @@ docs_bundle(
     name = "docs",
     code_targets = [
         ":base64",
+        ":hex",
         ":static_destruction_guard",
         "//score/utils/meyer_singleton:meyer_singleton",
         "//score/utils/string_registry:registry_string_view",
