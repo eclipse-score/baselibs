@@ -377,14 +377,19 @@ score::Result<void> ParseOverwriteOnFull(const score::json::Object& root, Config
 
 score::Result<void> ParseNumberOfSlots(const score::json::Object& root, Configuration& config) noexcept
 {
-    // Disabling clang-format to address Coverity warning: autosar_cpp14_a7_1_7_violation
-    // clang-format off
-    return GetElementAndThen<std::size_t>(
-        root,
-        kNumberOfSlotsKey,
-        [&config](auto value) noexcept { config.SetNumberOfSlots(value); }
-    );
-    // clang-format on
+    const auto number_of_slots_result = GetElementAs<std::size_t>(root, kNumberOfSlotsKey);
+    if (!number_of_slots_result.has_value())
+    {
+        return score::MakeUnexpected<void>(number_of_slots_result.error());
+    }
+
+    if (number_of_slots_result.value() == 0U)
+    {
+        return MakeUnexpected(Error::kInvalidNumberOfSlots, "Expected a value greater than 0.");
+    }
+
+    config.SetNumberOfSlots(number_of_slots_result.value());
+    return {};
 }
 
 score::Result<void> ParseSlotSizeBytes(const score::json::Object& root, Configuration& config) noexcept

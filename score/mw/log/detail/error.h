@@ -39,6 +39,7 @@ enum class Error : score::result::ErrorCode
     kBlockingTerminationSignalFailed,
     kMemoryResourceError,
     kFailedToCreateMessagePassingClient,
+    kInvalidNumberOfSlots,
 };
 
 class ErrorDomain final : public score::result::ErrorDomain
