@@ -53,6 +53,18 @@ const std::size_t kNumberOfSlots{8};
 const std::size_t kSlotSizeBytes{1500};
 const std::size_t kDatarouterUid{1039};
 const bool kDynamicDatarouterIdentifiers{true};
+
+std::size_t CountOccurrences(const std::string_view text, const std::string_view searched) noexcept
+{
+    std::size_t count{0U};
+    for (auto position = text.find(searched); position != std::string_view::npos;
+         position = text.find(searched, position + searched.size()))
+    {
+        ++count;
+    }
+    return count;
+}
+
 class TargetConfigReaderFixture : public ::testing::Test
 {
   public:
@@ -402,6 +414,42 @@ TEST_F(TargetConfigReaderFixture, AppConfigInvalidLogModeFallbackToEcuConfig)
 
     // ReadConfig shall still return the value from the ECU config.
     EXPECT_EQ(GetReader().ReadConfig()->GetLogMode(), kEcuConfigLogMode);
+}
+
+TEST_F(TargetConfigReaderFixture, InvalidLogModeAndLogLevelsShallBeReported)
+{
+    RecordProperty("Description",
+                   "TargetConfigReader reports the invalid log mode, the invalid default log level and the invalid "
+                   "context log level of a configuration file.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    // The application config contains one invalid log mode and two invalid log levels.
+    SetConfigurationFiles({KEcuConfigFile(), KInvalidAppConfigFile()});
+
+    ::testing::internal::CaptureStderr();
+    std::ignore = GetReader().ReadConfig();
+    const std::string report{::testing::internal::GetCapturedStderr()};
+
+    EXPECT_EQ(CountOccurrences(report, "The string does not contain a valid log mode."), 1U);
+    EXPECT_EQ(CountOccurrences(report, "The string does not contain a valid log level."), 2U);
+}
+
+TEST_F(TargetConfigReaderFixture, InvalidConsoleLogLevelShallBeReported)
+{
+    RecordProperty("Description",
+                   "TargetConfigReader reports an invalid logLevelThresholdConsole of a configuration file.");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    // The config contains an empty string as console log level.
+    SetConfigurationFiles({KWrongLogLevel()});
+
+    ::testing::internal::CaptureStderr();
+    std::ignore = GetReader().ReadConfig();
+    const std::string report{::testing::internal::GetCapturedStderr()};
+
+    EXPECT_EQ(CountOccurrences(report, "The string does not contain a valid log level."), 1U);
 }
 
 TEST_F(TargetConfigReaderFixture, AppConfigInvalidContextConfigFallbackToEcuConfig)
