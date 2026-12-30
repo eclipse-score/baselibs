@@ -19210,7 +19210,7 @@
   {
     "name": "HexTest__RejectsNonHexDigits",
     "file": "score/utils/hex_test.cpp",
-    "line": "113",
+    "line": "121",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19224,7 +19224,7 @@
   {
     "name": "HexTest__RejectsMalformedSeparators",
     "file": "score/utils/hex_test.cpp",
-    "line": "135",
+    "line": "137",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19238,7 +19238,7 @@
   {
     "name": "HexTest__HandlesEmptyInput",
     "file": "score/utils/hex_test.cpp",
-    "line": "151",
+    "line": "153",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",
@@ -19252,7 +19252,7 @@
   {
     "name": "HexTest__RoundTripsAllByteValues",
     "file": "score/utils/hex_test.cpp",
-    "line": "169",
+    "line": "171",
     "result": "passed",
     "repo_name": "score_baselibs",
     "hash": "",

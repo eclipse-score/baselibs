@@ -5486,7 +5486,7 @@
   {
     "name": "HexTest__RejectsNonHexDigits",
     "file": "score/utils/hex_test.cpp",
-    "line": 113,
+    "line": 121,
     "need": "comp_req__utils__hex_invalid_character",
     "verify_type": "fully",
     "result": "passed",
@@ -5498,7 +5498,7 @@
   {
     "name": "HexTest__RejectsMalformedSeparators",
     "file": "score/utils/hex_test.cpp",
-    "line": 135,
+    "line": 137,
     "need": "comp_req__utils__hex_decoding_separator",
     "verify_type": "partially",
     "result": "passed",
@@ -5510,7 +5510,7 @@
   {
     "name": "HexTest__RejectsMalformedSeparators",
     "file": "score/utils/hex_test.cpp",
-    "line": 135,
+    "line": 137,
     "need": "comp_req__utils__hex_invalid_length",
     "verify_type": "partially",
     "result": "passed",
@@ -5522,7 +5522,7 @@
   {
     "name": "HexTest__HandlesEmptyInput",
     "file": "score/utils/hex_test.cpp",
-    "line": 151,
+    "line": 153,
     "need": "comp_req__utils__hex_empty_input",
     "verify_type": "fully",
     "result": "passed",
@@ -5534,7 +5534,7 @@
   {
     "name": "HexTest__RoundTripsAllByteValues",
     "file": "score/utils/hex_test.cpp",
-    "line": 169,
+    "line": 171,
     "need": "comp_req__utils__hex_encoding",
     "verify_type": "partially",
     "result": "passed",
@@ -5546,7 +5546,7 @@
   {
     "name": "HexTest__RoundTripsAllByteValues",
     "file": "score/utils/hex_test.cpp",
-    "line": 169,
+    "line": 171,
     "need": "comp_req__utils__hex_decoding",
     "verify_type": "partially",
     "result": "passed",
@@ -5558,7 +5558,7 @@
   {
     "name": "HexTest__RoundTripsAllByteValues",
     "file": "score/utils/hex_test.cpp",
-    "line": 169,
+    "line": 171,
     "need": "comp_req__utils__hex_decoding_separator",
     "verify_type": "partially",
     "result": "passed",
