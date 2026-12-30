@@ -28,7 +28,8 @@ namespace
 
 class HexDecodeErrorDomain final : public score::result::ErrorDomain
 {
-    std::string_view MessageFor(const score::result::ErrorCode& code) const noexcept override
+  public:
+    [[nodiscard]] std::string_view MessageFor(const score::result::ErrorCode& code) const noexcept override
     {
         switch (static_cast<HexDecodeError>(code))
         {
@@ -45,6 +46,9 @@ class HexDecodeErrorDomain final : public score::result::ErrorDomain
 };
 
 constexpr HexDecodeErrorDomain kHexDecodeErrorDomain{};
+constexpr int kDecimalDigitCount{10};
+constexpr unsigned int kBitsPerNibble{4U};
+constexpr unsigned int kNibbleMask{0x0FU};
 
 std::optional<std::uint8_t> DecodeDigit(char digit) noexcept
 {
@@ -54,11 +58,11 @@ std::optional<std::uint8_t> DecodeDigit(char digit) noexcept
     }
     if ((digit >= 'a') && (digit <= 'f'))
     {
-        return static_cast<std::uint8_t>(digit - 'a' + 10);
+        return static_cast<std::uint8_t>(digit - 'a' + kDecimalDigitCount);
     }
     if ((digit >= 'A') && (digit <= 'F'))
     {
-        return static_cast<std::uint8_t>(digit - 'A' + 10);
+        return static_cast<std::uint8_t>(digit - 'A' + kDecimalDigitCount);
     }
     return std::nullopt;
 }
@@ -80,8 +84,9 @@ std::string EncodeHex(const std::vector<std::uint8_t>& buffer, HexCase letter_ca
         {
             encoded.push_back(*separator);
         }
-        encoded.push_back(digits[static_cast<unsigned int>(byte) >> 4U]);
-        encoded.push_back(digits[static_cast<unsigned int>(byte) & 0x0FU]);
+        // Both indices are in the range [0, 15] because byte is eight bits wide.
+        encoded.push_back(digits.at(static_cast<unsigned int>(byte) >> kBitsPerNibble));
+        encoded.push_back(digits.at(static_cast<unsigned int>(byte) & kNibbleMask));
     }
     return encoded;
 }
@@ -104,18 +109,18 @@ score::Result<std::vector<std::uint8_t>> DecodeHex(std::string_view encoded_stri
 
     // The validated input consists of complete digit pairs and optional separators.
     // Removing the final pair before dividing also avoids overflowing the size calculation.
-    decoded.reserve((encoded_string.size() - kDigitsPerByte) / stride + 1U);
+    decoded.reserve(((encoded_string.size() - kDigitsPerByte) / stride) + 1U);
     while (!encoded_string.empty())
     {
-        const auto high{DecodeDigit(encoded_string[0U])};
-        const auto low{DecodeDigit(encoded_string[1U])};
+        const auto high{DecodeDigit(encoded_string.at(0U))};
+        const auto low{DecodeDigit(encoded_string.at(1U))};
         if (!high.has_value() || !low.has_value())
         {
             return score::MakeUnexpected(HexDecodeError::kInvalidCharacter);
         }
 
-        decoded.push_back(
-            static_cast<std::uint8_t>((static_cast<unsigned int>(*high) << 4U) | static_cast<unsigned int>(*low)));
+        decoded.push_back(static_cast<std::uint8_t>((static_cast<unsigned int>(*high) << kBitsPerNibble) |
+                                                    static_cast<unsigned int>(*low)));
         encoded_string.remove_prefix(kDigitsPerByte);
         if (separator.has_value() && !encoded_string.empty())
         {

@@ -110,6 +110,14 @@ TEST(HexTest, RejectsIncompleteByte)
     EXPECT_EQ(separated.error(), MakeError(HexDecodeError::kInvalidLength));
 }
 
+void ExpectInvalidCharacter(std::string_view input, std::optional<char> separator = std::nullopt)
+{
+    SCOPED_TRACE(input);
+    const auto decoded{DecodeHex(input, separator)};
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), MakeError(HexDecodeError::kInvalidCharacter));
+}
+
 TEST(HexTest, RejectsNonHexDigits)
 {
     RecordProperty("FullyVerifies", "comp_req__utils__hex_invalid_character");
@@ -120,16 +128,10 @@ TEST(HexTest, RejectsNonHexDigits)
 
     for (const std::string_view input : {"g0", "0G", "0x12", " 0", "0 ", "ab-c", "00?f"})
     {
-        const auto decoded{DecodeHex(input)};
-        ASSERT_FALSE(decoded.has_value());
-        EXPECT_EQ(decoded.error(), MakeError(HexDecodeError::kInvalidCharacter));
+        ExpectInvalidCharacter(input);
     }
-    const auto embedded_null{DecodeHex(std::string_view{"a\0", 2U})};
-    ASSERT_FALSE(embedded_null.has_value());
-    EXPECT_EQ(embedded_null.error(), MakeError(HexDecodeError::kInvalidCharacter));
-    const auto separated{DecodeHex("0g:ff", ':')};
-    ASSERT_FALSE(separated.has_value());
-    EXPECT_EQ(separated.error(), MakeError(HexDecodeError::kInvalidCharacter));
+    ExpectInvalidCharacter(std::string_view{"a\0", 2U});
+    ExpectInvalidCharacter("0g:ff", ':');
 }
 
 TEST(HexTest, RejectsMalformedSeparators)
