@@ -293,6 +293,23 @@ TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseNumberOfSlots)
     EXPECT_EQ(GetReader().ReadConfig()->GetNumberOfSlots(), kNumberOfSlots);
 }
 
+TEST_F(TargetConfigReaderFixture, AppConfigZeroNumberOfSlotsFallbackToEcuConfig)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__cfg_invalid");
+    RecordProperty(
+        "Description",
+        "TargetConfigReader falls back to the valid value from the ECU configuration file if the application "
+        "config file sets the number of slots to zero.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    // The application config contains zero as number of slots.
+    SetConfigurationFiles({KEcuConfigFile(), KInvalidAppConfigFile()});
+
+    // ReadConfig shall still return the value from the ECU config.
+    EXPECT_EQ(GetReader().ReadConfig()->GetNumberOfSlots(), kNumberOfSlots);
+}
+
 TEST_F(TargetConfigReaderFixture, ConfigReaderShallParseSlotSizeBytes)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__cfg_buffer_size");

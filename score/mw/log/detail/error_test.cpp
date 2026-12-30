@@ -48,7 +48,8 @@ INSTANTIATE_TEST_SUITE_P(ErrorCodes,
                                            Error::kSetSharedMemoryPermissionsError,
                                            Error::kShutdownDuringInitialization,
                                            Error::kSloggerError,
-                                           Error::kLogFileCreationFailed));
+                                           Error::kLogFileCreationFailed,
+                                           Error::kInvalidNumberOfSlots));
 
 TEST_P(LogDetailErrorFixture, EachErrorShallReturnNonEmptyMessage)
 {

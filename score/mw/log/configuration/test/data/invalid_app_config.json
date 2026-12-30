@@ -22,5 +22,6 @@
             "name": "Nan"
         }
     ],
-    "logFilePath": "/var/tmp"
+    "logFilePath": "/var/tmp",
+    "numberOfSlots": 0
 }
