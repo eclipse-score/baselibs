@@ -212,7 +212,7 @@ score::Result<std::unordered_set<LogMode>> LogModesFromString(const std::string_
         const auto log_mode = LogModeFromString(segment);
         if (!log_mode.has_value())
         {
-            return MakeUnexpected(Error::kInvalidLogModeString);
+            return MakeUnexpected<std::unordered_set<LogMode>>(log_mode.error());
         }
         std::ignore = result.emplace(log_mode.value());
     }
@@ -221,16 +221,20 @@ score::Result<std::unordered_set<LogMode>> LogModesFromString(const std::string_
 
 score::Result<void> ParseLogMode(const score::json::Object& root, Configuration& config) noexcept
 {
-    // Suppress "AUTOSAR C++14 A15-5-3" rule findings: "The std::terminate() function shall not be called implicitly".
-    // std::terminate() will not  implicitly be called from GetElementAndThen as it declared as noexcept.
-    // coverity[autosar_cpp14_a15_5_3_violation]
-    return GetElementAndThen<std::string_view>(root, kLogModeKey, [&config](auto value) noexcept {
-        const auto log_mode_result = LogModesFromString(value);
-        if (log_mode_result.has_value())
-        {
-            config.SetLogMode(log_mode_result.value());  // LCOV_EXCL_BR_LINE: no branches here to be covered.
-        }
-    });
+    const auto string_result = GetElementAs<std::string_view>(root, kLogModeKey);
+    if (!string_result.has_value())
+    {
+        return score::MakeUnexpected<void>(string_result.error());
+    }
+
+    const auto log_mode_result = LogModesFromString(string_result.value());
+    if (!log_mode_result.has_value())
+    {
+        return score::MakeUnexpected<void>(log_mode_result.error());
+    }
+
+    config.SetLogMode(log_mode_result.value());  // LCOV_EXCL_BR_LINE: no branches here to be covered.
+    return {};
 }
 
 /// \brief Returns the corresponding log level of the string.
@@ -270,12 +274,8 @@ score::Result<void> ParseLogLevel(const score::json::Object& root, Configuration
     // Suppress "AUTOSAR C++14 A15-5-3" rule findings: "The std::terminate() function shall not be called implicitly".
     // std::terminate() will not  implicitly be called from GetElementAndThen as it declared as noexcept.
     // coverity[autosar_cpp14_a15_5_3_violation]
-    return GetElementAndThen<std::string_view>(root, kLogLevelKey, [&config](auto value) noexcept {
-        const auto log_level_result = LogLevelFromString(value);
-        if (log_level_result.has_value())
-        {
-            config.SetDefaultLogLevel(log_level_result.value());  // LCOV_EXCL_BR_LINE: no branches here to be covered.
-        }
+    return GetElementAndThen<LogLevel>(root, kLogLevelKey, [&config](auto value) noexcept {
+        config.SetDefaultLogLevel(value);
     });
 }
 
@@ -284,12 +284,8 @@ score::Result<void> ParseLogLevelConsole(const score::json::Object& root, Config
     // Suppress "AUTOSAR C++14 A15-5-3" rule findings: "The std::terminate() function shall not be called implicitly".
     // std::terminate() will not  implicitly be called from GetElementAndThen as it declared as noexcept.
     // coverity[autosar_cpp14_a15_5_3_violation]
-    return GetElementAndThen<std::string_view>(root, kLogLevelThresholdConsoleKey, [&config](auto value) noexcept {
-        const auto log_level_result = LogLevelFromString(value);
-        if (log_level_result.has_value())
-        {
-            config.SetDefaultConsoleLogLevel(log_level_result.value());
-        }
+    return GetElementAndThen<LogLevel>(root, kLogLevelThresholdConsoleKey, [&config](auto value) noexcept {
+        config.SetDefaultConsoleLogLevel(value);
     });
 }
 
@@ -328,7 +324,7 @@ score::Result<void> ParseContextLogLevel(const score::json::Object& root,
         const auto context_log_level_result = GetElementAs<LogLevel>(context_obj, kLogLevelKey);
         if (!context_log_level_result.has_value())
         {
-            ReportOnError(context_name_result, path_for_reporting);
+            ReportOnError(context_log_level_result, path_for_reporting);
             continue;
         }
 
