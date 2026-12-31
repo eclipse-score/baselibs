@@ -22,6 +22,11 @@
 # Those carved-out checks stay enabled and visible as plain warnings; remove a
 # check from this negation list once its existing violations are fixed, to
 # promote it to a hard error.
+# Checks disabled outright (not just carved out of WarningsAsErrors):
+#  - bugprone-easily-swappable-parameters: no MISRA C++:2023 rule requires it and
+#    the findings are same-typed parameters of existing public APIs.
+#  - readability-redundant-parentheses: contradicts MISRA C++:2023 Rule 8.0.1
+#    (explicit parentheses) and conflicts with readability-math-missing-parentheses.
 Checks: >
   -*,
   clang-analyzer-*,
@@ -31,6 +36,7 @@ Checks: >
   -cppcoreguidelines-avoid-c-arrays,
   bugprone-*,
   -bugprone-crtp-constructor-accessibility,
+  -bugprone-easily-swappable-parameters,
   misc-*,
   -misc-include-cleaner,
   performance-*,
@@ -38,6 +44,7 @@ Checks: >
   readability-*,
   -readability-avoid-const-params-in-decls,
   -readability-avoid-return-with-void-value,
+  -readability-redundant-parentheses,
   -readability-identifier-length,
   -readability-named-parameter,
   -readability-redundant-member-init,
@@ -54,7 +61,6 @@ WarningsAsErrors: >
   modernize-*,
   -bugprone-branch-clone,
   -bugprone-command-processor,
-  -bugprone-easily-swappable-parameters,
   -bugprone-exception-escape,
   -bugprone-forward-declaration-namespace,
   -bugprone-implicit-widening-of-multiplication-result,
@@ -162,7 +168,6 @@ WarningsAsErrors: >
   -readability-redundant-access-specifiers,
   -readability-redundant-casting,
   -readability-redundant-inline-specifier,
-  -readability-redundant-parentheses,
   -readability-redundant-smartptr-get,
   -readability-redundant-string-cstr,
   -readability-redundant-typename,
