@@ -13,6 +13,7 @@
 #include "score/network/netutils_impl.h"
 
 #include "score/mw/log/logging.h"
+#include "score/os/arpa_inet.h"
 #include "score/os/ifaddrs.h"
 #include "score/os/ioctl.h"
 #include "score/os/socket.h"
@@ -163,6 +164,12 @@ score::cpp::expected_blank<score::os::Error> NetutilsImpl::set_alias_ip_address(
     const std::string& ifc_name,
     const Ipv4Address& ip_addr) const noexcept
 {
+    const auto in_addr = ArpaInet::instance().InetPton(ip_addr.ToString());
+    if (!in_addr.has_value())
+    {
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL));
+    }
+
     const auto sockfd = Socket::instance().socket(Socket::Domain::kIPv4, SOCK_DGRAM, 0);
     if (!sockfd.has_value())
     {
@@ -176,7 +183,7 @@ score::cpp::expected_blank<score::os::Error> NetutilsImpl::set_alias_ip_address(
     ifc_name.copy(static_cast<char*>(ifar.ifra_name), IFNAMSIZ - 1);
     sockaddr_in addr{};
     addr.sin_family = AF_INET;
-    inet_aton(ip_addr.ToString().c_str(), &addr.sin_addr);
+    addr.sin_addr = in_addr.value();
     // Suppress "AUTOSAR C++14 A12-0-2" The rule states: "Bitwise operations and operations that assume data
     // copying raw memory using std::memcpy. The object being deserialized TriviallyCopyable, and thus, safe to copy
     // with memcpy.

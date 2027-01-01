@@ -41,6 +41,7 @@ cc_library(
     deps = [
         ":ipv4_address",
         "@score_baselibs//score/language/futurecpp",
+        "@score_baselibs//score/os:arpa_inet",
         "@score_baselibs//score/os:errno",
         "@score_baselibs//score/os:fcntl",
         "@score_baselibs//score/os:socket",
@@ -79,6 +80,7 @@ cc_library(
     deps = [
         ":ipv4_address",
         "@score_baselibs//score/mw/log:frontend",
+        "@score_baselibs//score/os:arpa_inet",
         "@score_baselibs//score/os:errno",
         "@score_baselibs//score/os:ifaddrs",
         "@score_baselibs//score/os:ioctl",
