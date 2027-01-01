@@ -13,6 +13,7 @@
 #include "score/network/udp_socket.h"
 
 #include "score/network/ipv4_address.h"
+#include "score/os/mocklib/arpa_inet_mock.h"
 #include "score/os/mocklib/fcntl_mock.h"
 #include "score/os/mocklib/socketmock.h"
 #include "score/os/mocklib/unistdmock.h"
@@ -44,6 +45,30 @@ class AUdpSocketWithMockedPosix : public Test
     os::MockGuard<NiceMock<SocketMock>> socket_mock{};
     os::MockGuard<NiceMock<UnistdMock>> unistd_mock{};
 };
+
+TEST_F(AUdpSocketWithMockedPosix, GetSockAddrInFromIpAndPortUsesInetPton)
+{
+    os::MockGuard<ArpaInetMock> arpa_inet_mock{};
+    InAddr expected_addr{};
+    expected_addr.s_addr = htonl(0xC0A80400U);
+    EXPECT_CALL(*arpa_inet_mock, InetPton("192.168.4.0")).WillOnce(Return(expected_addr));
+
+    const auto result = GetSockAddrInFromIpAndPort(Ipv4Address{"192.168.4.0"}, 42U);
+
+    ASSERT_TRUE(result.has_value());
+    EXPECT_EQ(result.value().sin_addr.s_addr, expected_addr.s_addr);
+}
+
+TEST_F(AUdpSocketWithMockedPosix, GetSockAddrInFromIpAndPortReturnsErrorWhenInetPtonFails)
+{
+    os::MockGuard<ArpaInetMock> arpa_inet_mock{};
+    EXPECT_CALL(*arpa_inet_mock, InetPton("192.168.4.0"))
+        .WillOnce(Return(score::cpp::make_unexpected(Error::Code::kInvalidArgument)));
+
+    const auto result = GetSockAddrInFromIpAndPort(Ipv4Address{"192.168.4.0"}, 42U);
+
+    EXPECT_FALSE(result.has_value());
+}
 
 TEST_F(AUdpSocketWithMockedPosix, OnContructionCreatesTheUnderlyingSocket)
 {

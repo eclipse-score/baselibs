@@ -12,6 +12,7 @@
  ********************************************************************************/
 #include "score/network/netutils.h"
 
+#include "score/os/mocklib/arpa_inet_mock.h"
 #include "score/os/mocklib/ifaddrs_mock.h"
 #include "score/os/mocklib/ioctl_mock.h"
 #include "score/os/mocklib/socketmock.h"
@@ -215,6 +216,42 @@ TEST_F(NetUtilsTestFixture, GetIfcIpAddressNetMask_TwoAddrs_Success)
     auto ret = score::os::Netutils::instance().get_ifc_ip_address_net_mask("eth0");
     EXPECT_TRUE(ret.has_value());
     EXPECT_EQ(ret.value().ToStringWithNetmask(), "192.168.0.1/16");
+}
+
+TEST_F(NetUtilsTestFixture, SetIpAddressUsesInetPton)
+{
+    os::MockGuard<ArpaInetMock> arpa_inet_mock{};
+    const std::int32_t sock_fd{1};
+    const std::string if_name{"if_test"};
+    const Ipv4Address ip_expected{"199.88.77.53"};
+    InAddr expected_addr{};
+    expected_addr.s_addr = htonl(0xC7584D35U);
+    ifreq request{};
+
+    EXPECT_CALL(*arpa_inet_mock, InetPton("199.88.77.53")).WillOnce(Return(expected_addr));
+    EXPECT_CALL(socket_mock_, socket(Socket::Domain::kIPv4, SOCK_DGRAM, 0)).WillOnce(Return(sock_fd));
+    EXPECT_CALL(ioctl_mock_, ioctl(sock_fd, SIOCSIFADDR, Matcher<void*>(_)))
+        .WillOnce(Invoke([&request](const std::int32_t, const std::int32_t, void* const req_ptr) {
+            request = *static_cast<ifreq*>(req_ptr);
+            return score::cpp::blank{};
+        }));
+    EXPECT_CALL(unistd_mock_, close(sock_fd)).WillOnce(Return(score::cpp::blank{}));
+
+    EXPECT_TRUE(score::os::Netutils::instance().set_ip_address(if_name, ip_expected).has_value());
+    const auto* const addr = reinterpret_cast<const sockaddr_in*>(&request.ifr_addr);
+    EXPECT_EQ(addr->sin_addr.s_addr, expected_addr.s_addr);
+}
+
+TEST_F(NetUtilsTestFixture, SetIpAddressReturnsErrorWhenInetPtonFails)
+{
+    os::MockGuard<ArpaInetMock> arpa_inet_mock{};
+    const std::string if_name{"if_test"};
+    const Ipv4Address ip_expected{"199.88.77.53"};
+
+    EXPECT_CALL(*arpa_inet_mock, InetPton("199.88.77.53"))
+        .WillOnce(Return(score::cpp::make_unexpected(Error::Code::kInvalidArgument)));
+
+    EXPECT_FALSE(score::os::Netutils::instance().set_ip_address(if_name, ip_expected).has_value());
 }
 
 TEST_F(NetUtilsTestFixture, SetIpAddress_Success)

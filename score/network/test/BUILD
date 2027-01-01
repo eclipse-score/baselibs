@@ -46,6 +46,7 @@ cc_test(
     deps = [
         "@googletest//:gtest_main",
         "@score_baselibs//score/network:udp_socket",
+        "@score_baselibs//score/os/mocklib:arpa_inet_mock",
         "@score_baselibs//score/os/mocklib:fcntl_mock",
         "@score_baselibs//score/os/mocklib:socket_mock",
         "@score_baselibs//score/os/mocklib:unistd_mock",
@@ -79,6 +80,7 @@ cc_test(
         "@googletest//:gtest_main",
         "@score_baselibs//score/mw/log:backend_stub_testutil",
         "@score_baselibs//score/network:netutils",
+        "@score_baselibs//score/os/mocklib:arpa_inet_mock",
         "@score_baselibs//score/os/mocklib:ifaddrs_mock",
         "@score_baselibs//score/os/mocklib:ioctl_mock",
         "@score_baselibs//score/os/mocklib:socket_mock",
@@ -98,6 +100,7 @@ cc_test(
         "@googletest//:gtest_main",
         "@score_baselibs//score/mw/log:backend_stub_testutil",
         "@score_baselibs//score/network:netutils",
+        "@score_baselibs//score/os/mocklib:arpa_inet_mock",
         "@score_baselibs//score/os/mocklib:ifaddrs_mock",
         "@score_baselibs//score/os/mocklib:ioctl_mock",
         "@score_baselibs//score/os/mocklib:socket_mock",

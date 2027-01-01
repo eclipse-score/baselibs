@@ -12,6 +12,7 @@
  ********************************************************************************/
 #include "score/network/udp_socket.h"
 
+#include "score/os/arpa_inet.h"
 #include "score/os/fcntl.h"
 #include "score/os/socket.h"
 #include "score/os/unistd.h"
@@ -53,30 +54,12 @@ score::cpp::expected<sockaddr_in, score::os::Error> score::os::GetSockAddrInFrom
     sockaddr_in.sin_family = AF_INET;
     sockaddr_in.sin_port = htons(port);
 
-    // JUSTIFICATION_BEGIN
-    // \ID                score-qnx-banned-builtin
-    // \RELATED_RULES     spp-quality-clang-tidy-qnx8-banned-builtins, posix-usage-check
-    // \DESCRIPTION       The POSIX API inet_aton() is used to convert an IPv4 address string into its binary
-    //                    representation (in_addr). The QNX 7/8 implementation internally maps this function
-    //                    to __inet_aton, which triggers the BMW-QNX banned-builtin warning. This is a false
-    //                    positive because inet_aton() does not depend on low-level builtins such as MMX/SSE
-    //                    or compiler intrinsics; it is a deterministic and bounded library call.
-    // \COUNTERMEASURE    The input is prevalidated by higher-level address utilities before conversion.
-    //                    The function is reentrant, side-effect-free, and compliant with POSIX.
-    //                    The usage has been reviewed and approved for both QM and ASIL network modules.
-    // JUSTIFICATION_END
-
-    // coverity[score-qnx-banned-builtin] see above justification
-    // NOLINTNEXTLINE(score-qnx-banned-builtin): see above justification
-    if (::inet_aton(address.ToString().c_str(), &sockaddr_in.sin_addr) == 0)  // LCOV_EXCL_BR_LINE: justification below
+    const auto in_addr = score::os::ArpaInet::instance().InetPton(address.ToString());
+    if (!in_addr.has_value())
     {
-        // Manual analysis: According to the QNX documentation, ::inet_aton fails when given an invalid string.
-        // However, this is impossible to test through unit tests because, in the case of an invalid string,
-        // the score::os::Ipv4Address constructor sets the default address to `0.0.0.0`, preventing ::inet_aton from
-        // failing.
-        return score::cpp::make_unexpected(
-            score::os::Error::createFromErrno(EINVAL));  // LCOV_EXCL_LINE: justification above
+        return score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL));
     }
+    sockaddr_in.sin_addr = in_addr.value();
 
     return sockaddr_in;
 }
@@ -146,10 +129,9 @@ score::cpp::expected_blank<score::os::Error> score::os::UdpSocket::Bind(const Ip
     auto src_expected = GetSockAddrInFromIpAndPort(address, port);
     if (!src_expected.has_value())  // LCOV_EXCL_BR_LINE: Justification below
     {
-        // Manual analysis: According to the QNX documentation, ::inet_aton fails when given an invalid string.
-        // However, this is impossible to test through unit tests because, in the case of an invalid string,
-        // the score::os::Ipv4Address constructor sets the default address to `0.0.0.0`, preventing ::inet_aton from
-        // failing.
+        // Manual analysis: ArpaInet::InetPton fails when given an invalid string.
+        // However, this is impossible to reproduce through this API because, in the case of an invalid string,
+        // the score::os::Ipv4Address constructor sets the default address to `0.0.0.0`.
         return score::cpp::make_unexpected(src_expected.error());  // LCOV_EXCL_LINE: Justification above
     }
     const sockaddr_in src = src_expected.value();
@@ -270,10 +252,9 @@ score::cpp::expected<ssize_t, score::os::Error> score::os::UdpSocket::TrySendTo(
     auto recipient_sockaddr_in_expected = GetSockAddrInFromIpAndPort(recipient, port);
     if (!recipient_sockaddr_in_expected.has_value())  // LCOV_EXCL_BR_LINE: Justification below
     {
-        // Manual analysis: According to the QNX documentation, ::inet_aton fails when given an invalid string.
-        // However, this is impossible to test through unit tests because, in the case of an invalid string,
-        // the score::os::Ipv4Address constructor sets the default address to `0.0.0.0`, preventing ::inet_aton from
-        // failing.
+        // Manual analysis: ArpaInet::InetPton fails when given an invalid string.
+        // However, this is impossible to reproduce through this API because, in the case of an invalid string,
+        // the score::os::Ipv4Address constructor sets the default address to `0.0.0.0`.
         return score::cpp::make_unexpected(
             recipient_sockaddr_in_expected.error());  // LCOV_EXCL_LINE: Justification above
     }
